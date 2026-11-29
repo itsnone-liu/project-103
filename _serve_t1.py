@@ -989,7 +989,7 @@ h1{font-size:20px}h2{font-size:15px;color:#8fb;margin-top:28px}a{color:#7fd}vide
 .meta{color:#9ab;font-size:13px;line-height:1.7}table{border-collapse:collapse;font-size:13px}
 td,th{border:1px solid #2a3540;padding:4px 10px;text-align:left}th{color:#8fb}</style></head><body>
 <h1>《看不见的气泡》T1 种子 · 两版对比</h1>
-<p class="meta"><a href="/dsbb.html" style="color:#e8a07f;font-size:16px">▶《设计基础》视频课件批产画廊（B1—B5）</a> · <a href="/dsblab/" style="color:#8f8;font-size:16px">🎮《设计基础》线上实践 12 实验（含平台回传）</a> · <a href="/icllab/" style="color:#8f8;font-size:16px">🎨《室内色彩与图案设计》线上实践 12 实验（沈家冻结包）</a> · <a href="/lclab/" style="color:#8f8;font-size:16px">💡《光与色彩》线上实践 12 实验（南院冻结表）</a><br><br>
+<p class="meta"><a href="/dsbb.html" style="color:#e8a07f;font-size:16px">▶《设计基础》视频课件批产画廊（B1—B5）</a> · <a href="/dsblab/" style="color:#8f8;font-size:16px">🎮《设计基础》线上实践 12 实验（含平台回传）</a> · <a href="/icllab/" style="color:#8f8;font-size:16px">🎨《室内色彩与图案设计》线上实践 12 实验（沈家冻结包）</a> · <a href="/lclab/" style="color:#8f8;font-size:16px">💡《光与色彩》线上实践 12 实验（南院冻结表）</a> · <a href="/icmlab/" style="color:#8f8;font-size:16px">🧱《室内构造与材料学》线上实践 16 实验（教材母本）</a><br><br>
 <a href="/intros.html">▶ 章绪论十篇（每章 1-2 分钟导览，龙小淳配音）</a><br><a href="/cases.html">▶ 设计案例研究（论文框架教学片）</a><br>
 <a href="/case-v2.html" style="color:#fc8">▶ 案例A v2 验收页（定稿）</a><br>
 <a href="/case-2.html" style="color:#fc8">▶ 案例B《隔间》验收页（定稿）</a><br>
@@ -1452,7 +1452,7 @@ _DSS_ROWS = [["DSS-L01", "标准登记台★（5部×六项信息·检索渠道�
 FILES["/dsslab/"] = ROOT / "_labs/dss_labs_index.html"
 
 def _labs_page():
-    rows, featured, drw, bsd, dss, icl, lc = [], [], [], [], [], [], []
+    rows, featured, drw, bsd, dss, icl, lc, icm = [], [], [], [], [], [], [], []
     for _id, _name, _ch in _ISD_LABS:
         _status = _ISD_STATUS.get(_id, "规划中")
         _url = _LAB_ROUTES.get(_id, f"/isd-{_id.lower().replace('isd-', '', 1)}.html")
@@ -1518,12 +1518,21 @@ def _labs_page():
             _t = "试玩" if _st == "试玩" else "规划中"
             lc.append(f'<tr><td>{_id}</td><td>{_name}</td><td>{_ch}</td>'
                       f'<td><span class="tag todo">{_t}</span></td></tr>')
+    for _id, _name, _ch, _st, _url in _ICM_ROWS:
+        if _st == "online":
+            icm.append(f'<tr><td><b>{_id}</b></td><td><a href="{_url}">{_name}</a></td>'
+                       f'<td>{_ch}</td><td><span class="tag">✅ 可玩</span></td></tr>')
+        else:
+            _t = "试玩" if _st == "试玩" else "规划中"
+            icm.append(f'<tr><td>{_id}</td><td>{_name}</td><td>{_ch}</td>'
+                       f'<td><span class="tag todo">{_t}</span></td></tr>')
     return (LABS_PAGE.replace("{{ROWS}}", "".join(rows))
                      .replace("{{FEATURED}}", "".join(featured))
                      .replace("{{DRWROWS}}", "".join(drw))
                      .replace("{{BSDROWS}}", "".join(bsd))
                      .replace("{{ICLROWS}}", "".join(icl))
                      .replace("{{LCROWS}}", "".join(lc))
+                     .replace("{{ICMROWS}}", "".join(icm))
                      .replace("{{DSSROWS}}", "".join(dss))
                      .replace("{{DSBROWS}}", "".join(dsb)))
 
@@ -1586,6 +1595,14 @@ if "{{LCROWS}}" not in LABS_PAGE and "{{ICLROWS}}</table>" in LABS_PAGE:
         '<p class="meta">配套读本 v1.0 配图版（12章）· 一章一实验（B型任务卡线上化，四★工作台：色温尺/显色比对/照明点位/终局整合）· 贯穿案例＝青枫里·南院，案例数据一律引自《南院数据冻结表 v0.1》（不虚构精确读数，全部教学假设标注）；'
         '统一契约 lc-lab-v1（window.__LAB）· 平台内嵌回传 COURSE_PRACTICE_SUBMIT；三层反馈分列，不合成总分；单变量纪律；L12 只串不重算。</p>'
         '<table><tr><th>编号</th><th>实验</th><th>教材锚点</th><th>状态</th></tr>{{LCROWS}}</table>', 1)
+if "{{ICMROWS}}" not in LABS_PAGE and "{{LCROWS}}</table>" in LABS_PAGE:
+    LABS_PAGE = LABS_PAGE.replace(
+        "{{LCROWS}}</table>",
+        "{{LCROWS}}</table>"
+        '\n<h2>《室内构造与材料学》线上实践 · 实验目录</h2>'
+        '<p class="meta">配套教材 2026 版（15 章＋附录综合实训）· 一章一实验（章内「实训任务」三任务卡线上化，16 个）· 终局整合＝附录综合实训（咖啡厅洽谈区 30㎡ 冻结项目）——案例与构造数据一律引自教材正文，不另编数值；'
+        '统一契约 icm-lab-v1（window.__LAB）· 平台内嵌回传 COURSE_PRACTICE_SUBMIT；三层反馈分列，不合成总分；L16 只串不重算。</p>'
+        '<table><tr><th>编号</th><th>实验</th><th>教材锚点</th><th>状态</th></tr>{{ICMROWS}}</table>', 1)
 
 # ===== ICL LABS =====
 FILES["/icllab/guancha_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L01/guancha_lab.html"
@@ -1620,6 +1637,27 @@ FILES["/lclab/zhongji_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L12
 _LC_ROWS = [["LC-L01", "两屋对照（白天/晚上·事实与偏好分离）", "第1章", "online", "/lclab/duibi_lab.html"], ["LC-L02", "色温尺工作台★（十七灯位排尺·三档策略）", "第2章", "online", "/lclab/sewen_lab.html"], ["LC-L03", "流明估算器（照度×面积÷利用系数·8000 lm 式）", "第3章", "online", "/lclab/liuming_lab.html"], ["LC-L04", "显色比对★（Ra/R9·菜色发灰案）", "第4章", "online", "/lclab/xianse_lab.html"], ["LC-L05", "换挡计时（明暗适应自测·单变量）", "第5章", "online", "/lclab/shiying_lab.html"], ["LC-L06", "采光时刻表（四档四时刻·单变量）", "第6章", "online", "/lclab/shike_lab.html"], ["LC-L07", "光源档案卡（灯位普查·十七位同构）", "第7章", "online", "/lclab/dangai_lab.html"], ["LC-L08", "照明点位★（五点推演 100/70/28/9/15→250/90/45/30/35）", "第8章", "online", "/lclab/dianwei_lab.html"], ["LC-L09", "材质试灯卡（同料不同灯·单变量）", "第9章", "online", "/lclab/shideng_lab.html"], ["LC-L10", "光色体检单（诊断先于处方）", "第10章", "online", "/lclab/tijian_lab.html"], ["LC-L11", "实施方案一页纸（分期/预算/回访·电气红线）", "第11章", "online", "/lclab/fangan_lab.html"], ["LC-L12", "终局整合★（五点验收对照·只串不重算）", "第12章", "online", "/lclab/zhongji_lab.html"]]
 FILES["/lclab/"] = ROOT / "_labs/lc_labs_index.html"
 # ===== LC LABS END =====
+
+# ===== ICM LABS =====
+FILES["/icmlab/gaishu_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L01/gaishu_lab.html"
+FILES["/icmlab/muzhi_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L02/muzhi_lab.html"
+FILES["/icmlab/shicai_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L03/shicai_lab.html"
+FILES["/icmlab/taoci_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L04/taoci_lab.html"
+FILES["/icmlab/boli_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L05/boli_lab.html"
+FILES["/icmlab/suliao_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L06/suliao_lab.html"
+FILES["/icmlab/jinshu_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L07/jinshu_lab.html"
+FILES["/icmlab/tuliao_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L08/tuliao_lab.html"
+FILES["/icmlab/jiaoning_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L09/jiaoning_lab.html"
+FILES["/icmlab/xianwei_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L10/xianwei_lab.html"
+FILES["/icmlab/jiaonian_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L11/jiaonian_lab.html"
+FILES["/icmlab/loudimian_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L12/loudimian_lab.html"
+FILES["/icmlab/dingpeng_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L13/dingpeng_lab.html"
+FILES["/icmlab/qiangmian_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L14/qiangmian_lab.html"
+FILES["/icmlab/menchuang_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L15/menchuang_lab.html"
+FILES["/icmlab/zonghe_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L16/zonghe_lab.html"
+_ICM_ROWS = [["ICM-L01", "材料构造总览（辨认＋抄绘＋调研入门）", "第1章", "online", "/icmlab/gaishu_lab.html"], ["ICM-L02", "木质板材辨认＋木饰面挂条节点（30×40/9–12mm）", "第2章", "online", "/icmlab/muzhi_lab.html"], ["ICM-L03", "石材辨认＋铺贴节点（1:3 干硬性砂浆 30mm）", "第3章", "online", "/icmlab/shicai_lab.html"], ["ICM-L04", "陶瓷面砖辨认＋薄贴节点（3–5mm）", "第4章", "online", "/icmlab/taoci_lab.html"], ["ICM-L05", "玻璃品种辨认＋隔断节点", "第5章", "online", "/icmlab/boli_lab.html"], ["ICM-L06", "装饰塑料辨认＋节点抄绘", "第6章", "online", "/icmlab/suliao_lab.html"], ["ICM-L07", "金属材料辨认＋包柱节点", "第7章", "online", "/icmlab/jinshu_lab.html"], ["ICM-L08", "涂料品种辨认＋节点抄绘（环保限量）", "第8章", "online", "/icmlab/tuliao_lab.html"], ["ICM-L09", "胶凝材料辨认＋隔墙节点（9.5mm 石膏板）", "第9章", "online", "/icmlab/jiaoning_lab.html"], ["ICM-L10", "纤维织品辨认＋楼梯地毯节点", "第10章", "online", "/icmlab/xianwei_lab.html"], ["ICM-L11", "胶粘剂辨认＋节点抄绘", "第11章", "online", "/icmlab/jiaonian_lab.html"], ["ICM-L12", "楼地面辨认＋交接收口节点（收边条）", "第12章", "online", "/icmlab/loudimian_lab.html"], ["ICM-L13", "吊顶材料辨认＋吊顶节点（Φ8≤1200/副龙骨 400）", "第13章", "online", "/icmlab/dingpeng_lab.html"], ["ICM-L14", "墙柱面辨认＋墙柱面节点", "第14章", "online", "/icmlab/qiangmian_lab.html"], ["ICM-L15", "门扇五金辨认＋门窗节点", "第15章", "online", "/icmlab/menchuang_lab.html"], ["ICM-L16", "综合实训★（咖啡厅 30㎡·选材/节点/清单·只串不重算）", "附录", "online", "/icmlab/zonghe_lab.html"]]
+FILES["/icmlab/"] = ROOT / "_labs/icm_labs_index.html"
+# ===== ICM LABS END =====
 
 # ===== H3 LORA LINKS（直链页，不进首页/目录；物理文件在 103 git 仓库外） =====
 FILES["/h3lora.html"] = Path(r"D:\qjcNetDiskDownload\deepseek-harness\project\820-restricted\docs_adult\h3_lora_links.html")
