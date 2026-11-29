@@ -989,7 +989,7 @@ h1{font-size:20px}h2{font-size:15px;color:#8fb;margin-top:28px}a{color:#7fd}vide
 .meta{color:#9ab;font-size:13px;line-height:1.7}table{border-collapse:collapse;font-size:13px}
 td,th{border:1px solid #2a3540;padding:4px 10px;text-align:left}th{color:#8fb}</style></head><body>
 <h1>《看不见的气泡》T1 种子 · 两版对比</h1>
-<p class="meta"><a href="/dsbb.html" style="color:#e8a07f;font-size:16px">▶《设计基础》视频课件批产画廊（B1—B5）</a><br><br>
+<p class="meta"><a href="/dsbb.html" style="color:#e8a07f;font-size:16px">▶《设计基础》视频课件批产画廊（B1—B5）</a> · <a href="/dsblab/" style="color:#8f8;font-size:16px">🎮《设计基础》线上实践 12 实验（含平台回传）</a> · <a href="/icllab/" style="color:#8f8;font-size:16px">🎨《室内色彩与图案设计》线上实践 12 实验（沈家冻结包）</a><br><br>
 <a href="/intros.html">▶ 章绪论十篇（每章 1-2 分钟导览，龙小淳配音）</a><br><a href="/cases.html">▶ 设计案例研究（论文框架教学片）</a><br>
 <a href="/case-v2.html" style="color:#fc8">▶ 案例A v2 验收页（定稿）</a><br>
 <a href="/case-2.html" style="color:#fc8">▶ 案例B《隔间》验收页（定稿）</a><br>
@@ -1175,6 +1175,14 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return
         if self.path == "/case-2.html":
             body = CASE2_PAGE.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if self.path.split("?", 1)[0] == "/labs.html":
+            body = _labs_page().encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
@@ -1418,6 +1426,23 @@ FILES["/dsslab/shenbao_lab.html"] = ROOT / "设计标准与规范/线上实践/l
 FILES["/dsslab/liuhen_lab.html"] = ROOT / "设计标准与规范/线上实践/labs/DSS-L14/liuhen_lab.html"
 FILES["/dsslab/zonghe_lab.html"] = ROOT / "设计标准与规范/线上实践/labs/DSS-L15/zonghe_lab.html"
 
+# ===== DSB LABS BEGIN（2026-11-28 设计基础线上实践 12 卡） =====
+FILES["/dsblab/xianchang_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L01/xianchang_lab.html"
+FILES["/dsblab/xingwei_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L02/xingwei_lab.html"
+FILES["/dsblab/xingtai_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L03/xingtai_lab.html"
+FILES["/dsblab/zhixu_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L04/zhixu_lab.html"
+FILES["/dsblab/kongjian_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L05/kongjian_lab.html"
+FILES["/dsblab/chidu_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L06/chidu_lab.html"
+FILES["/dsblab/cailiao_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L07/cailiao_lab.html"
+FILES["/dsblab/guang_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L08/guang_lab.html"
+FILES["/dsblab/secai_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L09/secai_lab.html"
+FILES["/dsblab/jianzao_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L10/jianzao_lab.html"
+FILES["/dsblab/biaoda_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L11/biaoda_lab.html"
+FILES["/dsblab/zonghe_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L12/zonghe_lab.html"
+_DSB_ROWS = [["DSB-L01", "现场初记★（灰空间 30 分钟·三时段记录台账）", "第1章", "online", "/dsblab/xianchang_lab.html"], ["DSB-L02", "北门三时段行为地图（观察档案·证据分级）", "第2章", "online", "/dsblab/xingwei_lab.html"], ["DSB-L03", "十二张形态抽象图（点线面体肌理提炼）", "第3章", "online", "/dsblab/xingtai_lab.html"], ["DSB-L04", "六组秩序变体与一次选择（300mm 模块×9m 场地）", "第4章", "online", "/dsblab/zhixu_lab.html"], ["DSB-L05", "三个 1:50 空间模型与纸人测试（围合·路径）", "第5章", "online", "/dsblab/kongjian_lab.html"], ["DSB-L06", "1:1 身体测试与尺度校正（净距·动作包络）", "第6章", "online", "/dsblab/chidu_lab.html"], ["DSB-L07", "三套材料板与 1:1 连接样品（性能·表面·节点）", "第7章", "online", "/dsblab/cailiao_lab.html"], ["DSB-L08", "三次光记录与 1:20 模型光照测试", "第8章", "online", "/dsblab/guang_lab.html"], ["DSB-L09", "场地六色提取与三套色彩方案（上色表面面积账）", "第9章", "online", "/dsblab/secai_lab.html"], ["DSB-L10", "1:20 结构模型·加载测试·1:1 连接样品", "第10章", "online", "/dsblab/jianzao_lab.html"], ["DSB-L11", "一块 A3·三分钟讲述·一次互评", "第11章", "online", "/dsblab/biaoda_lab.html"], ["DSB-L12", "最终方案包与答辩（6m×9m 北门廊架决定链）", "第12章", "online", "/dsblab/zonghe_lab.html"]]
+FILES["/dsblab/"] = ROOT / "_labs/dsb_labs_index.html"
+# ===== DSB LABS END =====
+
 _ISD_STATUS = {"L03": "online", "L04": "online", "L04K": "online", "L06P": "preview", "L01": "online", "L02": "online", "L05": "online", "L06": "online", "L07": "online", "L08": "online", "L09": "online", "L10": "online", "L11": "online", "L12": "online"}
 _LAB_ROUTES = {"L01": "/isd-l01.html", "L02": "/isd-l02.html", "L03": "/isd-l03.html", "L04": "/isd-l04.html", "L04K": "/isd-l04k.html", "L05": "/isd-l05.html", "L06P": "/isd-l06-preview.html", "L06": "/isd-l06.html", "L07": "/isd-l07.html", "L08": "/isd-l08.html", "L09": "/isd-l09.html", "L10": "/isd-l10.html", "L11": "/isd-l11.html", "L12": "/isd-l12.html"}
 _ISD_LABS = [["L01", "观察与问题标注：居住摩擦证据图", "第1–2章"], ["L02", "人体尺度与动作包络叠加", "第3章"], ["L03", "居住需求档案与气泡图任务书", "第2章"], ["L04", "U90全户型功能组织与动线冲突", "第4章"], ["L04K", "厨房工作三角与折返计数", "第7章"], ["L05", "动线与通达：起终点与障碍路径", "第4章"], ["L06P", "U90 双档3D渲染预演（L06渲染层）", "第5–6章"], ["L06", "空间围合与视线分析", "第5–6章"], ["L07", "采光与照明四场景切换", "第8章"], ["L08", "材料色彩七属性对比", "第9章"], ["L09", "家具收纳与多情境切换", "第10章"], ["L10", "技术疑点三层分类与待核单", "第11章"], ["L11", "A/B 表达与同伴评议", "第12章"], ["L12", "综合项目作品包（承接各实验）", "第12章"]]
@@ -1427,7 +1452,7 @@ _DSS_ROWS = [["DSS-L01", "标准登记台★（5部×六项信息·检索渠道�
 FILES["/dsslab/"] = ROOT / "_labs/dss_labs_index.html"
 
 def _labs_page():
-    rows, featured, drw, bsd, dss = [], [], [], [], []
+    rows, featured, drw, bsd, dss, icl = [], [], [], [], [], []
     for _id, _name, _ch in _ISD_LABS:
         _status = _ISD_STATUS.get(_id, "规划中")
         _url = _LAB_ROUTES.get(_id, f"/isd-{_id.lower().replace('isd-', '', 1)}.html")
@@ -1468,15 +1493,38 @@ def _labs_page():
             _t = "试玩" if _st == "试玩" else "规划中"
             dss.append(f'<tr><td>{_id}</td><td>{_name}</td><td>{_ch}</td>'
                        f'<td><span class="tag todo">{_t}</span></td></tr>')
+    dsb = []
+    for _id, _name, _ch, _st, _url in _DSB_ROWS:
+        if _st == "online":
+            dsb.append(f'<tr><td><b>{_id}</b></td><td><a href="{_url}">{_name}</a></td>'
+                       f'<td>{_ch}</td><td><span class="tag">✅ 可玩</span></td></tr>')
+        else:
+            _t = "试玩" if _st == "试玩" else "规划中"
+            dsb.append(f'<tr><td>{_id}</td><td>{_name}</td><td>{_ch}</td>'
+                       f'<td><span class="tag todo">{_t}</span></td></tr>')
+    for _id, _name, _ch, _st, _url in _ICL_ROWS:
+        if _st == "online":
+            icl.append(f'<tr><td><b>{_id}</b></td><td><a href="{_url}">{_name}</a></td>'
+                       f'<td>{_ch}</td><td><span class="tag">✅ 可玩</span></td></tr>')
+        else:
+            _t = "试玩" if _st == "试玩" else "规划中"
+            icl.append(f'<tr><td>{_id}</td><td>{_name}</td><td>{_ch}</td>'
+                       f'<td><span class="tag todo">{_t}</span></td></tr>')
     return (LABS_PAGE.replace("{{ROWS}}", "".join(rows))
                      .replace("{{FEATURED}}", "".join(featured))
                      .replace("{{DRWROWS}}", "".join(drw))
                      .replace("{{BSDROWS}}", "".join(bsd))
-                     .replace("{{DSSROWS}}", "".join(dss)))
+                     .replace("{{ICLROWS}}", "".join(icl))
+                     .replace("{{DSSROWS}}", "".join(dss))
+                     .replace("{{DSBROWS}}", "".join(dsb)))
 
 
 _H1_OLD = "<h1>《室内空间设计》线上实践 · 实验目录</h1>"
 _H1_NEW = "<h1>线上实践 · 交互实验目录（《室内空间设计》＋《设计制图》）</h1>"
+if _H1_NEW in LABS_PAGE:
+    LABS_PAGE = LABS_PAGE.replace(
+        "（《室内空间设计》＋《设计制图》）</h1>",
+        "（《室内空间设计》＋《设计制图》＋《设计基础》）</h1>", 1)
 if _H1_OLD in LABS_PAGE:
     LABS_PAGE = LABS_PAGE.replace(_H1_OLD, _H1_NEW)
 LABS_PAGE = LABS_PAGE.replace("（《室内空间设计》＋《设计制图》）</h1>", "（《室内空间设计》＋《设计制图》＋《商业空间设计》）</h1>", 1)
@@ -1505,6 +1553,43 @@ if "{{DSSROWS}}" not in LABS_PAGE and "{{BSDROWS}}</table>" in LABS_PAGE:
         '<p class="meta">配套教材 14 章 ＋ 附录综合实训（15 个实验，一章一实训）· 云岫路18号 200㎡餐饮空间教学案例；'
         '统一契约 lab-submit-v1（window.LAB.submit）· 提交栏常驻可部分提交；三层反馈分列，不合成总分。</p>'
         '<table><tr><th>编号</th><th>实验</th><th>教材锚点</th><th>状态</th></tr>{{DSSROWS}}</table>', 1)
+if "{{DSBROWS}}" not in LABS_PAGE and "{{DSSROWS}}</table>" in LABS_PAGE:
+    LABS_PAGE = LABS_PAGE.replace(
+        "{{DSSROWS}}</table>",
+        "{{DSSROWS}}</table>"
+        '\n<h2>《设计基础》线上实践 · 实验目录</h2>'
+        '<p class="meta">配套读本 v0.1（12章）· 一章一实验（B型任务卡线上化）· 贯穿案例 K\'\' 北门场地 6m×9m 廊架微空间；'
+        '平台内嵌回传 COURSE_PRACTICE_SUBMIT（parentOrigin→postMessage，报告与下载字节一致）；三层反馈分列，不合成总分。</p>'
+        '<table><tr><th>编号</th><th>实验</th><th>教材锚点</th><th>状态</th></tr>{{DSBROWS}}</table>', 1)
+if "{{ICLROWS}}" not in LABS_PAGE and "{{DSBROWS}}</table>" in LABS_PAGE:
+    LABS_PAGE = LABS_PAGE.replace(
+        "{{DSBROWS}}</table>",
+        "{{DSBROWS}}</table>"
+        '\n<h2>《室内色彩与图案设计》线上实践 · 实验目录</h2>'
+        '<p class="meta">配套读本 v0.2（12章）· 一章一实验（B型任务卡线上化）· 贯穿案例＝沈家（青枫里401·U90 同源），案例数据一律引自《沈家色彩冻结包 v0.1》（不虚构精确色号）；'
+        '统一契约 icl-lab-v1（window.__LAB）· 平台内嵌回传 COURSE_PRACTICE_SUBMIT；三层反馈分列，不合成总分；单变量纪律。</p>'
+        '<table><tr><th>编号</th><th>实验</th><th>教材锚点</th><th>状态</th></tr>{{ICLROWS}}</table>', 1)
+
+# ===== ICL LABS =====
+FILES["/icllab/guancha_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L01/guancha_lab.html"
+FILES["/icllab/bashou_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L02/bashou_lab.html"
+FILES["/icllab/seka_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L03/seka_lab.html"
+FILES["/icllab/ganzhi_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L04/ganzhi_lab.html"
+FILES["/icllab/lianxiang_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L05/lianxiang_lab.html"
+FILES["/icllab/guangse_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L06/guangse_lab.html"
+FILES["/icllab/caizhi_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L07/caizhi_lab.html"
+FILES["/icllab/juese_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L08/juese_lab.html"
+FILES["/icllab/zhenduan_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L09/zhenduan_lab.html"
+FILES["/icllab/puxi_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L10/puxi_lab.html"
+FILES["/icllab/zuzhi_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L11/zuzhi_lab.html"
+FILES["/icllab/qibu_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L12/qibu_lab.html"
+_ICL_ROWS = [["ICL-L01", "观察起步★（三条观察·白盒子时刻）", "第1章", "online", "/icllab/guancha_lab.html"], ["ICL-L02", "三个把手（冷清→色相/明度/纯度·单变量）", "第2章", "online", "/icllab/bashou_lab.html"], ["ICL-L03", "感觉翻译（三张色卡·孟塞尔/NCS 记法）", "第3章", "online", "/icllab/seka_lab.html"], ["ICL-L04", "感知三现象（对比·适应·恒常三分记录）", "第4章", "online", "/icllab/ganzhi_lab.html"], ["ICL-L05", "联想小调查（十人五色·证据分层）", "第5章", "online", "/icllab/lianxiang_lab.html"], ["ICL-L06", "光与色★（灰蓝窗帘两光剧本·F6 冻结）", "第6章", "online", "/icllab/guangse_lab.html"], ["ICL-L07", "材质对照（肌理/光泽/透光三轴·F7）", "第7章", "online", "/icllab/caizhi_lab.html"], ["ICL-L08", "角色拆解★（背景/主体/点缀＋三版推演·F8）", "第8章", "online", "/icllab/juese_lab.html"], ["ICL-L09", "图案诊断★（四抱枕三步拆解·四病因·F9）", "第9章", "online", "/icllab/zhenduan_lab.html"], ["ICL-L10", "图案认亲（谱系归位·几何×自然）", "第10章", "online", "/icllab/puxi_lab.html"], ["ICL-L11", "两面墙推演（尺度/密度/边界三次调案·F11）", "第11章", "online", "/icllab/zuzhi_lab.html"], ["ICL-L12", "迷你七步方案★（决定链·只串不重算·F12）", "第12章", "online", "/icllab/qibu_lab.html"]]
+FILES["/icllab/"] = ROOT / "_labs/icl_labs_index.html"
+# ===== ICL LABS END =====
+
+# ===== H3 LORA LINKS（直链页，不进首页/目录；物理文件在 103 git 仓库外） =====
+FILES["/h3lora.html"] = Path(r"D:\qjcNetDiskDownload\deepseek-harness\project\820-restricted\docs_adult\h3_lora_links.html")
+# ===== H3 LORA LINKS END =====
 
 # ======== LABS AUTO END ========
 
