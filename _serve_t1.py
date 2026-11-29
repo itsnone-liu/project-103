@@ -989,7 +989,7 @@ h1{font-size:20px}h2{font-size:15px;color:#8fb;margin-top:28px}a{color:#7fd}vide
 .meta{color:#9ab;font-size:13px;line-height:1.7}table{border-collapse:collapse;font-size:13px}
 td,th{border:1px solid #2a3540;padding:4px 10px;text-align:left}th{color:#8fb}</style></head><body>
 <h1>《看不见的气泡》T1 种子 · 两版对比</h1>
-<p class="meta"><a href="/dsbb.html" style="color:#e8a07f;font-size:16px">▶《设计基础》视频课件批产画廊（B1—B5）</a> · <a href="/dsblab/" style="color:#8f8;font-size:16px">🎮《设计基础》线上实践 12 实验（含平台回传）</a> · <a href="/icllab/" style="color:#8f8;font-size:16px">🎨《室内色彩与图案设计》线上实践 12 实验（沈家冻结包）</a><br><br>
+<p class="meta"><a href="/dsbb.html" style="color:#e8a07f;font-size:16px">▶《设计基础》视频课件批产画廊（B1—B5）</a> · <a href="/dsblab/" style="color:#8f8;font-size:16px">🎮《设计基础》线上实践 12 实验（含平台回传）</a> · <a href="/icllab/" style="color:#8f8;font-size:16px">🎨《室内色彩与图案设计》线上实践 12 实验（沈家冻结包）</a> · <a href="/lclab/" style="color:#8f8;font-size:16px">💡《光与色彩》线上实践 12 实验（南院冻结表）</a><br><br>
 <a href="/intros.html">▶ 章绪论十篇（每章 1-2 分钟导览，龙小淳配音）</a><br><a href="/cases.html">▶ 设计案例研究（论文框架教学片）</a><br>
 <a href="/case-v2.html" style="color:#fc8">▶ 案例A v2 验收页（定稿）</a><br>
 <a href="/case-2.html" style="color:#fc8">▶ 案例B《隔间》验收页（定稿）</a><br>
@@ -1452,7 +1452,7 @@ _DSS_ROWS = [["DSS-L01", "标准登记台★（5部×六项信息·检索渠道�
 FILES["/dsslab/"] = ROOT / "_labs/dss_labs_index.html"
 
 def _labs_page():
-    rows, featured, drw, bsd, dss, icl = [], [], [], [], [], []
+    rows, featured, drw, bsd, dss, icl, lc = [], [], [], [], [], [], []
     for _id, _name, _ch in _ISD_LABS:
         _status = _ISD_STATUS.get(_id, "规划中")
         _url = _LAB_ROUTES.get(_id, f"/isd-{_id.lower().replace('isd-', '', 1)}.html")
@@ -1510,11 +1510,20 @@ def _labs_page():
             _t = "试玩" if _st == "试玩" else "规划中"
             icl.append(f'<tr><td>{_id}</td><td>{_name}</td><td>{_ch}</td>'
                        f'<td><span class="tag todo">{_t}</span></td></tr>')
+    for _id, _name, _ch, _st, _url in _LC_ROWS:
+        if _st == "online":
+            lc.append(f'<tr><td><b>{_id}</b></td><td><a href="{_url}">{_name}</a></td>'
+                      f'<td>{_ch}</td><td><span class="tag">✅ 可玩</span></td></tr>')
+        else:
+            _t = "试玩" if _st == "试玩" else "规划中"
+            lc.append(f'<tr><td>{_id}</td><td>{_name}</td><td>{_ch}</td>'
+                      f'<td><span class="tag todo">{_t}</span></td></tr>')
     return (LABS_PAGE.replace("{{ROWS}}", "".join(rows))
                      .replace("{{FEATURED}}", "".join(featured))
                      .replace("{{DRWROWS}}", "".join(drw))
                      .replace("{{BSDROWS}}", "".join(bsd))
                      .replace("{{ICLROWS}}", "".join(icl))
+                     .replace("{{LCROWS}}", "".join(lc))
                      .replace("{{DSSROWS}}", "".join(dss))
                      .replace("{{DSBROWS}}", "".join(dsb)))
 
@@ -1569,6 +1578,14 @@ if "{{ICLROWS}}" not in LABS_PAGE and "{{DSBROWS}}</table>" in LABS_PAGE:
         '<p class="meta">配套读本 v0.2（12章）· 一章一实验（B型任务卡线上化）· 贯穿案例＝沈家（青枫里401·U90 同源），案例数据一律引自《沈家色彩冻结包 v0.1》（不虚构精确色号）；'
         '统一契约 icl-lab-v1（window.__LAB）· 平台内嵌回传 COURSE_PRACTICE_SUBMIT；三层反馈分列，不合成总分；单变量纪律。</p>'
         '<table><tr><th>编号</th><th>实验</th><th>教材锚点</th><th>状态</th></tr>{{ICLROWS}}</table>', 1)
+if "{{LCROWS}}" not in LABS_PAGE and "{{ICLROWS}}</table>" in LABS_PAGE:
+    LABS_PAGE = LABS_PAGE.replace(
+        "{{ICLROWS}}</table>",
+        "{{ICLROWS}}</table>"
+        '\n<h2>《光与色彩》线上实践 · 实验目录</h2>'
+        '<p class="meta">配套读本 v1.0 配图版（12章）· 一章一实验（B型任务卡线上化，四★工作台：色温尺/显色比对/照明点位/终局整合）· 贯穿案例＝青枫里·南院，案例数据一律引自《南院数据冻结表 v0.1》（不虚构精确读数，全部教学假设标注）；'
+        '统一契约 lc-lab-v1（window.__LAB）· 平台内嵌回传 COURSE_PRACTICE_SUBMIT；三层反馈分列，不合成总分；单变量纪律；L12 只串不重算。</p>'
+        '<table><tr><th>编号</th><th>实验</th><th>教材锚点</th><th>状态</th></tr>{{LCROWS}}</table>', 1)
 
 # ===== ICL LABS =====
 FILES["/icllab/guancha_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L01/guancha_lab.html"
@@ -1586,6 +1603,23 @@ FILES["/icllab/qibu_lab.html"] = ROOT / "室内色彩与图案设计/线上实�
 _ICL_ROWS = [["ICL-L01", "观察起步★（三条观察·白盒子时刻）", "第1章", "online", "/icllab/guancha_lab.html"], ["ICL-L02", "三个把手（冷清→色相/明度/纯度·单变量）", "第2章", "online", "/icllab/bashou_lab.html"], ["ICL-L03", "感觉翻译（三张色卡·孟塞尔/NCS 记法）", "第3章", "online", "/icllab/seka_lab.html"], ["ICL-L04", "感知三现象（对比·适应·恒常三分记录）", "第4章", "online", "/icllab/ganzhi_lab.html"], ["ICL-L05", "联想小调查（十人五色·证据分层）", "第5章", "online", "/icllab/lianxiang_lab.html"], ["ICL-L06", "光与色★（灰蓝窗帘两光剧本·F6 冻结）", "第6章", "online", "/icllab/guangse_lab.html"], ["ICL-L07", "材质对照（肌理/光泽/透光三轴·F7）", "第7章", "online", "/icllab/caizhi_lab.html"], ["ICL-L08", "角色拆解★（背景/主体/点缀＋三版推演·F8）", "第8章", "online", "/icllab/juese_lab.html"], ["ICL-L09", "图案诊断★（四抱枕三步拆解·四病因·F9）", "第9章", "online", "/icllab/zhenduan_lab.html"], ["ICL-L10", "图案认亲（谱系归位·几何×自然）", "第10章", "online", "/icllab/puxi_lab.html"], ["ICL-L11", "两面墙推演（尺度/密度/边界三次调案·F11）", "第11章", "online", "/icllab/zuzhi_lab.html"], ["ICL-L12", "迷你七步方案★（决定链·只串不重算·F12）", "第12章", "online", "/icllab/qibu_lab.html"]]
 FILES["/icllab/"] = ROOT / "_labs/icl_labs_index.html"
 # ===== ICL LABS END =====
+
+# ===== LC LABS =====
+FILES["/lclab/duibi_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L01/duibi_lab.html"
+FILES["/lclab/sewen_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L02/sewen_lab.html"
+FILES["/lclab/liuming_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L03/liuming_lab.html"
+FILES["/lclab/xianse_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L04/xianse_lab.html"
+FILES["/lclab/shiying_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L05/shiying_lab.html"
+FILES["/lclab/shike_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L06/shike_lab.html"
+FILES["/lclab/dangai_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L07/dangai_lab.html"
+FILES["/lclab/dianwei_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L08/dianwei_lab.html"
+FILES["/lclab/shideng_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L09/shideng_lab.html"
+FILES["/lclab/tijian_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L10/tijian_lab.html"
+FILES["/lclab/fangan_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L11/fangan_lab.html"
+FILES["/lclab/zhongji_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L12/zhongji_lab.html"
+_LC_ROWS = [["LC-L01", "两屋对照（白天/晚上·事实与偏好分离）", "第1章", "online", "/lclab/duibi_lab.html"], ["LC-L02", "色温尺工作台★（十七灯位排尺·三档策略）", "第2章", "online", "/lclab/sewen_lab.html"], ["LC-L03", "流明估算器（照度×面积÷利用系数·8000 lm 式）", "第3章", "online", "/lclab/liuming_lab.html"], ["LC-L04", "显色比对★（Ra/R9·菜色发灰案）", "第4章", "online", "/lclab/xianse_lab.html"], ["LC-L05", "换挡计时（明暗适应自测·单变量）", "第5章", "online", "/lclab/shiying_lab.html"], ["LC-L06", "采光时刻表（四档四时刻·单变量）", "第6章", "online", "/lclab/shike_lab.html"], ["LC-L07", "光源档案卡（灯位普查·十七位同构）", "第7章", "online", "/lclab/dangai_lab.html"], ["LC-L08", "照明点位★（五点推演 100/70/28/9/15→250/90/45/30/35）", "第8章", "online", "/lclab/dianwei_lab.html"], ["LC-L09", "材质试灯卡（同料不同灯·单变量）", "第9章", "online", "/lclab/shideng_lab.html"], ["LC-L10", "光色体检单（诊断先于处方）", "第10章", "online", "/lclab/tijian_lab.html"], ["LC-L11", "实施方案一页纸（分期/预算/回访·电气红线）", "第11章", "online", "/lclab/fangan_lab.html"], ["LC-L12", "终局整合★（五点验收对照·只串不重算）", "第12章", "online", "/lclab/zhongji_lab.html"]]
+FILES["/lclab/"] = ROOT / "_labs/lc_labs_index.html"
+# ===== LC LABS END =====
 
 # ===== H3 LORA LINKS（直链页，不进首页/目录；物理文件在 103 git 仓库外） =====
 FILES["/h3lora.html"] = Path(r"D:\qjcNetDiskDownload\deepseek-harness\project\820-restricted\docs_adult\h3_lora_links.html")
