@@ -995,6 +995,7 @@ td,th{border:1px solid #2a3540;padding:4px 10px;text-align:left}th{color:#8fb}</
 <a href="/case-2.html" style="color:#fc8">▶ 案例B《隔间》验收页（定稿）</a><br>
 <a href="/first10.html">▶ 前三十六段正片批产（绪论→10.3 全书收官，龙小淳配音，sol 新制 34 段+换声 2 段）</a><br>
 <a href="/dsbv.html" style="color:#e8a07f">▶《设计基础》视频课件 · 种子 1（已通过）</a> · <a href="/dsb5v.html" style="color:#e8a07f">种子 2（dsb-5-05 三层面积账 × 三方案路径）</a><br>
+<a href="/dexv.html" style="color:#6fc7b4;font-size:16px">▶《设计表达》视频课件 · 种子 1＋2 审片页（dex-3-02 信息清单法 40→3 + dex-5-01 同样的22条三秒vs三十秒，双门禁过，页面含两部播放器）</a><br>
 🎧 <a href="/qwen3tts.html" style="color:#fe8">qwen3-tts-flash 百炼试听（Cherry·26s）</a> · 旧课已归档网盘并清理本地（人体工程学/商业空间设计/光与色彩/室内色彩与图案设计/室内空间设计/室内构造与材料学/设计标准与规范/现代设计史/设计制图/移动UI交互设计）</p>
 <table>
 <tr><th></th><th>v1 默认推理</th><th>hr 高推理</th></tr>
