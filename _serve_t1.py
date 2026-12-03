@@ -995,7 +995,7 @@ td,th{border:1px solid #2a3540;padding:4px 10px;text-align:left}th{color:#8fb}</
 <a href="/case-2.html" style="color:#fc8">▶ 案例B《隔间》验收页（定稿）</a><br>
 <a href="/first10.html">▶ 前三十六段正片批产（绪论→10.3 全书收官，龙小淳配音，sol 新制 34 段+换声 2 段）</a><br>
 <a href="/dsbv.html" style="color:#e8a07f">▶《设计基础》视频课件 · 种子 1（已通过）</a> · <a href="/dsb5v.html" style="color:#e8a07f">种子 2（dsb-5-05 三层面积账 × 三方案路径）</a><br>
-<a href="/dexv.html" style="color:#6fc7b4;font-size:16px">▶《设计表达》视频课件 · 种子 1＋2 审片页（dex-3-02 信息清单法 40→3 + dex-5-01 同样的22条三秒vs三十秒，双门禁过，页面含两部播放器）</a><br>
+<a href="/dexv.html" style="color:#6fc7b4;font-size:16px">▶《设计表达》视频课件 · 种子 1＋2 审片页（dex-3-02 信息清单法 40→3 + dex-5-01 同样的22条三秒vs三十秒，双门禁过，页面含两部播放器）</a> · <a href="/dexb.html" style="color:#6fc7b4;font-size:16px">▶ 批产画廊 B1（开篇＋第 1—2 章 10 段，门禁全过）</a><br>
 🎧 <a href="/qwen3tts.html" style="color:#fe8">qwen3-tts-flash 百炼试听（Cherry·26s）</a> · 旧课已归档网盘并清理本地（人体工程学/商业空间设计/光与色彩/室内色彩与图案设计/室内空间设计/室内构造与材料学/设计标准与规范/现代设计史/设计制图/移动UI交互设计）</p>
 <table>
 <tr><th></th><th>v1 默认推理</th><th>hr 高推理</th></tr>
@@ -1237,7 +1237,29 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if f.exists():
                 self._send_file(f)
                 return
-        # ===== DSB BATCH END =====
+        # ===== DEX BATCH BEGIN（2026-12-03）/dexb/<seg>.(mp4|-sheet.jpg|.md) =====
+        _m = _re0.match(r"^/dexb/(dex-[A-Za-z0-9\-]+)\.mp4$", self.path.split("?", 1)[0])
+        if _m:
+            _run = _m.group(1)
+            f = ROOT / "runs" / _run / "out" / f"final_{_run}.mp4"
+            if f.exists():
+                self._send_file(f)
+                return
+        _m = _re0.match(r"^/dexb/(dex-[A-Za-z0-9\-]+)-sheet\.jpg$", self.path.split("?", 1)[0])
+        if _m:
+            _run = _m.group(1)
+            f = ROOT / "runs" / _run / "out" / "qa_sheet.jpg"
+            if f.exists():
+                self._send_file(f)
+                return
+        _m = _re0.match(r"^/dexb/(dex-[A-Za-z0-9\-]+)\.md$", self.path.split("?", 1)[0])
+        if _m:
+            _run = _m.group(1)
+            f = ROOT / "runs" / _run / f"topic-{_run}.md"
+            if f.exists():
+                self._send_file(f)
+                return
+        # ===== DEX BATCH END =====
         _request_path = urllib.parse.unquote(self.path.split("?", 1)[0])
         if _request_path == "/unsent.html" or _request_path.startswith("/unsent/"):
             try:
@@ -1316,7 +1338,43 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 self.send_header("Content-Length", str(size))
                 self.end_headers()
                 return
-        # ===== DSB BATCH HEAD END =====
+        # ===== DEX BATCH HEAD（2026-12-03）/dexb/<seg>.(mp4|-sheet.jpg|.md) =====
+        _m = _reH.match(r"^/dexb/(dex-[A-Za-z0-9\-]+)\.mp4$", self.path.split("?", 1)[0])
+        if _m:
+            _run = _m.group(1)
+            f = ROOT / "runs" / _run / "out" / f"final_{_run}.mp4"
+            if f.exists():
+                size = f.stat().st_size
+                self.send_response(200)
+                self.send_header("Content-Type", "video/mp4")
+                self.send_header("Content-Length", str(size))
+                self.send_header("Accept-Ranges", "bytes")
+                self.send_header("ETag", f'W/"{int(f.stat().st_mtime)}-{size}"')
+                self.end_headers()
+                return
+        _m = _reH.match(r"^/dexb/(dex-[A-Za-z0-9\-]+)-sheet\.jpg$", self.path.split("?", 1)[0])
+        if _m:
+            _run = _m.group(1)
+            f = ROOT / "runs" / _run / "out" / "qa_sheet.jpg"
+            if f.exists():
+                size = f.stat().st_size
+                self.send_response(200)
+                self.send_header("Content-Type", "image/jpeg")
+                self.send_header("Content-Length", str(size))
+                self.end_headers()
+                return
+        _m = _reH.match(r"^/dexb/(dex-[A-Za-z0-9\-]+)\.md$", self.path.split("?", 1)[0])
+        if _m:
+            _run = _m.group(1)
+            f = ROOT / "runs" / _run / f"topic-{_run}.md"
+            if f.exists():
+                size = f.stat().st_size
+                self.send_response(200)
+                self.send_header("Content-Type", MIME.get(f.suffix, "application/octet-stream"))
+                self.send_header("Content-Length", str(size))
+                self.end_headers()
+                return
+        # ===== DEX BATCH HEAD END =====
         _request_path = urllib.parse.unquote(self.path.split("?", 1)[0])
         if _request_path == "/unsent.html" or _request_path.startswith("/unsent/"):
             try:
@@ -2077,6 +2135,9 @@ FILES["/dexv/storyboard-1.md"] = _dex1 / "storyboard.md"
 FILES["/dexv/storyboard-2.md"] = _dex2 / "storyboard.md"
 FILES["/dexv/topic-1.md"] = _dex1 / "topic-dex-3-02.md"
 FILES["/dexv/topic-2.md"] = _dex2 / "topic-dex-5-01.md"
+# ===== DEX BATCH GALLERY（2026-12-03 B1 批产 10 段；页面由 设计表达/_dex_gallery.py 再生成） =====
+FILES["/dexb.html"] = _dex / "_gallery_dex_batches.html"
+# ===== DEX BATCH GALLERY END =====
 # ===== DEX GALLERY END =====
 
 socketserver.TCPServer.allow_reuse_address = True
