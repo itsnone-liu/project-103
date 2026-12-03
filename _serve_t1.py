@@ -2053,6 +2053,31 @@ FILES["/dss/img/dss-附-1.jpg"] = _dss_runs / "dss-附-1/out/qa_sheet.jpg"
 
 
 
+# ===== DEX GALLERY BEGIN（2026-12-03 设计表达 种子1+2 审片页） =====
+_dex = ROOT / "设计表达"
+_dex1 = ROOT / "runs" / "dex-3-02"
+_dex2 = ROOT / "runs" / "dex-5-01"
+FILES["/dexv.html"] = _dex / "_gallery_dex.html"
+FILES["/dexv/dex-3-02.mp4"] = _dex1 / "out" / "final_dex-3-02.mp4"
+FILES["/dexv/dex-3-02-poster.jpg"] = _dex1 / "out" / "poster.jpg"
+FILES["/dexv/dex-3-02-sheet.jpg"] = _dex1 / "out" / "qa_sheet.jpg"
+FILES["/dexv/dex-5-01.mp4"] = _dex2 / "out" / "final_dex-5-01.mp4"
+FILES["/dexv/dex-5-01-poster.jpg"] = _dex2 / "out" / "poster.jpg"
+FILES["/dexv/dex-5-01-sheet.jpg"] = _dex2 / "out" / "qa_sheet.jpg"
+for _i in range(1, 7):
+    FILES[f"/dexv/dex-3-02-frame-0{_i}.jpg"] = _dex1 / "out" / f"frame-0{_i}.jpg"
+    FILES[f"/dexv/dex-5-01-frame-0{_i}.jpg"] = _dex2 / "out" / f"frame-0{_i}.jpg"
+FILES["/dexv/plan.md"] = _dex / "视频课件_分段方案-v1.md"
+FILES["/dexv/ref.md"] = _dex / "视频课件_参考库-v1.md"
+FILES["/dexv/scan.md"] = ROOT / "runs" / "_seeds_freeze_scan.md"
+FILES["/dexv/sheet1.jpg"] = _dex1 / "out" / "qa_sheet.jpg"
+FILES["/dexv/sheet2.jpg"] = _dex2 / "out" / "qa_sheet.jpg"
+FILES["/dexv/storyboard-1.md"] = _dex1 / "storyboard.md"
+FILES["/dexv/storyboard-2.md"] = _dex2 / "storyboard.md"
+FILES["/dexv/topic-1.md"] = _dex1 / "topic-dex-3-02.md"
+FILES["/dexv/topic-2.md"] = _dex2 / "topic-dex-5-01.md"
+# ===== DEX GALLERY END =====
+
 socketserver.TCPServer.allow_reuse_address = True
 with socketserver.ThreadingTCPServer(("0.0.0.0", PORT), Handler) as httpd:
     print(f"serving T1 compare page at http://100.84.28.40:{PORT}/ (0.0.0.0:{PORT})", flush=True)

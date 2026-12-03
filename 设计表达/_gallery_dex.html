@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《设计表达》视频课件 · 种子 1＋2（审片页）</title>
+<style>
+:root{
+  --bg:#0c0d10; --panel:#14161b; --panel2:#191c22; --line:#2a2e37;
+  --ink:#f1eee7; --sub:#a7a399; --muted:#706d65;
+  --accent:#2e8f7c; --accent2:#6fc7b4; --ok:#7cc6a1; --warn:#e2b45f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 75% -10%,#10231e 0,var(--bg) 55%);color:var(--ink);font:16px/1.75 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:46px 22px 70px}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--accent2);text-transform:uppercase}
+h1{font-size:clamp(28px,4.4vw,52px);line-height:1.18;margin:14px 0 10px;font-weight:650;letter-spacing:-.02em}
+.lead{color:var(--sub);max-width:860px;margin:0 0 22px;font-size:17px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 30px}
+.badge{font-size:12px;color:var(--sub);border:1px solid var(--line);background:#111318;border-radius:999px;padding:4px 11px}
+.badge.ok{color:var(--ok);border-color:#2e5544}
+.badge.warm{color:var(--warn);border-color:#5a4522}
+.hero{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,.86fr);gap:22px;align-items:start;margin-top:26px}
+.player{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.player-note{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;color:var(--muted);font-size:12px;background:#0f1115;border-top:1px solid var(--line)}
+.side{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px}
+.side h2{font-size:13px;letter-spacing:.12em;color:var(--accent2);margin:0 0 12px;font-weight:600}
+.claim{padding:11px 0;border-top:1px solid var(--line)}
+.claim:first-of-type{border-top:0;padding-top:0}
+.claim b{display:block;font-size:14px;color:var(--ink);margin-bottom:2px}
+.claim span{display:block;font-size:12.5px;color:var(--sub);line-height:1.65}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:30px 0 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 12px}
+.stat .n{font-size:22px;font-weight:650;color:var(--ink);letter-spacing:-.02em}
+.stat .l{font-size:11px;color:var(--muted);margin-top:2px}
+.section{margin-top:40px}
+.section h2{font-size:20px;margin:0 0 6px;font-weight:620}
+.section .hint{color:var(--sub);font-size:13px;margin:0 0 16px}
+.math{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.eq{background:#101216;border:1px solid var(--line);border-radius:10px;padding:12px 10px;text-align:center;font-size:13px;color:var(--sub)}
+.eq b{display:block;color:var(--ink);font-size:16px;margin-top:3px;font-weight:600}
+.eq.hot{border-color:#1e5145;background:#101d1a}
+.eq.hot b{color:var(--accent2)}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.frames figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.frames img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.frames figcaption{padding:8px 10px;color:var(--muted);font-size:11.5px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.note h3{font-size:14px;margin:0 0 8px;color:var(--accent2)}
+.note ul{margin:0;padding-left:18px;color:var(--sub);font-size:13px}
+.note li{margin:4px 0}
+.docs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.doc{font-size:12.5px;color:var(--accent2);border:1px solid var(--line);background:#101216;border-radius:999px;padding:7px 14px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.segmark{display:flex;align-items:center;gap:10px;margin-top:64px}
+.segmark .no{font-size:12px;color:var(--accent2);border:1px solid #1e5145;background:#101d1a;border-radius:999px;padding:4px 12px}
+.segmark h2{font-size:clamp(22px,3vw,34px);margin:0;font-weight:650;letter-spacing:-.01em}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.math{grid-template-columns:repeat(3,1fr)}.notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">103 视频管线 · 设计表达（14166）· 双种子审片页</div>
+  <h1>种子 1＋2：两种“减法/层级”课型的成片样张</h1>
+  <p class="lead">《设计表达：受众、信息与视觉秩序》视频课件分段方案 v1 立项 <b>62 段</b>（X1—X8 类型体系，青禾巷三现场贯穿）。两段种子分别取自第 3 章信息清单法（X3 流程课型）与第 5 章信息层级（X5 对照课型），覆盖最常批产的两类节奏。请审：节奏、纸纹风格、计数动画密度、字幕与页脚的拥挤度。</p>
+  <div class="badges">
+    <span class="badge ok">双门禁 PASS ×2（≥270s · blank_frames=0 · QA pass）</span>
+    <span class="badge ok">冻结扫描 clean ×2（零外链 · 零外图 · 教材图各 1 幅仅对证位）</span>
+    <span class="badge">网盘归档 种子1/ + 种子2/（manifest 含 SHA256）</span>
+    <span class="badge warm">待审片：批产 B1—B5（10/15/15/10/12）放行</span>
+    <span class="badge warm">待裁定：62 段全量 vs 48 段压缩</span>
+  </div>
+
+  <!-- ================= 种子 1 ================= -->
+  <div class="segmark"><span class="no">种子 1 · dex-3-02 · X3 流程课型</span><h2>信息清单法：先全列，后删</h2></div>
+  <p class="lead" style="margin-bottom:6px">第 3 章 3.2 ｜ 同样的 40 条信息，为什么有的版本三秒看懂、有的版本谁也用不了——方法只有五个步骤：全列、标类、称重、排序、删。</p>
+  <div class="hero">
+    <div class="player">
+      <video controls preload="metadata" poster="/dexv/dex-3-02-poster.jpg" src="/dexv/dex-3-02.mp4#t=14"></video>
+      <div class="player-note"><span>final_dex-3-02.mp4 · 1080p24 · 24.9 MB</span><span>340.25 s · 54 句 · 1,580 字</span></div>
+    </div>
+    <div class="side">
+      <h2>六节结构与对证位</h2>
+      <div class="claim"><b>01/06 · SCAN：22 条注意力账</b><span>开场先把“22 条信息塞一张图”的现场账算给观众：看不全、记不住、没人用。</span></div>
+      <div class="claim"><b>02/06 · 全清单 40 条四色</b><span>X01—X11 需求 / F01—F14 功能 / M01—M06 材料 / S01—S09 现场，11＋14＋6＋9＝40，一屏点亮。</span></div>
+      <div class="claim"><b>03/06 · 周总在场＋场合预算</b><span>三问卡（钱 / 回本 / 管线）＋时间账 480/120/1/4 分钟＋场合预算 7/3/1 档。</span></div>
+      <div class="claim"><b>04/06 · 删除走账</b><span>四轮删减逐笔留痕：19−8＝11…每删一条给一句理由，账面永远对得上。</span></div>
+      <div class="claim"><b>05/06 · 终版三卡＋第 4 块虚线</b><span>60 万预算 / 26 个月工期 / 动线图三卡落位，第 4 块“暂缓项”用虚线卡标 3＋1＝4。</span></div>
+      <div class="claim"><b>06/06 · 任务卡三张层级表＋对证位</b><span>三受众各领走自己的卡；<b>教材图 3-3</b>（信息清单法流程）带角标出现一次（≈76s，第 14 句），非对证处无教材图。</span></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">340.25s</div><div class="l">时长（≥270 门禁）</div></div>
+    <div class="stat"><div class="n">54</div><div class="l">口播句数</div></div>
+    <div class="stat"><div class="n">1,580</div><div class="l">口播字数（非空白）</div></div>
+    <div class="stat"><div class="n">54</div><div class="l">字幕条数</div></div>
+    <div class="stat"><div class="n">0</div><div class="l">blank_frames</div></div>
+    <div class="stat"><div class="n">1 幅</div><div class="l">教材图（仅对证位）</div></div>
+  </div>
+  <div class="section">
+    <h2>数字对账（Math-check 抽样）</h2>
+    <p class="hint">分段方案 §七规定的对账口径，成片逐一走账。</p>
+    <div class="math">
+      <div class="eq">四色合计<b>11+14+6+9=40</b></div>
+      <div class="eq">删除走账<b>19−8=11</b></div>
+      <div class="eq">时间账<b>480/120/1/4</b></div>
+      <div class="eq">场合预算<b>7/3/1 档</b></div>
+      <div class="eq">终版卡数<b>3+1=4</b></div>
+      <div class="eq hot">清单终量<b>40→3 条</b></div>
+    </div>
+  </div>
+  <div class="section">
+    <h2>六节代表帧</h2>
+    <p class="hint">自左上顺时针：开场账 → 全清单四色 → 三问卡 → 删除走账 → 终版三卡 → 任务卡层级表。</p>
+    <div class="frames">
+      <figure><img src="/dexv/dex-3-02-frame-01.jpg" alt=""><figcaption>01/06 · 22 条注意力账</figcaption></figure>
+      <figure><img src="/dexv/dex-3-02-frame-02.jpg" alt=""><figcaption>02/06 · 40 条四色点亮</figcaption></figure>
+      <figure><img src="/dexv/dex-3-02-frame-03.jpg" alt=""><figcaption>03/06 · 周总三问卡</figcaption></figure>
+      <figure><img src="/dexv/dex-3-02-frame-04.jpg" alt=""><figcaption>04/06 · 删除走账 19−8</figcaption></figure>
+      <figure><img src="/dexv/dex-3-02-frame-05.jpg" alt=""><figcaption>05/06 · 终版三卡＋虚线第 4 块</figcaption></figure>
+      <figure><img src="/dexv/dex-3-02-frame-06.jpg" alt=""><figcaption>06/06 · 任务卡三张层级表</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ================= 种子 2 ================= -->
+  <div class="segmark"><span class="no">种子 2 · dex-5-01 · X5 对照课型</span><h2>同样的 22 条，为什么一张 3 秒一张 30 秒</h2></div>
+  <p class="lead" style="margin-bottom:6px">第 5 章 5.1 ｜ 信息层级不是“排得好看”，是“阅读顺序被设计”：内容不变，层级一换，3 秒与 30 秒的差就出来了——A/B 同框对照看。</p>
+  <div class="hero">
+    <div class="player">
+      <video controls preload="metadata" poster="/dexv/dex-5-01-poster.jpg" src="/dexv/dex-5-01.mp4#t=14"></video>
+      <div class="player-note"><span>final_dex-5-01.mp4 · 1080p24 · 17.9 MB</span><span>349.25 s · 54 句 · 1,620 字</span></div>
+    </div>
+    <div class="side">
+      <h2>六节结构与对证位</h2>
+      <div class="claim"><b>01/06 · A/B 同框＋对证位</b><span>两版并排（内容一致、层级不同）；<b>教材图 5-1</b> 带角标出现在第 5 句（≈20s），随后退场。</span></div>
+      <div class="claim"><b>02/06 · 病灶逐项</b><span>五处病灶：4/4.5mm 级差 12%、明度 1 档、九宫格乱、无空河、线宽 0.3——每处一停一顿。</span></div>
+      <div class="claim"><b>03/06 · 层位与阶梯</b><span>22 条信息点亮层位 3＋6＋13；阶梯字号 1:0.6:0.4＝8.75/5.25/3.5mm，压下限红线。</span></div>
+      <div class="claim"><b>04/06 · 五级糊并反例</b><span>3.5/4.4/5.5/6.9/8.6（级差 25%）连成灰带；“手段级数 ≤ 信息级数”红线出。</span></div>
+      <div class="claim"><b>05/06 · 重排六手段</b><span>字号/明度/色彩/位置/留白（1:3）/线宽（0.7/0.4/0.18）逐个落到版面。</span></div>
+      <div class="claim"><b>06/06 · 验收记分＋收口</b><span>周总/同行头像＋实测口径标注；A/B 1.9s 扫视验收 0/3→3/3；投影换算 1.5m→4—5m ×3、8.75→26mm。</span></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">349.25s</div><div class="l">时长（≥270 门禁）</div></div>
+    <div class="stat"><div class="n">54</div><div class="l">口播句数</div></div>
+    <div class="stat"><div class="n">1,620</div><div class="l">口播字数（非空白）</div></div>
+    <div class="stat"><div class="n">54</div><div class="l">字幕条数</div></div>
+    <div class="stat"><div class="n">0</div><div class="l">blank_frames</div></div>
+    <div class="stat"><div class="n">1 幅</div><div class="l">教材图（仅对证位）</div></div>
+  </div>
+  <div class="section">
+    <h2>数字对账（Math-check 抽样）</h2>
+    <p class="hint">A/B 两版的所有读数在片中可复核。</p>
+    <div class="math">
+      <div class="eq">层位合计<b>3+6+13=22</b></div>
+      <div class="eq hot">阶梯比<b>1:0.6:0.4</b></div>
+      <div class="eq">阶梯值<b>8.75/5.25/3.5mm</b></div>
+      <div class="eq">糊并五级<b>3.5/4.4/5.5/6.9/8.6</b></div>
+      <div class="eq">验收<b>0/3→3/3</b></div>
+      <div class="eq">换算<b>1.5m→4—5m×3</b></div>
+    </div>
+  </div>
+  <div class="section">
+    <h2>六节代表帧</h2>
+    <p class="hint">对证位 → 病灶 → 层位 → 阶梯 → 五级糊并 → 验收记分。</p>
+    <div class="frames">
+      <figure><img src="/dexv/dex-5-01-frame-01.jpg" alt=""><figcaption>01/06 · A/B 同框＋教材图 5-1 角标</figcaption></figure>
+      <figure><img src="/dexv/dex-5-01-frame-02.jpg" alt=""><figcaption>02/06 · 五处病灶逐项</figcaption></figure>
+      <figure><img src="/dexv/dex-5-01-frame-03.jpg" alt=""><figcaption>03/06 · 层位 3＋6＋13＝22</figcaption></figure>
+      <figure><img src="/dexv/dex-5-01-frame-04.jpg" alt=""><figcaption>04/06 · 阶梯标尺＋下限红线</figcaption></figure>
+      <figure><img src="/dexv/dex-5-01-frame-05.jpg" alt=""><figcaption>05/06 · 五级糊并＋级数红线</figcaption></figure>
+      <figure><img src="/dexv/dex-5-01-frame-06.jpg" alt=""><figcaption>06/06 · 验收记分 0/3→3/3</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ================= 公共说明 ================= -->
+  <div class="section">
+    <h2>验收与生产说明</h2>
+    <div class="notes">
+      <div class="note">
+        <h3>门禁与冻结</h3>
+        <ul>
+          <li>时长 ≥270s：种子 1 340.25s；种子 2 349.25s</li>
+          <li>QA PASS；blank_frames=0 ×2</li>
+          <li>冻结扫描：零外链、零外图；教材图 3-3 / 5-1 各 1 幅、仅对证位、带角标</li>
+          <li>字幕 54 条 ×2；字幕带无画布文字侵入</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h3>返工实录（门禁有效性的证据）</h3>
+        <ul>
+          <li>种子 2 首渲 6 错：生成代码按相对路径找 fig-5-1.jpg（资产为 png）→ 补 png/jpg 十变体后 repair 轮 1 一次过，capture_errors 归零</li>
+          <li>种子 1 字幕带门禁两轮 FAIL → 就地重生成 PASS；资产未注入 → 5 命名变体＋重生成</li>
+          <li>生产参数与种子前作（dsb/isd）一致：sol codegen + cosyvoice-v2 龙小淳（P103_RATE_BASE −8）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="docs">
+      <a class="doc" href="/dexv/plan.md">62 段分段方案 v1</a>
+      <a class="doc" href="/dexv/ref.md">参考库 v1</a>
+      <a class="doc" href="/dexv/scan.md">冻结扫描报告</a>
+      <a class="doc" href="/dexv/sheet1.jpg">种子 1 QA 接触表</a>
+      <a class="doc" href="/dexv/sheet2.jpg">种子 2 QA 接触表</a>
+      <a class="doc" href="/dexv/storyboard-1.md">种子 1 storyboard</a>
+      <a class="doc" href="/dexv/storyboard-2.md">种子 2 storyboard</a>
+      <a class="doc" href="/dexv/topic-1.md">种子 1 topic</a>
+      <a class="doc" href="/dexv/topic-2.md">种子 2 topic</a>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>《设计表达：受众、信息与视觉秩序》· 103 视频管线 · 种子 1＋2 审片页</span>
+    <span><a href="/">◀ 返回总入口</a> · <a href="/dexv.html">刷新画廊</a></span>
+  </div>
+</div>
+</body>
+</html>
