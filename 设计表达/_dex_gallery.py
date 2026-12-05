@@ -18,6 +18,12 @@ B2 = [
     ("dex-5-01", "5.1 一条动线 · 种子"), ("dex-5-02", "5.2+5.5 字号线宽"), ("dex-5-03", "5.3 明度预算"), ("dex-5-04", "5.4 位置留白"), ("dex-5-05", "5.6+算例 验收"),
 ]
 
+B3 = [
+    ("dex-6-01", "6.1 图型即承诺"), ("dex-6-02", "6.2 谱系十型"), ("dex-6-03", "6.3+6.4 状态预期"), ("dex-6-04", "6.5 混合图型"), ("dex-6-05", "6.6+算例 配比账"),
+    ("dex-7-01", "7.1 三个测试"), ("dex-7-02", "7.2 三层积木"), ("dex-7-03", "7.3+7.6 语义纪律"), ("dex-7-04", "7.4 分层分析"), ("dex-7-05", "7.5+算例 画法惯例"),
+    ("dex-8-01", "8.1 自由与网格"), ("dex-8-02", "8.2+算例 网格分栏"), ("dex-8-03", "8.3+先例 间距节奏"), ("dex-8-04", "8.4 阅读顺序"), ("dex-8-05", "8.5+8.6 观距跨页"),
+]
+
 def _vtag(run):
     p = ROOT / "runs" / run / "out" / f"final_{run}.mp4"
     return int(p.stat().st_mtime) if p.exists() else 0
@@ -41,8 +47,11 @@ def _cards(seglist):
 
 cards_b1 = _cards(B1)
 cards_b2 = _cards(B2)
+cards_b3 = _cards(B3)
 d2 = [json.loads((ROOT / "runs" / r / "out" / "qa_report.json").read_text(encoding="utf-8"))["checks"]["duration"]["value"] for r, _ in B2]
 tot_b2 = sum(d2)
+d3 = [json.loads((ROOT / "runs" / r / "out" / "qa_report.json").read_text(encoding="utf-8"))["checks"]["duration"]["value"] for r, _ in B3]
+tot_b3 = sum(d3)
 
 html = """<!doctype html>
 <html lang="zh-CN">
@@ -82,27 +91,30 @@ color:var(--muted);font-size:12px}
 </head>
 <body><div class="wrap">
 <div class="eyebrow">103 · 视频课件画廊 · 设计表达</div>
-<h1>批产画廊 · B1＋B2 二十五段出片</h1>
+<h1>批产画廊 · B1—B3 四十段出片</h1>
 <p class="lead">《设计表达：受众、信息与视觉秩序》批产成片：B1＝课程开篇＋第 1—2 章（10 段）；
-B2＝第 3—5 章（15 段，含种子 2 段），每段约 290—360s、龙小淳配音（−8% 语速）、
-字幕单层烧录、对证位教材真图（fig-3-1…fig-5-7）。B3—B5 按章推进。</p>
+B2＝第 3—5 章（15 段，含种子 2 段）；B3＝第 6—8 章 图型·分析图·版面（15 段），
+每段约 290—360s、龙小淳配音（−8% 语速）、
+字幕单层烧录、对证位教材真图（fig-3-1…fig-8-7）。B4—B5 按章推进。</p>
 <div class="badges">
-<span class="badge ok">25 段门禁全 PASS（B2 含 7 段视觉修复轮）</span>
+<span class="badge ok">40 段门禁全 PASS（B2 含 7 段、B3 含 8 段视觉修复轮）</span>
 <span class="badge">1920×1080 / 24fps</span>
-<span class="badge">时长门禁 ≥270s · B2 均值 __D2AVG__s</span>
+<span class="badge">时长门禁 ≥270s · B2 均值 __D2AVG__s · B3 均值 __D3AVG__s</span>
 <span class="badge">QA: blank 0 / 无冻结帧</span>
-<span class="badge">六节抽帧核验：B2 十三段新片 6 帧/段</span>
+<span class="badge">六节抽帧核验：B2 13 段＋B3 15 段（6 帧/段）</span>
 <span class="badge">对证位真图预置</span>
 </div>
 <section class="section"><h2>第 1 批 · 课程开篇＋第 1—2 章<span class="count">10/10 段 · 全 PASS</span></h2><div class="grid">__CARDS_B1__</div></section>
 <section class="section"><h2>第 2 批 · 第 3—5 章 信息·秩序·版面<span class="count">15/15 段 · 全 PASS（13 新制＋2 种子）</span></h2><div class="grid">__CARDS_B2__</div></section>
+<section class="section"><h2>第 3 批 · 第 6—8 章 图型·分析图·版面<span class="count">15/15 段 · 全 PASS</span></h2><div class="grid">__CARDS_B3__</div></section>
 <div class="foot">口径：视频内数字均为教材口径并分层标注（教学假设/教学常用值）；周总/郑师傅案例为教材教学案例。
 备注 1：dex-00 尾节任务卡页存在字幕与页面同文叠印（内容相同、可读、无信息损失），已记录待后续批次版式优化。
 备注 2：B2 抽帧核验发现 7 处视觉问题（1 占位图/1 揭示时序/1 空框/4 字幕×页脚），已走 visual-repair 定向修复＋重渲＋重过门禁；dex-3-01 尾段转场残影为极淡动画过渡态，记录备查。
+备注 3：B3 抽帧核验 15/15 段；发现 8 处字幕×页脚/正文叠压（6-01/7-01/7-02/7-03/7-04/8-02/8-04/8-05），全部走 visual-repair 定向修复＋重渲＋重过门禁；另有 3 段（6-02/6-03/7-04）首轮因 codegen 自创资产名缺文件失败，补齐语义就近替身后重跑通过。
 页面由 _dex_gallery.py 生成。</div>
 </div></body></html>"""
 
 out = DEX / "_gallery_dex_batches.html"
-html = html.replace("__CARDS_B1__", cards_b1).replace("__CARDS_B2__", cards_b2).replace("__D2AVG__", "%.0f" % (tot_b2 / 15))
+html = html.replace("__CARDS_B1__", cards_b1).replace("__CARDS_B2__", cards_b2).replace("__CARDS_B3__", cards_b3).replace("__D2AVG__", "%.0f" % (tot_b2 / 15)).replace("__D3AVG__", "%.0f" % (tot_b3 / 15))
 out.write_text(html, encoding="utf-8")
-print("written:", out, out.stat().st_size, "B", "| B2 均值 %.1fs" % (tot_b2 / 15))
+print("written:", out, out.stat().st_size, "B", "| B2 均值 %.1fs | B3 均值 %.1fs" % (tot_b2 / 15, tot_b3 / 15))
