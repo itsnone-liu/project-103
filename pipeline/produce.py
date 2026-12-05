@@ -38,6 +38,7 @@ def parse_storyboard(text: str) -> dict:
 def scene_json(sb: dict, title: str) -> dict:
     return {"title": title, "voice": os.environ.get("P103_VOICE", "cosy:cosyvoice-v2/longxiaochun_v2"),
             "bgm": {"file": "bgm/Wholesome.mp3", "gain": 0.13},
+            "rate_base": int(os.environ.get("P103_RATE_BASE", "0")),  # 语速基线%：-8=整体放慢8%（说话风格）
             "gap": 0.25, "tail": 1.5, "sentences": [{"text": s, "pause_after": 0.25} for s in sb["narration"]]}
 
 
@@ -71,6 +72,18 @@ def visual_repair(args) -> int:
     report = qa.check(res["video"], timing, wd)
     print("visual-repair qa:", "PASS" if report["pass"] else "FAIL",
           json.dumps(report["checks"].get("frame_variance", {}), ensure_ascii=False)[:100])
+    # 2026-10-22 音画错位修复：repair 路径同样必须 narration 新于 timing + audit 硬门禁
+    tp = timing_path_of(title)
+    nar_path = ROOT / "audio" / f"narration_{title}.wav"
+    if (not nar_path.exists()) or (nar_path.stat().st_mtime < tp.stat().st_mtime):
+        if nar_path.exists():
+            print("visual-repair: 旧 narration 重建（防音画错位）", flush=True)
+        rn = _sh([sys.executable, str(ROOT / "audio.py"), "narration", str(tp)])
+        if rn.returncode != 0:
+            print("narration 失败:", rn.stderr[-200:]); return 1
+    ra = _sh([sys.executable, str(ROOT / "audio.py"), "audit", str(nar_path), str(tp)])
+    if "AUDIT PASS" not in (ra.stdout or ""):
+        print("visual-repair: narration audit FAIL —— 音画对齐未过，禁止 mux", flush=True); return 1
     final = wd / "out" / f"final_{title}.mp4"
     r = _sh([sys.executable, str(ROOT / "audio.py"), "mux", str(res["video"]), str(timing_path_of(title)), str(final)])
     if r.returncode != 0:
@@ -87,7 +100,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("workdir", type=Path)
     ap.add_argument("--topic", type=Path, required=True)
-    ap.add_argument("--model", default="luna", choices=["luna", "sol", "glm"])
+    ap.add_argument("--model", default="luna", choices=["luna", "sol", "glm", "ds", "grok", "m4"])
     ap.add_argument("--mode", default=None, choices=["open", "assisted", "project-route"])
     ap.add_argument("--profile", type=Path, default=None)
     ap.add_argument("--title", default=None)
@@ -137,13 +150,19 @@ def main() -> int:
     log(f"timing: total={timing['total']}s starts(n)={len(timing['starts'])}")
 
     # ---------- narration 轨 ----------
+    # 2026-10-22 音画错位修复：narration 缓存必须比 timing 旧才可复用（timing 重建=TTS换稿，
+    # 旧 narration 必然失配——envpsy 批5 与色彩课种子2同源事故）；audit FAIL 升级为硬门禁。
     nar_path = ROOT / "audio" / f"narration_{title}.wav"
-    if not nar_path.exists():
+    if (not nar_path.exists()) or (nar_path.stat().st_mtime < timing_path.stat().st_mtime):
+        if nar_path.exists():
+            log("narration: 旧于 timing，重建（防音画错位）")
         r = _sh([sys.executable, str(ROOT / "audio.py"), "narration", str(timing_path)])
         if r.returncode != 0:
             log("narration 失败:", r.stderr[-200:]); return 1
     r = _sh([sys.executable, str(ROOT / "audio.py"), "audit", str(nar_path), str(timing_path)])
     log("narration audit:", [l for l in r.stdout.splitlines() if "AUDIT" in l] or r.stdout[-100:])
+    if "AUDIT PASS" not in (r.stdout or ""):
+        log("narration audit FAIL —— 音画对齐校验未过，禁止继续（旧音频/错位轨）"); return 1
 
     if args.stage in ("storyboard", "tts"):
         return 0
@@ -175,9 +194,16 @@ def main() -> int:
     # ---------- codegen ----------
     code_path = wd / "code" / ("index.html" if backend in ("web_2d", "three_3d") else "scene.py")
     code_sig = wd / "code" / ".done"
-    if code_path.exists() and code_sig.exists():
+    # 2026-10-22 音画错位修复：代码缓存必须新于 timing 才可复用——代码内嵌 NARR_STARTS
+    # 等绝对秒数，timing 变了（重TTS/降速）而代码复用=画面按旧时间轴切换（种子1实测漂移22.9s）。
+    tp = timing_path_of(title)
+    code_fresh = code_sig.exists() and code_path.exists() and (
+        not tp.exists() or code_sig.stat().st_mtime > tp.stat().st_mtime)
+    if code_path.exists() and code_sig.exists() and code_fresh:
         code = code_path.read_text(encoding="utf-8"); log("codegen: 复用", code_path.name)
     else:
+        if code_path.exists() and code_sig.exists():
+            log("codegen: 代码旧于 timing（内嵌时间轴失配）——强制重生成")
         log(f"codegen ({backend}): 生成中…")
         visual_plan = (wd / "decision_stepA.md").read_text(encoding="utf-8") if (wd / "decision_stepA.md").exists() else ""
         code, meta = llm.call(args.model, prompts.codegen_prompt(
@@ -189,6 +215,149 @@ def main() -> int:
             log("codegen 产出过短，失败"); return 1
         code_path.write_text(code, encoding="utf-8"); code_sig.write_text("ok")
         log(f"codegen: {len(code)} chars ({meta['usage'].get('completion_tokens', '?')} tok)")
+
+    # ---------- 字幕带静态门禁 v2（2026-11-17 B1/B2全批重影教训；5-1 footer漏网后升级） ----------
+    # 铁律（profile L47）：字幕一律 mux .ass 单层；画布严禁绘制旁白句子。
+    # 结构规则（不按函数名枚举——whack-a-mole教训）：函数体同时含「旁白类数组引用」
+    # 与「带内文字绘制（y≥930 字面量、≥26px、未注释行）」即拒。已中和（开头return）放行。
+    if backend in ("web_2d", "three_3d") and code_path.suffix == ".html":
+        import re as _re
+        _NARR = _re.compile(r"\b(?:narration|NARR(?:ATION)?|CAPS|captions|notes|FOOT)\s*\[")
+        def _gate_violations(cc: str) -> list:
+            vv = []
+            _TXTFN = r"(?:text|fillText|wrap|fitText|fit|txt|drawText|label)"   # 2026-11-19 B3教训：助手名txt漏网
+            for _m in _re.finditer(
+                    r"^(?!\s*(?:/\*|//))(.*\b" + _TXTFN + r"\s*\(\s*[\w\$\.\[\]\(\)]+\s*,\s*\d+\s*,\s*(9[3-9]\d|10[0-7]\d)\s*,\s*(\d+)\s*)", cc, _re.M):
+                if int(_m.group(2)) >= 26:
+                    vv.append(_m.group(1).strip()[:90])
+            for _m in _re.finditer(r"function\s+(\w+)\s*\([^)]*\)\s*\{", cc):
+                _depth, _j = 1, _m.end()
+                while _depth and _j < len(cc) and _j < _m.end() + 3000:
+                    if cc[_j] == "{":
+                        _depth += 1
+                    elif cc[_j] == "}":
+                        _depth -= 1
+                    _j += 1
+                _body = cc[_m.end():_j]
+                if _body.lstrip().startswith(("return", "/*")):
+                    continue   # 已中和的空壳
+                # 2026-11-20 B4教训：参数传旁白(captionBand(s))、数组名单字母N、y带算式
+                # 均绕过命名启发。改为内容判别（v4）：
+                #   剔注释行→字幕带(930-1079)内≥26px文字首参为变量且draw前无return→字幕嫌疑。
+                #   字符串字面量天然不匹配正则=合法固定标签放行；守卫挡住的死路径(1-1/3-2)由return位判别。
+                _strip = "\n".join(_l for _l in _body.split("\n")
+                                   if not _l.strip().startswith(("//", "/*", "*")))
+                _tm = _re.search(
+                    r"\b" + _TXTFN + r"\s*\(\s*(\w[\w\$\.\[\]\(\)\-+]*)\s*,\s*\d+\s*,\s*(?:9[3-9]\d|10[0-7]\d)[^,]*,\s*(\d+)",
+                    _strip)
+                if _tm and int(_tm.group(2)) >= 26:
+                    _rp = _strip.find("return")
+                    if _rp < 0 or _rp > _tm.start():
+                        vv.append(f"{_m.group(1)}(): 字幕带变量文字疑似旁白「{_tm.group(0)[:70]}」")
+                # 2026-11-21 B5教训(15-2漏网)：x参数为表达式(W/2)、首参带括号连接时v4正则失明。
+                # v5参数级判别（位置制，防x=960误报）：对函数体内每个TXTFN调用做括号配对
+                # 取顶层实参表——签名恒为(what,x,y[,w],size,...)：y=args[2]纯字面量∈[930,1079]
+                # 且args[3]/args[4]存在纯整数字面量≥26 → 字幕嫌疑（首参字符串字面量=固定标签放行）。
+                for _cm in _re.finditer(r"\b" + _TXTFN + r"\s*\(", _strip):
+                    _args, _d, _k, _cur = [], 0, _cm.end(), ""
+                    while _k < len(_strip) and _k < _cm.end() + 300:
+                        _ch = _strip[_k]
+                        if _ch in "([{":
+                            _d += 1; _cur += _ch
+                        elif _ch in ")]}":
+                            if _d == 0:
+                                _args.append(_cur); break
+                            _d -= 1; _cur += _ch
+                        elif _ch == "," and _d == 0:
+                            _args.append(_cur); _cur = ""
+                        else:
+                            _cur += _ch
+                        _k += 1
+                    if len(_args) < 4 or not _args[2].strip().isdigit():
+                        continue
+                    if not (930 <= int(_args[2].strip()) <= 1079):
+                        continue
+                    _size = next((a for a in _args[3:5]
+                                  if a.strip().isdigit() and int(a.strip()) >= 26), None)
+                    if _size is not None and not _args[0].strip().startswith(('"', "'", "`")):
+                        vv.append(f"{_m.group(1)}(): v5参数级字幕带文字「{_strip[_cm.start():_cm.start()+70]}」")
+                        break
+            # 契约三查（2026-11-18晚修：renderFrame的return曾限400字符窗口，
+            # 900+字符的正常长函数被冤杀三段——改为花括号配对取全函数体再找return）
+            if "</html>" not in cc[-2000:]:
+                vv.append("契约: 尾部缺 </html>（响应疑似截断）")
+            # 2026-12-06 M4 兼容②：setAlias('P103',API) 式暴露不含字面量 window.P103，
+            # 字符串检查放宽：字面量 ∪ 引号包裹的 'P103' 键名（setAlias/window['P103'] 等价式）。
+            if "window.P103" not in cc and not _re.search(r"[\'\"]P103[\'\"]", cc):
+                vv.append("契约: 未暴露 window.P103")
+            # 2026-12-06 M4 兼容：MiniMax-M4 习惯把 renderFrame 写成对象方法式
+            # （window.P103={...renderFrame:function(x){...}}），功能等价——
+            # 契约正则放宽容错：顶层声明式 ∪ 属性赋值/方法简写式。
+            _rf = _re.search(r"function\s+renderFrame\s*\([^)]*\)\s*\{", cc) or \
+                  _re.search(r"renderFrame\s*[:=]\s*function\s*\([^)]*\)\s*\{", cc)
+            if not _rf:
+                vv.append("契约: renderFrame 函数缺失")
+            else:
+                _d, _k = 1, _rf.end()
+                while _d and _k < len(cc):
+                    _d += (cc[_k] == "{") - (cc[_k] == "}")
+                    _k += 1
+                if not _re.search(r"\breturn\b", cc[_rf.end():_k]):
+                    vv.append("契约: renderFrame 全函数体无 return")
+            # JS语法校验（2026-11-20 12-3教训：/*DATA*//*RES*/占位符语法错，字符串grep三查全漏）
+            import subprocess as _sp, tempfile as _tf, pathlib as _pl, os as _os
+            for _i, _sm in enumerate(_re.finditer(r'<script([^>]*)>([\s\S]*?)</script>', cc)):
+                if "json" in _sm.group(1) or not _sm.group(2).strip():
+                    continue
+                _p = _os.path.join(_tf.gettempdir(), f"_gatesyn_{_os.getpid()}_{_i}.js")
+                _pl.Path(_p).write_text(_sm.group(2), encoding="utf-8")
+                _r = _sp.run(["node", "--check", _p], capture_output=True, text=True)
+                if _r.returncode != 0:
+                    vv.append(f"语法错误(script#{_i}): {(_r.stderr or '')[:90]}")
+                    break
+            return vv
+
+        _viol = _gate_violations(code_path.read_text(encoding="utf-8"))
+        _gen_ctx = None
+        for _round in range(3):   # 门禁失败→带反馈就地重生成代码（不清链，全链重跑是浪费）
+            if not _viol:
+                break
+            log(f"字幕带静态门禁: FAIL（{len(_viol)} 处）→ 就地重生成代码 round {_round + 1}")
+            for v in _viol[:3]:
+                log("  ", v)
+            if _gen_ctx is None:
+                _visual_plan = (wd / "decision_stepA.md").read_text(encoding="utf-8") if (wd / "decision_stepA.md").exists() else ""
+                _gen_ctx = (decision, sb_path.read_text(encoding="utf-8"), timing, prof, topic, _visual_plan)
+            _fb = ("\n\n## 代码级返工要求（上一版被机器门禁拒绝）\n"
+                   "字幕一律由 mux 的 .ass 单层烧制。画布严禁绘制旁白句子——删除所有在 y≥930 区域"
+                   "绘制旁白/字幕文字的代码（含 footer/subtitle/caption 类函数），底部150px只留纯装饰。"
+                   "同时保证：完整 </html> 结尾、暴露 window.P103、renderFrame 有 return。"
+                   "严禁留 /*DATA*//*RES*/ 之类未填占位符——一切数据必须内联实际值；"
+                   "教材图一律从 capture 注入的 P103_ASSET_DATA 等全局按裸文件名读取，不 fetch 本地路径。\n"
+                   "被拒违规点：\n- " + "\n- ".join(_viol[:6]))
+            if any("截断" in v for v in _viol):
+                _fb += ("\n上一版超长被截断（尾部连</html>都丢了）。硬预算：完整单文件≤34KB；"
+                        "砍装饰性函数与重复样式表，四张教材图的对证与构造分层动画优先保住。")
+            _decision, _sb, _timing, _prof, _topic, _vp = _gen_ctx
+            _msgs = prompts.codegen_prompt(
+                _decision, _sb, _timing, _prof, topic=_topic, visual_plan=_vp,
+                include_visual_context=True)
+            _msgs.append({"role": "user", "content": _fb})   # 返工反馈作为追加消息（2026-11-18修：列表不可str拼接）
+            code2, meta = llm.call(args.model, _msgs, think="low", effort=args.effort)
+            m2 = re.search(r"```(?:\w+)?\n(.*?)```", code2, re.S)
+            code2 = (m2.group(1) if m2 else code2).strip()
+            if len(code2) < 200:
+                log("重生成产出过短，放弃"); return 1
+            code_path.write_text(code2, encoding="utf-8"); code_sig.write_text("ok")
+            log(f"重生成: {len(code2)} chars")
+            _viol = _gate_violations(code_path.read_text(encoding="utf-8"))
+        if _viol:
+            log(f"字幕带静态门禁: FAIL×3 就地重生成耗尽")
+            for v in _viol[:3]:
+                log("  ", v)
+            (wd / "code" / ".done").unlink(missing_ok=True)
+            return 1
+        log("字幕带静态门禁: PASS（画布无字幕绘制，契约三查过）")
 
     if args.stage == "codegen":
         return 0
@@ -212,6 +381,29 @@ def main() -> int:
                 (wd / "code" / "index.html").write_text((m.group(1) if m else code).strip(), encoding="utf-8")
 
     # ---------- render（+repair 环） ----------
+    # 磁盘自愈（2026-11-21固化：满盘曾引发puppeteer灵异错烧整晚）
+    # ①渲前自检 ②低盘→自动清已完成段帧目录→复查 ③仍不足才拒绝
+    import shutil as _shd
+    try:
+        _free = _shd.disk_usage(str(wd)).free / (1 << 30)
+        if _free < 12:
+            def _reclaim() -> float:
+                _runs = wd.parent
+                for _d in _runs.glob("*/out/frames"):
+                    _seg = _d.parent.parent
+                    if (_seg / "out" / f"final_{_seg.name}.mp4").exists():
+                        _sh.rmtree(_d, ignore_errors=True)
+                return _shd.disk_usage(str(_runs)).free / (1 << 30)
+            _before = _free
+            _free = _reclaim()
+            log(f"磁盘低（{_before:.1f}GB）→ 自动清帧后 {_free:.1f}GB")
+        if _free < 12:
+            log(f"磁盘空间不足（{_free:.1f}GB < 12GB，自动清帧后仍不足），拒绝渲染")
+            return 1
+    except Exception:
+        pass
+    # 自身残留帧先清（上轮失败渲染的孤儿帧）
+    _shd.rmtree(wd / "out" / "frames", ignore_errors=True)
     adapter = web2d if backend in ("web_2d", "three_3d") else manim
     errors: list = []
     for round_i in range(args.repair_rounds + 1):
@@ -228,7 +420,17 @@ def main() -> int:
         fixed, _ = llm.call(args.model, think="low", effort=args.effort, messages=prompts.repair_prompt(decision, code, errors, "（帧证据见 qa_report）"))
         m = re.search(r"```(?:\w+)?\n(.*?)```", fixed, re.S)
         if m:
-            code = m.group(1).strip(); code_path.write_text(code, encoding="utf-8")
+            _new = m.group(1).strip()
+            # 2026-11-20 B5教训：repair曾把2.3KB残片写盘毁掉好代码——过短/缺</html>一律拒写
+            if "</html>" not in _new[-2000:] or len(_new) < 8000:
+                log(f"repair产物可疑（{len(_new)} chars/缺</html>），拒写盘")
+                break
+            code = _new; code_path.write_text(code, encoding="utf-8")
+            # 2026-11-20 B4教训：repair产物必须回闸（曾绕闸重引入画布字幕）
+            _rv = _gate_violations(code)
+            if _rv:
+                log("repair后回闸 FAIL:", *_rv[:2])
+                errors = errors + [{"kind": "gate", "message": v} for v in _rv]
     else:
         return 1
     video = res["video"]
@@ -260,6 +462,12 @@ def main() -> int:
     if r.returncode != 0:
         log("mux 失败:", r.stderr[-300:]); return 1
     log("final:", [l for l in r.stdout.splitlines() if l.startswith("final:")])
+    # 磁盘自愈③：final已产出→本段帧目录立即删除（帧可由code重渲再生，final已含全部价值）
+    import shutil as _shd2
+    _shd2.rmtree(wd / "out" / "frames", ignore_errors=True)
+    for _ej in (wd / "out").glob("capture_errors*.json"):
+        _ej.unlink(missing_ok=True)
+    log("帧目录已清（自愈策略：渲完即清）")
     return 0
 
 

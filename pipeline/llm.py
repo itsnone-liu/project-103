@@ -13,8 +13,20 @@ ENDPOINTS = {
     # codex 代理两个模型共用一个 key：用户注册表实测只有 CODEX_PROXY_API_KEY
     # （LUNA_API_KEY 从未设置——2026-10-10 修正，此前 401 的根因）
     "luna": ("http://127.0.0.1:8080/v1/chat/completions", "CODEX_PROXY_API_KEY", "gpt-6-luna"),
-    "sol":  ("http://127.0.0.1:8080/v1/chat/completions", "CODEX_PROXY_API_KEY", "gpt-6.1-sol"),
+    "sol":  ("http://127.0.0.1:8080/v1/chat/completions", "CODEX_PROXY_API_KEY", "gpt-6.2-sol"),  # 2026-11-18 用户令：sol高推理→sol-6.2
+    "sol61": ("http://127.0.0.1:8080/v1/chat/completions", "CODEX_PROXY_API_KEY", "gpt-6.1-sol"),  # 旧版回滚口
     "glm":  ("https://open.bigmodel.cn/api/coding/paas/v4/chat/completions", "GLM_API_KEY", "glm-5.3"),
+    # 2026-11-05 接入：bailian-ds 走本地 moderation-shim 17845（SSE 强制流式，见 _post）。
+    # thinking 语义（deepseek 方言）：默认开；{"thinking":{"type":"disabled"}} 关。
+    # v4-pro 实测：think on 55s/4.6k reasoning；off 4s。小 max_tokens 会被 reasoning 吃空（finish=length, content=""）。
+    "ds":    ("http://127.0.0.1:17845/v1/chat/completions", "BAILIAN_TOKEN_PLAN_API_KEY", "deepseek-v4-pro"),
+    # 2026-11-05 接入：Grok 订阅（Grok Build OAuth）走桥仓 grok-gateway 17847（流式透传，
+    # reasoning_content 与 GLM 同名字段，_post 聚合器已兼容）。网关管理 token 刷新，这里只管 Bearer。
+    # 协议/五项验证 2026-11-05 8/8 过（流式/tool_calls/多轮/取消/错误）。
+    "grok":  ("http://127.0.0.1:17847/v1/chat/completions", "GROK_GATEWAY_TOKEN", "grok-4.7"),
+    # 2026-12-05 接入：MiniMax 订阅（M Plan）M4——用户令"下面还没进行的视频用 M4 替换 sol high"。
+    # OpenAI 兼容形状实测三端点通；reasoning_effort 接受（M4 effort 档＝思考深度）；think 参数无方言忽略。
+    "m4":    ("https://api.minimax.chat/v1/chat/completions", "MINIMAX_API_KEY", "MiniMax-M4"),
 }
 
 
@@ -39,16 +51,51 @@ def _post(url: str, key: str, payload: dict, timeout: int = 2700):
                                  headers={"Authorization": "Bearer " + key,
                                           "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read())
+        raw = r.read()
+    if payload.get("stream"):
+        # 垫片强制 SSE：聚合 delta 流 → 还原成非流式响应形状（2026-11-05 ds/mimo 接入）
+        content, reasoning, finish, usage = [], [], "", {}
+        for line in raw.decode("utf-8", "replace").splitlines():
+            line = line.strip()
+            if not line.startswith("data:"):
+                continue
+            p = line[5:].strip()
+            if p in ("", "[DONE]"):
+                continue
+            try:
+                d = json.loads(p)
+            except Exception:
+                continue
+            if d.get("usage"):
+                usage = d["usage"]
+            for c in d.get("choices") or []:
+                dl = c.get("delta") or {}
+                if dl.get("content"):
+                    content.append(dl["content"])
+                if dl.get("reasoning_content"):
+                    reasoning.append(dl["reasoning_content"])
+                if c.get("finish_reason"):
+                    finish = c["finish_reason"]
+        return {"choices": [{"message": {"content": "".join(content),
+                                         "reasoning_content": "".join(reasoning)},
+                             "finish_reason": finish}],
+                "usage": usage}
+    return json.loads(raw)
 
 
-def call(model: str, messages: list, *, max_tokens: int = 65536,
+def call(model: str, messages: list, *, max_tokens: int | None = None,
          temperature: float | None = None, effort: str | None = None,
          think: str | None = None) -> tuple[str, dict]:
     """返回 (content, usage)。think: None=环境默认 / 'on'|'off'|'budget' 逐调用覆盖。
     2026-10-06 实验矩阵（KP-004 定稿）：coding 端点代码任务 thinking 必烧穿（与 prompt
     大小无关，271tok 也烧）；通用端点有 low/high/max 旋钮但 coding key 无余额(1113)。
     → 生产=分相：storyboard/decide 开，codegen/repair 关。"""
+    if max_tokens is None:
+        max_tokens = int(os.environ.get("P103_MAX_TOKENS", "65536"))
+    if model == "m4" and max_tokens < 131072:
+        # 2026-12-06 教训（B5 ca1 实测）：M4 的 reasoning_tokens 计入 completion 额度，
+        # codegen 21k 字符＋思考合计顶穿 65536 → 响应截断（缺 </html>/缺 renderFrame）。
+        max_tokens = 131072
     url, key_env, model_id = ENDPOINTS[model]
     key = _key_for(key_env)
     payload = {"model": model_id, "messages": messages, "max_tokens": max_tokens}
@@ -65,7 +112,14 @@ def call(model: str, messages: list, *, max_tokens: int = 65536,
             payload["reasoning_effort"] = "low"   # codegen 档：有思考且收敛
         else:
             payload["thinking"] = {"type": "disabled"}
-    if effort and model in ("luna", "sol"):
+    if model == "ds":
+        payload["stream"] = True   # 垫片只收流式
+        # 分相沿用：storyboard/decide(think='on') 开思考；codegen/repair('low'/'off') 关
+        if (think or "on").lower() not in ("on", "max"):
+            payload["thinking"] = {"type": "disabled"}
+    if model == "grok":
+        payload["stream"] = True   # 网关流式透传；长 codegen 保活 + 聚合器兼容 reasoning_content
+    if effort and model in ("luna", "sol", "m4"):
         payload["reasoning_effort"] = effort
     for attempt in range(6):
         try:
@@ -75,6 +129,10 @@ def call(model: str, messages: list, *, max_tokens: int = 65536,
                     "finish": (d.get("choices") or [{}])[0].get("finish_reason", "")}
             if model == "glm" and meta["finish"] == "length" and not content.strip():
                 meta["burnout"] = True   # 推理烧穿：上层不得再原样重试（额度意识）
+            if not content.strip() and attempt < 3:
+                # 网关偶发空流（grok流式聚合丢失等）：重试，不把空串交给上层解析
+                print(f"[llm] empty content (finish={meta['finish']}) — retry {attempt + 1}")
+                time.sleep(20); continue
             return content, meta
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8", "replace")[:300]
