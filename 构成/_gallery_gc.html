@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《构成》视频课件 · 种子 1＋2（审片页）</title>
+<style>
+:root{
+  --bg:#0c0d10; --panel:#14161b; --panel2:#191c22; --line:#2a2e37;
+  --ink:#f1eee7; --sub:#a7a399; --muted:#706d65;
+  --accent:#2e8f7c; --accent2:#6fc7b4; --ok:#7cc6a1; --warn:#e2b45f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 75% -10%,#10231e 0,var(--bg) 55%);color:var(--ink);font:16px/1.75 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:46px 22px 70px}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--accent2);text-transform:uppercase}
+h1{font-size:clamp(28px,4.4vw,52px);line-height:1.18;margin:14px 0 10px;font-weight:650;letter-spacing:-.02em}
+.lead{color:var(--sub);max-width:860px;margin:0 0 22px;font-size:17px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 30px}
+.badge{font-size:12px;color:var(--sub);border:1px solid var(--line);background:#111318;border-radius:999px;padding:4px 11px}
+.badge.ok{color:var(--ok);border-color:#2e5544}
+.badge.warm{color:var(--warn);border-color:#5a4522}
+.hero{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,.86fr);gap:22px;align-items:start;margin-top:26px}
+.player{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.player-note{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;color:var(--muted);font-size:12px;background:#0f1115;border-top:1px solid var(--line)}
+.side{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px}
+.side h2{font-size:13px;letter-spacing:.12em;color:var(--accent2);margin:0 0 12px;font-weight:600}
+.claim{padding:11px 0;border-top:1px solid var(--line)}
+.claim:first-of-type{border-top:0;padding-top:0}
+.claim b{display:block;font-size:14px;color:var(--ink);margin-bottom:2px}
+.claim span{display:block;font-size:12.5px;color:var(--sub);line-height:1.65}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:30px 0 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 12px}
+.stat .n{font-size:22px;font-weight:650;color:var(--ink);letter-spacing:-.02em}
+.stat .l{font-size:11px;color:var(--muted);margin-top:2px}
+.section{margin-top:40px}
+.section h2{font-size:20px;margin:0 0 6px;font-weight:620}
+.section .hint{color:var(--sub);font-size:13px;margin:0 0 16px}
+.math{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.eq{background:#101216;border:1px solid var(--line);border-radius:10px;padding:12px 10px;text-align:center;font-size:13px;color:var(--sub)}
+.eq b{display:block;color:var(--ink);font-size:16px;margin-top:3px;font-weight:600}
+.eq.hot{border-color:#1e5145;background:#101d1a}
+.eq.hot b{color:var(--accent2)}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.frames figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.frames img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.frames figcaption{padding:8px 10px;color:var(--muted);font-size:11.5px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.note h3{font-size:14px;margin:0 0 8px;color:var(--accent2)}
+.note ul{margin:0;padding-left:18px;color:var(--sub);font-size:13px}
+.note li{margin:4px 0}
+.docs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.doc{font-size:12.5px;color:var(--accent2);border:1px solid var(--line);background:#101216;border-radius:999px;padding:7px 14px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.navpills{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px}
+.navpills a{font-size:15px;color:var(--ink);border:1px solid #1e5145;background:#101d1a;border-radius:12px;padding:10px 18px}
+.navpills a:hover{border-color:var(--accent);text-decoration:none}
+.navhint{color:var(--muted);font-size:12.5px;margin:0 0 6px}
+.segmark{scroll-margin-top:24px}
+.segmark{display:flex;align-items:center;gap:10px;margin-top:64px}
+.segmark .no{font-size:12px;color:var(--accent2);border:1px solid #1e5145;background:#101d1a;border-radius:999px;padding:4px 12px}
+.segmark h2{font-size:clamp(22px,3vw,34px);margin:0;font-weight:650;letter-spacing:-.01em}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.math{grid-template-columns:repeat(3,1fr)}.notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">103 视频管线 · 构成（平面、色彩、立体 00675）· 双种子审片页</div>
+  <h1>种子 1＋2：灰阶轨与真色轨的成片样张</h1>
+  <p class="lead">《构成（平面、色彩、立体）》视频课件分段方案 v1 立项 <b>62 段</b>（K″ 双轨制：第 4—8 章真色、其余浅青灰阶 v1.1；青禾巷七人贯穿）。两段种子分别取自第 2 章骨格特异（灰阶轨）与第 6 章色彩平衡（真色轨），覆盖两条视觉轨最常批产的形态。请审：灰阶/真色两种轨的观感、数字走账动画密度、字幕带清场、教材图对证位节奏。</p>
+  <div class="badges">
+    <span class="badge ok">双门禁 PASS ×2（≥270s · blank_frames=0 · QA pass）</span>
+    <span class="badge ok">冻结扫描 clean ×2（零外链 · 教材图各 1 幅仅对证位带角标）</span>
+    <span class="badge">网盘归档 种子1/ + 种子2/（manifest 含 SHA256）</span>
+    <span class="badge warm">待审片：批产 B1—B5（10/15/15/10/12）放行</span>
+    <span class="badge warm">待裁定：62 段全量 vs 压缩；真色范围 4—8 章</span>
+  </div>
+  <div class="navpills">
+    <a href="#seed1">▶ 种子 1 · gc-2-05《破秩的火候：280 格里破几格》331.62s</a>
+    <a href="#seed2">▶ 种子 2 · gc-6-03《色量平衡账：黄九紫三》359.21s</a>
+  </div>
+  <p class="navhint">本页自上而下有<b>两部成片</b>：上面是种子 1 播放器，向下滚动是种子 2 播放器；也可点上面的直达钮跳转。若页面内播放不便，直链：① <a href="/gcv/gc-2-05.mp4">gc-2-05.mp4</a> ② <a href="/gcv/gc-6-03.mp4">gc-6-03.mp4</a>（支持拖动进度条）。</p>
+
+  <!-- ================= 种子 1 ================= -->
+  <div class="segmark" id="seed1"><span class="no">种子 1 · gc-2-05 · 灰阶轨 · 骨格特异</span><h2>破秩的火候：280 格里破几格</h2></div>
+  <p class="lead" style="margin-bottom:6px">第 2 章 2.6 ｜ 江晓白那张 280 格作业只转了一格 15 度，为什么反而是对的——两级台阶、四档走账、5% 红线，把“破几格”算成一笔可复算的账。</p>
+  <div class="hero">
+    <div class="player">
+      <video controls preload="metadata" playsinline poster="/gcv/gc-2-05-poster.jpg" src="/gcv/gc-2-05.mp4"></video>
+      <div class="player-note"><span>final_gc-2-05.mp4 · 1080p24 · 42.5 MB</span><span>331.62 s · 54 句 · 1,673 字</span></div>
+    </div>
+    <div class="side">
+      <h2>六节结构与对证位</h2>
+      <div class="claim"><b>01/06 · 七式样卡钩子</b><span>重复/渐变/发射/对比/密集/肌理/特异七卡点亮，最后只留一张：江晓白那格，280 格里唯一转 15 度的格子。</span></div>
+      <div class="claim"><b>02/06 · 两病症对照</b><span>左边规矩病（复印机作业，挑不出错也留不下印象）；右边程野的自由病（彩虹描边，处处个性＝没有个性）。</span></div>
+      <div class="claim"><b>03/06 · 两级台阶＋对证位</b><span>变一档/必经之路两条规矩 → 20×14＝280 格闭合 → 1 格＝0.36%；<b>教材图 2-7</b>（四档对照）带角标出现一次（≈126s，第 24 句）。</span></div>
+      <div class="claim"><b>04/06 · 三档走账＋红线</b><span>5 格＝1.79%、14 格＝5%；5% 是第二套规律的红线，超 10% 是另一场重复——档位标尺逐级点亮。</span></div>
+      <div class="claim"><b>05/06 · 变两档等效＋多破格</b><span>1 格转 90 度＋黑白反转＝变两档≈2 格破秩（教学近似）；大画面需两处以上时：同档、同向、有间隔节奏。</span></div>
+      <div class="claim"><b>06/06 · 收口三问</b><span>高老师第一问：这张为什么成立？三件事分记：口径须核验／不存在万能破格量／火候跟场合走。</span></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">331.62s</div><div class="l">时长（≥270 门禁）</div></div>
+    <div class="stat"><div class="n">54</div><div class="l">口播句数</div></div>
+    <div class="stat"><div class="n">1,673</div><div class="l">口播字数（非空白）</div></div>
+    <div class="stat"><div class="n">54</div><div class="l">字幕条数</div></div>
+    <div class="stat"><div class="n">0</div><div class="l">blank_frames</div></div>
+    <div class="stat"><div class="n">1 幅</div><div class="l">教材图（仅对证位）</div></div>
+  </div>
+  <div class="section">
+    <h2>数字对账（Math-check 抽样）</h2>
+    <p class="hint">分段方案 §七规定的对账口径，成片逐一走账。</p>
+    <div class="math">
+      <div class="eq">骨格账<b>20×14=280</b></div>
+      <div class="eq hot">一档<b>1/280≈0.36%</b></div>
+      <div class="eq">二档<b>2/280≈0.71%</b></div>
+      <div class="eq">三档<b>5/280≈1.79%</b></div>
+      <div class="eq hot">红线<b>14/280=5%</b></div>
+      <div class="eq">变两档<b>≈2 格破秩</b></div>
+    </div>
+  </div>
+  <div class="section">
+    <h2>六节代表帧</h2>
+    <p class="hint">七式样卡 → 两病症 → 280 格账＋对证位 → 红线档标尺 → 变两档等效 → 收口三问。</p>
+    <div class="frames">
+      <figure><img src="/gcv/gc-2-05-frame-01.jpg" alt=""><figcaption>01/06 · 七式样卡点亮</figcaption></figure>
+      <figure><img src="/gcv/gc-2-05-frame-02.jpg" alt=""><figcaption>02/06 · 规矩病 vs 自由病</figcaption></figure>
+      <figure><img src="/gcv/gc-2-05-frame-03.jpg" alt=""><figcaption>03/06 · 280 格账＋教材图 2-7 对证位</figcaption></figure>
+      <figure><img src="/gcv/gc-2-05-frame-04.jpg" alt=""><figcaption>04/06 · 档位标尺＋5% 红线</figcaption></figure>
+      <figure><img src="/gcv/gc-2-05-frame-05.jpg" alt=""><figcaption>05/06 · 变两档等效账</figcaption></figure>
+      <figure><img src="/gcv/gc-2-05-frame-06.jpg" alt=""><figcaption>06/06 · 收口三问</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ================= 种子 2 ================= -->
+  <div class="segmark" id="seed2"><span class="no">种子 2 · gc-6-03 · 真色轨 · 色彩平衡</span><h2>色量平衡账：黄九紫三</h2></div>
+  <p class="lead" style="margin-bottom:6px">第 6 章 6.2/6.3 ｜ 黄压不住紫，靠面积找平——歌德光亮数三笔账：黄 9 紫 3、红 6 蓝 4、橙 8 蓝 4，每笔都从光亮数走到面积份，可暂停复算。</p>
+  <div class="hero">
+    <div class="player">
+      <video controls preload="metadata" playsinline poster="/gcv/gc-6-03-poster.jpg" src="/gcv/gc-6-03.mp4"></video>
+      <div class="player-note"><span>final_gc-6-03.mp4 · 1080p24 · 17.6 MB</span><span>359.21 s · 54 句 · 1,733 字</span></div>
+    </div>
+    <div class="side">
+      <h2>六节结构与对证位</h2>
+      <div class="claim"><b>01/06 · 红绿门头事故</b><span>青禾巷红绿招牌十秒事故开场：高纯互补、面积 1:1，边缘震颤谁也压不住谁——真色轨的第一现场。</span></div>
+      <div class="claim"><b>02/06 · 六色样卡</b><span>黄橙红绿蓝紫六卡点亮，边缘震颤逐对演示；求稳降纯、求跳并置两条出路。</span></div>
+      <div class="claim"><b>03/06 · 后三根尺</b><span>歌德光亮数：黄 9、橙 8、红 6、绿 6、蓝 4、紫 3（教学常用值，非物理常数）——六色各配一个数。</span></div>
+      <div class="claim"><b>04/06 · 三笔账走账＋对证位</b><span>黄 9 紫 3 → 9:3＝3:1 → 面积 1:3；红 6 蓝 4 → 2:3（红 40% 蓝 60%）；橙 8 蓝 4 → 1:2；<b>教材图 6-4</b> 带角标对证第一笔（≈226s，第 38 句）。</span></div>
+      <div class="claim"><b>05/06 · 青禾巷落地</b><span>门头字约两成五（读数误差半档）＋深酒红修正；求稳按面积反比，孟塞尔工程化：A×V＝B×V′（公式须核验）。</span></div>
+      <div class="claim"><b>06/06 · 收口三道边界</b><span>歌德数是教学基准／孟塞尔公式须核验／红绿门头是教学假设——三道边界分开记，作业按账做。</span></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">359.21s</div><div class="l">时长（≥270 门禁）</div></div>
+    <div class="stat"><div class="n">54</div><div class="l">口播句数</div></div>
+    <div class="stat"><div class="n">1,733</div><div class="l">口播字数（非空白）</div></div>
+    <div class="stat"><div class="n">54</div><div class="l">字幕条数</div></div>
+    <div class="stat"><div class="n">0</div><div class="l">blank_frames</div></div>
+    <div class="stat"><div class="n">1 幅</div><div class="l">教材图（仅对证位）</div></div>
+  </div>
+  <div class="section">
+    <h2>数字对账（Math-check 抽样）</h2>
+    <p class="hint">三笔账在片中每一步都可暂停复算。</p>
+    <div class="math">
+      <div class="eq hot">第一笔<b>9:3=3:1→1:3</b></div>
+      <div class="eq">第二笔<b>6:4=3:2→2:3</b></div>
+      <div class="eq">第三笔<b>8:4=2:1→1:2</b></div>
+      <div class="eq">平衡验算<b>6×2=4×3</b></div>
+      <div class="eq">门头字<b>约两成五</b></div>
+      <div class="eq">工程式<b>A×V=B×V′</b></div>
+    </div>
+  </div>
+  <div class="section">
+    <h2>六节代表帧</h2>
+    <p class="hint">门头事故 → 六色样卡 → 歌德光亮数 → 三笔账＋对证位 → 青禾巷落地 → 收口三边界。</p>
+    <div class="frames">
+      <figure><img src="/gcv/gc-6-03-frame-01.jpg" alt=""><figcaption>01/06 · 真色六色教学卡</figcaption></figure>
+      <figure><img src="/gcv/gc-6-03-frame-02.jpg" alt=""><figcaption>02/06 · 边缘震颤演示</figcaption></figure>
+      <figure><img src="/gcv/gc-6-03-frame-03.jpg" alt=""><figcaption>03/06 · 歌德光亮数六卡</figcaption></figure>
+      <figure><img src="/gcv/gc-6-03-frame-04.jpg" alt=""><figcaption>04/06 · 第二笔账 6:4＋正版面积 2:3</figcaption></figure>
+      <figure><img src="/gcv/gc-6-03-frame-05.jpg" alt=""><figcaption>05/06 · 红四成蓝六成比例条</figcaption></figure>
+      <figure><img src="/gcv/gc-6-03-frame-06.jpg" alt=""><figcaption>06/06 · 收口三道边界</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ================= 公共说明 ================= -->
+  <div class="section">
+    <h2>验收与生产说明</h2>
+    <div class="notes">
+      <div class="note">
+        <h3>门禁与冻结</h3>
+        <ul>
+          <li>时长 ≥270s：种子 1 331.62s；种子 2 359.21s</li>
+          <li>QA PASS；blank_frames=0 ×2</li>
+          <li>冻结扫描：零外链、零外图；教材图 2-7 / 6-4 各 1 幅、仅对证位、带角标</li>
+          <li>字幕 54 条 ×2；字幕带单行清场（多帧目检）</li>
+          <li>口播读法口径：二百八十格／百分之零点三六／黄九紫三／六比四等于三比二等全绿</li>
+          <li>记档：两段字数 1,673/1,733 超出 1450—1600 上限（4.6%/8.3%，安全侧偏差，与设计表达种子同类，B 批将校准句长）</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h3>返工实录（门禁有效性的证据）</h3>
+        <ul>
+          <li>本批生产模型换为 <b>MiniMax-M4 高推理</b>（用户指定，全程不用 sol）：种子 1 storyboard 46,697 tok / codegen 80,703 tok；种子 2 storyboard 51,131 tok / codegen 96,873 tok</li>
+          <li>种子 1：画布自绘 CAPS 字幕漏检静态门禁 → 与 mux 外挂 .ass 双重叠压 → 人工停用 drawCaption 重渲一轮过（修复 1 轮，≤1 限内）</li>
+          <li>种子 2：静态门禁 9 处 FAIL → 管线就地重生成 round 1 一次过（45,628 chars，自动修复 1 轮，≤1 限内）</li>
+          <li>教材图资产 5 命名别名预置于 code/assets/ → 两段首轮渲染零资产错误（吸取 dex fig-5-1 十变体教训）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="docs">
+      <a class="doc" href="/gcv/plan.md">62 段分段方案 v1</a>
+      <a class="doc" href="/gcv/ref.md">参考库 v1</a>
+      <a class="doc" href="/gcv/scan.md">冻结扫描报告</a>
+      <a class="doc" href="/gcv/sheet1.jpg">种子 1 QA 接触表</a>
+      <a class="doc" href="/gcv/sheet2.jpg">种子 2 QA 接触表</a>
+      <a class="doc" href="/gcv/storyboard-1.md">种子 1 storyboard</a>
+      <a class="doc" href="/gcv/storyboard-2.md">种子 2 storyboard</a>
+      <a class="doc" href="/gcv/topic-1.md">种子 1 topic</a>
+      <a class="doc" href="/gcv/topic-2.md">种子 2 topic</a>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>《构成（平面、色彩、立体）》· 103 视频管线 · 种子 1＋2 审片页</span>
+    <span><a href="/">◀ 返回总入口</a> · <a href="/gcv.html">刷新画廊</a></span>
+  </div>
+</div>
+</body>
+</html>

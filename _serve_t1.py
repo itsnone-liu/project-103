@@ -2139,6 +2139,30 @@ FILES["/dexv/topic-2.md"] = _dex2 / "topic-dex-5-01.md"
 FILES["/dexb.html"] = _dex / "_gallery_dex_batches.html"
 # ===== DEX BATCH GALLERY END =====
 # ===== DEX GALLERY END =====
+# ===== GC GALLERY BEGIN（2026-12-07 构成 种子1+2 审片页） =====
+_gc = ROOT / "构成"
+_gc1 = ROOT / "runs" / "gc-2-05"
+_gc2 = ROOT / "runs" / "gc-6-03"
+FILES["/gcv.html"] = _gc / "_gallery_gc.html"
+FILES["/gcv/gc-2-05.mp4"] = _gc1 / "out" / "final_gc-2-05.mp4"
+FILES["/gcv/gc-2-05-poster.jpg"] = _gc1 / "out" / "poster.jpg"
+FILES["/gcv/gc-2-05-sheet.jpg"] = _gc1 / "out" / "qa_sheet.jpg"
+FILES["/gcv/gc-6-03.mp4"] = _gc2 / "out" / "final_gc-6-03.mp4"
+FILES["/gcv/gc-6-03-poster.jpg"] = _gc2 / "out" / "poster.jpg"
+FILES["/gcv/gc-6-03-sheet.jpg"] = _gc2 / "out" / "qa_sheet.jpg"
+for _i in range(1, 7):
+    FILES[f"/gcv/gc-2-05-frame-0{_i}.jpg"] = _gc1 / "out" / f"frame-0{_i}.jpg"
+    FILES[f"/gcv/gc-6-03-frame-0{_i}.jpg"] = _gc2 / "out" / f"frame-0{_i}.jpg"
+FILES["/gcv/plan.md"] = _gc / "视频课件_分段方案-v1.md"
+FILES["/gcv/ref.md"] = _gc / "视频课件_参考库-v1.md"
+FILES["/gcv/scan.md"] = ROOT / "runs" / "_gc_seeds_freeze_scan.md"
+FILES["/gcv/sheet1.jpg"] = _gc1 / "out" / "qa_sheet.jpg"
+FILES["/gcv/sheet2.jpg"] = _gc2 / "out" / "qa_sheet.jpg"
+FILES["/gcv/storyboard-1.md"] = _gc1 / "storyboard.md"
+FILES["/gcv/storyboard-2.md"] = _gc2 / "storyboard.md"
+FILES["/gcv/topic-1.md"] = _gc1 / "topic-gc-2-05.md"
+FILES["/gcv/topic-2.md"] = _gc2 / "topic-gc-6-03.md"
+# ===== GC GALLERY END =====
 
 socketserver.TCPServer.allow_reuse_address = True
 with socketserver.ThreadingTCPServer(("0.0.0.0", PORT), Handler) as httpd:
