@@ -127,7 +127,7 @@
 
 # KP-017 · MiniMax-M4：reasoning_tokens 计入 completion 额度，max_tokens 必须 ≥131072
 
-- **栈**：LLM 调用层（MiniMax-M4，api.minimax.chat，视频生产替代方案）
+- **栈**：LLM 调用层（MiniMax-M4，api.minimax.chat，课件视频第二现役模型）
 - **症状**：codegen 响应尾部截断——缺 `</html>`、缺 renderFrame，finish=length；契约检查报「尾部缺 </html>（响应疑似截断）」
 - **机理**：M4 的截断口径＝思考 tokens 与内容**共享** max_tokens；21k 字符 codegen＋思考合计 >65536 即顶穿
 - **规避**：llm.py m4 分支强制下限（max_tokens<131072 → 131072）；调用方勿手动压小

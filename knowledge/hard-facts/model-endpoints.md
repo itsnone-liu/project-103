@@ -1,8 +1,8 @@
 # 模型端点与调用方法（pipeline/llm.py 配套参考）
 
-> **定位纪律（2026-12-07 用户定稿）**：课件视频批产**现行默认＝sol 高推理**（B1—B5 全系传送带实跑 `--model sol --effort high`）；**MiniMax-M4＝视频生产替代方案**（流程可选项、非默认——2026-12-05 用户令「下面还没进行的视频用 M4 替换 sol high」的备选位）；后续可能加入 opus，接入时更新本表并补调用方法节。
+> **定位纪律（2026-12-07 用户定稿·二修）**：课件视频生产现役**双模型＝sol 与 m4，均高推理**——sol 为批产现行默认（B1—B5 传送带实跑 `--model sol --effort high`）；m4 为第二现役模型（2026-12-05 用户令「下面还没进行的视频用 M4 替换 sol high」）。**适用范围＝全部课件视频生产，含线上实践/章节测验等原 sol 承担的部分——两模型在该范围内等位可换**。opus 预留待接入。
 >
-> ⚠️ 注意：`produce.py` argparse 的 `--model` 技术缺省值历史为 `luna`——**批产从不依赖该缺省**（传送带显式传参），勿把 argparse 缺省当作生产默认（2026-12-07 曾误记，当日更正）。
+> ⚠️ 注意：`produce.py` argparse 的 `--model` 技术缺省值历史为 `luna`——**批产从不依赖该缺省**（传送带显式传参），勿把 argparse 缺省当作生产默认（2026-12-07 曾误记，当日更正；同日二修：m4 由「替代方案」升为第二现役模型）。
 
 ## 选单（pipeline/llm.py `ENDPOINTS`）
 
@@ -14,14 +14,14 @@
 | glm | `https://open.bigmodel.cn/api/coding/paas/v4/chat/completions` | `GLM_API_KEY` | glm-5.3 | 备用（KP-004/010 分相纪律） |
 | ds | `http://127.0.0.1:17845/v1/chat/completions`（moderation-shim，仅流式） | `BAILIAN_TOKEN_PLAN_API_KEY` | deepseek-v4-pro | 备用 |
 | grok | `http://127.0.0.1:17847/v1/chat/completions`（grok-gateway 流式透传） | `GROK_GATEWAY_TOKEN` | grok-4.7 | 备用 |
-| **m4** | `https://api.minimax.chat/v1/chat/completions` | `MINIMAX_API_KEY` | MiniMax-M4 | **视频生产替代方案（替换 sol 高的备选位，非默认）** |
+| **m4** | `https://api.minimax.chat/v1/chat/completions` | `MINIMAX_API_KEY` | MiniMax-M4 | **第二现役模型（与 sol 等位、均高推理；适用范围含线上实践等原 sol 部分）** |
 | opus | （预留，2026-12-07 用户预告「后面可能还会加入 opus」） | — | — | 待接入 |
 
 **管线调用入口**（produce.py `--model` choices 已含全部键）：
 
 ```text
-python -m pipeline.produce <workdir> --topic <topic.md> --model sol --effort high   # 现行批产默认
-python -m pipeline.produce <workdir> --topic <topic.md> --model m4                  # 替代方案
+python -m pipeline.produce <workdir> --topic <topic.md> --model sol --effort high   # 批产默认
+python -m pipeline.produce <workdir> --topic <topic.md> --model m4                  # 第二现役（等位，含线上实践范围）
 ```
 
 分相纪律不变：storyboard/decide 走 `think='on'`＋effort 档（m4 接受 `reasoning_effort`＝思考深度档）；codegen/repair 走低思考。超时/重试沿用 llm.py 通用纪律（2700s 超时；429/5xx 退避；空内容重试≤3）。

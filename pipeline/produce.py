@@ -4,11 +4,13 @@
        [--mode open|assisted|project-route] [--profile profiles/xxx.yaml]
        [--repair-rounds 1] [--blind-sample] [--stage <name>] [--dry-audio]
 
-  模型定位（2026-12-07 用户定稿，详见 knowledge/hard-facts/model-endpoints.md）：
-  sol 高推理＝课件视频批产现行默认（B1—B5 传送带实跑 --model sol --effort high，
-  2026-12-07 起本 CLI 缺省同步为该口径）；luna 历史上仅是未传参的技术缺省（批产
-  不用）；glm/ds/grok 备用；m4＝视频生产替代方案（非默认，调用方法与硬教训见
-  hard-facts 文档：max_tokens≥131072、契约宽容正则）；opus 预留待接入。
+  模型定位（2026-12-07 用户定稿·二修，详见 knowledge/hard-facts/model-endpoints.md）：
+  课件视频生产现役双模型＝sol 与 m4，均高推理、等位可换，适用范围含线上实践/
+  章节测验等原 sol 承担的部分；sol＝批产现行默认（B1—B5 传送带实跑
+  --model sol --effort high，2026-12-07 起本 CLI 缺省同步为该口径）；m4＝第二
+  现役模型（调用方法与硬教训见 hard-facts 文档：max_tokens≥131072、契约宽容
+  正则）；luna 历史上仅是未传参的技术缺省（批产不用）；glm/ds/grok 备用；
+  opus 预留待接入。
 
 阶段（产物落 workdir，断点续跑——产物存在即跳过）：
   storyboard → tts(timing) → decide(两步决策) → codegen → smoke →
