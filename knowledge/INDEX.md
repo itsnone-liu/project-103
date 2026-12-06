@@ -16,3 +16,5 @@
 近期案例：`success-cases/EXTERNAL-moyun-living-rice-paper-2026-10.md` 是外部作品考据；`success-cases/PROJECT-moyun-birthday-user-review-2026-10.md` 记录 103《岁添一枝春》两组 MP4 的用户审片（效果不错；逗号多余、下次可试琴音；本版不改）。两者均为条件性参考，**不是**全局默认注入，也不能据单次两臂对照宣称知识库有效。
 
 2026-10-15 收录：Case C《一扇窗的处方》（H3 访谈式教学片）经验入 `known-pitfalls/`（KP-011~015：ffmpeg 裁剪构建、卡片/字幕同义碰撞、RH 计费与 API 陷阱、H3 人物生产纪律、PowerShell JSON BOM）。案例底稿在 `runs/envpsy-case3-interview/LESSONS_CASE_C.md`（runs/ 不入库，知识库为正式落点）。
+
+2026-12-07 收录：`hard-facts/model-endpoints.md`——管线模型选单与调用方法总参考（luna/sol/glm/ds/grok/**m4**/opus 预留）；**MiniMax-M4 定位＝视频生产替代方案（非默认，用户 2026-12-07 定）**，含完整调用方法（api.minimax.chat、MINIMAX_API_KEY 注册表兜底、max_tokens≥131072、契约宽容正则）与 B5 实战战绩。配套 KP-017（M4 reasoning 计入 completion 额度）/KP-018（模型代码风格×契约正则冤杀）入 `known-pitfalls/`。

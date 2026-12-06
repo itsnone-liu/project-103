@@ -1,8 +1,13 @@
 """produce.py — v2 生产编排 CLI。
 
-  python -m pipeline.produce <workdir> --topic <topic.md> [--model luna|sol|glm]
+  python -m pipeline.produce <workdir> --topic <topic.md> [--model luna|sol|glm|ds|grok|m4]
        [--mode open|assisted|project-route] [--profile profiles/xxx.yaml]
        [--repair-rounds 1] [--blind-sample] [--stage <name>] [--dry-audio]
+
+  模型定位（2026-12-07 用户定，详见 knowledge/hard-facts/model-endpoints.md）：
+  luna 默认；sol 高推理主力；glm/ds/grok 备用；m4＝视频生产替代方案（非默认，
+  调用方法与硬教训见 hard-facts 文档：max_tokens≥131072、契约宽容正则）；
+  opus 预留待接入。
 
 阶段（产物落 workdir，断点续跑——产物存在即跳过）：
   storyboard → tts(timing) → decide(两步决策) → codegen → smoke →

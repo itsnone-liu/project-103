@@ -115,3 +115,29 @@
 - **规避**：JSON 台账统一用 python `json.dumps(..., ensure_ascii=False)` + `encoding='utf-8'` 写；读取方用 `utf-8-sig` 兜底
 - **来源**：Case C 成本台账事故，2026-10-15
 
+
+# KP-016  WEB_2D：canvas 画了但没 appendChild  整页截图全白（canvas 像素探针却正常）
+
+- **栈**：WEB_2D（codegen 生成的 index.html）
+- **症状**：成片 100% 纯白，QA frame_variance 全 0.0、blank_frames=12，capture_errors 却是空数组；用 canvas.getContext 直接读像素则 mean109「有内容」探针与成片结论相反
+- **机理**：模型写 \ar cv=document.createElement('canvas')\ 后忘了 \document.body.appendChild(cv)\，绘制全部发生在游离节点上，页面截图（puppeteer screenshot = 页面而非 canvas）自然一片白；GLM-5.3 首轮实证
+- **规避**：codegen 后加确定性后补丁检测到无 \ppendChild(cv)\ 就自动挂载并设 display/width/height/margin；探针必须截**整页**再算均值，不能只读 canvas 像素；QA 空帧判定保留（这是唯一能抓住该缺陷的闸门）
+- **验证法**：\page.screenshot()\ 落 PNG  均值 & 最大值；纯白=255/255 即命中
+- **来源**：光与色彩 1-01 种子片，2026-11-05
+
+# KP-017 · MiniMax-M4：reasoning_tokens 计入 completion 额度，max_tokens 必须 ≥131072
+
+- **栈**：LLM 调用层（MiniMax-M4，api.minimax.chat，视频生产替代方案）
+- **症状**：codegen 响应尾部截断——缺 `</html>`、缺 renderFrame，finish=length；契约检查报「尾部缺 </html>（响应疑似截断）」
+- **机理**：M4 的截断口径＝思考 tokens 与内容**共享** max_tokens；21k 字符 codegen＋思考合计 >65536 即顶穿
+- **规避**：llm.py m4 分支强制下限（max_tokens<131072 → 131072）；调用方勿手动压小
+- **来源**：设计表达 B5 ca1 首跑（2026-12-06），当日修复后 ca1/ca2 双过门禁
+
+# KP-018 · 模型代码风格差异会让契约正则冤杀（M4 对象方法式 renderFrame / setAlias 式暴露）
+
+- **栈**：codegen 契约检查（pipeline/produce.py）
+- **症状**：M4 生成的功能完好代码被拦停两轮——报「renderFrame 函数缺失」「未暴露 window.P103」
+- **机理**：M4 写 `renderFrame: function(x){...}`（对象方法/属性简写式）、`setAlias('P103', API)` / `window['P103']`，与 sol 的顶层 `function renderFrame` / `window.P103=` 声明式风格不同；字面量检查把等价写法当违约
+- **规避**（produce.py 已内置）：renderFrame 正则放宽＝顶层声明式 ∪ 属性赋值/方法简写式；P103 检查放宽＝字面量 ∪ 引号包裹键名
+- **泛化**：接入任何新模型，先抽样其代码风格，再核对契约检查中所有字面量依赖；功能等价即放行
+- **来源**：设计表达 B5 M4 适配两轮误判（2026-12-06）
