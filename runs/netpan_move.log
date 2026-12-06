@@ -1,0 +1,76 @@
+RM   /apps/ss2archive/test/mvtest/bdpan_mv_smoke.txt => OK
+RM   /apps/ss2archive/test/mvtest => OK
+mkdir /apps/ss2archive/103/批量包 -> 0
+MOVE /apps/ss2archive/构成 -> /apps/ss2archive/103/构成
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/光与色彩 -> /apps/ss2archive/103/光与色彩
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/环境心理学 -> /apps/ss2archive/103/环境心理学
+  taskid 165419135234871 polling dest…
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/计算机辅助设计 -> /apps/ss2archive/103/计算机辅助设计
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/人体工程学 -> /apps/ss2archive/103/人体工程学
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/商业空间设计 -> /apps/ss2archive/103/商业空间设计
+  taskid 15397295716117 polling dest…
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/设计标准与规范 -> /apps/ss2archive/103/设计标准与规范
+  taskid 1005385177286963 polling dest…
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/设计概论 -> /apps/ss2archive/103/设计概论
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/室内构造与材料学 -> /apps/ss2archive/103/室内构造与材料学
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/室内空间设计 -> /apps/ss2archive/103/室内空间设计
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/室内色彩与图案设计 -> /apps/ss2archive/103/室内色彩与图案设计
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/装饰材料与构造 -> /apps/ss2archive/103/装饰材料与构造
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/设计制图/课件源码 -> /apps/ss2archive/103/设计制图/课件源码
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/现代设计史/课件源码 -> /apps/ss2archive/103/现代设计史/课件源码
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/移动UI交互设计/课件源码 -> /apps/ss2archive/103/移动UI交互设计/课件源码
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/103课程课件/设计表达 -> /apps/ss2archive/103/设计表达/装配包
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/batch2.tar -> /apps/ss2archive/103/批量包/batch2.tar
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/batch3.tar -> /apps/ss2archive/103/批量包/batch3.tar
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/batch4.tar -> /apps/ss2archive/103/批量包/batch4.tar
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/batch5.tar -> /apps/ss2archive/103/批量包/batch5.tar
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/batch6.tar -> /apps/ss2archive/103/批量包/batch6.tar
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/batch7.tar -> /apps/ss2archive/103/批量包/batch7.tar
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/batch8.tar -> /apps/ss2archive/103/批量包/batch8.tar
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/batch9.tar -> /apps/ss2archive/103/批量包/batch9.tar
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/batch9_extra.tar -> /apps/ss2archive/103/批量包/batch9_extra.tar
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/batch10.tar -> /apps/ss2archive/103/批量包/batch10.tar
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/batch11.tar -> /apps/ss2archive/103/批量包/batch11.tar
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/batch14.tar -> /apps/ss2archive/103/批量包/batch14.tar
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/batch15.tar -> /apps/ss2archive/103/批量包/batch15.tar
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/batch16.tar -> /apps/ss2archive/103/批量包/batch16.tar
+  OK (verified in dest after 1s)
+MOVE /apps/ss2archive/103_mui_clone_test -> /apps/ss2archive/103/移动UI交互设计/103_mui_clone_test
+  OK (verified in dest after 1s)
+RM   /apps/ss2archive/设计制图 => OK
+RM   /apps/ss2archive/现代设计史 => OK
+RM   /apps/ss2archive/移动UI交互设计 => OK
+RM   /apps/ss2archive/103课程课件/设计表达 => OK
+RM   /apps/ss2archive/103课程课件 => OK
+ROOT FINAL: ["103", "820", "821", "comfyui", "sugelan", "test", "bdprobe.txt"]
+SUMMARY ok=31 fail=0 
+DONE
