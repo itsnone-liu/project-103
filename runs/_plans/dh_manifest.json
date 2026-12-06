@@ -1,0 +1,347 @@
+{
+ "source": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\现代设计史",
+ "remote": "/apps/ss2archive/现代设计史/课件源码",
+ "count": 68,
+ "files": [
+  {
+   "path": "01-分段方案-v1.md",
+   "size": 10471,
+   "sha256": "47061e9566dfea686487ae3ef14c0112fdee47e4c0fd9bdd3e702ac72cf1398c"
+  },
+  {
+   "path": "_add_link.py",
+   "size": 502,
+   "sha256": "37063075b135ada07aacfd8f8f848b783cb4d04e34fd4d8f3234e523dc7b6fd0"
+  },
+  {
+   "path": "_chapters/ch01.txt",
+   "size": 27470,
+   "sha256": "813812cd2a2834e9da8d52e3c75bedb59caabce26f634f6ee189727a84bff975"
+  },
+  {
+   "path": "_chapters/ch02.txt",
+   "size": 47535,
+   "sha256": "96b22bf732a8769d680076599d33452a5eaaa6fbd482d2169c272cfdcfada863"
+  },
+  {
+   "path": "_chapters/ch03.txt",
+   "size": 75092,
+   "sha256": "2c2c45734d52c2730d4df5eb5ca181006a926fe83c37c072a7ecb8cce3e79834"
+  },
+  {
+   "path": "_chapters/ch04.txt",
+   "size": 86029,
+   "sha256": "faba3cd504740a8576cbf11f1c30b9698624594b7d05cf6f9dda05e65f428ec7"
+  },
+  {
+   "path": "_chapters/ch05.txt",
+   "size": 73637,
+   "sha256": "0814b83d87f0189880e1fa1d4a3c5f4c92a0a9c994cbd2865ef215abc99336ae"
+  },
+  {
+   "path": "_chapters/ch06.txt",
+   "size": 66816,
+   "sha256": "9e527eded9bc9563a45c5070c98d29d03d2bad8cbf4cd1ad7522e53caf14b1fe"
+  },
+  {
+   "path": "_chapters/ch07.txt",
+   "size": 65513,
+   "sha256": "b93fede12049c272c6497ad875b6a217ee77483c3d9bf860cb552934bf393e1f"
+  },
+  {
+   "path": "_chapters/ch08.txt",
+   "size": 62807,
+   "sha256": "25208c7b2d13f4015f4b243172782d65fb1a27cee952480d07b397c220c03b59"
+  },
+  {
+   "path": "_kaogang_ch1.md",
+   "size": 1843,
+   "sha256": "4e3449b25e8fa098be13ec96991052dd33df43eb32b7b7b7fc2fcf12a9e0c025"
+  },
+  {
+   "path": "_kaogang_ch2.md",
+   "size": 3200,
+   "sha256": "f4660347dac61017720e0b707fc13fdb150540a1b9137ec9ed5a27103b661c62"
+  },
+  {
+   "path": "_kaogang_ch3.md",
+   "size": 2510,
+   "sha256": "9439af0cb08edde6dfadbcf808587d0e1fd393084464f5247d85e5ac6d809fb3"
+  },
+  {
+   "path": "_kaogang_ch4.md",
+   "size": 5703,
+   "sha256": "b97c862e43291f6603f32c4228b05999c585f040cb4dd3efb52ccaffae3b7693"
+  },
+  {
+   "path": "_kaogang_ch5.md",
+   "size": 4764,
+   "sha256": "5f38b53bfd84968551b3fc8371bcf62cde8528639d19dd625d960d2033b16308"
+  },
+  {
+   "path": "_kaogang_ch6.md",
+   "size": 4465,
+   "sha256": "9adc37015ab94b28b520951dbdbdd67ab3d2ad9f589375292458117293138a71"
+  },
+  {
+   "path": "_kaogang_ch7.md",
+   "size": 4902,
+   "sha256": "d254816de2b9c988c9afaade0bd1b98dea3c7db15ca468a4d7891570155cf1e4"
+  },
+  {
+   "path": "_kaogang_ch8.md",
+   "size": 4049,
+   "sha256": "9cfe72c9ed39595db5ec47424e296cc148f1bad9ceed84eeb36d7eb01c116507"
+  },
+  {
+   "path": "_merge_suitang.py",
+   "size": 1644,
+   "sha256": "db5c716febfe34000f5601418c205610c4445821a7a50c56235676bedc6a175c"
+  },
+  {
+   "path": "_mk_manifest.py",
+   "size": 1482,
+   "sha256": "26df2bd4ec717cb6913f7c9e3d7eb3b2c27e6f94c3af0e907fc1ddaf32e1b29a"
+  },
+  {
+   "path": "_mount_gallery.py",
+   "size": 3348,
+   "sha256": "ead48f9c2e25b41950bfbf25a3df0d3464bb5042df81f47f1a332cc3dcf5f3e8"
+  },
+  {
+   "path": "_mount_gallery2.py",
+   "size": 3105,
+   "sha256": "66ea7338a6f3b3684b82032a3f00e3f7f34f06e6053aada1ea18eb84220afcd0"
+  },
+  {
+   "path": "_ocr_kaogang.py",
+   "size": 1565,
+   "sha256": "ecca8cc015831ee7fd0e048f459e19e71301cd71dfe9050bd81324b98ed23820"
+  },
+  {
+   "path": "_pools/pool_ch01.md",
+   "size": 20881,
+   "sha256": "51dfeef2b892c46cdceaf9ef36d6182873c85c4e6441331d3a7f70a055b3deb9"
+  },
+  {
+   "path": "_pools/pool_ch02.md",
+   "size": 26846,
+   "sha256": "132163744c908c98a5676745836e8d6047c67c3665bcff2663a3c28dfa1122f3"
+  },
+  {
+   "path": "_pools/pool_ch03.md",
+   "size": 22648,
+   "sha256": "c35e7fa1f19653f3d4b29c3bbc4010ce3718f528c53b3f21347cb07d5e3ba781"
+  },
+  {
+   "path": "_pools/pool_ch04.md",
+   "size": 29785,
+   "sha256": "940bfa71f67ec9382a845a04fdd8a3921175e336e3fdb23e7a2aafbf15e2713a"
+  },
+  {
+   "path": "_pools/pool_ch05.md",
+   "size": 26657,
+   "sha256": "034c5a78bdd45493568a6dd4842cdb831252ac1c260bd7e6646ab3f32c83ffd9"
+  },
+  {
+   "path": "_pools/pool_ch06.md",
+   "size": 23802,
+   "sha256": "6f5c5e055afe557a8b7c51d642ba5301222f56659f86008a7a087672e1a362b9"
+  },
+  {
+   "path": "_pools/pool_ch07.md",
+   "size": 25959,
+   "sha256": "7503a510914073781986480c16c59a4a761ac104d5f3e26dbb1c6c306f56aa5d"
+  },
+  {
+   "path": "_pools/pool_ch08.md",
+   "size": 24209,
+   "sha256": "7a27b1e710efdb3c221517814268a672db186c077ce8b05cf153bc4359db9cdb"
+  },
+  {
+   "path": "_split_chapters.py",
+   "size": 822,
+   "sha256": "b783ca17d11a125b060e416d19fee41d0cbc195e3f9d6b099b61e8dc8803bee6"
+  },
+  {
+   "path": "_split_kaogang.py",
+   "size": 855,
+   "sha256": "73f3e63297c12e10b19cda3799775ffd995a2cdf700fa9a69c4419caafc9958d"
+  },
+  {
+   "path": "_suitang_part1.md",
+   "size": 17785,
+   "sha256": "a2dcba7dd9808d1167a84eaceca825a9541323d0de34541cac73b65b3222e481"
+  },
+  {
+   "path": "_suitang_part2.md",
+   "size": 25040,
+   "sha256": "88163c89becd75c419c8ea8314c8aee0f9906eaef17550e20ca11faed6e36dde"
+  },
+  {
+   "path": "_suitang_part3.md",
+   "size": 20456,
+   "sha256": "18cacb623783755c23b8493d2e4d5b9359ad6871158b43cecf6cfafd933cf829"
+  },
+  {
+   "path": "教材/README.md",
+   "size": 2214,
+   "sha256": "c1333a9bc873142ee690a198ceed2c86beb71646773c65f7eaee1c2a86e8a2b4"
+  },
+  {
+   "path": "教材/_kaogang_pages/p014.png",
+   "size": 323585,
+   "sha256": "4952e8e28f25a264d81d1f9308447995e728635de12e2df0316d6844a91113a5"
+  },
+  {
+   "path": "教材/_kaogang_pages/p015.png",
+   "size": 263086,
+   "sha256": "b3f7d42d4d2e04d4d3b0583f465e88fc3ddf4f432f4be33350f7b3defba1207f"
+  },
+  {
+   "path": "教材/_kaogang_pages/p016.png",
+   "size": 436168,
+   "sha256": "e3c34b2c4ff6267e9929bdb2ea456e13236713c8ea462e70a6fdc7b8a8817109"
+  },
+  {
+   "path": "教材/_kaogang_pages/p017.png",
+   "size": 369642,
+   "sha256": "cb382db56aac4378d116df87c3d75179aebb4bbc9715510946c923a4dbf41e0c"
+  },
+  {
+   "path": "教材/_kaogang_pages/p018.png",
+   "size": 263136,
+   "sha256": "fd2c912be094890ac6f5d4cfa2dec192142e0eccaa6511c41315e9468eb6ab94"
+  },
+  {
+   "path": "教材/_kaogang_pages/p019.png",
+   "size": 310690,
+   "sha256": "1ea5b199ed64245fde318805b8d998f3e7cd6826f3a219b46bd518bcdb6e70f0"
+  },
+  {
+   "path": "教材/_kaogang_pages/p020.png",
+   "size": 322075,
+   "sha256": "20db2383633f399dbea167c1f15a9745afe0613c9aa69589e6f61d7e5cdfed0a"
+  },
+  {
+   "path": "教材/_kaogang_pages/p021.png",
+   "size": 322634,
+   "sha256": "23c9624c9e3ed152463dd5f7a17f9094d21018a78e0b7d0715809dccf891edae"
+  },
+  {
+   "path": "教材/_kaogang_pages/p022.png",
+   "size": 321197,
+   "sha256": "0239396e27cd86c7c7756c532191a0fad2b799f40bcc62af8b613925d6ef919b"
+  },
+  {
+   "path": "教材/_kaogang_pages/p023.png",
+   "size": 475694,
+   "sha256": "86417139b9a31a214c9d1d7cb6bf60b85b5455b8227cd2534eeb3e4020ca4487"
+  },
+  {
+   "path": "教材/_kaogang_pages/p024.png",
+   "size": 381437,
+   "sha256": "b9eeb2b68b5a209c1aae73fe46a47a0aaeb2f47dd2b972c6a4b811fc4b71c8e8"
+  },
+  {
+   "path": "教材/_kaogang_pages/p025.png",
+   "size": 390497,
+   "sha256": "460c09a0d517ffbf2f457da40d367799d75d1725b975ad6e899679b79a7cf6ed"
+  },
+  {
+   "path": "教材/_kaogang_pages/p026.png",
+   "size": 402932,
+   "sha256": "88f10a142ce24c2801bd0b15bf2f578abdff0c6f58e827aae5dffca1f69149d1"
+  },
+  {
+   "path": "教材/_kaogang_pages/p027.png",
+   "size": 423030,
+   "sha256": "0c7dbb8000d34a687a3975898ab2d27cda820d2c60b593208bc8cec429d5ee01"
+  },
+  {
+   "path": "教材/_kaogang_pages/p028.png",
+   "size": 817913,
+   "sha256": "ad7016be195c44483ac3f19da4e9bf4a8a42edf718c705bcd7d9faf13ab4cb62"
+  },
+  {
+   "path": "教材/_kaogang_pages/p029.png",
+   "size": 406808,
+   "sha256": "2c44a63f828f3fd90e3ffeb8f262e023d222ab962235c5feadc508f0457c83c0"
+  },
+  {
+   "path": "教材/_kaogang_pages/p030.png",
+   "size": 395593,
+   "sha256": "4d492f4b83a0615db626b287d3e3e8a23d016cdb54cffb79cb54daec989f7bd6"
+  },
+  {
+   "path": "教材/_kaogang_pages/p031.png",
+   "size": 443101,
+   "sha256": "bfc9adf6cbb651963d91cd2eafbf4d0273413f7cc6b5b644d9779973e2534a24"
+  },
+  {
+   "path": "教材/_kaogang_pages/p032.png",
+   "size": 388169,
+   "sha256": "525394c9c595b577ae524f524b81ab2901cbc03a460332ed2caa579a0a12e74c"
+  },
+  {
+   "path": "教材/_kaogang_pages/p033.png",
+   "size": 502904,
+   "sha256": "3867d8f4267af0e3158a4881d6b28d7474dffd40ea87506b4cc4696cd4accebd"
+  },
+  {
+   "path": "教材/_kaogang_pages/p034.png",
+   "size": 432295,
+   "sha256": "553b8c9c8e2315ab5bf5a9e091bafe6625447618e6a2ac13e8a03069963dd027"
+  },
+  {
+   "path": "教材/_kaogang_pages/p035.png",
+   "size": 312099,
+   "sha256": "4123ef599cf325fd4c4186afd12e76f1696151ccf5ab85a3ae4b7a319dcb9fc1"
+  },
+  {
+   "path": "教材/_kaogang_pages/p036.png",
+   "size": 143663,
+   "sha256": "f4a417e8fd61bdd7efd1b7173f272eccbf86b0a5e6a28db8480f0c26d599e326"
+  },
+  {
+   "path": "教材/_kaogang_pages/p037.png",
+   "size": 8060,
+   "sha256": "0299ff30ab4e1a2654aedb4820a067b93babe1ea48800078526302d68f2c9396"
+  },
+  {
+   "path": "教材/_pdf_contact_sheets.py",
+   "size": 1266,
+   "sha256": "2dfdcdc771ecaa8b263231e8ba960190ce51c89b0c0a5fd78d5766d624788cfd"
+  },
+  {
+   "path": "教材/_pdf_inventory.py",
+   "size": 1911,
+   "sha256": "84ae276c55111641a2f81c1f108f902e41ab5ad876bb1e20716ade09dbc28bf1"
+  },
+  {
+   "path": "教材/_tree.py",
+   "size": 2838,
+   "sha256": "756e3e524d4df180ba584c13f4e2af244ecf1a1637cc2016a69be65e97f197bf"
+  },
+  {
+   "path": "教材/_tree.txt",
+   "size": 7979,
+   "sha256": "d77acd5ad00cf9e5b20b8ac3e0035a98db7a1f55c5c840c58657d660dd8d3f8a"
+  },
+  {
+   "path": "教材/现代设计史2026版教材全文.txt",
+   "size": 527106,
+   "sha256": "a4ef6e5d0f00252e7fad2da27baea53dde874f02fed33be8f7fccb8942e476f6"
+  },
+  {
+   "path": "教材/现代设计史2026版教材正文可编辑版.docx",
+   "size": 275010,
+   "sha256": "b10baf69bde8fb7ca84544e868250bc36de3ae571020cc9c7fa8ae78c75bbc8e"
+  },
+  {
+   "path": "教材/现代设计史（2026年版）.pdf",
+   "size": 438820397,
+   "sha256": "cdd68eeb59946b6823aad01ade12238e280a6b3496882d4122b349b802b3169a"
+  }
+ ]
+}

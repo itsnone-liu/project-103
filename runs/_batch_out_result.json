@@ -1,0 +1,77 @@
+{
+ "moves": [
+  {
+   "tar": "batch10.tar",
+   "ok": true,
+   "errno": 0
+  },
+  {
+   "tar": "batch11.tar",
+   "ok": true,
+   "errno": 0
+  },
+  {
+   "tar": "batch14.tar",
+   "ok": true,
+   "errno": 0
+  },
+  {
+   "tar": "batch15.tar",
+   "ok": true,
+   "errno": 0
+  },
+  {
+   "tar": "batch16.tar",
+   "ok": true,
+   "errno": 0
+  },
+  {
+   "tar": "batch2.tar",
+   "ok": true,
+   "errno": 0
+  },
+  {
+   "tar": "batch3.tar",
+   "ok": true,
+   "errno": 0
+  },
+  {
+   "tar": "batch4.tar",
+   "ok": true,
+   "errno": 0
+  },
+  {
+   "tar": "batch5.tar",
+   "ok": true,
+   "errno": 0
+  },
+  {
+   "tar": "batch6.tar",
+   "ok": true,
+   "errno": 0
+  },
+  {
+   "tar": "batch7.tar",
+   "ok": true,
+   "errno": 0
+  },
+  {
+   "tar": "batch8.tar",
+   "ok": true,
+   "errno": 0
+  },
+  {
+   "tar": "batch9.tar",
+   "ok": true,
+   "errno": 0
+  },
+  {
+   "tar": "batch9_extra.tar",
+   "ok": true,
+   "errno": 0
+  }
+ ],
+ "verified": 14,
+ "dst": "/apps/ss2archive/批量包",
+ "src_residual": []
+}
