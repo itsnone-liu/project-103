@@ -27,6 +27,10 @@ ENDPOINTS = {
     # 2026-12-05 接入：MiniMax 订阅（M Plan）M4——用户令"下面还没进行的视频用 M4 替换 sol high"。
     # OpenAI 兼容形状实测三端点通；reasoning_effort 接受（M4 effort 档＝思考深度）；think 参数无方言忽略。
     "m4":    ("https://api.minimax.chat/v1/chat/completions", "MINIMAX_API_KEY", "MiniMax-M4"),
+    # 2026-12-07 接入：llmapi.pro 中转 claude-opus-5-5（用户令"opus5.5 做 B1 头两个视频"）。
+    # OpenAI 兼容形状实测三验：/v1/models 50 模型含 claude-opus-5-5；chat 补全通；
+    # reasoning_effort=high 直通不拒；max_tokens=65536 接受。key=用户级 LMAPI_RELAY_KEY。
+    "opus":  ("https://llmapi.pro/v1/chat/completions", "LMAPI_RELAY_KEY", "claude-opus-5-5"),
 }
 
 
@@ -119,7 +123,7 @@ def call(model: str, messages: list, *, max_tokens: int | None = None,
             payload["thinking"] = {"type": "disabled"}
     if model == "grok":
         payload["stream"] = True   # 网关流式透传；长 codegen 保活 + 聚合器兼容 reasoning_content
-    if effort and model in ("luna", "sol", "m4"):
+    if effort and model in ("luna", "sol", "m4", "opus"):
         payload["reasoning_effort"] = effort
     for attempt in range(6):
         try:

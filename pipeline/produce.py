@@ -108,8 +108,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("workdir", type=Path)
     ap.add_argument("--topic", type=Path, required=True)
-    ap.add_argument("--model", default="sol", choices=["luna", "sol", "glm", "ds", "grok", "m4"],
-                    help="缺省＝sol（2026-12-07 与批产口径对齐，原技术缺省 luna 从未用于批产）")
+    ap.add_argument("--model", default="sol", choices=["luna", "sol", "glm", "ds", "grok", "m4", "opus"],
+                    help="缺省＝sol（2026-12-07 与批产口径对齐，原技术缺省 luna 从未用于批产）；opus＝claude-opus-5-5 走 llmapi.pro 中转（2026-12-07 接入）")
     ap.add_argument("--mode", default=None, choices=["open", "assisted", "project-route"])
     ap.add_argument("--profile", type=Path, default=None)
     ap.add_argument("--title", default=None)
