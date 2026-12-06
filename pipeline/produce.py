@@ -4,10 +4,11 @@
        [--mode open|assisted|project-route] [--profile profiles/xxx.yaml]
        [--repair-rounds 1] [--blind-sample] [--stage <name>] [--dry-audio]
 
-  模型定位（2026-12-07 用户定，详见 knowledge/hard-facts/model-endpoints.md）：
-  luna 默认；sol 高推理主力；glm/ds/grok 备用；m4＝视频生产替代方案（非默认，
-  调用方法与硬教训见 hard-facts 文档：max_tokens≥131072、契约宽容正则）；
-  opus 预留待接入。
+  模型定位（2026-12-07 用户定稿，详见 knowledge/hard-facts/model-endpoints.md）：
+  sol 高推理＝课件视频批产现行默认（B1—B5 传送带实跑 --model sol --effort high，
+  2026-12-07 起本 CLI 缺省同步为该口径）；luna 历史上仅是未传参的技术缺省（批产
+  不用）；glm/ds/grok 备用；m4＝视频生产替代方案（非默认，调用方法与硬教训见
+  hard-facts 文档：max_tokens≥131072、契约宽容正则）；opus 预留待接入。
 
 阶段（产物落 workdir，断点续跑——产物存在即跳过）：
   storyboard → tts(timing) → decide(两步决策) → codegen → smoke →
@@ -105,13 +106,14 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("workdir", type=Path)
     ap.add_argument("--topic", type=Path, required=True)
-    ap.add_argument("--model", default="luna", choices=["luna", "sol", "glm", "ds", "grok", "m4"])
+    ap.add_argument("--model", default="sol", choices=["luna", "sol", "glm", "ds", "grok", "m4"],
+                    help="缺省＝sol（2026-12-07 与批产口径对齐，原技术缺省 luna 从未用于批产）")
     ap.add_argument("--mode", default=None, choices=["open", "assisted", "project-route"])
     ap.add_argument("--profile", type=Path, default=None)
     ap.add_argument("--title", default=None)
     ap.add_argument("--repair-rounds", type=int, default=1)
-    ap.add_argument("--effort", default=None, choices=["low", "medium", "high"],
-                    help="reasoning_effort 透传（luna/sol 生效；glm 走 think 分支不受影响）")
+    ap.add_argument("--effort", default="high", choices=["low", "medium", "high"],
+                    help="reasoning_effort 透传（luna/sol 生效；glm 走 think 分支不受影响）；缺省＝high（批产口径）")
     ap.add_argument("--blind-sample", action="store_true", help="菜单盲测采样：decide/codegen 只见契约不见菜单")
     ap.add_argument("--visual-repair", type=Path, default=None, metavar="NOTES.md",
                     help="视觉迭代轮：用笔记中的视觉问题做一轮定向修复+重渲+重QA+重mux（需先有完整产物）")
