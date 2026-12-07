@@ -1,0 +1,20 @@
+﻿import puppeteer from 'puppeteer-core';
+import { existsSync } from 'node:fs';
+const html = process.argv[2], out = process.argv[3];
+const CHROME = ['C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'].find(p=>existsSync(p));
+const b = await puppeteer.launch({executablePath: CHROME, headless:'new', args:['--no-sandbox','--allow-file-access-from-files']});
+const p = await b.newPage();
+await p.setViewport({width:1920,height:1080});
+await p.goto('file:///'+html.replace(/\\/g,'/'), {waitUntil:'load'});
+await new Promise(r=>setTimeout(r,1500));
+const res = await p.evaluate(()=>{
+  const cv = document.querySelector('canvas');
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.fillStyle='#E4EFEC'; ctx.fillRect(0,0,1920,1080);
+  const ret = window.__B2_DRAW__(127);
+  return {ret, w: cv.width, h: cv.height};
+});
+await p.screenshot({path: out, clip:{x:400,y:178,width:1120,height:700}});
+console.log(JSON.stringify(res));
+await b.close();
