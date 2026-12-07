@@ -19,6 +19,7 @@ t0, t1 = (float(v) for v in sys.argv[7:9])
 tag = sys.argv[9]
 tagx, tagy = float(sys.argv[10]), float(sys.argv[11])
 callfn = sys.argv[12]
+fullbg = len(sys.argv) > 13 and sys.argv[13] == "1"
 
 block = f"""{MARK}
 <script>
@@ -32,6 +33,7 @@ block = f"""{MARK}
   const BOX = {{ x: {x}, y: {y}, w: {w}, h: {h} }};
   const T0 = {t0}, T1 = {t1};
   const TAG = {tag!r}, TAGX = {tagx}, TAGY = {tagy};
+  const FILL_ALL = {str(fullbg).lower()};
   const PAPER = "#F1F6F4", RULE = "#AFCBC6", INK = "#253736";
   window.__B2_FIG_READY__ = () => READY;
   window.__B2_DRAW__ = function (t) {{
@@ -41,6 +43,7 @@ block = f"""{MARK}
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = 1;
+    if (FILL_ALL) {{ ctx.fillStyle = "#E4EFEC"; ctx.fillRect(0, 0, 1920, 1080); }}
     ctx.fillStyle = PAPER;
     ctx.fillRect(BOX.x, BOX.y, BOX.w, BOX.h);
     const iw = IMG.naturalWidth, ih = IMG.naturalHeight;
