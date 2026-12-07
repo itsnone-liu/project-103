@@ -77,3 +77,5 @@ interactive-practice-pilot/
 现代设计史/教材/现代设计史（2026年版）.pdf
 tools/ffmpeg/bin/ffmpeg.exe
 tools/ffmpeg/bin/ffprobe.exe
+_drw_batch4_watchdog.py
+_send_seeds_feishu.py

@@ -5,7 +5,8 @@ param(
     [Parameter(Mandatory = $true)][string]$Seg,
     [int]$Round = 1,
     [string]$Model = "opus",
-    [string]$Effort = "high"
+    [string]$Effort = "high",
+    [string]$Stage = ""
 )
 $ErrorActionPreference = "Stop"
 $wd = "D:\qjcNetDiskDownload\deepseek-harness\project\103"
@@ -19,12 +20,14 @@ if (-not (Test-Path $topic)) { throw "缺 topic：$topic" }
 
 $log = Join-Path $wd "runs\$Seg\_produce$Round.log"
 $err = Join-Path $wd "runs\$Seg\_produce$Round.err.log"
-$p = Start-Process $py -ArgumentList @(
+$argList = @(
     '-X', 'utf8', '_run_produce.py', "runs/$Seg",
     '--topic', "runs/$Seg/topic-$Seg.md",
     '--model', $Model, '--effort', $Effort,
     '--profile', 'profiles/gc.profile.yaml', '--title', $Seg
-) -WorkingDirectory $wd -WindowStyle Hidden -PassThru `
+)
+if ($Stage -ne "") { $argList += @('--stage', $Stage) }
+$p = Start-Process $py -ArgumentList $argList -WorkingDirectory $wd -WindowStyle Hidden -PassThru `
   -RedirectStandardOutput $log -RedirectStandardError $err
 
-"$Seg #$Round PID $($p.Id) $(Get-Date -Format HH:mm:ss)  model=$Model effort=$Effort"
+"$Seg #$Round PID $($p.Id) $(Get-Date -Format HH:mm:ss)  model=$Model effort=$Effort stage=$(if ($Stage -eq '') { 'full' } else { $Stage })"

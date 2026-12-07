@@ -1,7 +1,7 @@
 ﻿# _batch_status.ps1 —— 批量生产单次合并轮询（一次调用查完所有段，输出精简摘要）
 # 用法: pwsh -File _batch_status.ps1 [-Segs "gc-2-02,gc-2-03"] [-Tail 3]
 param(
-    [string]$Segs = "gc-1-02,gc-1-03,gc-1-04,gc-2-01,gc-2-02,gc-2-03,gc-2-04",
+    [string]$Segs = "gc-3-01,gc-3-02,gc-3-03,gc-3-04,gc-3-05,gc-4-01,gc-4-02,gc-4-03,gc-4-04,gc-4-05,gc-5-01,gc-5-02,gc-5-03,gc-5-04,gc-5-05",
     [int]$Tail = 2
 )
 $ErrorActionPreference = "SilentlyContinue"
@@ -49,8 +49,8 @@ foreach ($s in ($Segs -split ",")) {
 }
 
 # 4) 网盘归档核对（只列目录，一次调用）
-Write-Output "== 网盘 B1 =="
+Write-Output "== 网盘 B2 =="
 $py = "D:\AI-Teaching-Assistant\OpenTutor\apps\api\.venv\Scripts\python.exe"
-& $py -X utf8 "D:\baidu-sync\bdpan.py" ls "/apps/ss2archive/103/构成/B1" 2>&1 |
+& $py -X utf8 "D:\baidu-sync\bdpan.py" ls "/apps/ss2archive/103/构成/B2" 2>&1 |
     Select-String -Pattern "gc-" | Select-Object -Last 12 |
     ForEach-Object { "  " + $_.Line.Trim().Substring(0, [Math]::Min(90, $_.Line.Trim().Length)) }
