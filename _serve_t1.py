@@ -2163,6 +2163,14 @@ for _i in range(1, 7):
     FILES[f"/gcv/gc-6-03-frame-0{_i}.jpg"] = _gc2 / "out" / f"frame-0{_i}.jpg"
     FILES[f"/gcv/gc-00-frame-0{_i}.jpg"] = _gc3 / "out" / f"gc-00-frame-0{_i}.jpg"
     FILES[f"/gcv/gc-1-01-frame-0{_i}.jpg"] = _gc4 / "out" / f"gc-1-01-frame-0{_i}.jpg"
+# B1 批产 7 段（gc-1-02..gc-2-04，opus 5.5 高推理，2026-12-07）
+for _seg in ["gc-1-02", "gc-1-03", "gc-1-04", "gc-2-01", "gc-2-02", "gc-2-03", "gc-2-04"]:
+    _d = ROOT / "runs" / _seg
+    FILES[f"/gcv/{_seg}.mp4"] = _d / "out" / f"final_{_seg}.mp4"
+    FILES[f"/gcv/{_seg}-poster.jpg"] = _d / "out" / "poster.jpg"
+    FILES[f"/gcv/{_seg}-sheet.jpg"] = _d / "out" / "qa_sheet.jpg"
+    for _j in range(1, 7):
+        FILES[f"/gcv/{_seg}-frame-0{_j}.jpg"] = _d / "out" / f"{_seg}-frame-0{_j}.jpg"
 FILES["/gcv/plan.md"] = _gc / "视频课件_分段方案-v1.md"
 FILES["/gcv/ref.md"] = _gc / "视频课件_参考库-v1.md"
 FILES["/gcv/scan.md"] = ROOT / "runs" / "_gc_seeds_freeze_scan.md"
