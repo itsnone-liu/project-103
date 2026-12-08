@@ -2171,6 +2171,22 @@ for _seg in ["gc-1-02", "gc-1-03", "gc-1-04", "gc-2-01", "gc-2-02", "gc-2-03", "
     FILES[f"/gcv/{_seg}-sheet.jpg"] = _d / "out" / "qa_sheet.jpg"
     for _j in range(1, 7):
         FILES[f"/gcv/{_seg}-frame-0{_j}.jpg"] = _d / "out" / f"{_seg}-frame-0{_j}.jpg"
+# B2 批产 15 段（gc-3-01..gc-5-05，opus 5.5 高推理，2026-12-07 起）
+for _seg in [f"gc-3-0{i}" for i in range(1, 6)] + [f"gc-4-0{i}" for i in range(1, 6)] + [f"gc-5-0{i}" for i in range(1, 6)]:
+    _d = ROOT / "runs" / _seg
+    FILES[f"/gcv/{_seg}.mp4"] = _d / "out" / f"final_{_seg}.mp4"
+    FILES[f"/gcv/{_seg}-poster.jpg"] = _d / "out" / "poster.jpg"
+    FILES[f"/gcv/{_seg}-sheet.jpg"] = _d / "out" / "qa_sheet.jpg"
+    for _j in range(1, 7):
+        FILES[f"/gcv/{_seg}-frame-0{_j}.jpg"] = _d / "out" / f"{_seg}-frame-0{_j}.jpg"
+# B3 批产 14 段（gc-6-01..gc-8-05，opus 5.5 高推理，2026-12-09）
+for _seg in ["gc-6-01", "gc-6-02", "gc-6-04", "gc-6-05"] + [f"gc-7-0{i}" for i in range(1, 6)] + [f"gc-8-0{i}" for i in range(1, 6)]:
+    _d = ROOT / "runs" / _seg
+    FILES[f"/gcv/{_seg}.mp4"] = _d / "out" / f"final_{_seg}.mp4"
+    FILES[f"/gcv/{_seg}-poster.jpg"] = _d / "out" / "poster.jpg"
+    FILES[f"/gcv/{_seg}-sheet.jpg"] = _d / "out" / "qa_sheet.jpg"
+    for _j in range(1, 7):
+        FILES[f"/gcv/{_seg}-frame-0{_j}.jpg"] = _d / "out" / f"{_seg}-frame-0{_j}.jpg"
 FILES["/gcv/plan.md"] = _gc / "视频课件_分段方案-v1.md"
 FILES["/gcv/ref.md"] = _gc / "视频课件_参考库-v1.md"
 FILES["/gcv/scan.md"] = ROOT / "runs" / "_gc_seeds_freeze_scan.md"
