@@ -27,6 +27,8 @@ $argList = @(
     '--profile', 'profiles/gc.profile.yaml', '--title', $Seg
 )
 if ($Stage -ne "") { $argList += @('--stage', $Stage) }
+# 本批统一 canvas（WEB_2D）：manim 即使环境可用也不出字幕带铺底，会和已交付的 40 段不一致
+$env:P103_FORCE_WEB2D = "1"
 $p = Start-Process $py -ArgumentList $argList -WorkingDirectory $wd -WindowStyle Hidden -PassThru `
   -RedirectStandardOutput $log -RedirectStandardError $err
 

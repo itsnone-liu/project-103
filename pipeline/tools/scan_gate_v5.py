@@ -34,6 +34,9 @@ def v5_scan(cc: str):
                 _k += 1
             if len(_args) < 4 or not _args[2].strip().isdigit():
                 continue
+            # helper 首参为 ctx/group 时（text(g,"标签",x,y,size)），args[1] 是字符串、args[2] 其实是 x
+            if _args[1].strip().startswith(('"', "'", "`")):
+                continue
             if not (930 <= int(_args[2].strip()) <= 1079):
                 continue
             _size = next((a for a in _args[3:5] if a.strip().isdigit() and int(a.strip()) >= 26), None)

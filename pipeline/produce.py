@@ -199,6 +199,26 @@ def main() -> int:
         log("decide:", decision.get("backend"), "—", str(decision.get("reason"))[:80])
 
     backend = (decision.get("backend") or "WEB_2D").lower()
+    # 2026-12-09 B4：manim 环境未装时，MANIM 决策必然渲不出来——决策层兜底改 WEB_2D
+    import os as _os
+    if _os.environ.get("P103_FORCE_WEB2D") and backend not in ("web_2d", "three_3d"):
+        log("decide 强制: P103_FORCE_WEB2D=1 → %s 改 WEB_2D（本批统一 canvas）" % backend.upper())
+        decision["backend_fallback_from"] = backend.upper()
+        decision["backend"] = "WEB_2D"
+        dec_path.write_text(json.dumps(decision, ensure_ascii=False, indent=2), encoding="utf-8")
+        backend = "web_2d"
+    if backend not in ("web_2d", "three_3d"):
+        try:
+            from pipeline.adapters import manim as _manim
+            _env = _manim.probe()
+        except Exception:                                     # noqa: BLE001
+            _env = {"ok": False}
+        if not _env.get("ok"):
+            log("decide 兜底: MANIM 不可用（%s）→ 改 WEB_2D" % _env.get("hint", "probe fail"))
+            decision["backend"] = "WEB_2D"
+            decision["backend_fallback_from"] = "MANIM"
+            dec_path.write_text(json.dumps(decision, ensure_ascii=False, indent=2), encoding="utf-8")
+            backend = "web_2d"
 
     # ---------- codegen ----------
     code_path = wd / "code" / ("index.html" if backend in ("web_2d", "three_3d") else "scene.py")
@@ -283,6 +303,10 @@ def main() -> int:
                             _cur += _ch
                         _k += 1
                     if len(_args) < 4 or not _args[2].strip().isdigit():
+                        continue
+                    # 2026-12-09 B4：helper 若以 ctx/group 为第一参（text(g,"标签",x,y,size)），
+                    # args[1] 是字符串字面量、args[2] 其实是 x——不是旁白调用，放行。
+                    if _args[1].strip().startswith(('"', "'", "`")):
                         continue
                     if not (930 <= int(_args[2].strip()) <= 1079):
                         continue

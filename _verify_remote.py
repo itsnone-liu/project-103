@@ -21,6 +21,9 @@ for s in ["gc-6-01", "gc-6-02", "gc-6-03", "gc-6-04", "gc-6-05",
           "gc-7-01", "gc-7-02", "gc-7-03", "gc-7-04", "gc-7-05",
           "gc-8-01", "gc-8-02", "gc-8-03", "gc-8-04", "gc-8-05"]:
     BUCKET[s] = "B3"
+for s in ["gc-9-01", "gc-9-02", "gc-9-03", "gc-9-04", "gc-9-05",
+          "gc-10-01", "gc-10-02", "gc-10-03", "gc-10-04", "gc-10-05"]:
+    BUCKET[s] = "B4"
 
 for seg in sys.argv[1:]:
     remote = "%s/%s/%s" % (ROOT, BUCKET[seg], seg)
