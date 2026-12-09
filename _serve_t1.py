@@ -2195,6 +2195,14 @@ for _seg in [f"gc-9-0{i}" for i in range(1, 6)] + [f"gc-10-0{i}" for i in range(
     FILES[f"/gcv/{_seg}-sheet.jpg"] = _d / "out" / "qa_sheet.jpg"
     for _j in range(1, 7):
         FILES[f"/gcv/{_seg}-frame-0{_j}.jpg"] = _d / "out" / f"{_seg}-frame-0{_j}.jpg"
+# B5 批产 12 段（gc-11-01..gc-12-05、gc-ca1..ca2，立体形式与应用＋案例收官，2026-12-10）
+for _seg in [f"gc-11-0{i}" for i in range(1, 6)] + [f"gc-12-0{i}" for i in range(1, 6)] + ["gc-ca1", "gc-ca2"]:
+    _d = ROOT / "runs" / _seg
+    FILES[f"/gcv/{_seg}.mp4"] = _d / "out" / f"final_{_seg}.mp4"
+    FILES[f"/gcv/{_seg}-poster.jpg"] = _d / "out" / "poster.jpg"
+    FILES[f"/gcv/{_seg}-sheet.jpg"] = _d / "out" / "qa_sheet.jpg"
+    for _j in range(1, 7):
+        FILES[f"/gcv/{_seg}-frame-0{_j}.jpg"] = _d / "out" / f"{_seg}-frame-0{_j}.jpg"
 FILES["/gcv/plan.md"] = _gc / "视频课件_分段方案-v1.md"
 FILES["/gcv/ref.md"] = _gc / "视频课件_参考库-v1.md"
 FILES["/gcv/scan.md"] = ROOT / "runs" / "_gc_seeds_freeze_scan.md"
