@@ -1,5 +1,50 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-9-2-research-overview",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-9-2-research-overview",
+ "cues": [
+  {
+   "id": "q1",
+   "time": 107,
+   "pause": true,
+   "type": "short_numeric",
+   "question": "按口播给出的步速，都柏林每秒一点五六米比哥尔威每秒一点二五米快多少米每秒？",
+   "answer": 0.31,
+   "tolerance": 0.01,
+   "unit": "米每秒",
+   "feedback": {
+    "correct": "正确。用口播给出的都柏林步速1.56减去哥尔威步速1.25，差为0.31米每秒。",
+    "incorrect": "应为0.31米每秒。题目比较的是步速，用1.56－1.25计算，不需要使用两座城市的人口数。"
+   }
+  },
+  {
+   "id": "q2",
+   "time": 249,
+   "pause": true,
+   "type": "single_choice",
+   "question": "怀特总结的七种增添生气的元素中，第一也是最重要的是什么？",
+   "options": [
+    "可坐的地方",
+    "吸引人的标志",
+    "食品饮料供应",
+    "怡人的水体"
+   ],
+   "correct": 0,
+   "feedback": {
+    "correct": "正确。口播明确说，可坐的地方是第一也是最重要的元素，并强调聚拢、分散及半隐蔽、半开敞的选择。",
+    "incorrect": "应选可坐的地方。吸引人的标志、食品饮料供应和怡人的水体也在七种元素中，但口播强调座位最重要。"
+   }
+  },
+  {
+   "id": "q3",
+   "time": 332,
+   "pause": true,
+   "type": "true_false",
+   "question": "绿化带与安全的关系，关键不是有没有绿色，而是视野和日常使用，对吗？",
+   "correct": true,
+   "feedback": {
+    "correct": "正确。口播指出，浓密灌木可能挡住视线、方便藏身，而有行人通过的绿化带反而与较低犯罪率有关。",
+    "incorrect": "这个判断是对的。口播强调绿化有两面性，不能仅凭有没有绿色判断安全，还要看视野和日常使用。"
+   }
+  }
+ ]
 }

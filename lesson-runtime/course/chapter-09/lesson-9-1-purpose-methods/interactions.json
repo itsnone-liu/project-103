@@ -1,5 +1,36 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-9-1-purpose-methods",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-9-1-purpose-methods",
+ "cues": [
+  {
+   "id": "q1",
+   "time": 46,
+   "pause": true,
+   "type": "single_choice",
+   "question": "使用者没有按照设计者预想的方式使用空间，被称为什么？",
+   "options": [
+    "异用",
+    "行为地图",
+    "旁观性观察",
+    "参与性成图"
+   ],
+   "correct": 0,
+   "feedback": {
+    "correct": "正确。口播将这种使用方式称为异用，草坪踩成捷径、台阶变成座位都是例子。",
+    "incorrect": "应选异用。行为地图和不同观察方法是研究手段，异用才是使用方式偏离设计者预想的现象。"
+   }
+  },
+  {
+   "id": "q2",
+   "time": 275,
+   "pause": true,
+   "type": "true_false",
+   "question": "根据长椅留下的烟头、啤酒瓶和鸡骨头，就能断定使用者的身份，对吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "正确，不能这样断定。口播指出，这些痕迹能帮助推测发生过什么消费，却不能断定使用者的身份。",
+    "incorrect": "这些痕迹不足以断定身份。痕迹推测提供的是线索，需要进一步核实，不能把消费痕迹直接等同于某类使用者。"
+   }
+  }
+ ]
 }

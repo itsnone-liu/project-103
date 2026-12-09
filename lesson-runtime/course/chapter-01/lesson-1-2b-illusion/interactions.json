@@ -1,5 +1,54 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-1-2b-illusion",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-1-2b-illusion",
+ "cues": [
+  {
+   "id": "q1",
+   "type": "single_choice",
+   "time": 93,
+   "pause": true,
+   "question": "在口播的简化模型里，把移动的云当成参照，静止的月亮像朝云的反方向移动，这属于什么现象？",
+   "options": [
+    "自动现象",
+    "闪动现象",
+    "诱动现象",
+    "漂浮错觉"
+   ],
+   "correct": 2,
+   "feedback": {
+    "correct": "正确。诱动现象是周围的大物体在动，却让里面静止的小物体看起来在动，浮云掠过月亮就是例子。",
+    "incorrect": "这是诱动现象。自动现象强调孤立静止对象看似移动，闪动现象则是不同位置的影像接连出现并被接成运动。"
+   }
+  },
+  {
+   "id": "q2",
+   "type": "true_false",
+   "time": 162,
+   "pause": true,
+   "question": "二维图案里的错觉，搬进三维建筑就一定照样成立，这一说法正确吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "正确，应该判为错误。口播说，面积变大并叠加玻璃反光和现场光线后，实际效果可能远不如纸面上清楚。",
+    "incorrect": "口播明确提醒，二维图案里的错觉搬进三维建筑并不一定照样成立，不能只凭一张小样推断整个空间的体验。"
+   }
+  },
+  {
+   "id": "q3",
+   "type": "single_choice",
+   "time": 266,
+   "pause": true,
+   "question": "走廊表面光滑、反光强烈，远处人的脚和膝盖难以辨认，地面边界模糊，于是人像悬在半空，这属于哪一种错觉？",
+   "options": [
+    "坡度错觉",
+    "漂浮错觉",
+    "怪相错觉",
+    "黑体字错觉"
+   ],
+   "correct": 1,
+   "feedback": {
+    "correct": "正确。口播用这一走廊案例说明漂浮错觉，材料和照明造成的知觉不确定可能成为心理负担。",
+    "incorrect": "这是漂浮错觉。关键依据是人的脚和膝盖难以辨认、地面边界模糊，使人看起来像悬在半空。"
+   }
+  }
+ ]
 }

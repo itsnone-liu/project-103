@@ -1,5 +1,54 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-4-3-place-attachment",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-4-3-place-attachment",
+ "cues": [
+  {
+   "id": "q1",
+   "time": 74,
+   "pause": true,
+   "type": "single_choice",
+   "question": "故地重游、定期返乡，甚至叶落归根，体现了什么？",
+   "options": [
+    "生理唤醒",
+    "认知解释",
+    "保持亲近",
+    "主观感受"
+   ],
+   "correct": 2,
+   "feedback": {
+    "correct": "正确。口播指出，行为体现为保持亲近，并列举了故地重游、定期返乡和叶落归根。",
+    "incorrect": "答案是保持亲近。这些例子说明人与场所的情感联系如何体现为行为，而不是情绪的生理唤醒或主观感受。"
+   }
+  },
+  {
+   "id": "q2",
+   "time": 147,
+   "pause": true,
+   "type": "true_false",
+   "question": "场所尺度和依恋强度呈U形关系，是放之四海而皆准的规律，对吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "正确，这个说法不对。口播强调，U形是一种研究结果，不是每个人都得符合的公式。",
+    "incorrect": "口播指出，不吸引人的城市可能随尺度增大而依恋下降，因此U形关系不是放之四海而皆准的规律。"
+   }
+  },
+  {
+   "id": "q3",
+   "time": 191,
+   "pause": true,
+   "type": "single_choice",
+   "question": "知识、传说和出版保存记忆，建筑、服饰和饮食承载文化，体现了场所依恋的哪种功能？",
+   "options": [
+    "保持自我与文化的连续性",
+    "生存与安全",
+    "自我实现",
+    "促进交往"
+   ],
+   "correct": 0,
+   "feedback": {
+    "correct": "正确。这些例子都出现在保持自我与文化的连续性这一功能下，强调记忆与文化的延续。",
+    "incorrect": "答案是保持自我与文化的连续性。口播用保存记忆、承载文化和节庆习俗连接过去与未来来解释这一功能。"
+   }
+  }
+ ]
 }

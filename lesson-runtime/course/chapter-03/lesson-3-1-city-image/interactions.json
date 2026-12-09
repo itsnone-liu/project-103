@@ -1,5 +1,36 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-3-1-city-image",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-3-1-city-image",
+ "cues": [
+  {
+   "id": "c1",
+   "type": "single_choice",
+   "time": 123,
+   "pause": true,
+   "question": "观察者可进入的、具有战略地位的焦点属于哪个要素？",
+   "options": [
+    "路径",
+    "标志",
+    "节点",
+    "区域"
+   ],
+   "correct": 2,
+   "feedback": {
+    "correct": "正确。口播将节点定义为观察者可进入的、具有战略地位的焦点，并列举了广场、车站和交叉路口。",
+    "incorrect": "应选节点。路径是行进的通道，标志是参照物，区域是具有共性的特定空间范围。"
+   }
+  },
+  {
+   "id": "c2",
+   "type": "true_false",
+   "time": 181,
+   "pause": true,
+   "question": "认知地图是测绘图，能够完整、准确地保留环境中的所有元素，对吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "正确，这一说法不成立。口播指出认知地图不是测绘图，而是大脑加工的产物，带有模糊性和片断性。",
+    "incorrect": "这一说法不成立。口播说，有的地方会被淡忘，甚至会添上本来没有的元素，因此认知地图并非完整、准确的测绘图。"
+   }
+  }
+ ]
 }

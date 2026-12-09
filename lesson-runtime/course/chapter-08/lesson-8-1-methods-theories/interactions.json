@@ -1,5 +1,50 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-8-1-methods-theories",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-8-1-methods-theories",
+ "cues": [
+  {
+   "id": "q1",
+   "time": 175,
+   "pause": true,
+   "type": "single_choice",
+   "question": "让专家多轮匿名作答、获得反馈并修订判断，以逐步寻求共识的方法是什么？",
+   "options": [
+    "景观描述法",
+    "专家评审法",
+    "德尔菲法",
+    "物质—知觉法"
+   ],
+   "correct": 2,
+   "feedback": {
+    "correct": "德尔菲法通过多轮匿名作答、反馈和修订判断，减少权威压人，逐步寻求共识。",
+    "incorrect": "这些程序是德尔菲法的特点；专家评审法在口播中主要结合框景、会聚和对比三条原理介绍。"
+   }
+  },
+  {
+   "id": "q2",
+   "time": 228,
+   "pause": true,
+   "type": "true_false",
+   "question": "美景度评价（SBE）是否就是简单排序，再把中位数直接换成美景度？",
+   "correct": false,
+   "feedback": {
+    "correct": "口播明确排除了这种理解：SBE让受众观看幻灯片并评分，再依据评分分布计算标准化美景度。",
+    "incorrect": "SBE不是把中位数直接换成美景度，而是依据受众评分的分布计算标准化美景度。"
+   }
+  },
+  {
+   "id": "q3",
+   "time": 273,
+   "pause": true,
+   "type": "short_numeric",
+   "question": "案例资料中，护城河最宽二百五十米、平均宽一百八十米，最宽比平均宽多多少米？",
+   "answer": 70,
+   "tolerance": 0,
+   "unit": "米",
+   "feedback": {
+    "correct": "按案例资料中的数字计算，250－180＝70米。",
+    "incorrect": "题目比较的是最宽与平均宽，用250米减去180米，得到70米。"
+   }
+  }
+ ]
 }

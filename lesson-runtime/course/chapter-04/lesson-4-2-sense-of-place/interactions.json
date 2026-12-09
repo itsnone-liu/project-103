@@ -1,5 +1,54 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-4-2-sense-of-place",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-4-2-sense-of-place",
+ "cues": [
+  {
+   "id": "q1",
+   "time": 48,
+   "pause": true,
+   "type": "single_choice",
+   "question": "依赖一个地方提供的设施和资源，满足生活与活动的需要，指的是什么？",
+   "options": [
+    "场所认同",
+    "场所依恋",
+    "场所依赖",
+    "归属感"
+   ],
+   "correct": 2,
+   "feedback": {
+    "correct": "正确。场所依赖强调设施和资源，口播用工作、住房和户口，以及道路和沿途服务设施作例子。",
+    "incorrect": "答案是场所依赖。口播把资源支持与场所认同所强调的身份、场所依恋所强调的情感联系区分开来。"
+   }
+  },
+  {
+   "id": "q2",
+   "time": 124,
+   "pause": true,
+   "type": "true_false",
+   "question": "环境问题会自动抹去亲情、身份和生活联系，对吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "正确，这个说法不对。口播指出，即使长期遭遇重度雾霾，也有人仍然感到幸福，环境问题不会自动抹去这些联系。",
+    "incorrect": "口播强调，环境问题不会自动抹去亲情、身份和生活联系，因此不能仅凭环境问题判断人的场所体验。"
+   }
+  },
+  {
+   "id": "q3",
+   "time": 267,
+   "pause": true,
+   "type": "single_choice",
+   "question": "不同经历赋予的意义交织起来，形成了什么？",
+   "options": [
+    "场所系统",
+    "社会人口学变量",
+    "历史基因",
+    "意义之网"
+   ],
+   "correct": 3,
+   "feedback": {
+    "correct": "正确。口播指出，有意义的场所与人生经历相连，不同经历赋予的意义交织成意义之网。",
+    "incorrect": "答案是意义之网。这里强调的是人生经历赋予场所的意义相互交织，而不是人在不同地方活动形成的场所系统。"
+   }
+  }
+ ]
 }

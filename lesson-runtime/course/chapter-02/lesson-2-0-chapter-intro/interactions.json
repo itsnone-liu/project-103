@@ -1,5 +1,36 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-2-0-chapter-intro",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-2-0-chapter-intro",
+ "cues": [
+  {
+   "id": "q1",
+   "time": 34,
+   "pause": true,
+   "type": "single_choice",
+   "question": "“台阶可坐，空地可穿行”对应本章的哪个关键词？",
+   "options": [
+    "提供",
+    "复杂性倒U",
+    "唤醒",
+    "愉悦"
+   ],
+   "correct": 0,
+   "feedback": {
+    "correct": "正确。口播在介绍生态知觉理论与提供时，用“台阶可坐，空地可穿行”说明环境提供什么。",
+    "incorrect": "应选“提供”。这两个例子说明环境开放的行动可能性，而不是复杂性倒U或环境情绪的两根轴。"
+   }
+  },
+  {
+   "id": "q2",
+   "time": 55,
+   "pause": true,
+   "type": "true_false",
+   "question": "本章介绍的环境情绪，以唤醒与愉悦为两根轴，对吗？",
+   "correct": true,
+   "feedback": {
+    "correct": "对。口播明确说，环境情绪的两根轴是唤醒与愉悦，分别关联有多兴奋、感觉多舒服。",
+    "incorrect": "口播明确将唤醒与愉悦称为两根轴，用来理解环境怎样调动兴奋和舒服的感受。"
+   }
+  }
+ ]
 }

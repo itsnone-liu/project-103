@@ -1,5 +1,54 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-1-4-other-senses",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-1-4-other-senses",
+ "cues": [
+  {
+   "id": "q1",
+   "time": 117,
+   "pause": true,
+   "type": "single_choice",
+   "question": "在Schloss的这项实验里，气味偏爱最主要地关联着什么？",
+   "options": [
+    "命名",
+    "可食性",
+    "联想带来的情感反应",
+    "审美距离"
+   ],
+   "correct": 2,
+   "feedback": {
+    "correct": "正确。口播指出，这项实验中，气味偏爱最主要地关联着联想带来的情感反应，命名和可食性排在后面。",
+    "incorrect": "应选“联想带来的情感反应”。口播将它列为最主要的关联因素，而不是命名或可食性。"
+   }
+  },
+  {
+   "id": "q2",
+   "time": 162,
+   "pause": true,
+   "type": "true_false",
+   "question": "对儿童友好的环境，应提供安全、可以探索的接触机会，而不是处处写着禁止触摸，对吗？",
+   "correct": true,
+   "feedback": {
+    "correct": "对。口播说，质感认识也来自幼儿的“到处摸”，因此儿童友好环境应支持安全的接触探索。",
+    "incorrect": "口播支持安全探索，而不是一概禁止触摸。幼儿通过接触认识质感，设计应提供安全的接触机会。"
+   }
+  },
+  {
+   "id": "q3",
+   "time": 201,
+   "pause": true,
+   "type": "single_choice",
+   "question": "园林汀步让人不断调整步幅、速度和身体姿态，主要对应口播中的哪一种感觉？",
+   "options": [
+    "嗅觉",
+    "触觉",
+    "动觉",
+    "味觉"
+   ],
+   "correct": 2,
+   "feedback": {
+    "correct": "正确。动觉是对身体运动和位置状态的感觉，口播以园林汀步说明步幅、速度和身体姿态的调整。",
+    "incorrect": "应选“动觉”。口播明确将园林汀步作为动觉的经典例子，重点在于身体运动和位置状态。"
+   }
+  }
+ ]
 }

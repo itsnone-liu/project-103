@@ -13,7 +13,12 @@ BACKENDS = {
         "contract": "交付单个自包含 index.html（无网络依赖），实现 window.P103 = {duration, fps, width, height, renderFrame(t)}。"
                     "renderFrame(t) 必须纯函数式按 t 重建整帧（state=F(t)），返回 true；禁止真实时钟/未种子化随机。"
                     "禁止任何自驱动渲染循环（requestAnimationFrame/setInterval/setTimeout 反复调用 render 或 renderFrame，含所谓'本地预览'）——"
-                    "捕获器外部驱动 renderFrame(t)，页面自驱动画布重绘会与截图竞态、污染捕获帧。",
+                    "捕获器外部驱动 renderFrame(t)，页面自驱动画布重绘会与截图竞态、污染捕获帧。"
+                    "【真图硬契约 KP-014】当 brief 列出真图清单（assets/*.jpg 等）时，代码必须加载并真实绘制每一张图（按 brief 的装帧方式），"
+                    "禁止以'未提供图像字节'为由改画示意图/占位框/剪影替代——图片字节由捕获宿主在运行时保证提供。"
+                    "加载实现按此优先级：① new Image() 依次尝试 ['./assets/<file>', './code/assets/<file>', './<file>']（宿主会把文件放到页面同级的 assets/ 目录）；"
+                    "② 同时兼容宿主 data-URI 注入：window.P103_ASSET_DATA / P103_EMBEDDED_ASSETS / P103_ASSETS / __P103_ASSETS__ 之一（值为 {文件名: dataURI字符串或Image}），"
+                    "启动时若存在即取用。两路都失败才算错误（此时应 throw，而不是画替代品）。",
         "pitfall_tags": ["web_2d", "generic"],
     },
     "manim": {
@@ -58,9 +63,10 @@ def smoke_gate(nomination: dict, workdir: Path) -> dict:
     env_cmd = nomination.get("env_check")
     if env_cmd:
         try:
-            r = subprocess.run(env_cmd, capture_output=True, text=True, timeout=30, shell=True)
+            r = subprocess.run(env_cmd, capture_output=True, text=True, timeout=30, shell=True,
+                               encoding="utf-8", errors="replace")
             ok = r.returncode == 0
-            verdict["evidence"].append({"env_check": ok, "out": (r.stdout + r.stderr)[:200]})
+            verdict["evidence"].append({"env_check": ok, "out": ((r.stdout or "") + (r.stderr or ""))[:200]})
             if not ok:
                 return verdict
         except (subprocess.TimeoutExpired, OSError) as e:
@@ -72,10 +78,10 @@ def smoke_gate(nomination: dict, workdir: Path) -> dict:
         shutil.rmtree(out_dir, ignore_errors=True)
         try:
             r = subprocess.run(frame_cmd, capture_output=True, text=True, timeout=90, shell=True,
-                               cwd=str(workdir))
+                               cwd=str(workdir), encoding="utf-8", errors="replace")
             n = len(list(Path(out_dir).glob("*.png"))) + len(list(Path(out_dir).glob("*.jpg")))
             ok = r.returncode == 0 and n >= nomination.get("min_frames", 10)
-            verdict["evidence"].append({"frame_check": ok, "frames": n, "out": (r.stdout + r.stderr)[-300:]})
+            verdict["evidence"].append({"frame_check": ok, "frames": n, "out": ((r.stdout or "") + (r.stderr or ""))[-300:]})
             if not ok:
                 return verdict
         except (subprocess.TimeoutExpired, OSError) as e:

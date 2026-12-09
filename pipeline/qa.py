@@ -4,7 +4,10 @@ import json, subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FFPROBE = ROOT / "runs" / "architecture-smoke" / "node_modules" / "@remotion" / "compositor-win32-x64-msvc" / "ffprobe.exe"
+# ffmpeg 解析链（同 audio.py，2026-10-16）：tools 完整版优先 → 旧 remotion compositor 兜底
+FFPROBE = ROOT / "tools" / "ffmpeg" / "bin" / "ffprobe.exe"
+if not FFPROBE.exists():
+    FFPROBE = ROOT / "runs" / "architecture-smoke" / "node_modules" / "@remotion" / "compositor-win32-x64-msvc" / "ffprobe.exe"
 FFMPEG = FFPROBE.parent / "ffmpeg.exe"
 
 

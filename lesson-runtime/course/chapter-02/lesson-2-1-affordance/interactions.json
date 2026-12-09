@@ -1,5 +1,50 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-2-1-affordance",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-2-1-affordance",
+ "cues": [
+  {
+   "id": "q1",
+   "time": 145,
+   "pause": true,
+   "type": "true_false",
+   "question": "提供是物体自带的一张固定说明书，与行动者无关，对吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "正确，这个说法不对。口播强调，提供是环境对某个行动者开放的功用可能性，同一块石头对成人和小婴儿未必有相同用途。",
+    "incorrect": "提供不是固定说明书。口播以石头为例：对成人可能可坐，对小婴儿却未必能爬上去，说明它与行动者有关。"
+   }
+  },
+  {
+   "id": "q2",
+   "time": 222,
+   "pause": true,
+   "type": "short_numeric",
+   "question": "按口播中正面匀速逼近的条件，目标相距十米、以每秒两米接近，碰撞还剩多少秒？",
+   "answer": 5,
+   "tolerance": 0,
+   "unit": "秒",
+   "feedback": {
+    "correct": "正确。按口播给定的距离和接近速度，十米除以每秒两米，碰撞还剩五秒。",
+    "incorrect": "应为五秒。这里计算的是碰撞剩余时间：10÷2＝5，不要与口播中约五点零零八秒的陶值混淆。"
+   }
+  },
+  {
+   "id": "q3",
+   "time": 262,
+   "pause": true,
+   "type": "single_choice",
+   "question": "鞋子造型的酒瓶起子，属于口播中的哪一类提供？",
+   "options": [
+    "虚假的提供",
+    "隐藏的提供",
+    "可察觉的提供",
+    "即将碰撞时间"
+   ],
+   "correct": 1,
+   "feedback": {
+    "correct": "正确。隐藏的提供是能用却不容易发现，口播列举的例子就包括鞋子造型的酒瓶起子。",
+    "incorrect": "应选“隐藏的提供”。它具有实际用途，但用途不容易发现；虚假的提供则是看起来能用、其实不能。"
+   }
+  }
+ ]
 }

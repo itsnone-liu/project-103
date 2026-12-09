@@ -1,5 +1,36 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-7-0-chapter-intro",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-7-0-chapter-intro",
+ "cues": [
+  {
+   "id": "i1",
+   "type": "single_choice",
+   "time": 49,
+   "pause": true,
+   "question": "哪一个理论追问分心后怎样恢复专注？",
+   "options": [
+    "亲生命性",
+    "注意力恢复理论",
+    "亲环境行为",
+    "进化遗存"
+   ],
+   "correct": 1,
+   "feedback": {
+    "correct": "正确。口播在“康复”这条线索下介绍注意力恢复理论（ART），追问分心后怎样恢复专注。",
+    "incorrect": "应选“注意力恢复理论”。亲生命性用于解释对自然的亲近，注意力恢复理论则对应分心后恢复专注的问题。"
+   }
+  },
+  {
+   "id": "i2",
+   "type": "true_false",
+   "time": 88,
+   "pause": true,
+   "question": "“亲近自然不是情趣，是天性”意味着人人相同，也是否认文化的作用，这个理解对吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "正确，这个理解不对。口播特意说明，天性不是说人人相同，也不是否认文化的作用。",
+    "incorrect": "口播明确排除了这种理解。“天性”在这里提醒我们，对自然的回应可能有很深的生命根源，而不是人人相同。"
+   }
+  }
+ ]
 }

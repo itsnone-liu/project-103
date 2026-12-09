@@ -1,5 +1,36 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-10-0-chapter-intro",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-10-0-chapter-intro",
+ "cues": [
+  {
+   "id": "q1",
+   "type": "single_choice",
+   "time": 42,
+   "pause": true,
+   "question": "本章哪一部分研究什么建筑记得住、找得到路，又读得懂隐喻？",
+   "options": [
+    "建筑学中的一般应用",
+    "建筑体验研究",
+    "建筑认知研究",
+    "全书结语"
+   ],
+   "correct": 2,
+   "feedback": {
+    "correct": "这是第三节建筑认知研究的内容，关注建筑能否记得住、找得到路，以及读得懂隐喻。",
+    "incorrect": "应选建筑认知研究。建筑体验研究关注偏爱从哪里来，建筑认知研究才对应记忆、找路和隐喻。"
+   }
+  },
+  {
+   "id": "q2",
+   "type": "true_false",
+   "time": 70,
+   "pause": true,
+   "question": "按照本章的提示，建筑给的是概率与机会，而不是人的行为的确定答案吗？",
+   "correct": true,
+   "feedback": {
+    "correct": "口播指出，环境塑造人，人也塑造环境，因此不要急着把人的行为归结于建筑。",
+    "incorrect": "这句话符合口播。建筑给的不是答案，而是概率与机会，人与环境会互相塑造。"
+   }
+  }
+ ]
 }

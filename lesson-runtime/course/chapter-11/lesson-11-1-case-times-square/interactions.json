@@ -1,5 +1,50 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-11-1-case-times-square",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-11-1-case-times-square",
+ "cues": [
+  {
+   "id": "c1",
+   "type": "single_choice",
+   "time": 275,
+   "pause": true,
+   "question": "按照盖尔对活动的划分，哪一项更挑条件，可以帮助判断人们是否愿意多待？",
+   "options": [
+    "必要活动",
+    "可选活动",
+    "社交",
+    "驻留"
+   ],
+   "correct": 1,
+   "feedback": {
+    "correct": "正确。口播指出，必要活动在不舒服的环境里也会发生，可选活动却更挑条件，因此不能仅凭人在赶路就证明环境好。",
+    "incorrect": "应选可选活动。口播强调，可选活动更挑条件，要看人们愿不愿多待，而不只是看有没有人赶路。"
+   }
+  },
+  {
+   "id": "c2",
+   "type": "true_false",
+   "time": 376,
+   "pause": true,
+   "question": "评估改造时，可以把同时发生的变化都算在方案头上，对吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "正确，这种说法不对。口播要求改造前后用同样方法观察，并考虑天气和时段的影响，不能把同时发生的变化都算在方案头上。",
+    "incorrect": "不能这样归因。口播强调要考虑天气和时段的影响；事故减少如果因为行人少了，也不算完整成功。"
+   }
+  },
+  {
+   "id": "c3",
+   "type": "short_numeric",
+   "time": 425,
+   "pause": true,
+   "question": "按口播中行人受伤下降百分之三十五计算，以改造前100为基准，改造后是多少？",
+   "answer": 65,
+   "tolerance": 0,
+   "unit": "",
+   "feedback": {
+    "correct": "正确。以改造前100为基准，100×（1－35%）＝65；口播也明确给出了六十五。",
+    "incorrect": "下降百分之三十五不是降到35，而是剩下原来的百分之六十五，所以基准值为65；这不是风险概率。"
+   }
+  }
+ ]
 }

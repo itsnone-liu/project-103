@@ -1,5 +1,54 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-7-2-emotional-origins",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-7-2-emotional-origins",
+ "cues": [
+  {
+   "id": "q1",
+   "time": 17,
+   "pause": true,
+   "type": "single_choice",
+   "question": "在普拉奇克的情绪模型里，敬畏可以理解为哪两种情绪的组合？",
+   "options": [
+    "惊讶加恐惧",
+    "恐惧加愉悦",
+    "惊讶加愉悦",
+    "恐惧加厌恶"
+   ],
+   "correct": 0,
+   "feedback": {
+    "correct": "口播指出，敬畏可以理解为惊讶加恐惧，面对高山大水时既被震撼，也感到自己的渺小。",
+    "incorrect": "敬畏不只是赞叹；口播在普拉奇克的情绪模型下将它理解为惊讶加恐惧。"
+   }
+  },
+  {
+   "id": "q2",
+   "time": 142,
+   "pause": true,
+   "type": "true_false",
+   "question": "第一夜效应意味着第一夜深睡时整个左半球都醒着吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "口播只说左半球某些区域睡得相对浅，更容易响应异常声音，并非整个半球都醒着。",
+    "incorrect": "“好像有人值夜班”是比喻，实际依据是左半球某些区域睡得相对浅，不能扩大为整个半球都醒着。"
+   }
+  },
+  {
+   "id": "q3",
+   "time": 265,
+   "pause": true,
+   "type": "single_choice",
+   "question": "哪一假设认为，人偏爱既能看清远处，又能退守藏身的位置？",
+   "options": [
+    "疏林草原偏爱假设",
+    "蛇类检测理论",
+    "集体潜意识",
+    "前景—庇护所假设"
+   ],
+   "correct": 3,
+   "feedback": {
+    "correct": "前景—庇护所假设强调兼顾视野与藏身条件，因为祖先既是猎人，也可能是猎物。",
+    "incorrect": "这里对应的是前景—庇护所假设，核心是既能看清远处，又能退守藏身。"
+   }
+  }
+ ]
 }

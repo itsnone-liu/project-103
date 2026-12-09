@@ -1,5 +1,50 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-10-3-cognition-research",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-10-3-cognition-research",
+ "cues": [
+  {
+   "id": "c1",
+   "type": "true_false",
+   "time": 92,
+   "pause": true,
+   "question": "每栋楼都古怪，差异就会互相抵消，反而单调，对吗？",
+   "correct": true,
+   "feedback": {
+    "correct": "正确。口播指出，每栋楼都古怪，差异就会互相抵消；高迪显眼，也因为周围背景平庸而一致。",
+    "incorrect": "口播明确说，每栋楼都古怪，差异就会互相抵消，反而单调，形式的突出也依赖周围背景。"
+   }
+  },
+  {
+   "id": "c2",
+   "type": "short_numeric",
+   "time": 181,
+   "pause": true,
+   "question": "按口播中增设标志后转弯错误减少百分之五十计算，假设增设标志前转弯错误为100次，增设标志后是多少次？",
+   "answer": 50,
+   "tolerance": 0,
+   "unit": "次",
+   "feedback": {
+    "correct": "正确。口播说增设标志后转弯错误减少百分之五十，按题设计算，100×（1－50%）＝50次。",
+    "incorrect": "减少百分之五十意味着剩下原来的一半，按题设计算，100×（1－50%）＝50次。"
+   }
+  },
+  {
+   "id": "c3",
+   "type": "single_choice",
+   "time": 220,
+   "pause": true,
+   "question": "认知地图中的拓扑关系说的是什么？",
+   "options": [
+    "场所的顺序与连接",
+    "距离和方向",
+    "名称和编号",
+    "文字、符号加箭头"
+   ],
+   "correct": 0,
+   "feedback": {
+    "correct": "正确。口播将拓扑关系解释为场所的顺序与连接，而量度关系说的是距离和方向。",
+    "incorrect": "拓扑关系说的是场所的顺序与连接，不是距离和方向；名称和编号、文字、符号加箭头属于前面介绍的标志内容。"
+   }
+  }
+ ]
 }

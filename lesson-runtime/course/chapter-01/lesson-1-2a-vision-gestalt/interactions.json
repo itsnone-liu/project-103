@@ -1,5 +1,54 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-1-2a-vision-gestalt",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-1-2a-vision-gestalt",
+ "cues": [
+  {
+   "id": "q1",
+   "type": "single_choice",
+   "time": 93,
+   "pause": true,
+   "question": "哪一种视觉看细节不如中央区域，却对运动很敏感？",
+   "options": [
+    "周围视觉",
+    "中央凹",
+    "黄斑",
+    "视觉扫描"
+   ],
+   "correct": 0,
+   "feedback": {
+    "correct": "正确。口播说周围视觉看细节不如中央区域，却对运动很敏感，有时还会让运动显得更强烈。",
+    "incorrect": "对运动很敏感的是周围视觉；中央凹负责分辨精细细节，黄斑包含中央凹，视觉扫描则是收集信息的过程。"
+   }
+  },
+  {
+   "id": "q2",
+   "type": "true_false",
+   "time": 147,
+   "pause": true,
+   "question": "视觉扫描是匀速擦过每个地方，这一说法正确吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "正确，应该判为错误。口播说视觉扫描不是匀速擦过每个地方，而是扫视和注视交替发生。",
+    "incorrect": "口播将视觉扫描描述为点划式：“划”是快速转移目光，“点”是停下来仔细辨认局部。"
+   }
+  },
+  {
+   "id": "q3",
+   "type": "single_choice",
+   "time": 388,
+   "pause": true,
+   "question": "即使边界有所缺失，大脑也可能补出完整形状，这对应哪一种群化线索？",
+   "options": [
+    "邻近",
+    "相似",
+    "连续",
+    "封闭"
+   ],
+   "correct": 3,
+   "feedback": {
+    "correct": "正确。口播用相互呼应的四个直角让人认出矩形，说明封闭可以使大脑补出完整形状。",
+    "incorrect": "这是封闭。邻近强调距离近，相似强调特征相近，连续强调沿顺畅的方向组织信息。"
+   }
+  }
+ ]
 }

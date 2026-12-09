@@ -1,5 +1,50 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-4-1-behavior-settings",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-4-1-behavior-settings",
+ "cues": [
+  {
+   "id": "q1",
+   "time": 47,
+   "pause": true,
+   "type": "short_numeric",
+   "question": "研究站从一九四七年工作到一九七二年，前后跨越多少年？",
+   "answer": 25,
+   "tolerance": 0,
+   "unit": "年",
+   "feedback": {
+    "correct": "正确。按口播的时间口径，1972减去1947等于25，前后跨越二十五年。",
+    "incorrect": "用结束年份减去建立年份：1972－1947＝25，口播也明确说前后跨越二十五年。"
+   }
+  },
+  {
+   "id": "q2",
+   "time": 90,
+   "pause": true,
+   "type": "single_choice",
+   "question": "特定环境与相对固定的行为模式互相适合，叫什么？",
+   "options": [
+    "心理环境",
+    "同步形态",
+    "场景程式",
+    "认知图式"
+   ],
+   "correct": 1,
+   "feedback": {
+    "correct": "正确。口播把环境与行为模式互相适合称为同步形态，不是人和地方碰巧凑在一起。",
+    "incorrect": "答案是同步形态。口播强调，行为场景中的环境与行为模式还要互相适合。"
+   }
+  },
+  {
+   "id": "q3",
+   "time": 202,
+   "pause": true,
+   "type": "true_false",
+   "question": "建好一个地方，就永远照着同一套规则运转，对吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "正确，这个说法不对。口播指出，活动程式还是参与者互动、商议的结果。",
+    "incorrect": "口播明确否定了这种说法：活动程式是参与者互动、商议的结果，舞台不是一成不变的。"
+   }
+  }
+ ]
 }

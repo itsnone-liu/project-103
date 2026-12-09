@@ -1,5 +1,50 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-7-4-proenvironment",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-7-4-proenvironment",
+ "cues": [
+  {
+   "id": "q1",
+   "time": 87,
+   "pause": true,
+   "type": "single_choice",
+   "question": "价值—信念—规范（VBN）理论中，让“环保很重要”变成“我应该做点什么”的是哪一项？",
+   "options": [
+    "生物圈价值",
+    "新生态范式信念",
+    "个人规范",
+    "环境近视"
+   ],
+   "correct": 2,
+   "feedback": {
+    "correct": "口播说，对环境后果的意识和责任感会激活个人规范，让认识转为“我应该做点什么”。",
+    "incorrect": "对应的是个人规范；价值和信念需要逐步衔接，不能直接等同于个人的行动义务。"
+   }
+  },
+  {
+   "id": "q2",
+   "time": 128,
+   "pause": true,
+   "type": "true_false",
+   "question": "态度与行为的相关达到零点三，就意味着“三成人会行动”吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "口播明确指出，相关达到零点三不是“三成人会行动”，也不表示态度必然带来行为。",
+    "incorrect": "相关不是行动人数的比例；环保态度、实际行动和环境影响需要分别检查。"
+   }
+  },
+  {
+   "id": "q3",
+   "time": 239,
+   "pause": true,
+   "type": "short_numeric",
+   "question": "格罗宁根现场实验中，涂鸦巷子的乱扔比例约为百分之六十九，干净巷子约为百分之三十三，前者比后者高约多少个百分点？",
+   "answer": 36,
+   "tolerance": 0,
+   "unit": "个百分点",
+   "feedback": {
+    "correct": "按口播给出的近似比例计算，69－33＝36，即高约36个百分点。",
+    "incorrect": "这里求比例之差，用69减去33，结果是约36个百分点，而不是计算相对增长率。"
+   }
+  }
+ ]
 }

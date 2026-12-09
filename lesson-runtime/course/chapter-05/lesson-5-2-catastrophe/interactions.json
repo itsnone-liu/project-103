@@ -1,5 +1,36 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-5-2-catastrophe",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-5-2-catastrophe",
+ "cues": [
+  {
+   "id": "c1",
+   "type": "true_false",
+   "time": 170,
+   "pause": true,
+   "question": "灾难突然来临时一片空白、暂时无法理解眼前发生了什么，就说明这个人胆小吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "正确，不能这样判断。口播指出，这种认知缺失不是胆小，而是巨大冲击下暂时无法理解眼前发生了什么。",
+    "incorrect": "这不说明胆小。口播用灾难中一片空白、呆立原地等例子，说明巨大冲击可能造成暂时的认知缺失。"
+   }
+  },
+  {
+   "id": "c2",
+   "type": "single_choice",
+   "time": 296,
+   "pause": true,
+   "question": "越容易想起的事件，越容易被当成常见事件，这叫什么？",
+   "options": [
+    "认知缺失",
+    "灾变后效",
+    "次生灾害",
+    "可利用性启发式"
+   ],
+   "correct": 3,
+   "feedback": {
+    "correct": "正确，这是可利用性启发式。口播提醒，容易想起、报道醒目，不等于事件实际更常见。",
+    "incorrect": "答案是可利用性启发式。口播以空难报道为例，强调报道多少不能代替真实统计。"
+   }
+  }
+ ]
 }

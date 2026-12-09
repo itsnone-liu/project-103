@@ -1,5 +1,36 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-9-0-chapter-intro",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-9-0-chapter-intro",
+ "cues": [
+  {
+   "id": "q1",
+   "time": 17,
+   "pause": true,
+   "type": "single_choice",
+   "question": "家与工作之外，作为社交的客厅的是哪一个概念？",
+   "options": [
+    "第三场所",
+    "行为习性",
+    "生气感",
+    "环境偏爱"
+   ],
+   "correct": 0,
+   "feedback": {
+    "correct": "正确。口播把家与工作之外所需的社交的客厅称为第三场所。",
+    "incorrect": "应选第三场所。行为习性、生气感和环境偏爱也是本讲提到的概念，但不是这一社交客厅的名称。"
+   }
+  },
+  {
+   "id": "q2",
+   "time": 69,
+   "pause": true,
+   "type": "true_false",
+   "question": "街道的生命在于人的活动，不在装饰，对吗？",
+   "correct": true,
+   "feedback": {
+    "correct": "正确。口播明确强调“街道的生命在于人的活动，不在装饰”，本章也由环境偏爱转向真实使用。",
+    "incorrect": "这个判断是对的。本章关注人怎么走、怎样活动以及为何停留，而不是只看街道装饰。"
+   }
+  }
+ ]
 }

@@ -1,5 +1,50 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-intro",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-intro",
+ "cues": [
+  {
+   "id": "q1",
+   "type": "single_choice",
+   "time": 87,
+   "pause": true,
+   "question": "1968年6月，环境设计研究协会EDRA在北美成立时，首批成员只有哪些人？",
+   "options": [
+    "建筑师和心理学家",
+    "人类学家和城市规划师",
+    "心理学家和城市规划师",
+    "建筑师和人类学家"
+   ],
+   "correct": 0,
+   "feedback": {
+    "correct": "正确。口播明确指出，EDRA首批27人，只有建筑师和心理学家。",
+    "incorrect": "口播提到的多学科代表人物不等于EDRA的首批成员；首批27人只有建筑师和心理学家。"
+   }
+  },
+  {
+   "id": "q2",
+   "type": "short_numeric",
+   "time": 100,
+   "pause": true,
+   "question": "按口播给出的1984年EDRA成员总数和比例计算，建筑师有多少名？",
+   "answer": 270,
+   "tolerance": 0,
+   "unit": "名",
+   "feedback": {
+    "correct": "正确。口播给出900名成员，建筑师占30%，所以900×30%=270名。",
+    "incorrect": "口播说建筑师与心理学家各占30%，计算建筑师人数应使用900×30%，结果为270名。"
+   }
+  },
+  {
+   "id": "q3",
+   "type": "true_false",
+   "time": 183,
+   "pause": true,
+   "question": "环境心理学是严格意义上的心理学分支，这一说法正确吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "正确，应该判为错误。口播明确说，环境心理学不是严格意义上的心理学分支，而是一个多学科交叉领域。",
+    "incorrect": "口播强调的是多学科交叉领域，而不是严格意义上的心理学分支。它研究环境与行为的关系，着眼于解决实际问题。"
+   }
+  }
+ ]
 }

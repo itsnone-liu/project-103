@@ -1,5 +1,36 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-8-3-appraisal-images",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-8-3-appraisal-images",
+ "cues": [
+  {
+   "id": "q1",
+   "time": 127,
+   "pause": true,
+   "type": "true_false",
+   "question": "按盖弗和曼德勒的曲线，不一致程度增加时，偏爱会一直上升，对吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "正确，这个说法不对。口播指出，偏爱随不一致程度增加先上升，超过一定程度反而下降，形成倒 U。",
+    "incorrect": "偏爱并不会一直上升。口播中的关系是倒 U：适当的不一致能增加兴趣，超过一定程度则降低偏爱。"
+   }
+  },
+  {
+   "id": "q2",
+   "time": 295,
+   "pause": true,
+   "type": "single_choice",
+   "question": "“一看就想去，去了就失望”描述的是哪一种负面评价？",
+   "options": [
+    "气氛恐惧",
+    "拟人恐怖",
+    "陷阱景观",
+    "土馒头效应"
+   ],
+   "correct": 2,
+   "feedback": {
+    "correct": "正确。口播用“一看就想去，去了就失望”解释陷阱景观，强调实际体验让期待落空。",
+    "incorrect": "应选陷阱景观。气氛恐惧强调感知到的危险，拟人恐怖涉及活死人等联想，土馒头效应涉及坟包状草丘。"
+   }
+  }
+ ]
 }

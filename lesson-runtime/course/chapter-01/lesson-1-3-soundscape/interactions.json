@@ -1,5 +1,48 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-1-3-soundscape",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-1-3-soundscape",
+ "cues": [
+  {
+   "id": "q1",
+   "time": 98,
+   "pause": true,
+   "type": "true_false",
+   "question": "闹市喷泉的水声不一定降低总分贝，却可能让人更愿意休憩，对吗？",
+   "correct": true,
+   "feedback": {
+    "correct": "对。口播指出，水声可以掩蔽部分交通声、转移注意力，不一定降低总分贝，却可能改善休憩体验。",
+    "incorrect": "水声的作用不等于降低总分贝。口播强调，它可以掩蔽部分交通声，让注意力从噪声上移开。"
+   }
+  },
+  {
+   "id": "q2",
+   "time": 180,
+   "pause": true,
+   "type": "single_choice",
+   "question": "按照口播中盖弗的分类，滴水、喷水属于哪一类？",
+   "options": [
+    "固体振动",
+    "液体变动",
+    "空气动力",
+    "声音事件"
+   ],
+   "correct": 1,
+   "feedback": {
+    "correct": "正确。口播明确说，滴水、喷水属于液体变动，风声属于空气动力。",
+    "incorrect": "应选“液体变动”。口播将声音概括为固体振动、液体变动和空气动力三类，并用滴水、喷水说明液体变动。"
+   }
+  },
+  {
+   "id": "q3",
+   "time": 253,
+   "pause": true,
+   "type": "true_false",
+   "question": "声景只是悦耳声音的集合，不包括噪声，对吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "正确，这个说法不对。口播强调，声景研究结合物理、心理和社会情境，噪声也在其中。",
+    "incorrect": "声景并不只包括悦耳声音。口播明确指出，噪声也在声景研究之中，需要结合具体情境理解。"
+   }
+  }
+ ]
 }

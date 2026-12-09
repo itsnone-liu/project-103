@@ -1,5 +1,38 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-2-4-emotion",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-2-4-emotion",
+ "cues": [
+  {
+   "id": "e1",
+   "type": "single_choice",
+   "time": 60,
+   "pause": true,
+   "question": "用两极形容词及中间等级来评分的方法叫什么？",
+   "options": [
+    "语义差别法",
+    "心理对抗",
+    "习得性无助",
+    "耶克斯—多德森定律"
+   ],
+   "correct": 0,
+   "feedback": {
+    "correct": "正确。口播把用两极形容词及中间等级来评分的方法称为语义差别法，简称SD法。",
+    "incorrect": "应选语义差别法。口播先举出从很美丽到不美丽的评分等级，再给出了这一方法的名称。"
+   }
+  },
+  {
+   "id": "e2",
+   "type": "short_numeric",
+   "time": 201,
+   "pause": true,
+   "question": "按口播给出的两个误差门槛，十分之一秒是百分之一秒的多少倍？",
+   "answer": 10,
+   "tolerance": 0,
+   "unit": "倍",
+   "feedback": {
+    "correct": "正确。0.1除以0.01等于10，口播明确说两个误差门槛相差十倍。",
+    "incorrect": "答案是10倍。这里比较的是十分之一秒与百分之一秒两个门槛，不是两只实物钟表的精确误差比。"
+   }
+  }
+ ]
 }

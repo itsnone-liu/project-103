@@ -1,5 +1,36 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-3-0-chapter-intro",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-3-0-chapter-intro",
+ "cues": [
+  {
+   "id": "i1",
+   "type": "single_choice",
+   "time": 27,
+   "pause": true,
+   "question": "口播中，城市能否留下鲜明意象对应哪个术语？",
+   "options": [
+    "可意象性",
+    "认知地图",
+    "认知距离",
+    "易识别性"
+   ],
+   "correct": 0,
+   "feedback": {
+    "correct": "正确。口播明确说，可意象性说的是城市能否留下鲜明意象。",
+    "incorrect": "应选可意象性。认知地图、认知距离和易识别性也是本章相关概念，但这里给出的定义对应可意象性。"
+   }
+  },
+  {
+   "id": "i2",
+   "type": "true_false",
+   "time": 53,
+   "pause": true,
+   "question": "本章承接第二章，关注从即时知觉到储存记忆的转变，对吗？",
+   "correct": true,
+   "feedback": {
+    "correct": "正确。口播用“从即时知觉到储存记忆”说明本章与第二章的衔接。",
+    "incorrect": "这一说法正确。口播明确指出，承接第二章的是从即时知觉到储存记忆，通往第四章的才是从脑中地图到脚下场所。"
+   }
+  }
+ ]
 }

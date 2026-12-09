@@ -11,6 +11,8 @@
 | 模板 | 状态 | 代表作 | 文档 |
 |---|---|---|---|
 | 卡片式（card-lecture） | v1 正式成文，生产可用（多支章节片） | `runs/envpsy-t2-94/` 等 | [card-lecture-v1.md](card-lecture-v1.md) |
+| 档案图片式（archive-image） | **v1 已准入**（2026-10-17 用户验收；含假刷新/组级运镜修复轮） | `runs/dh-c2-04/`（309.92s） | [archive-image-v1.md](archive-image-v1.md) |
+| 图表演绎式（chart-deduction） | **v1 已准入**（2026-10-17 用户验收；含节级生长/演绎-对证分离修复轮） | `runs/dh-c2-05/`（307.42s） | [chart-deduction-v1.md](chart-deduction-v1.md) |
 | 动画纪录片式（animation-documentary） | **v2 已产出待验收**（v1 用户已验收 2026-10-14；v2=口语化旁白+中段一句一世界，16 帧 VLM 实证） | v1=`runs/envpsy-case1-full/`（601.18s）；v2=`runs/envpsy-case1-v2/`（661.29s） | [animation-documentary-v1.md](animation-documentary-v1.md) |
 | 表达方式库（跨模板素材） | v0.1 采样分析中（已含《大同》《城市梦》分析卡+新语法短样片验证） | — | [expression-bank-urban-doc-v0.md](expression-bank-urban-doc-v0.md) |
 

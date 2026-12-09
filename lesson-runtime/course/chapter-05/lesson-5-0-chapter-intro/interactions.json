@@ -1,5 +1,36 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-5-0-chapter-intro",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-5-0-chapter-intro",
+ "cues": [
+  {
+   "id": "q1",
+   "time": 44,
+   "pause": true,
+   "type": "single_choice",
+   "question": "噪声、雾霾和通勤属于本章哪一节讨论的内容？",
+   "options": [
+    "应激过程",
+    "灾变事件",
+    "背景应激源",
+    "个人应激源"
+   ],
+   "correct": 2,
+   "feedback": {
+    "correct": "正确。口播在第三节背景应激源中列举噪声、雾霾和通勤，称它们是日常的细磨。",
+    "incorrect": "答案是背景应激源。口播将地震洪水放在灾变事件中，将噪声、雾霾和通勤放在背景应激源中。"
+   }
+  },
+  {
+   "id": "q2",
+   "time": 79,
+   "pause": true,
+   "type": "true_false",
+   "question": "应激不是事件本身，而是你与环境失衡的信号，对吗？",
+   "correct": true,
+   "feedback": {
+    "correct": "正确。口播明确强调，应激不是事件本身，而是你与环境失衡的信号。",
+    "incorrect": "口播把应激与事件本身区分开来，强调它反映的是你与环境的失衡。"
+   }
+  }
+ ]
 }

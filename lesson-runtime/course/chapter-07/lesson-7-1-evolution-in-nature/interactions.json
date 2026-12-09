@@ -1,5 +1,36 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-7-1-evolution-in-nature",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-7-1-evolution-in-nature",
+ "cues": [
+  {
+   "id": "e1",
+   "type": "single_choice",
+   "time": 64,
+   "pause": true,
+   "question": "园林和人造水景这类人营造的自然，属于哪一类？",
+   "options": [
+    "纯自然",
+    "开化自然",
+    "准自然",
+    "半自然"
+   ],
+   "correct": 2,
+   "feedback": {
+    "correct": "正确。口播将园林和人造水景归为准自然，强调它是人营造的自然。",
+    "incorrect": "应选“准自然”。半自然强调人工与自然并存的生活环境，准自然则以园林、人造水景为例，追求“虽由人作，宛若天开”。"
+   }
+  },
+  {
+   "id": "e2",
+   "type": "true_false",
+   "time": 318,
+   "pause": true,
+   "question": "生态理性强调判断策略要与所处环境相匹配，这个说法对吗？",
+   "correct": true,
+   "feedback": {
+    "correct": "正确。口播介绍吉格伦策的生态理性时，明确强调判断策略要与所处环境相匹配。",
+    "incorrect": "这个说法是对的。环境提供线索，直觉和启发式帮助快速判断，但口播提醒，这些并不是生态理性的完整定义，关键仍是策略与环境相匹配。"
+   }
+  }
+ ]
 }

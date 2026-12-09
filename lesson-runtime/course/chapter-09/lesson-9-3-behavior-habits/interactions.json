@@ -1,5 +1,54 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-9-3-behavior-habits",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-9-3-behavior-habits",
+ "cues": [
+  {
+   "id": "q1",
+   "type": "single_choice",
+   "time": 109,
+   "pause": true,
+   "question": "从一个较小、较有保护感的位置，观察更大的公共空间，体现了哪一种行为习性？",
+   "options": [
+    "抄近路",
+    "依靠性",
+    "围观",
+    "归巢性"
+   ],
+   "correct": 1,
+   "feedback": {
+    "correct": "依靠性不只是找东西靠着，还包括从较小、较有保护感的位置观察更大的公共空间。",
+    "incorrect": "这里体现的是依靠性。口播强调，它不只是找东西靠着，还要能够从有保护感的位置观察公共空间。"
+   }
+  },
+  {
+   "id": "q2",
+   "type": "single_choice",
+   "time": 204,
+   "pause": true,
+   "question": "在口播列出的五级参与中，哪一级的参与程度最低？",
+   "options": [
+    "主动表演",
+    "直接互动",
+    "专注旁观",
+    "顺带看看"
+   ],
+   "correct": 3,
+   "feedback": {
+    "correct": "五级参与依次是主动表演、直接互动、声援回应、专注旁观、顺带看看，参与程度逐级降低。",
+    "incorrect": "参与程度最低的是顺带看看。口播按照参与程度逐级降低的顺序列出了这五级参与。"
+   }
+  },
+  {
+   "id": "q3",
+   "type": "true_false",
+   "time": 332,
+   "pause": true,
+   "question": "归巢倾向在火灾等灾变中能保证逃生安全吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "归巢倾向并不保证逃生安全。口播指出，它会与趋光、从众交织，因此不能把沿熟悉原路折回当作安全保证。",
+    "incorrect": "口播明确说归巢倾向并不保证逃生安全。在灾变中，它还会与趋光、从众交织。"
+   }
+  }
+ ]
 }

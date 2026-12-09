@@ -1,5 +1,36 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-4-0-chapter-intro",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-4-0-chapter-intro",
+ "cues": [
+  {
+   "id": "q1",
+   "time": 17,
+   "pause": true,
+   "type": "single_choice",
+   "question": "同一间屋子从白天的咖啡馆变成晚上的酒吧，变的是什么？",
+   "options": [
+    "场景",
+    "房间本身",
+    "场所感",
+    "场所依恋"
+   ],
+   "correct": 0,
+   "feedback": {
+    "correct": "正确。口播明确指出，变的是场景，而不是这间屋子。",
+    "incorrect": "口播说房间本身一寸没动，变化的是时间、坐着的人和活动，因此变的是场景。"
+   }
+  },
+  {
+   "id": "q2",
+   "time": 84,
+   "pause": true,
+   "type": "true_false",
+   "question": "场所不是容器，而是行为与意义共同展开的舞台，对吗？",
+   "correct": true,
+   "feedback": {
+    "correct": "正确。口播强调，场所不是容器，而是行为与意义共同展开的舞台。",
+    "incorrect": "口播并未把场所看作单纯的容器，而是强调行为与意义在其中共同展开。"
+   }
+  }
+ ]
 }

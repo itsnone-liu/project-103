@@ -1,5 +1,36 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-8-0-chapter-intro",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-8-0-chapter-intro",
+ "cues": [
+  {
+   "id": "q1",
+   "time": 40,
+   "pause": true,
+   "type": "single_choice",
+   "question": "以下哪一项属于即时偏爱的四属性？",
+   "options": [
+    "评价意象",
+    "偏爱矩阵",
+    "景观偏爱",
+    "神秘"
+   ],
+   "correct": 3,
+   "feedback": {
+    "correct": "口播列出的四属性是连贯、易识、复杂、神秘。",
+    "incorrect": "四属性具体是连贯、易识、复杂、神秘；评价意象和偏爱矩阵也是本章关键词，但不是四属性的名称。"
+   }
+  },
+  {
+   "id": "q2",
+   "time": 75,
+   "pause": true,
+   "type": "true_false",
+   "question": "“偏爱可以被测量，也可以被设计”是否是本章主旨？",
+   "correct": true,
+   "feedback": {
+    "correct": "口播直接以这句话概括本章主旨，要把爱自然的直觉变成证据。",
+    "incorrect": "口播明确说，偏爱可以被测量，也可以被设计，本章将通过方法、判断和地方把它们串起来。"
+   }
+  }
+ ]
 }

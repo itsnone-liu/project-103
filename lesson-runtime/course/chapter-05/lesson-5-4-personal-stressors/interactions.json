@@ -1,5 +1,50 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-5-4-personal-stressors",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-5-4-personal-stressors",
+ "cues": [
+  {
+   "id": "p1",
+   "type": "short_numeric",
+   "time": 63,
+   "pause": true,
+   "question": "按课程的38项简化版生活事件量表，新婚、搬家、改变饮食习惯的分数合计是多少分？",
+   "answer": 82,
+   "tolerance": 0,
+   "unit": "分",
+   "feedback": {
+    "correct": "正确，新婚47分、搬家20分、改变饮食习惯15分，合计82分。这个分数不是患病概率。",
+    "incorrect": "应为82分，计算是47＋20＋15＝82。口播提醒，生活变化折算的分数不能当作患病概率。"
+   }
+  },
+  {
+   "id": "p2",
+   "type": "single_choice",
+   "time": 238,
+   "pause": true,
+   "question": "对逼近声音更敏感的听觉不对称，叫什么？",
+   "options": [
+    "图底对比",
+    "低频噪声",
+    "敏感噪声",
+    "听觉逼近效应"
+   ],
+   "correct": 3,
+   "feedback": {
+    "correct": "正确，这是听觉逼近效应。口播以越来越响的尾随脚步为例，说明逼近的声音会提高警惕。",
+    "incorrect": "答案是听觉逼近效应。这里强调声音逐渐逼近，而图底对比强调声音从背景里突出来。"
+   }
+  },
+  {
+   "id": "p3",
+   "type": "true_false",
+   "time": 320,
+   "pause": true,
+   "question": "去公园看看花可能缓解当下情绪，但不能替你追回被骗的钱，这个说法对吗？",
+   "correct": true,
+   "feedback": {
+    "correct": "正确，口播区分了缓解当下情绪与解决实际后果。看看花可能解压，但不能替代追回损失等实际行动。",
+    "incorrect": "这个说法是对的。口播强调，自然场景可能缓解情绪，却不能替你追回被骗的钱或解决其他实际后果。"
+   }
+  }
+ ]
 }

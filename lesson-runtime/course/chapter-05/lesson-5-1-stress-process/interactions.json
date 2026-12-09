@@ -1,5 +1,54 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-5-1-stress-process",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-5-1-stress-process",
+ "cues": [
+  {
+   "id": "s1",
+   "type": "single_choice",
+   "time": 64,
+   "pause": true,
+   "question": "副交感活动让身体稍作镇静，心跳、呼吸和消化可能部分恢复，描述的是哪个阶段？",
+   "options": [
+    "警戒阶段",
+    "抵抗阶段",
+    "衰竭阶段",
+    "创伤后成长"
+   ],
+   "correct": 1,
+   "feedback": {
+    "correct": "正确，抵抗阶段中，副交感活动让身体稍作镇静，但应激调节并不一定已经正常。",
+    "incorrect": "这是抵抗阶段，而不是警戒阶段或衰竭阶段。口播强调，部分恢复不代表应激调节已经正常。"
+   }
+  },
+  {
+   "id": "s2",
+   "type": "single_choice",
+   "time": 267,
+   "pause": true,
+   "question": "反复失败，又始终无法控制结果，人可能学会“怎么做都没用”，这叫什么？",
+   "options": [
+    "既有图式",
+    "控制感",
+    "习得性无助",
+    "创伤后成长"
+   ],
+   "correct": 2,
+   "feedback": {
+    "correct": "正确，这叫习得性无助，口播将它与反复失败、始终无法控制结果联系起来。",
+    "incorrect": "答案是习得性无助。关键不只是失败，而是反复失败并始终无法控制结果，进而觉得“怎么做都没用”。"
+   }
+  },
+  {
+   "id": "s3",
+   "type": "true_false",
+   "time": 340,
+   "pause": true,
+   "question": "创伤后成长是创伤自动送来的礼物，也是每个人都会经历的结果吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "正确，这个说法不成立。口播明确指出，成长不是创伤自动送来的礼物，也不是每个人都会经历的结果。",
+    "incorrect": "口播明确否定了这种必然性。创伤后成长指与创伤抗争过程中体验到的积极心理变化，并非创伤必然带来的结果。"
+   }
+  }
+ ]
 }

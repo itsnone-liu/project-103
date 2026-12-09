@@ -1,5 +1,50 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-9-4-survey-cases",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-9-4-survey-cases",
+ "cues": [
+  {
+   "id": "q1",
+   "type": "single_choice",
+   "time": 37,
+   "pause": true,
+   "question": "先随意游走找重点，再连续数日重复观察，确认行为场景，属于哪种方法？",
+   "options": [
+    "漫游式观察",
+    "无结构访谈",
+    "专题观察",
+    "系统调查"
+   ],
+   "correct": 0,
+   "feedback": {
+    "correct": "这正是漫游式观察的做法。口播强调，漫游不是走马观花，而要通过重复观察确认行为场景。",
+    "incorrect": "应选漫游式观察。无结构访谈是不按固定问卷，让人说说自己的体验，并非这里描述的重复观察过程。"
+   }
+  },
+  {
+   "id": "q2",
+   "type": "short_numeric",
+   "time": 172,
+   "pause": true,
+   "question": "按乐山市中区十五万人、一百五十家茶馆的数据，平均每万人有多少家茶馆？",
+   "answer": 10,
+   "tolerance": 0,
+   "unit": "家",
+   "feedback": {
+    "correct": "一百五十家除以十五，得到每万人十家。这是按口播给出的规模数据进行的换算。",
+    "incorrect": "应为每万人十家。十五万人包含十五个一万人，所以用一百五十除以十五。"
+   }
+  },
+  {
+   "id": "q3",
+   "type": "true_false",
+   "time": 283,
+   "pause": true,
+   "question": "能否单凭地理历史故事，认定特定行为的唯一原因？",
+   "correct": false,
+   "feedback": {
+    "correct": "不能。口播说明，地理历史有助于理解行为，但这些联系只是解释线索，不能据此认定唯一原因。",
+    "incorrect": "口播明确提醒不能单凭故事认定唯一原因。特定的地理历史提供的是理解行为的解释线索。"
+   }
+  }
+ ]
 }

@@ -1,5 +1,54 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-5-3-background-stressors",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-5-3-background-stressors",
+ "cues": [
+  {
+   "id": "b1",
+   "type": "single_choice",
+   "time": 55,
+   "pause": true,
+   "question": "按照口播中城市应激源的分类，噪声、空气污染和交通拥堵属于哪一类？",
+   "options": [
+    "短期真实危害",
+    "长期真实危害",
+    "地点引发的负面联想",
+    "文化差异"
+   ],
+   "correct": 1,
+   "feedback": {
+    "correct": "正确，口播将噪声、空气污染和交通拥堵列为长期真实危害。",
+    "incorrect": "应选长期真实危害。短期真实危害的例子是内涝、热岛和光污染，地点引发的负面联想则不等于真实危险。"
+   }
+  },
+  {
+   "id": "b2",
+   "type": "single_choice",
+   "time": 265,
+   "pause": true,
+   "question": "只要知道有办法让声音停下，哪怕暂时不动手，也会少些烦恼，这体现了评价噪声的哪把尺子？",
+   "options": [
+    "响度",
+    "可预见性",
+    "控制感",
+    "图底对比"
+   ],
+   "correct": 2,
+   "feedback": {
+    "correct": "正确，这是控制感。知道自己有办法让声音停下，本身就可能减少烦恼。",
+    "incorrect": "答案是控制感。响度关乎声音大小，可预见性关乎能否预知声音，而这里强调能否让声音停下。"
+   }
+  },
+  {
+   "id": "b3",
+   "type": "true_false",
+   "time": 358,
+   "pause": true,
+   "question": "根据夜间噪声和等待靴子落地的例子，“不可预期一定更有害”可以脱离情境硬套吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "正确，不能脱离情境硬套。口播指出，可预期却不可控也可能特别烦心。",
+    "incorrect": "不能这样硬套。知道楼上还会有一声，却无法让它停止，仍可能使人持续紧张，说明可预期不等于不烦心。"
+   }
+  }
+ ]
 }

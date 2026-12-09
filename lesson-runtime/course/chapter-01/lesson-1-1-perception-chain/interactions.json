@@ -1,5 +1,50 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-1-1-perception-chain",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-1-1-perception-chain",
+ "cues": [
+  {
+   "id": "q1",
+   "type": "single_choice",
+   "time": 157,
+   "pause": true,
+   "question": "孩子第一次看到牛喊“大狗”，用旧图式吸收新经验，这叫什么？",
+   "options": [
+    "同化",
+    "顺化",
+    "无意注意",
+    "有意后注意"
+   ],
+   "correct": 0,
+   "feedback": {
+    "correct": "正确。口播把用旧图式吸收新经验称为同化，孩子把牛喊成“大狗”就是例子。",
+    "incorrect": "这里尚未修改原有图式，所以是同化；反复发现牛和狗不同并建立新图式，才是顺化。"
+   }
+  },
+  {
+   "id": "q2",
+   "type": "true_false",
+   "time": 297,
+   "pause": true,
+   "question": "习惯化和感觉适应完全相同，这一说法正确吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "正确，应该判为错误。口播区分了反应逐渐减弱的习惯化与感受系统敏感性变化的感觉适应，两者相关，但不完全相同。",
+    "incorrect": "口播明确说两者不完全相同：习惯化指反应逐渐减弱，感觉适应指感受系统的敏感性变化。"
+   }
+  },
+  {
+   "id": "q3",
+   "type": "short_numeric",
+   "time": 345,
+   "pause": true,
+   "question": "按口播假设，刚能察觉的刺激增量与原强度的比值是百分之一，一千支同样的烛光要改变多少支才刚能察觉？",
+   "answer": 10,
+   "tolerance": 0,
+   "unit": "支",
+   "feedback": {
+    "correct": "正确。按口播的教学假设，1000×1%=10支。",
+    "incorrect": "应按原强度的百分之一计算：1000×1%=10支；口播也提醒，这个比例不是所有感觉共用的常数。"
+   }
+  }
+ ]
 }

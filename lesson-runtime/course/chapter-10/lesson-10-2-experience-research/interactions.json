@@ -1,5 +1,54 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-10-2-experience-research",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-10-2-experience-research",
+ "cues": [
+  {
+   "id": "q1",
+   "type": "single_choice",
+   "time": 93,
+   "pause": true,
+   "question": "让参与者自己分类、自己描述，以减少预设词语限制的研究工具是什么？",
+   "options": [
+    "语义差分法",
+    "多项分类任务",
+    "后设分析",
+    "纵贯调查"
+   ],
+   "correct": 1,
+   "feedback": {
+    "correct": "多项分类任务让参与者自己分类、自己描述，从而减少预设词语的限制。",
+    "incorrect": "应选多项分类任务。语义差分法使用词语打分，多项分类任务则让参与者自己分类和描述。"
+   }
+  },
+  {
+   "id": "q2",
+   "type": "true_false",
+   "time": 190,
+   "pause": true,
+   "question": "喜欢现代建筑，有时只是喜欢它维护得好，因此不能把年代和维护混为一谈吗？",
+   "correct": true,
+   "feedback": {
+    "correct": "口播引用五十二座建筑的研究，指出对现代建筑的喜欢有时来自良好的维护，不能简单归因于年代。",
+    "incorrect": "这符合口播。年代和维护不能混为一谈，维护状况可能影响人们对建筑的偏爱。"
+   }
+  },
+  {
+   "id": "q3",
+   "type": "single_choice",
+   "time": 388,
+   "pause": true,
+   "question": "口播指出，减少拥挤首先要采取哪项措施？",
+   "options": [
+    "控制实际密度",
+    "减少目光接触",
+    "提供注意中心",
+    "减少行为限制"
+   ],
+   "correct": 0,
+   "feedback": {
+    "correct": "减少拥挤首先要控制实际密度，例如分区、环路，以及“有退路”的安排。",
+    "incorrect": "应先控制实际密度。口播随后才提出减少目光接触、提供注意中心和减少行为限制等措施。"
+   }
+  }
+ ]
 }

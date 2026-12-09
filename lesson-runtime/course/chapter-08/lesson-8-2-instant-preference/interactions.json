@@ -1,5 +1,54 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-8-2-instant-preference",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-8-2-instant-preference",
+ "cues": [
+  {
+   "id": "q1",
+   "time": 105,
+   "pause": true,
+   "type": "single_choice",
+   "question": "“预期还能发现未知信息的程度”指的是哪一种属性？",
+   "options": [
+    "连贯性",
+    "易识别性",
+    "复杂性",
+    "神秘性"
+   ],
+   "correct": 3,
+   "feedback": {
+    "correct": "正确。口播将神秘性定义为“预期还能发现未知信息的程度”，关键是让人觉得“里面还有东西”。",
+    "incorrect": "这里指的是神秘性。复杂性强调元素种类和数量，神秘性强调对未知信息的期待。"
+   }
+  },
+  {
+   "id": "q2",
+   "time": 141,
+   "pause": true,
+   "type": "single_choice",
+   "question": "在四种属性的二乘二矩阵中，“理解加推知”对应哪一种属性？",
+   "options": [
+    "连贯性",
+    "复杂性",
+    "易识别性",
+    "神秘性"
+   ],
+   "correct": 2,
+   "feedback": {
+    "correct": "正确。口播明确对应：理解加推知是易识别性，理解加直接才是连贯性。",
+    "incorrect": "应选易识别性。矩阵中，连贯性对应理解加直接，复杂性对应探索加直接，神秘性对应探索加推知。"
+   }
+  },
+  {
+   "id": "q3",
+   "time": 184,
+   "pause": true,
+   "type": "true_false",
+   "question": "神秘性与开敞性几乎无关，因此一个地方开阔不等于没有神秘感，对吗？",
+   "correct": true,
+   "feedback": {
+    "correct": "正确。口播指出，神秘性与开敞性几乎无关，而涉及光线、布局、变化和移动状况。",
+    "incorrect": "这个判断是对的。开阔不等于没有神秘感，狭窄也不自动等于神秘，关键还在光线、布局等条件。"
+   }
+  }
+ ]
 }

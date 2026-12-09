@@ -1,5 +1,36 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-3-3-wayfinding-naming",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-3-3-wayfinding-naming",
+ "cues": [
+  {
+   "id": "w1",
+   "type": "single_choice",
+   "time": 48,
+   "pause": true,
+   "question": "多个发放位置排列成规则的六角结构的是哪一种细胞？",
+   "options": [
+    "位置细胞",
+    "边界细胞",
+    "网格细胞",
+    "神经元"
+   ],
+   "correct": 2,
+   "feedback": {
+    "correct": "正确。口播介绍网格细胞时，明确说它的多个发放位置排列成规则的六角结构。",
+    "incorrect": "应选网格细胞。口播中，位置细胞对应特定位置，边界细胞响应墙壁、边缘等空间边界，六角结构则是网格细胞的特征。"
+   }
+  },
+  {
+   "id": "w2",
+   "type": "true_false",
+   "time": 384,
+   "pause": true,
+   "question": "东单、西单、徐家汇、曹家渡这样的地名已经进入城市记忆和文化图式，不应轻易抹掉，对吗？",
+   "correct": true,
+   "feedback": {
+    "correct": "正确。口播明确提出，这些地名已经进入城市记忆和文化图式，不应轻易抹掉。",
+    "incorrect": "这一说法正确。口播不仅强调改名有适应成本，也强调已有地名承载的城市记忆和文化图式。"
+   }
+  }
+ ]
 }

@@ -1,5 +1,50 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-6-4-density-crowding",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-6-4-density-crowding",
+ "cues": [
+  {
+   "id": "d1",
+   "type": "single_choice",
+   "time": 50,
+   "pause": true,
+   "question": "哪一种情况体现了空间密度的变化？",
+   "options": [
+    "空间不变，人数增加",
+    "人数不变，空间缩小",
+    "同一节地铁车厢不断上人",
+    "多出来的人，也带来多出来的信息、接触和协调负担"
+   ],
+   "correct": 1,
+   "feedback": {
+    "correct": "正确。空间密度指人数不变、空间缩小，口播用同样几个室友搬进更小的房间作例子。",
+    "incorrect": "应选“人数不变，空间缩小”。空间不变而人数增加属于社会密度，多出来的人还会增加信息、接触和协调负担。"
+   }
+  },
+  {
+   "id": "d2",
+   "type": "short_numeric",
+   "time": 178,
+   "pause": true,
+   "question": "助人实验中，低密度条件下的信封寄出率比高密度条件下高多少个百分点？",
+   "answer": 30,
+   "tolerance": 0,
+   "unit": "个百分点",
+   "feedback": {
+    "correct": "正确。口播给出的低密度寄出率是88%，高密度是58%，相差88－58＝30个百分点。",
+    "incorrect": "应为30个百分点。口播中高、中、低密度的寄出率分别为58%、79%和88%，这里用低密度的88减去高密度的58。"
+   }
+  },
+  {
+   "id": "d3",
+   "type": "true_false",
+   "time": 368,
+   "pause": true,
+   "question": "密度是客观数字，拥挤是主观体验，因此高密度并不必然让人难受，这个说法对吗？",
+   "correct": true,
+   "feedback": {
+    "correct": "正确。口播反复区分客观密度与主观拥挤感，并指出选择、控制以及当下情绪等因素会影响体验。",
+    "incorrect": "这个说法是对的。口播明确总结，高密度并不必然让人难受，不能把密度与拥挤画等号。"
+   }
+  }
+ ]
 }

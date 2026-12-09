@@ -3,7 +3,9 @@
 import subprocess, sys, tempfile
 from pathlib import Path
 
-FF = r"D:\qjcNetDiskDownload\deepseek-harness\project\103\runs\architecture-smoke\node_modules\@remotion\compositor-win32-x64-msvc\ffmpeg.exe"
+FF = str(Path(__file__).resolve().parent / "tools" / "ffmpeg" / "bin" / "ffmpeg.exe")
+if not Path(FF).exists():
+    FF = str(Path(__file__).resolve().parent / "runs" / "architecture-smoke" / "node_modules" / "@remotion" / "compositor-win32-x64-msvc" / "ffmpeg.exe")
 
 def freeze_windows(video: str, step: float = 2.0):
     tmp = Path(tempfile.mkdtemp(prefix="frz_"))

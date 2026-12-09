@@ -1,5 +1,36 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-3-2-image-followup",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-3-2-image-followup",
+ "cues": [
+  {
+   "id": "f1",
+   "type": "true_false",
+   "time": 202,
+   "pause": true,
+   "question": "汉正街研究说明，画不出来不等于不会使用认知地图，对吗？",
+   "correct": true,
+   "feedback": {
+    "correct": "正确。口播说，在这片复杂环境里，没人能画出认知地图，可他们仍能找路。",
+    "incorrect": "这一说法正确。汉正街研究中的居民虽然画不出认知地图，却能依靠感觉、门牌、招牌等提示找路。"
+   }
+  },
+  {
+   "id": "f2",
+   "type": "single_choice",
+   "time": 267,
+   "pause": true,
+   "question": "一条街与多少条街直接相连，描述的是哪个概念？",
+   "options": [
+    "连通性",
+    "集成性",
+    "可理解性",
+    "轴向地图"
+   ],
+   "correct": 0,
+   "feedback": {
+    "correct": "正确。口播明确说，连通性问的是一条街与多少条街直接相连。",
+    "incorrect": "应选连通性。集成性可用到达一条街平均需要的转弯来理解，可理解性则涉及从局部连接推知整体位置。"
+   }
+  }
+ ]
 }

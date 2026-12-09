@@ -1,5 +1,48 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-2-2-complexity",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-2-2-complexity",
+ "cues": [
+  {
+   "id": "q1",
+   "time": 91,
+   "pause": true,
+   "type": "true_false",
+   "question": "复杂性增加时，兴趣和探索时间可能持续增加，但喜好却会先升后降，对吗？",
+   "correct": true,
+   "feedback": {
+    "correct": "对。口播引用沃尔威尔的提醒，强调“想多看，不等于喜欢”，兴趣与喜好不能混为一谈。",
+    "incorrect": "口播区分了兴趣与喜好。复杂性增加可能持续吸引探索，但喜好仍可能先升后降。"
+   }
+  },
+  {
+   "id": "q2",
+   "time": 234,
+   "pause": true,
+   "type": "single_choice",
+   "question": "适应水平理论认为，每个人根据什么形成一条刺激基线？",
+   "options": [
+    "自身条件和过去经验",
+    "复杂性与兴趣",
+    "新奇性和不一致性",
+    "变化、活动和交往"
+   ],
+   "correct": 0,
+   "feedback": {
+    "correct": "正确。口播介绍适应水平理论时，明确指出每个人根据自身条件和过去经验形成刺激基线。",
+    "incorrect": "应选“自身条件和过去经验”。适应水平理论强调个体的刺激基线，因此所谓中等复杂度并非对所有人固定不变。"
+   }
+  },
+  {
+   "id": "q3",
+   "time": 327,
+   "pause": true,
+   "type": "true_false",
+   "question": "自然作为“天然镇静剂”，就意味着让所有刺激消失，对吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "正确，这个说法不对。口播强调自然的双向调节：既能帮助刺激过度的人恢复注意力，也能为刺激不足的人丰富生活。",
+    "incorrect": "“天然镇静剂”不等于消除所有刺激。口播说，自然也能通过变化、活动和交往，为刺激不足的老人增加活力。"
+   }
+  }
+ ]
 }

@@ -118,3 +118,133 @@ Pre-create TTS output directories. Before copying sibling spike assets, count pa
 - **Notes**: Created the directory, regenerated TTS, copied package files via `..\..\remotion-textbook-finance-inventory-turnover\final`, and installed locally.
 
 ---
+
+## [ERR-20261028-BOOT] embedded_python_import_path
+
+**Logged**: 2026-10-28
+**Priority**: medium
+**Status**: resolved
+**Area**: infra
+
+### Summary
+Batch driver could not import a project-local verification module under ComfyUI embedded Python.
+
+### Error
+`ModuleNotFoundError: No module named '_freeze_check'`
+
+### Context
+The isolated embedded interpreter using a `._pth` file did not automatically add the project script directory to `sys.path`. Added an explicit project-root bootstrap in `_mui_batch1.py`.
+
+### Suggested Fix
+Keep explicit `sys.path` initialization in standalone scripts run by the embedded interpreter.
+
+### Metadata
+- Reproducible: yes
+- Related Files: `_mui_batch1.py`, `_freeze_check.py`
+
+### Resolution
+- **Resolved**: 2026-10-28
+- **Notes**: Added ROOT to sys.path before local imports; subsequent batch completed machine gates successfully.
+
+---
+
+## [ERR-20261028-TTS-CACHE] stale_sentence_audio_reused
+
+**Logged**: 2026-10-28
+**Priority**: high
+**Status**: resolved, but pronunciation remediation still pending
+**Area**: backend
+
+### Summary
+A TTS rerun rebuilt timing and video but silently reused sentence WAVs synthesized with the old text.
+
+### Error
+Unexpected result: sentence cache `.txt` files still matched the visible storyboard text, so `audio.py` reused old WAVs and skipped the new synthesis-only `App` → `A P P` mapping.
+
+### Context
+Deleted timing/narration/output artifacts but initially missed `audio/voice/<title>/sent_NN.wav` and matching `.txt` caches. Detected by comparing sentence-cache timestamps against regenerated timing timestamps. Stopped downstream subtitle repair before accepting the outputs.
+
+### Suggested Fix
+Clear the affected per-segment voice cache directories before synthesis-only text substitutions, then rerun the full chain and verify the cache timestamps are new.
+
+### Metadata
+- Reproducible: yes
+- Related Files: `audio.py`, `_mui_batch1.py`, `_mui_app_pron_repair.py`, `_mui_app_hyphen_rerun.py`
+
+### Resolution
+- **Resolved**: 2026-10-28
+- **Notes**: Cleared sentence caches; discovered CosyVoice v2 collapses `A P P` spaces to the same speech as literal `App` (identical WAV hash). Hyphens were then tried, but user confirmed CosyVoice says “杠”. This pronunciation strategy is rejected. A new short SSML `characters` sample is available for user audition; do not treat this cache incident as proof the pronunciation is fixed.
+
+---
+
+## [ERR-20261029-MUI-SWITCH] generated WEB_2D script duplicate lexical declaration
+
+**Logged**: 2026-10-29
+**Priority**: high
+**Status**: resolved for mui-7-01; prevention pending for remaining B3 segments
+**Area**: tests
+
+### Summary
+The first B3 render failed because generated JavaScript declared the same `const` name in two switch cases without block scopes.
+
+### Error
+Chrome never exposed `window.P103`; `web2d_capture.mjs` timed out waiting for the capture contract. `capture_errors.json` remained empty, so the producer's reported render-contract timeout obscured the parse-time JavaScript error.
+
+### Context
+- `runs/mui-7-01/code/index.html` contained `const xs` in both `case 33` and `case 37` of one `switch`.
+- `node --check` identified `SyntaxError: Identifier 'xs' has already been declared`.
+- Renamed the second variable and wrapped that case in a block; `node --check` passed, then the browser probe returned duration 305.939 with `errs: []`.
+- The segment was rerun and its machine gates passed (duration 305.939s, 44 sentences, no freeze windows, frame vitality samples 155).
+
+### Suggested Fix
+For future WEB_2D outputs, run Node syntax validation immediately after codegen; case-local `const`/`let` declarations in a switch must use braces or unique names. Capture console/page errors in preflight so syntax errors are reported directly rather than as a generic contract timeout.
+
+### Metadata
+- Reproducible: yes
+- Related Files: `_mui_batch3.py`, `pipeline/produce.py`, `pipeline/adapters/web2d_capture.mjs`, `runs/mui-7-01/code/index.html`
+- Source: error investigation
+
+---
+
+## [ERR-20261029-MUI-BAND] deterministic subtitle-band patch selector mismatch
+
+**Logged**: 2026-10-29
+**Priority**: high
+**Status**: resolved
+**Area**: tests
+
+### Summary
+A one-off band-cleanup script failed partway because it assumed shared footer helper text that differs across MUI clip templates.
+
+### Error
+The script stopped with `expected 1 substitutions, got 0` on `mui-4-02`; an attempted mask also used `ctx` in a template whose canvas context is named `g`, causing render failure. Later visual sampling showed some masked regions were clipped or not drawn last, so they did not reliably clear the final frame.
+
+### Context
+Subtitle-safe band repair on B2. Templates vary by canvas context name, draw order, and footer/caption function. Running the original patch script again after manual edits was not idempotent.
+
+### Suggested Fix
+Inspect each template and `renderFrame` first; patch the final canvas draw after all clipping/restores using the correct context, then render with `--repair-rounds 0`. Verify the raw pre-mux crop at y=930 visually, and require fresh output timestamps plus successful QA/mux before declaring success.
+
+### Metadata
+- Reproducible: yes
+- Related Files: `_mui_subtitle_band_fix.py`, `_mui_subtitle_band_rerender.py`, and the four affected `runs/mui-*/code/index.html` files
+
+---
+
+## 2026-11-29 codex-proxy 401 鉴别与远程登录
+- **症状**：`http://127.0.0.1:8080/v1/chat/completions` 401 ≠ 账户掉线。先 `GET /auth/status`：`authenticated/pool` 字段才是账户真实状态；`/v1/*` 需要 `Authorization: Bearer <proxy_api_key>`（status 响应里直接给，如 `cpk-...`），裸调用必 401。
+- **模型名**：ChatGPT 账户走 Codex 通道只认池内别名（`/v1/models`：gpt-5.6-sol、gpt-6.2-sol 等），用 `gpt-5.2` 这类裸名会 400 "not supported"。
+- **远程登录（人不在电脑前）**：`POST /auth/login-start` → 手机打开 authUrl（被墙就手机 Tailscale 出口）→ 授权后回调落在打不开的 `localhost:1455/auth/callback?code=...&state=...` → 人把整条 URL 发回 → `POST /auth/code-relay {"callbackUrl":...}` 本机完成交换入池。设备码端点 `/oauth/device/code` 在 OpenAI 侧 404，不可用。
+- **出口**：本机 Python urllib 直连 auth.openai.com 被 CF 530/403（指纹问题），代理自带 codex-tls 指纹可穿透；tailscale 出口节点雨云已选中。
+
+## 2026-11-29 现代设计史 0/66 误判（台账口径错误）
+- **现象**：台账长期记现代设计史「0/66 段、82 个工作目录无 final 成片」，实际云端 /apps/ss2archive/103/现代设计史/视频/ 早已归档 82 段 final（1.83 GB，2026-11-13）。
+- **根因**：视频完成度只查本地 uns/dh-*（本地已清理/成片移走后只剩工作目录），未核云端归档目录；「82 个工作目录」恰是 82 段 final 的镜像证据，却被反读为未完成。
+- **规则**：判断成片状态必须云端目录清点（bdpan ls + 字节数）优先于本地 runs；「工作目录数=段数且目录在但 final 不在」时，先查网盘是否已归档再下结论。
+
+
+## 2026-11-29 用户口径纠正：完整度判定标准
+- **纠正 1**：章节测验与线上实践为**二选一**——有其一即达标，不能把「无线上实验」一概记为缺口。补齐口径时先查该课是否已有章节测验。
+- **纠正 2**：现代设计史/人体工程学/环境心理学为**指定教材**课程，无需自编读本/装配 DOCX；「教材未装配」「教材未成」不是缺口。
+- **教训**：完整度标准以用户口径为准且会演进（本轮一次落账三则）；台账指标（如「有线上实验 5 门」）长期未随明细同步，产生陈旧值——每次口径变更时应重扫全部课程行再更新总览。
+

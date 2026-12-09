@@ -1,5 +1,36 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-6-3-territoriality",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-6-3-territoriality",
+ "cues": [
+  {
+   "id": "t1",
+   "type": "single_choice",
+   "time": 177,
+   "pause": true,
+   "question": "公共领域被同一群人有规律地频繁使用，会向哪一类领域转化？",
+   "options": [
+    "主要领域",
+    "次要领域",
+    "公共领域",
+    "半私密领域"
+   ],
+   "correct": 1,
+   "feedback": {
+    "correct": "正确。口播明确说，公共领域被同一群人有规律地频繁使用，就会向次要领域转化。",
+    "incorrect": "应选“次要领域”。口播用固定时间跳舞的小广场说明这种转化，并不是说使用者因此获得了主要领域那样的控制。"
+   }
+  },
+  {
+   "id": "t2",
+   "type": "true_false",
+   "time": 332,
+   "pause": true,
+   "question": "闭路电视属于实际障碍，也就是物理障碍，这个说法对吗？",
+   "correct": false,
+   "feedback": {
+    "correct": "正确，这个说法不对。口播把闭路电视归为配套的技术监控，明确指出它不是物理障碍。",
+    "incorrect": "闭路电视不是物理障碍，而是配套的技术监控。口播列举的实际障碍包括U形建筑、高墙和上锁大门。"
+   }
+  }
+ ]
 }

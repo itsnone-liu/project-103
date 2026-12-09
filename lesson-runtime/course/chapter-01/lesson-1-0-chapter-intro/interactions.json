@@ -1,5 +1,36 @@
 {
-  "schema": "interactions-v0.1",
-  "lesson_id": "lesson-1-0-chapter-intro",
-  "cues": []
+ "schema": "interactions-v0.1",
+ "lesson_id": "lesson-1-0-chapter-intro",
+ "cues": [
+  {
+   "id": "q1",
+   "type": "single_choice",
+   "time": 43,
+   "pause": true,
+   "question": "口播中，格式塔（Gestalt）研究的是怎样把什么组织成整体？",
+   "options": [
+    "碎片",
+    "噪声",
+    "悦音",
+    "感觉阈限"
+   ],
+   "correct": 0,
+   "feedback": {
+    "correct": "正确。口播介绍视觉部分时说，先看格式塔（Gestalt）怎样把碎片组织成整体。",
+    "incorrect": "格式塔对应的是把碎片组织成整体；噪声与悦音属于随后介绍的听觉与声景。"
+   }
+  },
+  {
+   "id": "q2",
+   "type": "true_false",
+   "time": 62,
+   "pause": true,
+   "question": "本章学完要带走的三个关键词是感觉阈限、格式塔、多感官，这一说法正确吗？",
+   "correct": true,
+   "feedback": {
+    "correct": "正确。口播明确列出感觉阈限、格式塔、多感官，分别对应感觉的门槛、整体的组织和感官之间的配合。",
+    "incorrect": "这正是口播列出的三个关键词：感觉阈限、格式塔、多感官。"
+   }
+  }
+ ]
 }
