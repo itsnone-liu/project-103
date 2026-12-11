@@ -10,7 +10,7 @@
 
 ## 输出规格
 
-- 时长 = 旁白 timing 总长（TTS 实测，±0.2s 容差）
+- 时长 = 旁白 timing 总长（TTS 实测，±0.2s 容差）。**机械规则（2026-12-12 CAD B1 两例返工加严）：代码内时间轴上限/duration 必须逐字等于 prompt 里的 `total = X.XX 秒`——total=304.27 则 duration=304.27、frames=ceil(total×24)=7303。禁止取整、禁止挑带内整数（300/312）、禁止低于 total。低于 total 的代码渲染尾段必报 FRAME_RANGE/INVALID_TIME，QA 时长闸门拒 mux（实案：cad-1-04 锁 312 对 total 328.75、cad-2-01 锁 300 对 total 304.27）**
 - 旁白句起点数组注入模型（**n+1 项，含 tEnd**——KP-002）
 - 音频：narration（TTS）+ BGM（-16 LUFS loudnorm）由管线 mux，renderer 只管画面
 
