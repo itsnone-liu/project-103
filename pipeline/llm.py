@@ -49,6 +49,20 @@ def _key_for(key_env: str) -> str:
         return k
 
 
+def _quota_event(model: str, body: str):
+    """1308/上限事件落盘（2026-12-10 额度探针要求）：_labs/logs/quota_events.jsonl。
+    只追加、吞异常——记录失败绝不影响主调用路径。"""
+    try:
+        p = Path(__file__).resolve().parent.parent / "_labs" / "logs" / "quota_events.jsonl"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with open(p, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"ts": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                                "kind": "1308", "model": model, "body": body[:300]},
+                               ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+
+
 def _post(url: str, key: str, payload: dict, timeout: int = 2700):
     # 2026-10-12：sol 高峰期 codegen 实测逼近 1800s（41 课两次压线超时），提到 45min。
     req = urllib.request.Request(url, data=json.dumps(payload).encode(),
@@ -145,6 +159,11 @@ def call(model: str, messages: list, *, max_tokens: int | None = None,
             if "1210" in body:
                 raise RuntimeError(f"1210 参数被拒（always-thinking 模型不吃该参数）: {body[:120]}") from e
             if e.code in (429, 500, 502, 503, 504):
+                if "1308" in body or "上限" in body:
+                    _quota_event(model, body)   # 事件先落盘（quota_guard 依据）
+                    if os.environ.get("P1308_FAIL_FAST"):
+                        # guard 模式：窗口已关就立即让路（默认 900s×6 内置重试会白烧 75min/卡）
+                        raise RuntimeError(f"P1308_QUOTA_WINDOW_CLOSED: {body[:200]}") from e
                 wait = 900 if "1308" in body or "上限" in body else 75   # 教训：1308 报文不含 quota 字样
                 print(f"[llm] HTTP {e.code} {body[:80]} — sleep {wait}s")
                 time.sleep(wait); continue
