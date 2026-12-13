@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《设计概论》视频课件 · 种子 1 gl-1-01（审片页）</title>
+<style>
+:root{
+  --bg:#0c0d10; --panel:#14161b; --panel2:#191c22; --line:#2a2e37;
+  --ink:#f1eee7; --sub:#a7a399; --muted:#706d65;
+  --accent:#2e8f7c; --accent2:#6fc7b4; --ok:#7cc6a1; --warn:#e2b45f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 75% -10%,#10231e 0,var(--bg) 55%);color:var(--ink);font:16px/1.75 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:46px 22px 70px}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--accent2);text-transform:uppercase}
+h1{font-size:clamp(28px,4.4vw,52px);line-height:1.18;margin:14px 0 10px;font-weight:650;letter-spacing:-.02em}
+.lead{color:var(--sub);max-width:860px;margin:0 0 22px;font-size:17px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 30px}
+.badge{font-size:12px;color:var(--sub);border:1px solid var(--line);background:#111318;border-radius:999px;padding:4px 11px}
+.badge.ok{color:var(--ok);border-color:#2e5544}
+.badge.warm{color:var(--warn);border-color:#5a4522}
+.hero{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,.86fr);gap:22px;align-items:start;margin-top:26px}
+.player{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.player-note{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;color:var(--muted);font-size:12px;background:#0f1115;border-top:1px solid var(--line)}
+.side{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px}
+.side h2{font-size:13px;letter-spacing:.12em;color:var(--accent2);margin:0 0 12px;font-weight:600}
+.claim{padding:11px 0;border-top:1px solid var(--line)}
+.claim:first-of-type{border-top:0;padding-top:0}
+.claim b{display:block;font-size:14px;color:var(--ink);margin-bottom:2px}
+.claim span{display:block;font-size:12.5px;color:var(--sub);line-height:1.65}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:30px 0 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 12px}
+.stat .n{font-size:22px;font-weight:650;color:var(--ink);letter-spacing:-.02em}
+.stat .l{font-size:11px;color:var(--muted);margin-top:2px}
+.section{margin-top:40px}
+.section h2{font-size:20px;margin:0 0 6px;font-weight:620}
+.section .hint{color:var(--sub);font-size:13px;margin:0 0 16px}
+.math{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.eq{background:#101216;border:1px solid var(--line);border-radius:10px;padding:12px 10px;text-align:center;font-size:13px;color:var(--sub)}
+.eq b{display:block;color:var(--ink);font-size:16px;margin-top:3px;font-weight:600}
+.eq.hot{border-color:#1e5145;background:#101d1a}
+.eq.hot b{color:var(--accent2)}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.frames figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.frames img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.frames figcaption{padding:8px 10px;color:var(--muted);font-size:11.5px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.note h3{font-size:14px;margin:0 0 8px;color:var(--accent2)}
+.note ul{margin:0;padding-left:18px;color:var(--sub);font-size:13px}
+.note li{margin:4px 0}
+.docs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.doc{font-size:12.5px;color:var(--accent2);border:1px solid var(--line);background:#101216;border-radius:999px;padding:7px 14px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.math{grid-template-columns:repeat(3,1fr)}.frames{grid-template-columns:repeat(2,1fr)}.notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">103 · 设计概论 · 视频线立项 · 种子 1</div>
+  <h1>设计是人类特有的创造性活动</h1>
+  <p class="lead">教材第 1 章 1.1 ｜ gl-1-01 ｜ 从一把新石器时代石斧问起：先想好要什么，再动手做；工具是身体机能的延伸；人与动物造物的两条界线是「种的尺度」与「观念在先」。这是设计概论视频线的唯一种子，模型用 astra 6.3 高推理试跑。</p>
+
+  <div class="badges">
+    <span class="badge ok">QA PASS · 0 空白帧</span>
+    <span class="badge ok">教材图 1-1 对证在位</span>
+    <span class="badge ok">字幕 54 条 · 单层烧入</span>
+    <span class="badge">astra 6.3 · reasoning_effort=high</span>
+    <span class="badge warm">当前仅种子用 astra，批产模型待定</span>
+  </div>
+
+  <div class="hero">
+    <div class="player">
+      <video controls preload="metadata" playsinline poster="/glv/gl-1-01-poster.jpg" src="/glv/final_gl-1-01.mp4"></video>
+      <div class="player-note"><span>final_gl-1-01.mp4 · 1080p24 · 51.5 MB</span><span>308.62 s · 54 句 · 1,463 字</span></div>
+    </div>
+    <div class="side">
+      <h2>六节结构与对证位</h2>
+      <div class="claim"><b>01/06 · 入口钩子 · 0—38 s</b><span>先看这把石斧：刃口是人一下下敲出来的；教材第一章图 1-1 讲的就是它。一门讲设计的课，为什么从一块石头讲起？</span></div>
+      <div class="claim"><b>02/06 · 定义与造物 · 38—101 s</b><span>发型、服装、包装、建筑——共同点是动手之前先有一番规划；天然石头只是自然物，有意敲成石斧才叫造物。</span></div>
+      <div class="claim"><b>03/06 · 延伸条 · 101—157 s</b><span>筷子接长手指、车轮延伸双腿、船把活动范围推到水上、风筝把手送到够不着的高度——工具是人体机能的加强和延伸。</span></div>
+      <div class="claim"><b>04/06 · 第一条界线 · 157—235 s</b><span>动物只按自己所属的种的尺度生产，人却懂得按任何一个种的尺度来生产；换工具实验：草棍换成缝衣针，人会给针换一套标准。</span></div>
+      <div class="claim"><b>05/06 · 第二条界线 · 235—280 s</b><span>蜜蜂造蜂房再精巧也是本能；最蹩脚的建筑师，房子没动工就已在自己头脑里建成——观念在先，目的在内。</span></div>
+      <div class="claim"><b>06/06 · 收口与考点 · 280—309 s</b><span>两个关键词：观念在先、目的在内。考点：设计的本质；人与动物造物的区别。下一段从需求出发。</span></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">308.62s</div><div class="l">时长（验收带 290—330）</div></div>
+    <div class="stat"><div class="n">54</div><div class="l">口播句数</div></div>
+    <div class="stat"><div class="n">1,463</div><div class="l">口播字数</div></div>
+    <div class="stat"><div class="n">54</div><div class="l">字幕条数</div></div>
+    <div class="stat"><div class="n">0</div><div class="l">QA 空白帧</div></div>
+    <div class="stat"><div class="n">1 幅</div><div class="l">教材图（对证位）</div></div>
+  </div>
+
+  <div class="section">
+    <h2>数字对账</h2>
+    <p class="hint">全片出现的口径都能暂停复算：教材规模、分段数、本段时长与句数。</p>
+    <div class="math">
+      <div class="eq hot">全课分段<b>62 段</b></div>
+      <div class="eq">教材结构<b>21 章 5 部分</b></div>
+      <div class="eq">正文规模<b>275,349 字</b></div>
+      <div class="eq hot">本段口播<b>54 句 / 1,463 字</b></div>
+      <div class="eq">成片时长<b>308.62 s</b></div>
+      <div class="eq">两条界线<b>尺度 · 观念在先</b></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>六节代表帧</h2>
+    <p class="hint">石斧入口 → 教材图 1-1 对证位 → 日常设计四例 → 四工具延伸条 → 蜜蜂 vs 建筑师 → 片尾两考点。</p>
+    <div class="frames">
+      <figure><img src="/glv/gl-1-01-frame-01.jpg" alt=""><figcaption>01/06 · 入口：一把石斧与「为什么要从石头讲起」</figcaption></figure>
+      <figure><img src="/glv/gl-1-01-frame-02.jpg" alt=""><figcaption>02/06 · 对证位：教材图 1-1 石斧＋角标</figcaption></figure>
+      <figure><img src="/glv/gl-1-01-frame-03.jpg" alt=""><figcaption>03/06 · 日常设计四例：发型／服装／包装／建筑</figcaption></figure>
+      <figure><img src="/glv/gl-1-01-frame-04.jpg" alt=""><figcaption>04/06 · 四工具延伸条：筷子／车轮／船／风筝</figcaption></figure>
+      <figure><img src="/glv/gl-1-01-frame-05.jpg" alt=""><figcaption>05/06 · 蜜蜂 vs 建筑师：本能筑巢／先想后建</figcaption></figure>
+      <figure><img src="/glv/gl-1-01-frame-06.jpg" alt=""><figcaption>06/06 · 片尾：两考点＋下一段路标</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>制作口径与待定项</h2>
+    <div class="notes">
+      <div class="note">
+        <h3>本段口径</h3>
+        <ul>
+          <li>模型：astra 6.3 高推理（storyboard 10,174 tok；codegen 57,811 字符／26,630 tok）</li>
+          <li>配音：CosyVoice v2 龙小淳，rate −8%；narration audit PASS</li>
+          <li>画面：web_2d 纸底（#E4EFEC/#F1F6F4），教材图鉴式版面＋结构图，正文禁软件界面</li>
+          <li>字幕：mux 单层烧入 54 条；抽帧核对字幕带干净</li>
+          <li>对证：教材图 1-1（石斧，伯尔尼历史博物馆藏）第 3—7 句入画约 20 s，角标「教材图 1-1」</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h3>待用户裁定</h3>
+        <ul>
+          <li><b>astra 只做种子</b>（2026-12-13 用户裁定）：批产是否全用 astra、还是只给史论/美学/门类难段，待定</li>
+          <li>astra 单段 codegen 10—20 min（约 sol 的 2—3 倍），批产需并行或错峰</li>
+          <li>残余视觉问题：对照页非焦点一侧（蜜蜂）文字仍偏淡；片尾「下一段」提示句偏浅</li>
+          <li>62 段批产 B1—B5 暂不开工，等用户想清楚再定</li>
+        </ul>
+      </div>
+    </div>
+    <div class="docs">
+      <a class="doc" href="/glv/plan.md">分段方案 v1（62 段）</a>
+      <a class="doc" href="/glv/ref.md">参考库 v1（282 条图注）</a>
+      <a class="doc" href="/glv/seed.md">种子 v1 记录</a>
+      <a class="doc" href="/glv/storyboard.md">storyboard（54 句）</a>
+      <a class="doc" href="/glv/topic.md">topic 稿</a>
+      <a class="doc" href="/glv/sheet.jpg">QA 联系表</a>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>103 · 设计概论 · gl-1-01 · 2026-12-13 · SHA256 6C34F5A4…44AA5</span>
+    <span><a href="/">◀ 返回总入口</a> · <a href="/gcv.html">《构成》62 段画廊</a> · <a href="/dexv.html">《设计表达》种子页</a></span>
+  </div>
+
+</div>
+</body>
+</html>

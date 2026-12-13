@@ -996,6 +996,7 @@ td,th{border:1px solid #2a3540;padding:4px 10px;text-align:left}th{color:#8fb}</
 <a href="/first10.html">▶ 前三十六段正片批产（绪论→10.3 全书收官，龙小淳配音，sol 新制 34 段+换声 2 段）</a><br>
 <a href="/dsbv.html" style="color:#e8a07f">▶《设计基础》视频课件 · 种子 1（已通过）</a> · <a href="/dsb5v.html" style="color:#e8a07f">种子 2（dsb-5-05 三层面积账 × 三方案路径）</a><br>
 <a href="/dexv.html" style="color:#6fc7b4;font-size:16px">▶《设计表达》视频课件 · 种子 1＋2 审片页（dex-3-02 信息清单法 40→3 + dex-5-01 同样的22条三秒vs三十秒，双门禁过，页面含两部播放器）</a> · <a href="/dexb.html" style="color:#6fc7b4;font-size:16px">▶ 批产画廊 B1（开篇＋第 1—2 章 10 段，门禁全过）</a><br>
+<a href="/glv.html" style="color:#c9a7ff;font-size:16px">▶《设计概论》视频线 · 种子 1 gl-1-01 设计是人类特有的创造性活动（astra 6.3 高推理，308.62 s，教材图 1-1 对证在位）</a><br>
 🎧 <a href="/qwen3tts.html" style="color:#fe8">qwen3-tts-flash 百炼试听（Cherry·26s）</a> · 旧课已归档网盘并清理本地（人体工程学/商业空间设计/光与色彩/室内色彩与图案设计/室内空间设计/室内构造与材料学/设计标准与规范/现代设计史/设计制图/移动UI交互设计）</p>
 <table>
 <tr><th></th><th>v1 默认推理</th><th>hr 高推理</th></tr>
@@ -2213,6 +2214,23 @@ FILES["/gcv/storyboard-2.md"] = _gc2 / "storyboard.md"
 FILES["/gcv/topic-1.md"] = _gc1 / "topic-gc-2-05.md"
 FILES["/gcv/topic-2.md"] = _gc2 / "topic-gc-6-03.md"
 # ===== GC GALLERY END =====
+
+# ===== GL GALLERY BEGIN（设计概论视频线 · 种子 gl-1-01，2026-12-13）=====
+_gl = ROOT / "设计概论"
+_gl1 = ROOT / "runs" / "gl-1-01"
+FILES["/glv.html"] = _gl / "_gallery_gl.html"
+FILES["/glv/final_gl-1-01.mp4"] = _gl1 / "out" / "final_gl-1-01.mp4"
+FILES["/glv/gl-1-01-poster.jpg"] = _gl1 / "out" / "poster.jpg"
+FILES["/glv/gl-1-01-sheet.jpg"] = _gl1 / "out" / "qa_sheet.jpg"
+for _j in range(1, 7):
+    FILES[f"/glv/gl-1-01-frame-0{_j}.jpg"] = _gl1 / "out" / f"gl-1-01-frame-0{_j}.jpg"
+FILES["/glv/plan.md"] = _gl / "视频课件_分段方案-v1.md"
+FILES["/glv/ref.md"] = _gl / "视频课件_参考库-v1.md"
+FILES["/glv/seed.md"] = _gl / "视频课件_种子v1记录-gl-1-01.md"
+FILES["/glv/storyboard.md"] = _gl1 / "storyboard.md"
+FILES["/glv/topic.md"] = _gl1 / "topic-gl-1-01.md"
+FILES["/glv/sheet.jpg"] = _gl1 / "out" / "qa_sheet.jpg"
+# ===== GL GALLERY END =====
 
 socketserver.TCPServer.allow_reuse_address = True
 with socketserver.ThreadingTCPServer(("0.0.0.0", PORT), Handler) as httpd:
