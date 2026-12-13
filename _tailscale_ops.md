@@ -31,4 +31,12 @@
 | Google 打不开但 `curl` 也失败 | `nslookup www.google.com` 是否返回 `2001::1` | `tailscale set --accept-dns=true` |
 | 全部外网不通 | `tailscale status --json` 看 `ExitNodeStatus.Online` | `tailscale set --exit-node=<rainyun IP>` |
 | 画廊 404 | 用户态实例 `serve status` | 重跑 `_start_tailscale_gallery.ps1`（只碰用户态实例） |
+| 公网 8861「TCP 可连、HTTP 挂起 0 字节」 | `Get-NetTCPConnection -LocalPort 8899` 是否监听；用户态 `status` 自身节点是否 offline | 根因多为本地 CONNECT 代理 8899 退出导致用户态节点 offline；重跑 `_start_tailscale_gallery.ps1` 恢复 |
 | 系统实例显示 Logged out | `tailscale status` | `tailscale up --authkey=tskey-auth-...`（勿用浏览器授权） |
+
+## 五、2026-12-13 公网 8861 挂起故障（已修，附守护）
+
+- **现象**：`http://199.68.217.229:8861/glv.html` 超时；外部节点 `check-tcp` 显示 8861 端口可连（0.1—0.2 s），但 `check-http` 25 s 超时 0 字节；同机 8862 返回 502。本机 `127.0.0.1:8861` 与系统尾网 `100.84.28.40:8861` 均 200。
+- **根因**：公网 8861 由 rainyun VPS（199.68.217.229，同时是系统实例的出口节点）转发到用户态 tailscale 节点 `desktop-n0hhqn3-2`（100.74.238.39）。用户态 tailscaled 以 `--tun=userspace-networking` 运行，控制面与数据面都依赖本机 CONNECT 代理 `127.0.0.1:8899`；该代理进程已退出（节点显示 offline，last seen 2d），VPS 侧 TCP 仍 accept、但后端无节点，故 HTTP 挂起。
+- **处理**：重跑 `_start_tailscale_gallery.ps1`（拉起 8899 代理 → tailscaled 自动重连 → 重新 `serve --bg --tcp=8861`）；用户态节点恢复 online，公网从保加利亚/美国外部节点实测 **HTTP 200（约 1.0—1.2 s）**，`/gcv.html` 与 `/glv.html` 均恢复。
+- **防复发**：新增 `_gallery_guard.ps1`，检查 ①8899 是否监听 ②用户态节点是否 offline ③8861 是否监听，必要时自动重启代理/节点栈/`_serve_t1.py`；已注册计划任务 **"103 Gallery Guard"**（每 5 分钟，Interactive only），`Last Result: 0`。守护日志 `runs/_tsuser4/guard.log`。

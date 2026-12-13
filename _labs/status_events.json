@@ -50,5 +50,10 @@
     "time": "2026-12-13",
     "event": "设计概论种子 1 审片通过（用户：质量有提升）并挂画廊：新增 `设计概论/_gallery_gl.html` 与 `_serve_t1.py` 路由 `/glv.html`＋`/glv/…`（mp4 53,997,538 B、poster、6 帧、分段方案/参考库/种子记录/storyboard/topic/QA 联系表），8861 服务已重启并本地/尾网 100.84.28.40 验证 200；用户裁定 astra 6.3 暂只用于种子，批产模型与 B1—B5 开工待定。",
     "scope": "103/设计概论/视频线"
+  },
+{
+    "time": "2026-12-13",
+    "event": "画廊公网 8861 挂起故障定位并修复：rainyun VPS 199.68.217.229:8861 转发到用户态 tailscale 节点 100.74.238.39，而该 tailscaled 依赖的本地 CONNECT 代理 127.0.0.1:8899 已退出→节点 offline（last seen 2d），外部表现为 TCP 可连、HTTP 0 字节挂起（8862 则 502）。重跑 _start_tailscale_gallery.ps1 拉起代理后节点恢复，check-host 保加利亚/美国节点实测 /glv.html 与 /gcv.html 均 HTTP 200（约 1.0—1.2 s）。新增 _gallery_guard.ps1＋计划任务「103 Gallery Guard」（每 5 分钟检查 8899/节点/8861，必要时自动重启），Last Result=0；_tailscale_ops.md 补故障对照与本次复盘。",
+    "scope": "103/画廊/网络"
   }
 ]
