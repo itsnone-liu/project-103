@@ -312,6 +312,12 @@ def main() -> int:
                         continue
                     _size = next((a for a in _args[3:5]
                                   if a.strip().isdigit() and int(a.strip()) >= 26), None)
+                    # 2026-12-13 gl-1-02 事故：M4 写成 T(SENT[i],960,1024,{size:31,...})，
+                    # size 藏在选项对象里，旧的纯数字判别漏网，成片出现画布+mux 双层字幕。
+                    if _size is None and len(_args) > 3:
+                        _om = _re.search(r"\bsize\s*:\s*(\d+)", _args[3])
+                        if _om and int(_om.group(1)) >= 26:
+                            _size = _om.group(1)
                     if _size is not None and not _args[0].strip().startswith(('"', "'", "`")):
                         vv.append(f"{_m.group(1)}(): v5参数级字幕带文字「{_strip[_cm.start():_cm.start()+70]}」")
                         break
