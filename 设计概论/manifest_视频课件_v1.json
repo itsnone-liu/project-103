@@ -1,0 +1,36 @@
+{
+ "dir": "/apps/ss2archive/103/设计概论/视频课件",
+ "built": "2026-12-13",
+ "files": [
+  {
+   "name": "视频课件_分段方案-v1.md",
+   "bytes": 23688,
+   "sha256": "B9F8A4590829EB03B954AC8EC3B860265EC484DDEB368084E7882216BA1EF3DD"
+  },
+  {
+   "name": "视频课件_参考库-v1.md",
+   "bytes": 7858,
+   "sha256": "C4DAD4067A6D0125C11FFF0D3BED5B4C29A44DDD0F725FA3E5309CAC49E50CB4"
+  },
+  {
+   "name": "视频课件_种子v1记录-gl-1-01.md",
+   "bytes": 5648,
+   "sha256": "453DC267C8C757DD1AA1E6D8852ED1D31760A436E163083BE1FB37F5DFEC90EC"
+  },
+  {
+   "name": "gl-1-01_topic.md",
+   "bytes": 9071,
+   "sha256": "799CEA717F3B1DBAB340614C97BEA0B6BC3B5A4948DBF1A8A132224864A340AF"
+  },
+  {
+   "name": "gl-1-01_storyboard.md",
+   "bytes": 8332,
+   "sha256": "35124106A4D5FFB21A1C07B1D817400F4ADB5FF33E7DA9EAEBB1A769088DC17B"
+  },
+  {
+   "name": "final_gl-1-01.mp4",
+   "bytes": 53997538,
+   "sha256": "6C34F5A474BDA884F54E702608F416D4BF462688BBAC795DC04ADF7AAF344AA5"
+  }
+ ]
+}

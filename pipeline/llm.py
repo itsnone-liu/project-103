@@ -31,6 +31,10 @@ ENDPOINTS = {
     # OpenAI 兼容形状实测三验：/v1/models 50 模型含 claude-opus-5-5；chat 补全通；
     # reasoning_effort=high 直通不拒；max_tokens=65536 接受。key=用户级 LMAPI_RELAY_KEY。
     "opus":  ("https://llmapi.pro/v1/chat/completions", "LMAPI_RELAY_KEY", "claude-opus-5-5"),
+    # 2026-12-13 接入：astra 6.3（GPT-6.3 Astra，codex 代理同一 key）。实测：/v1/models 含 gpt-6.3-astra；
+    # reasoning_effort=high 生效（codegen 1,658 reasoning tokens／134 s，low 38 s）；max_tokens=131072 接受；
+    # llmapi.pro 侧同模型亦通（51 模型清单含 gpt-6.3-astra），可作备份口。
+    "astra": ("http://127.0.0.1:8080/v1/chat/completions", "CODEX_PROXY_API_KEY", "gpt-6.3-astra"),
 }
 
 
@@ -137,7 +141,7 @@ def call(model: str, messages: list, *, max_tokens: int | None = None,
             payload["thinking"] = {"type": "disabled"}
     if model == "grok":
         payload["stream"] = True   # 网关流式透传；长 codegen 保活 + 聚合器兼容 reasoning_content
-    if effort and model in ("luna", "sol", "m4", "opus"):
+    if effort and model in ("luna", "sol", "m4", "opus", "astra"):
         payload["reasoning_effort"] = effort
     for attempt in range(6):
         try:
