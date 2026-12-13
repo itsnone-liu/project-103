@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《设计概论》视频课件 · M4 批产试样两段（gl-1-02 / gl-2-01）</title>
+<style>
+:root{
+  --bg:#0c0d10; --panel:#14161b; --panel2:#191c22; --line:#2a2e37;
+  --ink:#f1eee7; --sub:#a7a399; --muted:#706d65;
+  --accent:#2e8f7c; --accent2:#6fc7b4; --ok:#7cc6a1; --warn:#e2b45f; --purple:#c9a7ff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 75% -10%,#10231e 0,var(--bg) 55%);color:var(--ink);font:16px/1.75 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:46px 22px 70px}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--accent2);text-transform:uppercase}
+h1{font-size:clamp(28px,4.2vw,48px);line-height:1.18;margin:14px 0 10px;font-weight:650;letter-spacing:-.02em}
+.lead{color:var(--sub);max-width:900px;margin:0 0 22px;font-size:17px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 30px}
+.badge{font-size:12px;color:var(--sub);border:1px solid var(--line);background:#111318;border-radius:999px;padding:4px 11px}
+.badge.ok{color:var(--ok);border-color:#2e5544}
+.badge.warm{color:var(--warn);border-color:#5a4522}
+.badge.purple{color:var(--purple);border-color:#4a3a66}
+.seg{margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+.seg-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px}
+.seg-head h2{font-size:24px;margin:0;font-weight:640}
+.seg-head .code{font-size:13px;color:var(--accent2);letter-spacing:.06em}
+.hero{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,.86fr);gap:22px;align-items:start}
+.player{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.player-note{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;color:var(--muted);font-size:12px;background:#0f1115;border-top:1px solid var(--line)}
+.side{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px}
+.side h3{font-size:13px;letter-spacing:.12em;color:var(--accent2);margin:0 0 12px;font-weight:600}
+.claim{padding:10px 0;border-top:1px solid var(--line)}
+.claim:first-of-type{border-top:0;padding-top:0}
+.claim b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:2px}
+.claim span{display:block;font-size:12.5px;color:var(--sub);line-height:1.65}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 12px}
+.stat .n{font-size:21px;font-weight:650;color:var(--ink);letter-spacing:-.02em}
+.stat .l{font-size:11px;color:var(--muted);margin-top:2px}
+.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.frames figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.frames img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.frames figcaption{padding:8px 10px;color:var(--muted);font-size:11.5px}
+.section{margin-top:46px}
+.section h2{font-size:20px;margin:0 0 6px;font-weight:620}
+.section .hint{color:var(--sub);font-size:13px;margin:0 0 16px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{color:var(--accent2);font-weight:600;background:#111318}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.note h3{font-size:14px;margin:0 0 8px;color:var(--accent2)}
+.note ul{margin:0;padding-left:18px;color:var(--sub);font-size:13px}
+.note li{margin:5px 0}
+.docs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.doc{font-size:12.5px;color:var(--accent2);border:1px solid var(--line);background:#101216;border-radius:999px;padding:7px 14px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.frames{grid-template-columns:repeat(2,1fr)}.notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">103 · 设计概论 · 视频线 · M4 批产试样</div>
+  <h1>M4 试跑两段：需求是原动力，科技是条件<br>中国设计概念的演变</h1>
+  <p class="lead">按你的口径：<b>astra 6.3 仍只做种子，不进入批产</b>；批产先用 MiniMax M4 高推理试跑两段，覆盖两种题型——一段是「理论＋器物证据」，一段是「词义演变史论」。两段都走完整生产线（storyboard → TTS → decide → codegen → render → QA → mux），请重点看：信息密度、页面节奏、文字可读性、与 astra 种子的质感差距。</p>
+
+  <div class="badges">
+    <span class="badge ok">两段 QA 全 PASS · 0 空白帧</span>
+    <span class="badge ok">各 54 条字幕 · 单层烧入</span>
+    <span class="badge purple">MiniMax M4 · reasoning_effort=high</span>
+    <span class="badge">292.33 s / 293.83 s（均在 290—330）</span>
+    <span class="badge warm">批产是否全面用 M4，待你这两段看完再定</span>
+  </div>
+
+  <!-- ============ gl-1-02 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>需求是原动力，科技是条件</h2>
+      <span class="code">gl-1-02 · 第 1 章 1.2—1.3 · M4</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/glm4/gl-1-02-poster.jpg" src="/glm4/final_gl-1-02.mp4"></video>
+        <div class="player-note"><span>final_gl-1-02.mp4 · 1080p24 · 34.5 MB</span><span>292.33 s · 54 句</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 入口 · 需求是什么</b><span>日常取用 → 渴求与欲望 → 马斯洛五层压成物质／精神两类；不背成死楼梯。</span></div>
+        <div class="claim"><b>02 器物证据</b><span>马家窑尖底瓶：小口、长身、双耳、尖底，打水好用，旋涡纹又满足审美；波斯黄金狮形杯把武力与黄金欲望装进器形。</span></div>
+        <div class="claim"><b>03 个性化</b><span>福蒂袖珍刀 17 种 vs 39 种：说我是谁、让你再买、提高猜中率；路虎／劳斯莱斯／特斯拉／保时捷各答一种生活。</span></div>
+        <div class="claim"><b>04 需求推进</b><span>服饰三段；吸尘器 158 kg 上门服务 → 便携 → Roomba 3.5 kg 自主清扫。</span></div>
+        <div class="claim"><b>05 科技条件</b><span>材料四阶段、智能材料与导电墨水；技术史三段；技术是硬件，设计是软件。</span></div>
+        <div class="claim"><b>06 收口</b><span>需求拉、科技推、设计落地；考点：需求五层与两类／科技为什么是基础条件。</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">292.33 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">63,698</div><div class="l">codegen 字符</div></div>
+      <div class="stat"><div class="n">94,137</div><div class="l">M4 tokens（含推理）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白帧</div></div>
+      <div class="stat"><div class="n">≈62 min</div><div class="l">墙钟（含 1 次 504 重试）</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/glm4/gl-1-02-frame-01.jpg" alt=""><figcaption>20 s · 日常四物，需求入场</figcaption></figure>
+      <figure><img src="/glm4/gl-1-02-frame-02.jpg" alt=""><figcaption>65 s · 尖底瓶：小口长身双耳尖底</figcaption></figure>
+      <figure><img src="/glm4/gl-1-02-frame-04.jpg" alt=""><figcaption>165 s · 吸尘器重量递降</figcaption></figure>
+      <figure><img src="/glm4/gl-1-02-frame-05.jpg" alt=""><figcaption>230 s · 技术史：从手艺到机器</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ gl-2-01 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>中国设计概念的演变</h2>
+      <span class="code">gl-2-01 · 第 2 章 2.1 · M4</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/glm4/gl-2-01-poster.jpg" src="/glm4/final_gl-2-01.mp4"></video>
+        <div class="player-note"><span>final_gl-2-01.mp4 · 1080p24 · 37.9 MB</span><span>293.83 s · 54 句</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 入口 · 古义</b><span>《说文》：设＝施陈，计＝会也／算也；古汉语「设计」是预先计划并执行，与造型艺术无直接关系。</span></div>
+        <div class="claim"><b>02 经营</b><span>《诗经》灵台、《尚书》卜宅 → 谢赫六法第五「经营位置」→ 郭熙「必合天地」；宾主、疏密、呼应、藏露、开合、虚实。</span></div>
+        <div class="claim"><b>03 意匠</b><span>意图＋匠心；杜甫「意匠惨澹经营中」；与西方 Disegno 对读：动手前先做空间与造型的规划。</span></div>
+        <div class="claim"><b>04 近代译名</b><span>Design 经日本传入；图案、美术工艺、工艺美术、实用美术、商业美术多名并存；1926《最新图案法》、1936《辞海》。</span></div>
+        <div class="claim"><b>05 工艺美术到设计</b><span>蔡元培 1920、张德荣 1934；现代汉语词典与张道一《工业设计全书》；动词／名词双性。</span></div>
+        <div class="claim"><b>06 收口</b><span>百工—工艺—图案—设计；词变因生产方式变；考点：四段演变／经营、意匠与设计的对应。</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">293.83 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">52,031</div><div class="l">codegen 字符</div></div>
+      <div class="stat"><div class="n">70,578</div><div class="l">M4 tokens（含推理）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白帧</div></div>
+      <div class="stat"><div class="n">≈24 min</div><div class="l">墙钟</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/glm4/gl-2-01-frame-01.jpg" alt=""><figcaption>30 s · 从「经营」说起</figcaption></figure>
+      <figure><img src="/glm4/gl-2-01-frame-03.jpg" alt=""><figcaption>130 s · 近代译名乱流</figcaption></figure>
+      <figure><img src="/glm4/gl-2-01-frame-04.jpg" alt=""><figcaption>180 s · 工艺美术与实用美术</figcaption></figure>
+      <figure><img src="/glm4/gl-2-01-frame-05.jpg" alt=""><figcaption>240 s · 词义收拢到「设计」</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>与 astra 种子对照</h2>
+    <p class="hint">同一套 profile、同一条生产线；差别主要在模型与题型。墙钟含 TTS 与渲染，不是纯模型耗时。</p>
+    <table>
+      <tr><th>项目</th><th>gl-1-01（种子）</th><th>gl-1-02（M4 试样）</th><th>gl-2-01（M4 试样）</th></tr>
+      <tr><td>模型</td><td>astra 6.3 high</td><td>MiniMax M4 high</td><td>MiniMax M4 high</td></tr>
+      <tr><td>时长</td><td class="num">308.62 s</td><td class="num">292.33 s</td><td class="num">293.83 s</td></tr>
+      <tr><td>字幕／旁白</td><td class="num">54 条</td><td class="num">54 条</td><td class="num">54 条</td></tr>
+      <tr><td>codegen 规模</td><td class="num">57,811 字符 / 26,630 tok</td><td class="num">63,698 字符 / 94,137 tok</td><td class="num">52,031 字符 / 70,578 tok</td></tr>
+      <tr><td>QA</td><td>PASS · 0 空白帧</td><td>PASS · 0 空白帧</td><td>PASS · 0 空白帧</td></tr>
+      <tr><td>粗剪墙钟</td><td>约 35 min（含 1 次修复）</td><td>约 62 min（含 1 次 504 重试）</td><td>约 24 min</td></tr>
+      <tr><td>对证图</td><td>教材图 1-1 石斧</td><td>按方案不设（信息图）</td><td>按方案不设（词义时间轴）</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>看片时请重点看</h2>
+    <div class="notes">
+      <div class="note">
+        <h3>内容与结构</h3>
+        <ul>
+          <li>gl-1-02：需求五层→两类是否讲清；尖底瓶的功能推理是否成立；科技段是否被压成材料罗列。</li>
+          <li>gl-2-01：经营／意匠／Disegno 三者的对应是否顺；近代译名是否只列名词、缺少因果。</li>
+          <li>两段都按「一句一状态」生成，若出现连续两句同页，属于需要返修的点。</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h3>画面与可读性</h3>
+        <ul>
+          <li>M4 版信息密度偏高：页眉、卡片小字、引线标注是否在 1080p 实际播放尺寸下可读。</li>
+          <li>纸底整体亮度正常（全片 YAVG 约 224—237），未见整体过暗；局部辅助字仍可能偏浅。</li>
+          <li>gl-1-02 有一次 504 重试，成片本身未受影响；若后续批产，需接受 M4 偶发长尾。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>资料入口</h2>
+    <div class="docs">
+      <a class="doc" href="/glv/plan.md">分段方案 v1（62 段）</a>
+      <a class="doc" href="/glv/ref.md">参考库 v1</a>
+      <a class="doc" href="/glv/seed.md">astra 种子记录</a>
+      <a class="doc" href="/glm4/topic-1-02.md">gl-1-02 topic</a>
+      <a class="doc" href="/glm4/topic-2-01.md">gl-2-01 topic</a>
+      <a class="doc" href="/glm4/record.md">M4 试样记录 v1</a>
+      <a class="doc" href="/glv.html">← 回到种子审片页</a>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>103 · 设计概论 · M4 批产试样 · 2026-12-13 · astra 仍只做种子</span>
+    <span><a href="/">← 画廊首页</a></span>
+  </div>
+</div>
+</body>
+</html>
