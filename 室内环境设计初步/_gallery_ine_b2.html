@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《室内环境设计初步》视频课件 · B2 十五段（第 4—6 章）</title>
+<style>
+:root{
+  --bg:#0c0d10; --panel:#14161b; --panel2:#191c22; --line:#2a2e37;
+  --ink:#f1eee7; --sub:#a7a399; --muted:#706d65;
+  --accent:#2e8f7c; --accent2:#6fc7b4; --ok:#7cc6a1; --warn:#e2b45f; --purple:#c9a7ff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 75% -10%,#10231e 0,var(--bg) 55%);color:var(--ink);font:16px/1.75 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:46px 22px 70px}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--accent2);text-transform:uppercase}
+h1{font-size:clamp(28px,4.2vw,48px);line-height:1.18;margin:14px 0 10px;font-weight:650;letter-spacing:-.02em}
+.lead{color:var(--sub);max-width:900px;margin:0 0 22px;font-size:17px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 30px}
+.badge{font-size:12px;color:var(--sub);border:1px solid var(--line);background:#111318;border-radius:999px;padding:4px 11px}
+.badge.ok{color:var(--ok);border-color:#2e5544}
+.badge.warm{color:var(--warn);border-color:#5a4522}
+.badge.purple{color:var(--purple);border-color:#4a3a66}
+.seg{margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+.seg-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px}
+.seg-head h2{font-size:24px;margin:0;font-weight:640}
+.seg-head .code{font-size:13px;color:var(--accent2);letter-spacing:.06em}
+.hero{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,.86fr);gap:22px;align-items:start}
+.player{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.player-note{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;color:var(--muted);font-size:12px;background:#0f1115;border-top:1px solid var(--line)}
+.side{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px}
+.side h3{font-size:13px;letter-spacing:.12em;color:var(--accent2);margin:0 0 12px;font-weight:600}
+.claim{padding:10px 0;border-top:1px solid var(--line)}
+.claim:first-of-type{border-top:0;padding-top:0}
+.claim b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:2px}
+.claim span{display:block;font-size:12.5px;color:var(--sub);line-height:1.65}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 12px}
+.stat .n{font-size:21px;font-weight:650;color:var(--ink);letter-spacing:-.02em}
+.stat .l{font-size:11px;color:var(--muted);margin-top:2px}
+.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.frames figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.frames img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.frames figcaption{padding:8px 10px;color:var(--muted);font-size:11.5px}
+.section{margin-top:46px}
+.section h2{font-size:20px;margin:0 0 6px;font-weight:620}
+.section .hint{color:var(--sub);font-size:13px;margin:0 0 16px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.note h3{font-size:14px;margin:0 0 8px;color:var(--accent2)}
+.note ul{margin:0;padding-left:18px;color:var(--sub);font-size:13px}
+.note li{margin:5px 0}
+.docs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.doc{font-size:12.5px;color:var(--accent2);border:1px solid var(--line);background:#101216;border-radius:999px;padding:7px 14px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.frames{grid-template-columns:repeat(2,1fr)}.notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">103 · 室内环境设计初步 · 视频线 · B2 批产交付</div>
+  <h1>十五段：尺度、界面与光环境</h1>
+  <p class="lead">B2 十五段（第 4—6 章：尺度、界面、光环境）走完全线：storyboard → TTS → decide → codegen → render → QA → mux。每段 54 句、单层烧入字幕，画布正文收在 y&lt;930 字幕安全区。15 段均由 llmapi.pro <b>gpt-6.2-sol 高推理</b>完成 decide/codegen，旁白为人工定稿。合计 4691.41 s、242.9 MB、979,965 tokens；B1 十六段已交付，B3（15 段）／B4（16 段）待产。</p>
+
+  <div class="badges">
+    <span class="badge ok">B2 十五段 QA 全 PASS</span>
+    <span class="badge ok">各 54 条字幕 · 单层烧入</span>
+    <span class="badge purple">15 段 sol high</span>
+    <span class="badge">303.7—327.2 s（均在 290—330）</span>
+    <span class="badge">B1+B2 31/62 段</span>
+    <span class="badge ok">B2 已齐 · 2026-12-16</span>
+  </div>
+
+  <!-- ============ ine-4-01 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>设计从人的身体开始量</h2>
+      <span class="code">ine-4-01 · 第 4 章 尺度：人体与家具·4.1 人体尺寸：从&quot;一个人有多大&quot;开始 · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/inev2/ine-4-01-poster.jpg" src="/inev2/final_ine-4-01.mp4"></video>
+        <div class="player-note"><span>304.46 s · 12.6 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 站到教室中间</b><span>全班起立两臂平举；转身碰肩；A4 量三样；锚句落黑板</span></div>
+        <div class="claim"><b>02 一个人有多大</b><span>身高、肩宽、厚度；站立方框；床与床边 600</span></div>
+        <div class="claim"><b>03 坐下来，伸手够得着</b><span>坐面 450、桌高 750；前伸与踮脚；活动圈不是体积</span></div>
+        <div class="claim"><b>04 站、坐、走各占多少</b><span>450×350、600×600、600；碰肩与侧身；900／1100</span></div>
+        <div class="claim"><b>05 差出来的那一截</b><span>老人、孩子、孕妇；余量不是浪费</span></div>
+        <div class="claim"><b>06 常用值的边界</b><span>统计值有出入；取值写清；本段动作＋下段路标</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">304.46 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">40,739</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">42,041</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/inev2/ine-4-01-frame-01.jpg" alt=""><figcaption>34.3 s · 站到教室中间</figcaption></figure>
+      <figure><img src="/inev2/ine-4-01-frame-02.jpg" alt=""><figcaption>92.4 s · 个人有多大</figcaption></figure>
+      <figure><img src="/inev2/ine-4-01-frame-03.jpg" alt=""><figcaption>190.3 s · 站、坐、走各占多少</figcaption></figure>
+      <figure><img src="/inev2/ine-4-01-frame-04.jpg" alt=""><figcaption>285.6 s · 常用值的边界</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ine-4-02 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>一个动作要多大地方</h2>
+      <span class="code">ine-4-02 · 第 4 章 尺度：人体与家具·4.2 一个动作要多大地方：坐、起、走、转、端、推 · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/inev2/ine-4-02-poster.jpg" src="/inev2/final_ine-4-02.mp4"></video>
+        <div class="player-note"><span>303.71 s · 20.0 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 坐与起</b><span>坐 600×600；椅后留 300；靠墙椅子老人难起；卡座让位</span></div>
+        <div class="claim"><b>02 走与错身</b><span>空手 600；错身 1200—1400；对撞与侧身；主 1100／次 900</span></div>
+        <div class="claim"><b>03 端盘</b><span>端盘占 700—800；后厨热汤；取餐口 400 改 600</span></div>
+        <div class="claim"><b>04 推与转</b><span>婴儿车与门 900；原地转 600；轮椅回转 1500；卫生间 5㎡</span></div>
+        <div class="claim"><b>05 净宽不是缝</b><span>1420 剩 520；1420 拆成 1800；判据量人能走的净宽；身体当尺</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>常用值非条文；场景带动作；胶带摆场；本段动作＋下段路标</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">303.71 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">41,576</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">60,563</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/inev2/ine-4-02-frame-01.jpg" alt=""><figcaption>32.8 s · 坐与起</figcaption></figure>
+      <figure><img src="/inev2/ine-4-02-frame-02.jpg" alt=""><figcaption>86.1 s · 走与错身</figcaption></figure>
+      <figure><img src="/inev2/ine-4-02-frame-03.jpg" alt=""><figcaption>186.0 s · 推与转</figcaption></figure>
+      <figure><img src="/inev2/ine-4-02-frame-04.jpg" alt=""><figcaption>285.9 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ine-4-03 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>桌、椅、卡座、吧台的常用尺寸</h2>
+      <span class="code">ine-4-03 · 第 4 章 尺度：人体与家具·4.3 家具尺寸：桌、椅、卡座、吧台 · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/inev2/ine-4-03-poster.jpg" src="/inev2/final_ine-4-03.mp4"></video>
+        <div class="player-note"><span>309.79 s · 17.4 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 家具是动作的容器</b><span>一套冻结常用值：桌、椅、卡座、吧台、吧台椅、边柜、洗手台</span></div>
+        <div class="claim"><b>02 桌子为什么 750</b><span>450＋150＋余量；桌下净高与净宽；网红椅事故；实地坐 5 分钟</span></div>
+        <div class="claim"><b>03 椅子</b><span>坐起推；椅后 300；实测 420—470；扶手 550；买前量三样</span></div>
+        <div class="claim"><b>04 卡座</b><span>总深 600＝坐深＋靠背；750 太深；卡座桌高共用；里面的人出来</span></div>
+        <div class="claim"><b>05 吧台</b><span>1100 的来历；高差 350；离台 600、后面 900；周慧兰降到 1000</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>标称 700 实测 690／705；成品与定制；本段动作＋下段路标</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">309.79 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">46,568</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">116,323</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/inev2/ine-4-03-frame-01.jpg" alt=""><figcaption>30.1 s · 家具是动作的容器</figcaption></figure>
+      <figure><img src="/inev2/ine-4-03-frame-02.jpg" alt=""><figcaption>85.3 s · 桌子为什么 750</figcaption></figure>
+      <figure><img src="/inev2/ine-4-03-frame-03.jpg" alt=""><figcaption>187.8 s · 卡座</figcaption></figure>
+      <figure><img src="/inev2/ine-4-03-frame-04.jpg" alt=""><figcaption>293.8 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ine-4-04 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>排桌账：1800 的排距怎么算</h2>
+      <span class="code">ine-4-04 · 第 4 章 尺度：人体与家具·4.5 把尺寸排进平面：两人桌区排桌账 · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/inev2/ine-4-04-poster.jpg" src="/inev2/final_ine-4-04.mp4"></video>
+        <div class="player-note"><span>307.46 s · 16.9 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 六张桌，1.42 米</b><span>6 桌 12 椅 3 排；桌边到桌边 1.42 米；图上尺寸一个没错</span></div>
+        <div class="claim"><b>02 胶带摆出来的缝</b><span>两椅拉开只剩不到一米；端托盘过不去；1.42−0.45−0.45＝0.52</span></div>
+        <div class="claim"><b>03 排距 1800 的构成</b><span>450＋900＋450；长向 5700 余 300；宽向 4000；6 桌 12 座、每座 2.0㎡</span></div>
+        <div class="claim"><b>04 1420 的账</b><span>4940 余 1060 又塞椅子；先摆家具再找通道；窗边外摆</span></div>
+        <div class="claim"><b>05 六张还是八张</b><span>8 张要 8200；区只有 6000；两条路的代价；用数字回答</span></div>
+        <div class="claim"><b>06 倒着算与动作</b><span>5400 只放 2 排；图边那句净宽定义；胶带复核；本段动作＋下段路标</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">307.46 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">40,268</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">79,937</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/inev2/ine-4-04-frame-01.jpg" alt=""><figcaption>32.5 s · 张桌，1.42 米</figcaption></figure>
+      <figure><img src="/inev2/ine-4-04-frame-02.jpg" alt=""><figcaption>82.8 s · 胶带摆出来的缝</figcaption></figure>
+      <figure><img src="/inev2/ine-4-04-frame-03.jpg" alt=""><figcaption>199.9 s · 1420 的账</figcaption></figure>
+      <figure><img src="/inev2/ine-4-04-frame-04.jpg" alt=""><figcaption>287.1 s · 倒着算与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ine-4-05 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>无障碍与四种数字来源</h2>
+      <span class="code">ine-4-05 · 第 4 章 尺度：人体与家具·4.4 无障碍与特殊人群＋4.6 数字从哪里来：四种来源与边界 · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/inev2/ine-4-05-poster.jpg" src="/inev2/final_ine-4-05.mp4"></video>
+        <div class="player-note"><span>305.71 s · 15.1 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 多余的尺寸</b><span>婴儿车、助行器、拐；无障碍是给每一个&quot;某一天&quot;的你；门口先看三样</span></div>
+        <div class="claim"><b>02 轮椅通行</b><span>门 900／1500、走道 1200、回转 1500、转移 800、膝部 650／450</span></div>
+        <div class="claim"><b>03 老人起身</b><span>周慧兰的奶奶；手在门框上摸一把；小坡、门边扶手、靠背椅；850—900</span></div>
+        <div class="claim"><b>04 5 平方米的边界</b><span>89.4 里的 5 平方米放不下 1500；外开、扶手、悬挑、1:12；程野只画坡板</span></div>
+        <div class="claim"><b>05 四种来源</b><span>规范、厂家、实测、自己量；各在哪信；程野没标来源</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>尺寸来源四行；一句话收束；标&quot;待核&quot;；本段动作＋下段路标</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">305.71 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">44,540</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">82,871</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/inev2/ine-4-05-frame-01.jpg" alt=""><figcaption>25.3 s · 多余的尺寸</figcaption></figure>
+      <figure><img src="/inev2/ine-4-05-frame-02.jpg" alt=""><figcaption>80.4 s · 轮椅通行</figcaption></figure>
+      <figure><img src="/inev2/ine-4-05-frame-03.jpg" alt=""><figcaption>176.3 s · 5 平方米的边界</figcaption></figure>
+      <figure><img src="/inev2/ine-4-05-frame-04.jpg" alt=""><figcaption>288.6 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ine-5-01 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>三张皮：地面走人、墙面围人、顶棚罩人</h2>
+      <span class="code">ine-5-01 · 第 5 章 界面：地面、墙面与顶棚·5.1 三张皮：地面走人，墙面围人，顶棚罩人 · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/inev2/ine-5-01-poster.jpg" src="/inev2/final_ine-5-01.mp4"></video>
+        <div class="player-note"><span>312.58 s · 12.1 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 材料板与那一问</b><span>周慧兰抠缝问“好擦吗”；五块小样全是色块</span></div>
+        <div class="claim"><b>02 郑师傅与高老师</b><span>缝、坡、靠背黑印；五种材料说不清用法</span></div>
+        <div class="claim"><b>03 三个人各摸一个面</b><span>程野摸地、闻笛摸墙、晓白抬头；地面承受</span></div>
+        <div class="claim"><b>04 三张皮各干什么</b><span>地面走人、墙面围人、顶棚罩人；脏有高度</span></div>
+        <div class="claim"><b>05 三句判据与第一版</b><span>谁碰、怎么脏、多久擦；好看排第四；反例</span></div>
+        <div class="claim"><b>06 边界与下一段</b><span>界面可以不做；地砖墙砖两回事；去数缝</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">312.58 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">35,827</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">106,539</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/inev2/ine-5-01-frame-01.jpg" alt=""><figcaption>27.9 s · 材料板与那一问</figcaption></figure>
+      <figure><img src="/inev2/ine-5-01-frame-02.jpg" alt=""><figcaption>74.2 s · 郑师傅与高老师</figcaption></figure>
+      <figure><img src="/inev2/ine-5-01-frame-03.jpg" alt=""><figcaption>172.7 s · 张皮各干什么</figcaption></figure>
+      <figure><img src="/inev2/ine-5-01-frame-04.jpg" alt=""><figcaption>288.3 s · 边界与下一段</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ine-5-02 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>地面：先数缝，再定砖</h2>
+      <span class="code">ine-5-02 · 第 5 章 界面：地面、墙面与顶棚·5.2 地面：先数缝，再定砖 · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/inev2/ine-5-02-poster.jpg" src="/inev2/final_ine-5-02.mp4"></video>
+        <div class="player-note"><span>309.29 s · 15.6 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 先问位置</b><span>1100 通道数踩踏位置；市场里翻砖看背面</span></div>
+        <div class="claim"><b>02 一笔缝长账</b><span>1÷短边＋1÷长边；894 米对 224 米；美缝钱</span></div>
+        <div class="claim"><b>03 四个问题</b><span>谁走／水油／安静／怎么洗；硬地面与软包</span></div>
+        <div class="claim"><b>04 正例与排砖模数</b><span>600×1200 通缝；起铺点；损耗 10%—15%</span></div>
+        <div class="claim"><b>05 反例与边界</b><span>小砖白水泥发灰；抛光砖打滑；旧水磨石</span></div>
+        <div class="claim"><b>06 谁来搬与基层</b><span>门口 1500 搬砖；小锤敲空鼓；找坡到地漏</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">309.29 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">44,391</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">52,094</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/inev2/ine-5-02-frame-01.jpg" alt=""><figcaption>28.2 s · 先问位置</figcaption></figure>
+      <figure><img src="/inev2/ine-5-02-frame-02.jpg" alt=""><figcaption>78.7 s · 笔缝长账</figcaption></figure>
+      <figure><img src="/inev2/ine-5-02-frame-03.jpg" alt=""><figcaption>180.6 s · 正例与排砖模数</figcaption></figure>
+      <figure><img src="/inev2/ine-5-02-frame-04.jpg" alt=""><figcaption>285.3 s · 谁来搬与基层</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ine-5-03 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>墙面：按高度分段</h2>
+      <span class="code">ine-5-03 · 第 5 章 界面：地面、墙面与顶棚·5.3 墙面：按高度分段，不按整墙一种做法 · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/inev2/ine-5-03-poster.jpg" src="/inev2/final_ine-5-03.mp4"></video>
+        <div class="player-note"><span>317.62 s · 18.3 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 一面墙接住几十个后背</b><span>靠背 900—1100；整墙一种做法三个月发黑</span></div>
+        <div class="claim"><b>02 四段高度</b><span>脏区／手区／视线区／少碰区；开关插座高度</span></div>
+        <div class="claim"><b>03 窗台 900 与正例</b><span>窗台比桌面高 150；窗顶 2400 上留 200；正例</span></div>
+        <div class="claim"><b>04 反例与边界</b><span>全墙浅色发黑；墙布进后厨；基层三条</span></div>
+        <div class="claim"><b>05 挂东西与展开</b><span>预埋木方；插座避板缝；四面墙展开再算量</span></div>
+        <div class="claim"><b>06 面积账与洞口</b><span>周长×高−洞口；97.43 平方米；窗台下挂 20</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">317.62 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">41,456</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">68,649</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/inev2/ine-5-03-frame-01.jpg" alt=""><figcaption>29.2 s · 面墙接住几十个后背</figcaption></figure>
+      <figure><img src="/inev2/ine-5-03-frame-02.jpg" alt=""><figcaption>74.7 s · 段高度</figcaption></figure>
+      <figure><img src="/inev2/ine-5-03-frame-03.jpg" alt=""><figcaption>180.9 s · 反例与边界</figcaption></figure>
+      <figure><img src="/inev2/ine-5-03-frame-04.jpg" alt=""><figcaption>294.4 s · 面积账与洞口</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ine-5-04 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>净高账：2600 还是 2350，是一笔账</h2>
+      <span class="code">ine-5-04 · 第 5 章 界面：地面、墙面与顶棚·5.4 顶棚：2600 还是 2350，是一笔账 · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/inev2/ine-5-04-poster.jpg" src="/inev2/final_ine-5-04.mp4"></video>
+        <div class="player-note"><span>327.17 s · 13.3 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 三个数</b><span>3200／2350／2600；梁会从平顶里戳出来</span></div>
+        <div class="claim"><b>02 两条路各有代价</b><span>全屋 2350 有 850；2600 加包梁留 600</span></div>
+        <div class="claim"><b>03 三条判据</b><span>管线／位置／检修；包梁盒只有 250</span></div>
+        <div class="claim"><b>04 净高够不够</b><span>2200／2100；剩 150 余量；压低不省钱</span></div>
+        <div class="claim"><b>05 差 162 元的账</b><span>11784 对 11622；选方案乙；反例与面层</span></div>
+        <div class="claim"><b>06 边界与梁偏位</b><span>后厨 2400；裸顶；梁偏 120；尺寸只能量</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">327.17 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">42,813</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">46,821</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/inev2/ine-5-04-frame-01.jpg" alt=""><figcaption>28.0 s · 个数</figcaption></figure>
+      <figure><img src="/inev2/ine-5-04-frame-02.jpg" alt=""><figcaption>88.0 s · 两条路各有代价</figcaption></figure>
+      <figure><img src="/inev2/ine-5-04-frame-03.jpg" alt=""><figcaption>195.1 s · 净高够不够</figcaption></figure>
+      <figure><img src="/inev2/ine-5-04-frame-04.jpg" alt=""><figcaption>303.9 s · 边界与梁偏位</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ine-5-05 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>分层与收口：看不见的是层</h2>
+      <span class="code">ine-5-05 · 第 5 章 界面：地面、墙面与顶棚·5.5 分层：看得见的是面，看不见的是层＋5.6 标高与收口：两个面怎么接头 · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/inev2/ine-5-05-poster.jpg" src="/inev2/final_ine-5-05.mp4"></video>
+        <div class="player-note"><span>321.96 s · 17.8 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 一条线</b><span>“画了几层”；地砖 10、砂浆 6、找平 25；防水闭水</span></div>
+        <div class="claim"><b>02 四层从下往上</b><span>墙与顶的分层；基层空鼓；皮长在骨头上</span></div>
+        <div class="claim"><b>03 表格与时间</b><span>五列表；25＋6＋10＝41；养护与含水率</span></div>
+        <div class="claim"><b>04 基准与反例</b><span>3200 按完成地面；3159／559；标高工期钱</span></div>
+        <div class="claim"><b>05 收口五处</b><span>踢脚、阴角灯槽、门口、阳角；最费工易返工</span></div>
+        <div class="claim"><b>06 工具、周慧兰与 CP3</b><span>门套窗台；拖把与扫地机器人；CP3 预告</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">321.96 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">44,205</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">46,671</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/inev2/ine-5-05-frame-01.jpg" alt=""><figcaption>26.6 s · 条线</figcaption></figure>
+      <figure><img src="/inev2/ine-5-05-frame-02.jpg" alt=""><figcaption>83.0 s · 层从下往上</figcaption></figure>
+      <figure><img src="/inev2/ine-5-05-frame-03.jpg" alt=""><figcaption>191.6 s · 基准与反例</figcaption></figure>
+      <figure><img src="/inev2/ine-5-05-frame-04.jpg" alt=""><figcaption>295.0 s · 工具、周慧兰与 CP3</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ine-6-01 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>窗是白天的第一盏灯</h2>
+      <span class="code">ine-6-01 · 第 6 章 光环境设计初步·6.1 天然采光：窗是白天的第一盏灯 · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/inev2/ine-6-01-poster.jpg" src="/inev2/final_ine-6-01.mp4"></video>
+        <div class="player-note"><span>316.33 s · 19.5 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 九点的三个读数</b><span>照度计九点的三个读数，一间屋差十几倍</span></div>
+        <div class="claim"><b>02 窗只给窗边</b><span>窗只给窗边：窗洞 5400×1500、窗台 900；有效进深约 3 米</span></div>
+        <div class="claim"><b>03 一天里的三个数</b><span>一天三个数；挡、偏、补</span></div>
+        <div class="claim"><b>04 西晒与窗台</b><span>西晒遮阳；窗台比桌面高 150；桌与墙留 100</span></div>
+        <div class="claim"><b>05 一条亮带，三条带</b><span>亮带只占前头：窗边短坐、里侧长坐</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>窗不能扩；阴天也要开灯；本段动作＋路标</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">316.33 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">33,494</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">69,327</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/inev2/ine-6-01-frame-01.jpg" alt=""><figcaption>32.3 s · 九点的三个读数</figcaption></figure>
+      <figure><img src="/inev2/ine-6-01-frame-02.jpg" alt=""><figcaption>99.4 s · 窗只给窗边</figcaption></figure>
+      <figure><img src="/inev2/ine-6-01-frame-03.jpg" alt=""><figcaption>202.1 s · 西晒与窗台</figcaption></figure>
+      <figure><img src="/inev2/ine-6-01-frame-04.jpg" alt=""><figcaption>297.1 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ine-6-02 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>三层照明与回路</h2>
+      <span class="code">ine-6-02 · 第 6 章 光环境设计初步·6.2 人工照明：先分三层，再定回路 · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/inev2/ine-6-02-poster.jpg" src="/inev2/final_ine-6-02.mp4"></video>
+        <div class="player-note"><span>311.46 s · 20.8 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 三张卡片</b><span>主灯辅灯按强弱，三层按任务</span></div>
+        <div class="claim"><b>02 三层各照什么</b><span>基础／重点／陈设各照什么、各用哪类灯</span></div>
+        <div class="claim"><b>03 二十几盏灯全在正中</b><span>二十几盏全在正中：影子落在吧台正中</span></div>
+        <div class="claim"><b>04 台面还是地面</b><span>高老师三问：工作面、照度、回路</span></div>
+        <div class="claim"><b>05 回路分组</b><span>八路＋1 位备用；坏一路不全黑</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>小空间一层够；每盏灯三句话</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">311.46 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">39,023</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">42,782</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/inev2/ine-6-02-frame-01.jpg" alt=""><figcaption>30.8 s · 张卡片</figcaption></figure>
+      <figure><img src="/inev2/ine-6-02-frame-02.jpg" alt=""><figcaption>82.8 s · 层各照什么</figcaption></figure>
+      <figure><img src="/inev2/ine-6-02-frame-03.jpg" alt=""><figcaption>189.8 s · 台面还是地面</figcaption></figure>
+      <figure><img src="/inev2/ine-6-02-frame-04.jpg" alt=""><figcaption>298.9 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ine-6-03 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>照度：工作面要多少 lx</h2>
+      <span class="code">ine-6-03 · 第 6 章 光环境设计初步·6.3 照度：工作面要多少 lx · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/inev2/ine-6-03-poster.jpg" src="/inev2/final_ine-6-03.mp4"></video>
+        <div class="player-note"><span>311.58 s · 14.4 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 三百一</b><span>空场 310，人站进去 150</span></div>
+        <div class="claim"><b>02 量哪个面</b><span>量哪个面：100—150／300—500／750</span></div>
+        <div class="claim"><b>03 为什么手一放就暗</b><span>挡光体；影子只偏 43 毫米；光源挪近、两个方向</span></div>
+        <div class="claim"><b>04 空场与操作</b><span>空场与操作两列读数；探头怎么放</span></div>
+        <div class="claim"><b>05 八只还是几只</b><span>N 的算式：7.425 → 8 只；反算 808</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>750 不是越亮越好；通道至少 150；本段动作</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">311.58 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">40,508</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">42,984</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/inev2/ine-6-03-frame-01.jpg" alt=""><figcaption>24.0 s · 百一</figcaption></figure>
+      <figure><img src="/inev2/ine-6-03-frame-02.jpg" alt=""><figcaption>80.3 s · 量哪个面</figcaption></figure>
+      <figure><img src="/inev2/ine-6-03-frame-03.jpg" alt=""><figcaption>186.6 s · 空场与操作</figcaption></figure>
+      <figure><img src="/inev2/ine-6-03-frame-04.jpg" alt=""><figcaption>291.2 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ine-6-04 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>色温分区与灯位</h2>
+      <span class="code">ine-6-04 · 第 6 章 光环境设计初步·6.4 色温：黄白冷暖要分区／6.5 灯具类型与布置：灯装在哪、往哪照 · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/inev2/ine-6-04-poster.jpg" src="/inev2/final_ine-6-04.mp4"></video>
+        <div class="player-note"><span>316.38 s · 14.3 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 黄得像旧报纸</b><span>杯底一圈黄、后厨一片白：白不是一种白</span></div>
+        <div class="claim"><b>02 三个数放哪</b><span>3000／4000／5000 的分区与混用后果</span></div>
+        <div class="claim"><b>03 分箱与窗光</b><span>分箱采购、同路不混；下午四点以桌子为准</span></div>
+        <div class="claim"><b>04 灯位四件事</b><span>灯位四件事与四步顺序；五类灯</span></div>
+        <div class="claim"><b>05 洗墙、吊灯、柜下、轨道</b><span>离墙 300—500；吧台两种做法；灯只装梁间</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>统一 4000K 的代价；交给师傅的判据</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">316.38 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">37,306</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">43,457</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/inev2/ine-6-04-frame-01.jpg" alt=""><figcaption>26.5 s · 黄得像旧报纸</figcaption></figure>
+      <figure><img src="/inev2/ine-6-04-frame-02.jpg" alt=""><figcaption>75.8 s · 个数放哪</figcaption></figure>
+      <figure><img src="/inev2/ine-6-04-frame-03.jpg" alt=""><figcaption>185.4 s · 灯位四件事</figcaption></figure>
+      <figure><img src="/inev2/ine-6-04-frame-04.jpg" alt=""><figcaption>296.1 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ine-6-05 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>分时、开关与维护</h2>
+      <span class="code">ine-6-05 · 第 6 章 光环境设计初步·6.6 分时、开关与维护 · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/inev2/ine-6-05-poster.jpg" src="/inev2/final_ine-6-05.mp4"></video>
+        <div class="player-note"><span>315.92 s · 15.0 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 怎么关</b><span>一个总开关；八路分了没标</span></div>
+        <div class="claim"><b>02 一张贴在箱子里的表</b><span>早市／白天／晚间三行；打烊只留 L8</span></div>
+        <div class="claim"><b>03 总账 · 782W</b><span>8—10W/㎡；715—894；782W；8.7；局部 24</span></div>
+        <div class="claim"><b>04 电费与维护系数</b><span>4.7 度；维护系数 0.8；月月擦、年年查</span></div>
+        <div class="claim"><b>05 灯罩、驱动、备件</b><span>灯罩拆洗、检修口 300、备件 3%—5%</span></div>
+        <div class="claim"><b>06 谁按、谁换、梯子放哪</b><span>别上智能；30 秒判据；本段动作</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">315.92 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">39,729</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">78,906</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/inev2/ine-6-05-frame-01.jpg" alt=""><figcaption>25.7 s · 怎么关</figcaption></figure>
+      <figure><img src="/inev2/ine-6-05-frame-02.jpg" alt=""><figcaption>82.3 s · 张贴在箱子里的表</figcaption></figure>
+      <figure><img src="/inev2/ine-6-05-frame-03.jpg" alt=""><figcaption>195.9 s · 电费与维护系数</figcaption></figure>
+      <figure><img src="/inev2/ine-6-05-frame-04.jpg" alt=""><figcaption>297.0 s · 谁按、谁换、梯子放哪</figcaption></figure>
+    </div>
+  </div>
+
+
+  <div class="section">
+    <h2>制作口径</h2>
+    <div class="notes">
+      <div class="note">
+        <h3>本批口径</h3>
+        <ul>
+          <li>模型：llmapi.pro gpt-6.2-sol 高推理（decide／codegen）</li>
+          <li>配音：CosyVoice v2 龙小淳，speech_rate 0.92；narration audit 全 PASS</li>
+          <li>画面：web_2d 浅青灰纸底（#F7F9F8／#FFFFFF），正文最浅 #7A948F，警示红仅“错在哪”侧</li>
+          <li>字幕：mux 单层烧入 54 条；底部字幕带 y≥930 无画布装饰</li>
+          <li>抽帧复核：每段 54 句中点墨量检测＋2×4 联系表 qwen3-vl 复核，未发现空白句与文字重叠</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h3>待办与已知项</h3>
+        <ul>
+          <li>B3（第 7—9 章 15 段）、B4（第 10—12 章 16 段）待排产</li>
+          <li>读本第 2 章窗高 2000 与第 5／6 章及平面 1500 不一致，读本待改（视频按 1500／2100 口径）</li>
+          <li>种子问“312.67 s 语速是否偏慢”、图 3-2／3-6 是否放大到屏宽 55—60%，待用户裁定</li>
+        </ul>
+      </div>
+    </div>
+    <div class="docs">
+      <a class="doc" href="/inev/plan.md">分段方案 v1（62 段）</a>
+      <a class="doc" href="/inev/ref.md">参考库 v1</a>
+      <a class="doc" href="/inev2/token.md">B2 token 台账</a>
+      <a class="doc" href="/inev.html">B1 十六段审片页</a>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>103 · 室内环境设计初步 · B2 十五段 · 2026-12-16</span>
+    <span><a href="/">◀ 返回总入口</a> · <a href="/inev.html">B1 十六段</a></span>
+  </div>
+
+</div>
+</body>
+</html>

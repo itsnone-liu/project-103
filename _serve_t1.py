@@ -996,7 +996,7 @@ td,th{border:1px solid #2a3540;padding:4px 10px;text-align:left}th{color:#8fb}</
 <a href="/first10.html">▶ 前三十六段正片批产（绪论→10.3 全书收官，龙小淳配音，sol 新制 34 段+换声 2 段）</a><br>
 <a href="/dsbv.html" style="color:#e8a07f">▶《设计基础》视频课件 · 种子 1（已通过）</a> · <a href="/dsb5v.html" style="color:#e8a07f">种子 2（dsb-5-05 三层面积账 × 三方案路径）</a><br>
 <a href="/dexv.html" style="color:#6fc7b4;font-size:16px">▶《设计表达》视频课件 · 种子 1＋2 审片页（dex-3-02 信息清单法 40→3 + dex-5-01 同样的22条三秒vs三十秒，双门禁过，页面含两部播放器）</a> · <a href="/dexb.html" style="color:#6fc7b4;font-size:16px">▶ 批产画廊 B1（开篇＋第 1—2 章 10 段，门禁全过）</a><br>
-<a href="/inev.html" style="color:#a8e6b0;font-size:16px">▶《室内环境设计初步》B1 十六段批产画廊（绪论＋第 1—3 章；15 段 sol 高推理＋种子 ine-3-02 astra 6.3，全部 QA PASS，250.9 MB；全课 16/62）</a><br>
+<a href="/inev.html" style="color:#a8e6b0;font-size:16px">▶《室内环境设计初步》B1 十六段批产画廊（绪论＋第 1—3 章；15 段 sol 高推理＋种子 ine-3-02 astra 6.3，全部 QA PASS，250.9 MB；全课 16/62）</a> · <a href="/inev2.html" style="color:#a8e6b0;font-size:16px">B2 十五段（第 4—6 章：尺度·界面·光环境；15 段 sol 高推理，全部 QA PASS，242.9 MB；全课 31/62）</a><br>
 <a href="/glv.html" style="color:#c9a7ff;font-size:16px">▶《设计概论》视频线 · 种子 1 gl-1-01 设计是人类特有的创造性活动（astra 6.3 高推理，308.62 s，教材图 1-1 对证在位）</a><br>
 <a href="/glm4.html" style="color:#c9a7ff;font-size:16px">▶《设计概论》六十一段：B1 九段 M4＋B2 十四段＋B3 十六段＋B4 十二段＋B5 十段已齐（14 M4＋47 sol，全部 QA PASS；另 astra 种子单独审片）</a><br>
 🎧 <a href="/qwen3tts.html" style="color:#fe8">qwen3-tts-flash 百炼试听（Cherry·26s）</a> · 旧课已归档网盘并清理本地（人体工程学/商业空间设计/光与色彩/室内色彩与图案设计/室内空间设计/室内构造与材料学/设计标准与规范/现代设计史/设计制图/移动UI交互设计）</p>
@@ -2328,6 +2328,15 @@ for _seg in (["ine-00"] + [f"ine-1-{_i:02d}" for _i in range(1, 6)]
     FILES[f"/inev/{_seg}-poster.jpg"] = _o / "poster.jpg"
     for _j in range(1, 5):
         FILES[f"/inev/{_seg}-frame-0{_j}.jpg"] = _o / f"{_seg}-frame-0{_j}.jpg"
+# B2 批产 15 段（第 4—6 章，2026-12-16）
+FILES["/inev2.html"] = _ine / "_gallery_ine_b2.html"
+FILES["/inev2/token.md"] = _ine / "视频课件_B2_token台账.md"
+for _seg in [f"ine-{_c}-{_i:02d}" for _c in (4, 5, 6) for _i in range(1, 6)]:
+    _o = ROOT / "runs" / _seg / "out"
+    FILES[f"/inev2/final_{_seg}.mp4"] = _o / f"final_{_seg}.mp4"
+    FILES[f"/inev2/{_seg}-poster.jpg"] = _o / "poster.jpg"
+    for _j in range(1, 5):
+        FILES[f"/inev2/{_seg}-frame-0{_j}.jpg"] = _o / f"{_seg}-frame-0{_j}.jpg"
 # ===== INE GALLERY END =====
 
 # ===== GL M4 SAMPLE BEGIN（设计概论 M4 试跑九段，2026-12-13）=====

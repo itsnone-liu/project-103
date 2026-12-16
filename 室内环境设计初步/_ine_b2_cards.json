@@ -1,0 +1,236 @@
+[
+  {
+    "sid": "ine-4-01",
+    "title": "设计从人的身体开始量",
+    "dur": 304.458,
+    "mb": 12.57,
+    "bytes": 12569879,
+    "chars": 40739,
+    "tokens": {
+      "decide_stepA": 7181,
+      "decide_stepB": 3703,
+      "codegen": 31157
+    },
+    "total": 42041,
+    "sections": 6
+  },
+  {
+    "sid": "ine-4-02",
+    "title": "一个动作要多大地方",
+    "dur": 303.708,
+    "mb": 19.96,
+    "bytes": 19958847,
+    "chars": 41576,
+    "tokens": {
+      "decide_stepA": 7204,
+      "decide_stepB": 3851,
+      "codegen": 49508
+    },
+    "total": 60563,
+    "sections": 6
+  },
+  {
+    "sid": "ine-4-03",
+    "title": "桌、椅、卡座、吧台的常用尺寸",
+    "dur": 309.792,
+    "mb": 17.43,
+    "bytes": 17433928,
+    "chars": 46568,
+    "tokens": {
+      "decide_stepA": 7324,
+      "decide_stepB": 4636,
+      "codegen": 32016,
+      "codegen_retry_subtitle_gate": 30392,
+      "repair": 41955
+    },
+    "total": 116323,
+    "sections": 6
+  },
+  {
+    "sid": "ine-4-04",
+    "title": "排桌账：1800 的排距怎么算",
+    "dur": 307.458,
+    "mb": 16.94,
+    "bytes": 16943998,
+    "chars": 40268,
+    "tokens": {
+      "decide_stepA": 7708,
+      "decide_stepB": 3791,
+      "codegen": 31170,
+      "repair": 37268
+    },
+    "total": 79937,
+    "sections": 6
+  },
+  {
+    "sid": "ine-4-05",
+    "title": "无障碍与四种数字来源",
+    "dur": 305.708,
+    "mb": 15.11,
+    "bytes": 15109353,
+    "chars": 44540,
+    "tokens": {
+      "decide_stepA": 7220,
+      "decide_stepB": 3781,
+      "codegen": 31313,
+      "repair": 40557
+    },
+    "total": 82871,
+    "sections": 6
+  },
+  {
+    "sid": "ine-5-01",
+    "title": "三张皮：地面走人、墙面围人、顶棚罩人",
+    "dur": 312.583,
+    "mb": 12.06,
+    "bytes": 12056886,
+    "chars": 35827,
+    "tokens": {
+      "decide_stepA": 8150,
+      "decide_stepB": 3887,
+      "codegen": 32506,
+      "codegen_retry_subtitle_gate": 28574,
+      "repair": 33422
+    },
+    "total": 106539,
+    "sections": 6
+  },
+  {
+    "sid": "ine-5-02",
+    "title": "地面：先数缝，再定砖",
+    "dur": 309.292,
+    "mb": 15.57,
+    "bytes": 15572566,
+    "chars": 44391,
+    "tokens": {
+      "decide_stepA": 11408,
+      "decide_stepB": 5662,
+      "codegen": 35024
+    },
+    "total": 52094,
+    "sections": 6
+  },
+  {
+    "sid": "ine-5-03",
+    "title": "墙面：按高度分段",
+    "dur": 317.625,
+    "mb": 18.31,
+    "bytes": 18309463,
+    "chars": 41456,
+    "tokens": {
+      "decide_stepA": 8588,
+      "decide_stepB": 3699,
+      "codegen": 24047,
+      "codegen_retry_subtitle_gate": 32315
+    },
+    "total": 68649,
+    "sections": 6
+  },
+  {
+    "sid": "ine-5-04",
+    "title": "净高账：2600 还是 2350，是一笔账",
+    "dur": 327.167,
+    "mb": 13.28,
+    "bytes": 13283703,
+    "chars": 42813,
+    "tokens": {
+      "decide_stepA": 9097,
+      "decide_stepB": 4054,
+      "codegen": 33670
+    },
+    "total": 46821,
+    "sections": 6
+  },
+  {
+    "sid": "ine-5-05",
+    "title": "分层与收口：看不见的是层",
+    "dur": 321.958,
+    "mb": 17.77,
+    "bytes": 17773999,
+    "chars": 44205,
+    "tokens": {
+      "decide_stepA": 8935,
+      "decide_stepB": 3744,
+      "codegen": 33992
+    },
+    "total": 46671,
+    "sections": 6
+  },
+  {
+    "sid": "ine-6-01",
+    "title": "窗是白天的第一盏灯",
+    "dur": 316.333,
+    "mb": 19.47,
+    "bytes": 19467762,
+    "chars": 33494,
+    "tokens": {
+      "decide_stepA": 7861,
+      "decide_stepB": 3976,
+      "codegen": 28078,
+      "repair": 29412
+    },
+    "total": 69327,
+    "sections": 6
+  },
+  {
+    "sid": "ine-6-02",
+    "title": "三层照明与回路",
+    "dur": 311.458,
+    "mb": 20.76,
+    "bytes": 20762563,
+    "chars": 39023,
+    "tokens": {
+      "decide_stepA": 7606,
+      "decide_stepB": 3767,
+      "codegen": 31409
+    },
+    "total": 42782,
+    "sections": 6
+  },
+  {
+    "sid": "ine-6-03",
+    "title": "照度：工作面要多少 lx",
+    "dur": 311.583,
+    "mb": 14.4,
+    "bytes": 14401929,
+    "chars": 40508,
+    "tokens": {
+      "decide_stepA": 8044,
+      "decide_stepB": 4027,
+      "codegen": 30913
+    },
+    "total": 42984,
+    "sections": 6
+  },
+  {
+    "sid": "ine-6-04",
+    "title": "色温分区与灯位",
+    "dur": 316.375,
+    "mb": 14.25,
+    "bytes": 14253252,
+    "chars": 37306,
+    "tokens": {
+      "decide_stepA": 8247,
+      "decide_stepB": 5381,
+      "codegen": 29829
+    },
+    "total": 43457,
+    "sections": 6
+  },
+  {
+    "sid": "ine-6-05",
+    "title": "分时、开关与维护",
+    "dur": 315.917,
+    "mb": 15.02,
+    "bytes": 15016760,
+    "chars": 39729,
+    "tokens": {
+      "decide_stepA": 7690,
+      "decide_stepB": 5937,
+      "codegen": 29244,
+      "repair": 36035
+    },
+    "total": 78906,
+    "sections": 6
+  }
+]
