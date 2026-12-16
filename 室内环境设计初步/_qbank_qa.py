@@ -1,0 +1,123 @@
+# -*- coding: utf-8 -*-
+"""题库 QA：结构计数／答案形态／依据／禁语／重复题
+用法: python _qbank_qa.py [题库md路径]   （默认 室内环境设计初步_题库_v1.md）
+"""
+import re, sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+BASE = Path(r'D:\AI-Teaching-Assistant\output\室内环境设计初步')
+QB = BASE / '_qbank'
+SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else BASE / '室内环境设计初步_题库_v1.md'
+BAN = ['综上', '由此可见', '所谓', '具有重要意义', '高级感', '氛围感', '氛围', '视觉冲击力',
+       '考研', '入职', '毋庸置疑', '不言而喻', '赋能', '闭环', '抓手']
+
+TYPE_KEY = {'单项选择题': 'single', '多项选择题': 'multi', '判断题': 'tf',
+            '名词解释': 'term', '简答题': 'short', '计算': 'task', '作图': 'task', '案例分析': 'task'}
+
+
+def parse(n):
+    items = []
+    cur = None
+    itype = ''
+    for line in SRC.read_text(encoding='utf-8').splitlines():
+        if line.startswith('#### '):
+            itype = line[5:].strip()
+            continue
+        m = re.match(r'^(\d+)-(\d+)\.\s*(.*)$', line)
+        if m:
+            if int(m.group(1)) != n:
+                cur = None
+                continue
+            cur = {'no': f'{m.group(1)}-{m.group(2)}', 'type': itype, 'stem': m.group(3), 'body': [line]}
+            items.append(cur)
+            continue
+        if cur is not None:
+            cur['body'].append(line)
+    return items
+
+
+def ans_of(it):
+    for line in it['body']:
+        m = re.match(r'^【答案】(.*)$', line)
+        if m:
+            return m.group(1).strip()
+    return ''
+
+
+def main():
+    problems = []
+    stems = defaultdict(list)
+    counts = Counter()
+    for n in range(1, 13):
+        items = parse(n)
+        c = Counter()
+        for it in items:
+            body = '\n'.join(it['body'])
+            ans = ans_of(it)
+            t = it['type']
+            if '单项选择题' in t:
+                c['single'] += 1
+                if not re.fullmatch(r'[A-D]', ans):
+                    problems.append(f'{it["no"]} 单选答案异常: {ans!r}')
+                if not re.search(r'[A-D][.、]', body):
+                    problems.append(f'{it["no"]} 单选缺选项')
+            elif '多项选择题' in t:
+                c['multi'] += 1
+                if not re.fullmatch(r'[A-E]{2,5}', ans.replace('、', '').replace(' ', '')):
+                    problems.append(f'{it["no"]} 多选答案异常: {ans!r}')
+            elif '判断题' in t:
+                c['tf'] += 1
+                if not re.match(r'^[对错]', ans):
+                    problems.append(f'{it["no"]} 判断答案异常: {ans!r}')
+            elif '名词解释' in t:
+                c['term'] += 1
+                if len(ans) < 30:
+                    problems.append(f'{it["no"]} 名词解释答案过短({len(ans)})')
+            elif '简答题' in t:
+                c['short'] += 1
+                if len(ans) < 50:
+                    problems.append(f'{it["no"]} 简答答案过短({len(ans)})')
+            else:
+                c['task'] += 1
+                if len(ans) < 40:
+                    problems.append(f'{it["no"]} 实操答案过短({len(ans)})')
+            # 标注完整性
+            if '【层次】' not in body:
+                problems.append(f'{it["no"]} 缺层次')
+            if '【难度】' not in body:
+                problems.append(f'{it["no"]} 缺难度')
+            ev = re.search(r'【依据】(.*)', body)
+            if not ev:
+                problems.append(f'{it["no"]} 缺依据')
+            else:
+                e = ev.group(1)
+                if f'ch{n}' not in e:
+                    problems.append(f'{it["no"]} 依据章号不符: {e[:40]}')
+            # 禁语
+            for w in BAN:
+                if w in body:
+                    problems.append(f'{it["no"]} 禁语: {w}')
+            # 重复
+            key = re.sub(r'[^\u4e00-\u9fff]', '', it['stem'])[:24]
+            if key:
+                stems[key].append(it['no'])
+        counts[n] = c
+        exp = {'single': 8, 'multi': 3, 'tf': 2, 'term': 2, 'short': 2, 'task': 3}
+        if dict(c) != exp:
+            problems.append(f'ch{n:02d} 计数不符: {dict(c)}')
+    for k, v in stems.items():
+        if len(v) > 1:
+            problems.append(f'题干重复: {k} → {v}')
+    tot = Counter()
+    for c in counts.values():
+        tot.update(c)
+    print('总题数', sum(tot.values()), dict(tot))
+    for p in problems:
+        print('FAIL', p)
+    print('bad', len(problems))
+    sys.exit(1 if problems else 0)
+
+
+if __name__ == '__main__':
+    main()
