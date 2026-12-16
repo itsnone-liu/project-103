@@ -1,0 +1,1552 @@
+{
+ "course": "景观设计基础",
+ "code": "13898",
+ "version": "v1.0",
+ "count": 96,
+ "canvas": "1600x1200",
+ "generator": "sol 高推理（gpt-6.2-sol，codex 代理，effort=high）· 24 批×4 幅",
+ "qa": {
+  "结构/配色/禁语/尺寸/非空白": "96/96 PASS",
+  "版面几何（playwright+Edge：越界/文本互压/字号<15）": "96/96 PASS"
+ },
+ "svg_bytes": 530234,
+ "png_bytes": 11329257,
+ "files": [
+  {
+   "fig": "fig-01-01",
+   "cls": "A",
+   "content": "\"景观\"三层同框示意：三角地剖面，上层视线（景象）、中层水土（土地）、下层活动（场所）",
+   "intent": "把定义拆成一眼看懂的三层",
+   "svg": {
+    "name": "fig-01-01.svg",
+    "bytes": 6388,
+    "sha16": "f3f8ba28481c793a"
+   },
+   "png": {
+    "name": "fig-01-01.png",
+    "bytes": 123108,
+    "sha16": "04535cc5cdb98151"
+   }
+  },
+  {
+   "fig": "fig-01-02",
+   "cls": "A",
+   "content": "学科分工关系图：规划—建筑—风景园林—生态—地理—制图—人体—环艺八个环与三角地的接口",
+   "intent": "识记考点\"学科关系\"图形化",
+   "svg": {
+    "name": "fig-01-02.svg",
+    "bytes": 4418,
+    "sha16": "048cb4156b7e5ee2"
+   },
+   "png": {
+    "name": "fig-01-02.png",
+    "bytes": 150109,
+    "sha16": "0aa91f13e57377b9"
+   }
+  },
+  {
+   "fig": "fig-01-03",
+   "cls": "B",
+   "content": "全书流程地图：从\"一块空地\"到\"公园\"的十二步，标出十二个章与六次作业的位置",
+   "intent": "全书导航",
+   "svg": {
+    "name": "fig-01-03.svg",
+    "bytes": 5856,
+    "sha16": "648a048da8289554"
+   },
+   "png": {
+    "name": "fig-01-03.png",
+    "bytes": 128063,
+    "sha16": "6b85d853dec9da8e"
+   }
+  },
+  {
+   "fig": "fig-01-04",
+   "cls": "F",
+   "content": "三角地四类人群时间轴：晨练/休憩/带娃/穿行四条时间带与峰值点",
+   "intent": "\"先看人\"的时间维度证据",
+   "svg": {
+    "name": "fig-01-04.svg",
+    "bytes": 4511,
+    "sha16": "c0477e3875862133"
+   },
+   "png": {
+    "name": "fig-01-04.png",
+    "bytes": 96058,
+    "sha16": "7eab4ad7b54cda67"
+   }
+  },
+  {
+   "fig": "fig-01-05",
+   "cls": "C",
+   "content": "定点观察记录单样式：固定点、快照行、痕迹图例、环境三栏",
+   "intent": "可直接照抄的实训模板",
+   "svg": {
+    "name": "fig-01-05.svg",
+    "bytes": 3952,
+    "sha16": "37522745f9e0b142"
+   },
+   "png": {
+    "name": "fig-01-05.png",
+    "bytes": 80332,
+    "sha16": "8e845febf5a4bbb8"
+   }
+  },
+  {
+   "fig": "fig-01-06",
+   "cls": "F",
+   "content": "功能面积初账表：960 ㎡ 七块功能条形图＋闭合校验算式",
+   "intent": "面积账第一道关\"加总闭合\"",
+   "svg": {
+    "name": "fig-01-06.svg",
+    "bytes": 3745,
+    "sha16": "69952d096c8f9a38"
+   },
+   "png": {
+    "name": "fig-01-06.png",
+    "bytes": 77323,
+    "sha16": "43f16cfa7c276ad1"
+   }
+  },
+  {
+   "fig": "fig-01-07",
+   "cls": "C",
+   "content": "行为痕迹地图（模拟图版，非实拍）：踩线、秃地圈、磨亮点位在场地简图上的标注",
+   "intent": "\"痕迹是诚实的问卷\"图面证据",
+   "svg": {
+    "name": "fig-01-07.svg",
+    "bytes": 5828,
+    "sha16": "579a6c73160844d3"
+   },
+   "png": {
+    "name": "fig-01-07.png",
+    "bytes": 126993,
+    "sha16": "361bd3682dcc1cd1"
+   }
+  },
+  {
+   "fig": "fig-01-08",
+   "cls": "F",
+   "content": "佩雷公园与三角地对照账：面积/座位/遮荫/维护四行两列",
+   "intent": "先例卡一的可学/不可抄结构化",
+   "svg": {
+    "name": "fig-01-08.svg",
+    "bytes": 3626,
+    "sha16": "64d32d0b53f2a3bb"
+   },
+   "png": {
+    "name": "fig-01-08.png",
+    "bytes": 109603,
+    "sha16": "a619821bb66bc172"
+   }
+  },
+  {
+   "fig": "fig-02-01",
+   "cls": "F",
+   "content": "景观史时间轴总表：中西双线并行，六格与八格节点",
+   "intent": "识记主线一图化",
+   "svg": {
+    "name": "fig-02-01.svg",
+    "bytes": 5870,
+    "sha16": "1ecb031a782e1e1a"
+   },
+   "png": {
+    "name": "fig-02-01.png",
+    "bytes": 123384,
+    "sha16": "895aba15be382468"
+   }
+  },
+  {
+   "fig": "fig-02-02",
+   "cls": "A",
+   "content": "西方三体系断面对照：台地园/规则式/风景式各自的地形与技术",
+   "intent": "三件套的图形化对照",
+   "svg": {
+    "name": "fig-02-02.svg",
+    "bytes": 6480,
+    "sha16": "f453dcb6e667d3fc"
+   },
+   "png": {
+    "name": "fig-02-02.png",
+    "bytes": 116709,
+    "sha16": "191f3871970fe12d"
+   }
+  },
+  {
+   "fig": "fig-02-03",
+   "cls": "A",
+   "content": "中国古典园林山水骨架示意：叠山、理水、廊墙漏窗的景深",
+   "intent": "\"虽由人作，宛自天开\"的空间逻辑",
+   "svg": {
+    "name": "fig-02-03.svg",
+    "bytes": 6092,
+    "sha16": "4515e5fc7a283661"
+   },
+   "png": {
+    "name": "fig-02-03.png",
+    "bytes": 154227,
+    "sha16": "e3ea65b8dde71c1c"
+   }
+  },
+  {
+   "fig": "fig-02-04",
+   "cls": "B",
+   "content": "城市公园运动因果链：城市病→公园药→职业定名",
+   "intent": "起点事件的逻辑链",
+   "svg": {
+    "name": "fig-02-04.svg",
+    "bytes": 7343,
+    "sha16": "92857e91fdd73c57"
+   },
+   "png": {
+    "name": "fig-02-04.png",
+    "bytes": 152017,
+    "sha16": "73f96bc2f9006c29"
+   }
+  },
+  {
+   "fig": "fig-02-05",
+   "cls": "C",
+   "content": "\"人群/土地/技术\"三件套分析卡：一格一体系",
+   "intent": "考前速记工具",
+   "svg": {
+    "name": "fig-02-05.svg",
+    "bytes": 6685,
+    "sha16": "43aa6f2b67772f5d"
+   },
+   "png": {
+    "name": "fig-02-05.png",
+    "bytes": 102716,
+    "sha16": "8b576f246d59d60e"
+   }
+  },
+  {
+   "fig": "fig-02-06",
+   "cls": "B",
+   "content": "场地三代史读法：地质层/建设层/生活层三条带叠加在同一断面",
+   "intent": "三代史方法的剖面表达",
+   "svg": {
+    "name": "fig-02-06.svg",
+    "bytes": 5392,
+    "sha16": "a5c9fde7f5b3a252"
+   },
+   "png": {
+    "name": "fig-02-06.png",
+    "bytes": 118483,
+    "sha16": "62e4be88c3e1c8fc"
+   }
+  },
+  {
+   "fig": "fig-02-07",
+   "cls": "B",
+   "content": "三棵香樟的活历史账：胸径→树龄、冠幅→投影 150 ㎡",
+   "intent": "算例一的图形化",
+   "svg": {
+    "name": "fig-02-07.svg",
+    "bytes": 5276,
+    "sha16": "48e4e192d606d632"
+   },
+   "png": {
+    "name": "fig-02-07.png",
+    "bytes": 120084,
+    "sha16": "2dec5358f9ae1dcb"
+   }
+  },
+  {
+   "fig": "fig-02-08",
+   "cls": "F",
+   "content": "老井记忆角 20 ㎡ 分配账：井台/坐凳/留白 40%",
+   "intent": "\"留白给人\"的面积结构",
+   "svg": {
+    "name": "fig-02-08.svg",
+    "bytes": 5721,
+    "sha16": "74bdcf505bd86cb8"
+   },
+   "png": {
+    "name": "fig-02-08.png",
+    "bytes": 116846,
+    "sha16": "2a40d7d0e509eaff"
+   }
+  },
+  {
+   "fig": "fig-03-01",
+   "cls": "A",
+   "content": "两套分类坐标：尺度半径横轴＋功能属性纵轴，交点示例",
+   "intent": "类型体系的\"地图\"",
+   "svg": {
+    "name": "fig-03-01.svg",
+    "bytes": 4225,
+    "sha16": "674680dae381fbaf"
+   },
+   "png": {
+    "name": "fig-03-01.png",
+    "bytes": 92655,
+    "sha16": "ddbd209e7c065c00"
+   }
+  },
+  {
+   "fig": "fig-03-02",
+   "cls": "F",
+   "content": "六类任务对照表图形版：六行×四列图标矩阵",
+   "intent": "3.2 主考点的图面化",
+   "svg": {
+    "name": "fig-03-02.svg",
+    "bytes": 5749,
+    "sha16": "16cd4ba25dc33fb2"
+   },
+   "png": {
+    "name": "fig-03-02.png",
+    "bytes": 110859,
+    "sha16": "164644d838289cff"
+   }
+  },
+  {
+   "fig": "fig-03-03",
+   "cls": "A",
+   "content": "服务半径分级图：口袋 300/社区 500/综合 2000m 同心圈＋步行分钟换算",
+   "intent": "半径概念一图记牢",
+   "svg": {
+    "name": "fig-03-03.svg",
+    "bytes": 3840,
+    "sha16": "8cc1061316a4901e"
+   },
+   "png": {
+    "name": "fig-03-03.png",
+    "bytes": 128198,
+    "sha16": "e3195caecc5caa71"
+   }
+  },
+  {
+   "fig": "fig-03-04",
+   "cls": "B",
+   "content": "三角地归档流程：六问→结论→任务书要点",
+   "intent": "CP2 示范流程图",
+   "svg": {
+    "name": "fig-03-04.svg",
+    "bytes": 5369,
+    "sha16": "9da0122ce4de0030"
+   },
+   "png": {
+    "name": "fig-03-04.png",
+    "bytes": 174033,
+    "sha16": "ae0f9463eff2e5d8"
+   }
+  },
+  {
+   "fig": "fig-03-05",
+   "cls": "C",
+   "content": "六问辨析卡正反面样式",
+   "intent": "可直接照抄的模板",
+   "svg": {
+    "name": "fig-03-05.svg",
+    "bytes": 4116,
+    "sha16": "ed77c29f07de8caa"
+   },
+   "png": {
+    "name": "fig-03-05.png",
+    "bytes": 91513,
+    "sha16": "ceaed6537d214e0c"
+   }
+  },
+  {
+   "fig": "fig-03-06",
+   "cls": "A",
+   "content": "专类与特殊类型图谱：专类/防护/生产/附属特勤队",
+   "intent": "补充类型的全景",
+   "svg": {
+    "name": "fig-03-06.svg",
+    "bytes": 5429,
+    "sha16": "ce7e808b409c3820"
+   },
+   "png": {
+    "name": "fig-03-06.png",
+    "bytes": 113751,
+    "sha16": "157042c44b3c961d"
+   }
+  },
+  {
+   "fig": "fig-03-07",
+   "cls": "F",
+   "content": "三角地服务圈账：150m 圈内楼栋户数人口＋1.4% 占比",
+   "intent": "算例一的图形化",
+   "svg": {
+    "name": "fig-03-07.svg",
+    "bytes": 3925,
+    "sha16": "10f57e9b79f15305"
+   },
+   "png": {
+    "name": "fig-03-07.png",
+    "bytes": 107699,
+    "sha16": "bdc52f070536d673"
+   }
+  },
+  {
+   "fig": "fig-03-08",
+   "cls": "F",
+   "content": "大广场 vs 十口袋覆盖对照：282,600 vs 314,000㎡ 两图并置",
+   "intent": "算例二的分布逻辑",
+   "svg": {
+    "name": "fig-03-08.svg",
+    "bytes": 3668,
+    "sha16": "d76d8a4e21d5e958"
+   },
+   "png": {
+    "name": "fig-03-08.png",
+    "bytes": 113403,
+    "sha16": "4471cc3841b2b278"
+   }
+  },
+  {
+   "fig": "fig-04-01",
+   "cls": "A",
+   "content": "四闸结构图：底盘/准绳/时间/深度四块咬合成一个环",
+   "intent": "四原则的结构关系",
+   "svg": {
+    "name": "fig-04-01.svg",
+    "bytes": 3934,
+    "sha16": "77369614b9bfce66"
+   },
+   "png": {
+    "name": "fig-04-01.png",
+    "bytes": 141656,
+    "sha16": "d5cdd51ff5e89af2"
+   }
+  },
+  {
+   "fig": "fig-04-02",
+   "cls": "B",
+   "content": "雕塑提案四闸走查连环画：四格各一闸提问",
+   "intent": "开篇事故的流程化",
+   "svg": {
+    "name": "fig-04-02.svg",
+    "bytes": 8096,
+    "sha16": "9c525ed51ee19d68"
+   },
+   "png": {
+    "name": "fig-04-02.png",
+    "bytes": 140191,
+    "sha16": "3a7b86635a9597e4"
+   }
+  },
+  {
+   "fig": "fig-04-03",
+   "cls": "A",
+   "content": "自然协调三层动作：顺应/借用/修复在三角地断面上的标注",
+   "intent": "原则落到断面",
+   "svg": {
+    "name": "fig-04-03.svg",
+    "bytes": 5724,
+    "sha16": "9de586a2c8b8e003"
+   },
+   "png": {
+    "name": "fig-04-03.png",
+    "bytes": 109885,
+    "sha16": "a35d1f7cbe7e22cd"
+   }
+  },
+  {
+   "fig": "fig-04-04",
+   "cls": "A",
+   "content": "以人为本四层次金字塔：安全/适用/舒适/归属",
+   "intent": "原则分层一图记",
+   "svg": {
+    "name": "fig-04-04.svg",
+    "bytes": 3850,
+    "sha16": "1dc0284068bb1416"
+   },
+   "png": {
+    "name": "fig-04-04.png",
+    "bytes": 110200,
+    "sha16": "8798e9041fc64414"
+   }
+  },
+  {
+   "fig": "fig-04-05",
+   "cls": "B",
+   "content": "全生命周期账曲线：雕塑/石凳两线 20 年对比",
+   "intent": "可持续的时间轴表达",
+   "svg": {
+    "name": "fig-04-05.svg",
+    "bytes": 4084,
+    "sha16": "0a7192fee3b2dcd9"
+   },
+   "png": {
+    "name": "fig-04-05.png",
+    "bytes": 88803,
+    "sha16": "072f8c220e4d9634"
+   }
+  },
+  {
+   "fig": "fig-04-06",
+   "cls": "B",
+   "content": "文化景观三级保护：历史名园/风貌/记忆三级阶梯与对应动作",
+   "intent": "保护分级速查",
+   "svg": {
+    "name": "fig-04-06.svg",
+    "bytes": 3624,
+    "sha16": "c948022bdd05137b"
+   },
+   "png": {
+    "name": "fig-04-06.png",
+    "bytes": 100591,
+    "sha16": "9a32649dd8b69a9f"
+   }
+  },
+  {
+   "fig": "fig-04-07",
+   "cls": "F",
+   "content": "三角地四闸走查账四联图：根区 23%/坡长 17.4/雨水 24 vs 14.4/留白 40%",
+   "intent": "算例一的图形化",
+   "svg": {
+    "name": "fig-04-07.svg",
+    "bytes": 6533,
+    "sha16": "cb9589c971711f71"
+   },
+   "png": {
+    "name": "fig-04-07.png",
+    "bytes": 156678,
+    "sha16": "68fb65a48ff2bfc9"
+   }
+  },
+  {
+   "fig": "fig-04-08",
+   "cls": "B",
+   "content": "冲突解法示意：坡道绕根区三招（外移/架空/通气井）",
+   "intent": "\"三条路凑第四条路\"",
+   "svg": {
+    "name": "fig-04-08.svg",
+    "bytes": 7576,
+    "sha16": "488b8746a9f61085"
+   },
+   "png": {
+    "name": "fig-04-08.png",
+    "bytes": 150116,
+    "sha16": "5a4267bd791cabb4"
+   }
+  },
+  {
+   "fig": "fig-05-01",
+   "cls": "A",
+   "content": "等高线读法三口诀图解：密陡疏缓/凸高凹低/同线等高",
+   "intent": "等高线入门一图",
+   "svg": {
+    "name": "fig-05-01.svg",
+    "bytes": 6194,
+    "sha16": "ebca321c209889ba"
+   },
+   "png": {
+    "name": "fig-05-01.png",
+    "bytes": 119437,
+    "sha16": "3dc07ddd50241dff"
+   }
+  },
+  {
+   "fig": "fig-05-02",
+   "cls": "F",
+   "content": "坡度区间速查表图形版：横轴坡度带、场景标注",
+   "intent": "5.2 硬表的图面化",
+   "svg": {
+    "name": "fig-05-02.svg",
+    "bytes": 3981,
+    "sha16": "735f8fbd6dff6e90"
+   },
+   "png": {
+    "name": "fig-05-02.png",
+    "bytes": 107344,
+    "sha16": "ead92ef788d50669"
+   }
+  },
+  {
+   "fig": "fig-05-03",
+   "cls": "B",
+   "content": "平均值陷阱：一路纵断面展示平均 3% vs 局部 15%",
+   "intent": "\"逐段核坡\"的直观教训",
+   "svg": {
+    "name": "fig-05-03.svg",
+    "bytes": 4313,
+    "sha16": "03da6d13e9e6ddc1"
+   },
+   "png": {
+    "name": "fig-05-03.png",
+    "bytes": 103977,
+    "sha16": "54619a338e27221b"
+   }
+  },
+  {
+   "fig": "fig-05-04",
+   "cls": "A",
+   "content": "竖向三手法：平场/顺坡/台地各自断面＋三角地对应位置",
+   "intent": "手法与实例对照",
+   "svg": {
+    "name": "fig-05-04.svg",
+    "bytes": 5596,
+    "sha16": "86eb7a205e0c91f7"
+   },
+   "png": {
+    "name": "fig-05-04.png",
+    "bytes": 117131,
+    "sha16": "346fe40ac814c167"
+   }
+  },
+  {
+   "fig": "fig-05-05",
+   "cls": "A",
+   "content": "台阶与坡道尺寸图：踏面踢面/坡道比例/扶手双层",
+   "intent": "尺寸口径图",
+   "svg": {
+    "name": "fig-05-05.svg",
+    "bytes": 4668,
+    "sha16": "b300fcb13f926777"
+   },
+   "png": {
+    "name": "fig-05-05.png",
+    "bytes": 80338,
+    "sha16": "416ad9cada0d6810"
+   }
+  },
+  {
+   "fig": "fig-05-06",
+   "cls": "F",
+   "content": "主算例对照图：台阶 6.9m vs 坡道 18.9m 平面并置＋占地数字",
+   "intent": "算例一的图形化",
+   "svg": {
+    "name": "fig-05-06.svg",
+    "bytes": 5189,
+    "sha16": "f8dcf80627b69441"
+   },
+   "png": {
+    "name": "fig-05-06.png",
+    "bytes": 81650,
+    "sha16": "63185f0d37e55294"
+   }
+  },
+  {
+   "fig": "fig-05-07",
+   "cls": "C",
+   "content": "CP3 断面示范：A—A 断面含现状/设计线/标注层",
+   "intent": "作业模板",
+   "svg": {
+    "name": "fig-05-07.svg",
+    "bytes": 5441,
+    "sha16": "f074cbf3234a604d"
+   },
+   "png": {
+    "name": "fig-05-07.png",
+    "bytes": 97591,
+    "sha16": "908ff8173fc9c8ca"
+   }
+  },
+  {
+   "fig": "fig-05-08",
+   "cls": "B",
+   "content": "雨水花园挖方就地账：24m³ 两去向流程图",
+   "intent": "算例二的钱路",
+   "svg": {
+    "name": "fig-05-08.svg",
+    "bytes": 5085,
+    "sha16": "fdc09ddd313d4292"
+   },
+   "png": {
+    "name": "fig-05-08.png",
+    "bytes": 92268,
+    "sha16": "7ac40be103ef154d"
+   }
+  },
+  {
+   "fig": "fig-06-01",
+   "cls": "B",
+   "content": "老曹三问开篇连环：银杏效果图 vs 管线剖面",
+   "intent": "\"颜色不是树\"的第一课",
+   "svg": {
+    "name": "fig-06-01.svg",
+    "bytes": 6843,
+    "sha16": "f25de083de1e7954"
+   },
+   "png": {
+    "name": "fig-06-01.png",
+    "bytes": 144752,
+    "sha16": "9b1625373e1baae4"
+   }
+  },
+  {
+   "fig": "fig-06-02",
+   "cls": "A",
+   "content": "植物五大功能图：一棵树的五顶帽子",
+   "intent": "功能选型入门",
+   "svg": {
+    "name": "fig-06-02.svg",
+    "bytes": 5297,
+    "sha16": "ae5e54ddadd12471"
+   },
+   "png": {
+    "name": "fig-06-02.png",
+    "bytes": 142069,
+    "sha16": "50641b08f2fed07d"
+   }
+  },
+  {
+   "fig": "fig-06-03",
+   "cls": "A",
+   "content": "适地适树四维雷达：光/水/土/风",
+   "intent": "习性四维一图记",
+   "svg": {
+    "name": "fig-06-03.svg",
+    "bytes": 4430,
+    "sha16": "7bfc5580fc37e286"
+   },
+   "png": {
+    "name": "fig-06-03.png",
+    "bytes": 121808,
+    "sha16": "cee4f617033d3f59"
+   }
+  },
+  {
+   "fig": "fig-06-04",
+   "cls": "C",
+   "content": "季相月历示范：三角地 10 树种×12 月班表",
+   "intent": "季相排班的作业模板",
+   "svg": {
+    "name": "fig-06-04.svg",
+    "bytes": 5973,
+    "sha16": "47bc984133c56f1f"
+   },
+   "png": {
+    "name": "fig-06-04.png",
+    "bytes": 115605,
+    "sha16": "8cb47c616721d3d9"
+   }
+  },
+  {
+   "fig": "fig-06-05",
+   "cls": "A",
+   "content": "乔灌草三层剖面：高度口径＋功能分层",
+   "intent": "三层结构竖向图",
+   "svg": {
+    "name": "fig-06-05.svg",
+    "bytes": 6152,
+    "sha16": "7ef48071850ded5e"
+   },
+   "png": {
+    "name": "fig-06-05.png",
+    "bytes": 126141,
+    "sha16": "e0e9c33cbc7cc840"
+   }
+  },
+  {
+   "fig": "fig-06-06",
+   "cls": "A",
+   "content": "五种种植方式平面速写：孤对列丛群五小图",
+   "intent": "5.5 的图面速记",
+   "svg": {
+    "name": "fig-06-06.svg",
+    "bytes": 7357,
+    "sha16": "3a90ad2d2068d1fe"
+   },
+   "png": {
+    "name": "fig-06-06.png",
+    "bytes": 130710,
+    "sha16": "ad3872fd2425564b"
+   }
+  },
+  {
+   "fig": "fig-06-07",
+   "cls": "F",
+   "content": "主算例图：定型冠投影叠加＋覆盖 72% 数字",
+   "intent": "算例一的图形化",
+   "svg": {
+    "name": "fig-06-07.svg",
+    "bytes": 5706,
+    "sha16": "3e0e92d85e2069d9"
+   },
+   "png": {
+    "name": "fig-06-07.png",
+    "bytes": 145767,
+    "sha16": "7862f4d3825a15da"
+   }
+  },
+  {
+   "fig": "fig-06-08",
+   "cls": "B",
+   "content": "大树进城账：速成 vs 大苗＋时间两条时间线",
+   "intent": "先例三的教训图",
+   "svg": {
+    "name": "fig-06-08.svg",
+    "bytes": 5608,
+    "sha16": "98d11d60dcbf6691"
+   },
+   "png": {
+    "name": "fig-06-08.png",
+    "bytes": 101519,
+    "sha16": "78c77f6f8810e893"
+   }
+  },
+  {
+   "fig": "fig-07-01",
+   "cls": "B",
+   "content": "郑师傅一问开篇：喷泉效果图 vs 冬天关闸后的空池",
+   "intent": "\"关闸账\"的第一课",
+   "svg": {
+    "name": "fig-07-01.svg",
+    "bytes": 5205,
+    "sha16": "857619108a2c4a3a"
+   },
+   "png": {
+    "name": "fig-07-01.png",
+    "bytes": 158657,
+    "sha16": "24f76306b1e67966"
+   }
+  },
+  {
+   "fig": "fig-07-02",
+   "cls": "A",
+   "content": "理水三型图：静水/动水/落水三小图＋代号",
+   "intent": "三型速记",
+   "svg": {
+    "name": "fig-07-02.svg",
+    "bytes": 5657,
+    "sha16": "ce5128b708f671c5"
+   },
+   "png": {
+    "name": "fig-07-02.png",
+    "bytes": 111252,
+    "sha16": "8cd81108fd752621"
+   }
+  },
+  {
+   "fig": "fig-07-03",
+   "cls": "A",
+   "content": "亲水安全剖面：浅水带/缓坡驳岸/护栏高度/水深分级",
+   "intent": "安全尺子一图",
+   "svg": {
+    "name": "fig-07-03.svg",
+    "bytes": 5127,
+    "sha16": "c64dd2deb0f78be1"
+   },
+   "png": {
+    "name": "fig-07-03.png",
+    "bytes": 113837,
+    "sha16": "22623a8a62e739f5"
+   }
+  },
+  {
+   "fig": "fig-07-04",
+   "cls": "A",
+   "content": "雨水花园构造五层剖面：蓄水/覆盖/种植土/砂滤/砾石＋溢流口",
+   "intent": "会呼吸的 80㎡",
+   "svg": {
+    "name": "fig-07-04.svg",
+    "bytes": 7966,
+    "sha16": "90b04f1e2ffe51ea"
+   },
+   "png": {
+    "name": "fig-07-04.png",
+    "bytes": 129862,
+    "sha16": "d171847229d1e23c"
+   }
+  },
+  {
+   "fig": "fig-07-05",
+   "cls": "B",
+   "content": "主算例图：1200㎡ 汇水→30.6m³ 来水→24m³ 蓄水→6.6m³ 溢流",
+   "intent": "三笔账的图形化",
+   "svg": {
+    "name": "fig-07-05.svg",
+    "bytes": 4734,
+    "sha16": "06a340bb05342466"
+   },
+   "png": {
+    "name": "fig-07-05.png",
+    "bytes": 105875,
+    "sha16": "1c05482a62420a08"
+   }
+  },
+  {
+   "fig": "fig-07-06",
+   "cls": "F",
+   "content": "喷泉五年账 vs 零能耗水景对照柱状图",
+   "intent": "算例二的对比",
+   "svg": {
+    "name": "fig-07-06.svg",
+    "bytes": 4158,
+    "sha16": "ef2d62ac8ff1ddef"
+   },
+   "png": {
+    "name": "fig-07-06.png",
+    "bytes": 97850,
+    "sha16": "12e6b9f473fee5e6"
+   }
+  },
+  {
+   "fig": "fig-07-07",
+   "cls": "B",
+   "content": "六字措施落地小图：渗滞蓄净用排各一小格",
+   "intent": "海绵六字贴图",
+   "svg": {
+    "name": "fig-07-07.svg",
+    "bytes": 7439,
+    "sha16": "fb69f7d63d56e29b"
+   },
+   "png": {
+    "name": "fig-07-07.png",
+    "bytes": 119782,
+    "sha16": "6a149cb0854d9a49"
+   }
+  },
+  {
+   "fig": "fig-07-08",
+   "cls": "C",
+   "content": "水的去处图四层示例：来水面/流线/停点/禁区",
+   "intent": "实训模板",
+   "svg": {
+    "name": "fig-07-08.svg",
+    "bytes": 7858,
+    "sha16": "e43f537cb1e0b1ad"
+   },
+   "png": {
+    "name": "fig-07-08.png",
+    "bytes": 150628,
+    "sha16": "575f1b28025ff9aa"
+   }
+  },
+  {
+   "fig": "fig-08-01",
+   "cls": "B",
+   "content": "开篇：平面弧线 vs 草坪上踩出的泥线对角线",
+   "intent": "\"路是走出来的\"第一课",
+   "svg": {
+    "name": "fig-08-01.svg",
+    "bytes": 4345,
+    "sha16": "aa827e983616091e"
+   },
+   "png": {
+    "name": "fig-08-01.png",
+    "bytes": 124868,
+    "sha16": "7674d43e07ee1a79"
+   }
+  },
+  {
+   "fig": "fig-08-02",
+   "cls": "C",
+   "content": "四级路宽对照剖面：2.4/1.5/1.0/汀步 600×300",
+   "intent": "分级口径一图记",
+   "svg": {
+    "name": "fig-08-02.svg",
+    "bytes": 6005,
+    "sha16": "fb72c67862d7556f"
+   },
+   "png": {
+    "name": "fig-08-02.png",
+    "bytes": 74361,
+    "sha16": "c467563b787d9ad0"
+   }
+  },
+  {
+   "fig": "fig-08-03",
+   "cls": "A",
+   "content": "直线三理与曲线三理：短/轴/通 vs 顺/绕/留",
+   "intent": "线型两套语法",
+   "svg": {
+    "name": "fig-08-03.svg",
+    "bytes": 6829,
+    "sha16": "dbe623aeb63524a2"
+   },
+   "png": {
+    "name": "fig-08-03.png",
+    "bytes": 123957,
+    "sha16": "a946702d9269ec9e"
+   }
+  },
+  {
+   "fig": "fig-08-04",
+   "cls": "A",
+   "content": "2.4 m 宽度算式图：两人＋轮椅＋余量",
+   "intent": "宽度的算术题",
+   "svg": {
+    "name": "fig-08-04.svg",
+    "bytes": 4160,
+    "sha16": "8f6b9613c7be2d27"
+   },
+   "png": {
+    "name": "fig-08-04.png",
+    "bytes": 70899,
+    "sha16": "9e2fc56f92ca9987"
+   }
+  },
+  {
+   "fig": "fig-08-05",
+   "cls": "A",
+   "content": "游线起承转合图：引—行—停—望—返",
+   "intent": "游线节奏",
+   "svg": {
+    "name": "fig-08-05.svg",
+    "bytes": 5812,
+    "sha16": "64440564dce876ed"
+   },
+   "png": {
+    "name": "fig-08-05.png",
+    "bytes": 156716,
+    "sha16": "9f427a28c6c88e7f"
+   }
+  },
+  {
+   "fig": "fig-08-06",
+   "cls": "F",
+   "content": "主算例图：180㎡×75m 环线＋逐段坡度表",
+   "intent": "算例一图形化",
+   "svg": {
+    "name": "fig-08-06.svg",
+    "bytes": 6332,
+    "sha16": "2f81593c1e561b6d"
+   },
+   "png": {
+    "name": "fig-08-06.png",
+    "bytes": 158939,
+    "sha16": "6716f2646d5b382d"
+   }
+  },
+  {
+   "fig": "fig-08-07",
+   "cls": "B",
+   "content": "踩线修正账：直角绕行 20m vs 斜边 14.4m",
+   "intent": "算例二省钱图",
+   "svg": {
+    "name": "fig-08-07.svg",
+    "bytes": 5279,
+    "sha16": "1699cd26feaf4a56"
+   },
+   "png": {
+    "name": "fig-08-07.png",
+    "bytes": 127427,
+    "sha16": "241bfc3266c44a04"
+   }
+  },
+  {
+   "fig": "fig-08-08",
+   "cls": "C",
+   "content": "CP8 模板：四级线型＋五节点＋设施点",
+   "intent": "作业图纸",
+   "svg": {
+    "name": "fig-08-08.svg",
+    "bytes": 9070,
+    "sha16": "24ae634af93bf45e"
+   },
+   "png": {
+    "name": "fig-08-08.png",
+    "bytes": 187004,
+    "sha16": "f4ed27aa8640ca54"
+   }
+  },
+  {
+   "fig": "fig-09-01",
+   "cls": "B",
+   "content": "开篇：六个花钵 vs 老太太树荫下的小马扎",
+   "intent": "\"设施是停下来的理由\"",
+   "svg": {
+    "name": "fig-09-01.svg",
+    "bytes": 5252,
+    "sha16": "73068d68d35d0cd1"
+   },
+   "png": {
+    "name": "fig-09-01.png",
+    "bytes": 132670,
+    "sha16": "d9facbcca278d75d"
+   }
+  },
+  {
+   "fig": "fig-09-02",
+   "cls": "A",
+   "content": "坐具尺度剖面：坐高 450／深 450／靠背 350／坐宽 600",
+   "intent": "人体尺度的尺子",
+   "svg": {
+    "name": "fig-09-02.svg",
+    "bytes": 4367,
+    "sha16": "5339abc0097b04ff"
+   },
+   "png": {
+    "name": "fig-09-02.png",
+    "bytes": 76876,
+    "sha16": "d641506fb7a8a999"
+   }
+  },
+  {
+   "fig": "fig-09-03",
+   "cls": "A",
+   "content": "座位账五步图：需求→配置→密度→遮荫→落位",
+   "intent": "主算例图形化",
+   "svg": {
+    "name": "fig-09-03.svg",
+    "bytes": 6949,
+    "sha16": "f32249f7687095ab"
+   },
+   "png": {
+    "name": "fig-09-03.png",
+    "bytes": 117192,
+    "sha16": "b3935855dac087a3"
+   }
+  },
+  {
+   "fig": "fig-09-04",
+   "cls": "C",
+   "content": "灯位图：12 盏（环线 4／入口 3／儿童角 2／坐憩 2／井台 1）",
+   "intent": "排灯方法与间距",
+   "svg": {
+    "name": "fig-09-04.svg",
+    "bytes": 8036,
+    "sha16": "7f6de026d636df81"
+   },
+   "png": {
+    "name": "fig-09-04.png",
+    "bytes": 129485,
+    "sha16": "8d08c9edb8be89ef"
+   }
+  },
+  {
+   "fig": "fig-09-05",
+   "cls": "A",
+   "content": "照度分级小图：5—10 lx / 15—20 lx 与灯高·间距",
+   "intent": "照明口径",
+   "svg": {
+    "name": "fig-09-05.svg",
+    "bytes": 5567,
+    "sha16": "1926e040fd6dbfc7"
+   },
+   "png": {
+    "name": "fig-09-05.png",
+    "bytes": 99566,
+    "sha16": "ea825e7c108c3807"
+   }
+  },
+  {
+   "fig": "fig-09-06",
+   "cls": "B",
+   "content": "花钵改树池账图：7,200 元 → 0 座变 6 座",
+   "intent": "算例二同价对比",
+   "svg": {
+    "name": "fig-09-06.svg",
+    "bytes": 4865,
+    "sha16": "c846bb9ddb697cd4"
+   },
+   "png": {
+    "name": "fig-09-06.png",
+    "bytes": 107919,
+    "sha16": "74d04ca36f32f25b"
+   }
+  },
+  {
+   "fig": "fig-09-07",
+   "cls": "A",
+   "content": "标识四类与位置图（岔口/入口/水边/井台）",
+   "intent": "标识设计要点",
+   "svg": {
+    "name": "fig-09-07.svg",
+    "bytes": 6248,
+    "sha16": "1e05b3423492c5dc"
+   },
+   "png": {
+    "name": "fig-09-07.png",
+    "bytes": 118337,
+    "sha16": "d83e0c5d0974c927"
+   }
+  },
+  {
+   "fig": "fig-09-08",
+   "cls": "C",
+   "content": "设施清单七列模板（含\"支撑依据\"列）",
+   "intent": "CP8 收口表",
+   "svg": {
+    "name": "fig-09-08.svg",
+    "bytes": 4629,
+    "sha16": "da3cae1d6559bb73"
+   },
+   "png": {
+    "name": "fig-09-08.png",
+    "bytes": 108438,
+    "sha16": "51c1f9744189e832"
+   }
+  },
+  {
+   "fig": "fig-10-01",
+   "cls": "B",
+   "content": "开篇：马克笔大图 vs 闻笛四张黑白分析图",
+   "intent": "\"一张图只回答一个问题\"",
+   "svg": {
+    "name": "fig-10-01.svg",
+    "bytes": 6903,
+    "sha16": "3bf26d485233eab6"
+   },
+   "png": {
+    "name": "fig-10-01.png",
+    "bytes": 198945,
+    "sha16": "b3fe1ab1303697df"
+   }
+  },
+  {
+   "fig": "fig-10-02",
+   "cls": "A",
+   "content": "四类图与四个读者对应图（示意/分析/方案/施工）",
+   "intent": "图面语言的读者表",
+   "svg": {
+    "name": "fig-10-02.svg",
+    "bytes": 5922,
+    "sha16": "92b67d5cfe38cf4c"
+   },
+   "png": {
+    "name": "fig-10-02.png",
+    "bytes": 108394,
+    "sha16": "6c8f0c5c199c00b8"
+   }
+  },
+  {
+   "fig": "fig-10-03",
+   "cls": "A",
+   "content": "线型三档与标注三层示意（0.5/0.25/0.15 mm）",
+   "intent": "制图规范一图记",
+   "svg": {
+    "name": "fig-10-03.svg",
+    "bytes": 4375,
+    "sha16": "6a1dea5bb5fa3564"
+   },
+   "png": {
+    "name": "fig-10-03.png",
+    "bytes": 90298,
+    "sha16": "5f74a8f86a909db7"
+   }
+  },
+  {
+   "fig": "fig-10-04",
+   "cls": "A",
+   "content": "气泡图＋关系矩阵＋剖面图解三小图",
+   "intent": "图解思考三工具",
+   "svg": {
+    "name": "fig-10-04.svg",
+    "bytes": 7233,
+    "sha16": "e62c2fdc41bbb8dd"
+   },
+   "png": {
+    "name": "fig-10-04.png",
+    "bytes": 150252,
+    "sha16": "9effd452b12f0097"
+   }
+  },
+  {
+   "fig": "fig-10-05",
+   "cls": "C",
+   "content": "五张分析图版面（同底图同比例一排）",
+   "intent": "分析图一致性",
+   "svg": {
+    "name": "fig-10-05.svg",
+    "bytes": 7647,
+    "sha16": "8d57de9533dd6d2d"
+   },
+   "png": {
+    "name": "fig-10-05.png",
+    "bytes": 132490,
+    "sha16": "2d26856ddf7c0b35"
+   }
+  },
+  {
+   "fig": "fig-10-06",
+   "cls": "B",
+   "content": "1:300 换算图：40×24 m→133.3×80 mm，1 cm²＝9 ㎡",
+   "intent": "算例二图形化",
+   "svg": {
+    "name": "fig-10-06.svg",
+    "bytes": 5257,
+    "sha16": "18e688a117902c82"
+   },
+   "png": {
+    "name": "fig-10-06.png",
+    "bytes": 99648,
+    "sha16": "fdb2af3c69e84e82"
+   }
+  },
+  {
+   "fig": "fig-10-07",
+   "cls": "A",
+   "content": "方案表达三图分工：总平面/剖立面/透视",
+   "intent": "三图分工",
+   "svg": {
+    "name": "fig-10-07.svg",
+    "bytes": 8262,
+    "sha16": "b6a23756414d2068"
+   },
+   "png": {
+    "name": "fig-10-07.png",
+    "bytes": 147717,
+    "sha16": "59ea3e15cad5fb3c"
+   }
+  },
+  {
+   "fig": "fig-10-08",
+   "cls": "C",
+   "content": "图签与图面排版示例（图签右下、一主图两辅图）",
+   "intent": "版面规矩",
+   "svg": {
+    "name": "fig-10-08.svg",
+    "bytes": 8209,
+    "sha16": "5e0880e005500157"
+   },
+   "png": {
+    "name": "fig-10-08.png",
+    "bytes": 151292,
+    "sha16": "5cac52450fa93c28"
+   }
+  },
+  {
+   "fig": "fig-11-01",
+   "cls": "B",
+   "content": "开篇：三组返工的三问（为什么圆/水从哪来/高一米二）",
+   "intent": "\"跳过的阶段会变成返工\"",
+   "svg": {
+    "name": "fig-11-01.svg",
+    "bytes": 5591,
+    "sha16": "7365dca8866a31bf"
+   },
+   "png": {
+    "name": "fig-11-01.png",
+    "bytes": 103341,
+    "sha16": "d53af605808035f1"
+   }
+  },
+  {
+   "fig": "fig-11-02",
+   "cls": "F",
+   "content": "五阶段时间条（5/7/10/13/10，45 天）",
+   "intent": "工期总览",
+   "svg": {
+    "name": "fig-11-02.svg",
+    "bytes": 4253,
+    "sha16": "cfa0241b9ce32e2b"
+   },
+   "png": {
+    "name": "fig-11-02.png",
+    "bytes": 87931,
+    "sha16": "f4921e3cfe0a97c0"
+   }
+  },
+  {
+   "fig": "fig-11-03",
+   "cls": "A",
+   "content": "阶段—成果—检查点三列对照表",
+   "intent": "程序骨架",
+   "svg": {
+    "name": "fig-11-03.svg",
+    "bytes": 4001,
+    "sha16": "a553af6785d31d56"
+   },
+   "png": {
+    "name": "fig-11-03.png",
+    "bytes": 139196,
+    "sha16": "b80c217511c23e36"
+   }
+  },
+  {
+   "fig": "fig-11-04",
+   "cls": "B",
+   "content": "调研四工具（踏勘/访谈/观察/资料）与小图",
+   "intent": "调研方法",
+   "svg": {
+    "name": "fig-11-04.svg",
+    "bytes": 6464,
+    "sha16": "745219ca6b7fe5e1"
+   },
+   "png": {
+    "name": "fig-11-04.png",
+    "bytes": 130556,
+    "sha16": "6d95187822d9e679"
+   }
+  },
+  {
+   "fig": "fig-11-05",
+   "cls": "A",
+   "content": "概念句三段公式：因为→所以→于是",
+   "intent": "立意方法",
+   "svg": {
+    "name": "fig-11-05.svg",
+    "bytes": 5049,
+    "sha16": "559a3457a3a70e81"
+   },
+   "png": {
+    "name": "fig-11-05.png",
+    "bytes": 96915,
+    "sha16": "ec27ce5d29ccf458"
+   }
+  },
+  {
+   "fig": "fig-11-06",
+   "cls": "F",
+   "content": "45 天人日堆叠图（主创 20/设计 20/制图 15）",
+   "intent": "算例一图形化",
+   "svg": {
+    "name": "fig-11-06.svg",
+    "bytes": 4006,
+    "sha16": "c394900749cebdf7"
+   },
+   "png": {
+    "name": "fig-11-06.png",
+    "bytes": 80851,
+    "sha16": "7bfbe848ea83e73b"
+   }
+  },
+  {
+   "fig": "fig-11-07",
+   "cls": "A",
+   "content": "返工代价对比条：调研 6,000 vs 返工 18,000",
+   "intent": "算例二图形化",
+   "svg": {
+    "name": "fig-11-07.svg",
+    "bytes": 2758,
+    "sha16": "d73e4b610215aa7b"
+   },
+   "png": {
+    "name": "fig-11-07.png",
+    "bytes": 83766,
+    "sha16": "9e7f7a267774a3a6"
+   }
+  },
+  {
+   "fig": "fig-11-08",
+   "cls": "A",
+   "content": "三个评审节点（第 12/22/35 天）与阶段门",
+   "intent": "检查点设置",
+   "svg": {
+    "name": "fig-11-08.svg",
+    "bytes": 5263,
+    "sha16": "558df52749261503"
+   },
+   "png": {
+    "name": "fig-11-08.png",
+    "bytes": 95068,
+    "sha16": "43e9a5f1bc93341b"
+   }
+  },
+  {
+   "fig": "fig-12-01",
+   "cls": "B",
+   "content": "开篇：三组终期图与高老师三问",
+   "intent": "\"六类场地，三个问题\"",
+   "svg": {
+    "name": "fig-12-01.svg",
+    "bytes": 7327,
+    "sha16": "7ba31af397486805"
+   },
+   "png": {
+    "name": "fig-12-01.png",
+    "bytes": 98833,
+    "sha16": "4c3bf7dbd3ba6d9b"
+   }
+  },
+  {
+   "fig": "fig-12-02",
+   "cls": "F",
+   "content": "六类场地矩阵（类型×主要矛盾×第一笔账）",
+   "intent": "一章看全六类",
+   "svg": {
+    "name": "fig-12-02.svg",
+    "bytes": 4916,
+    "sha16": "779cbf68660db750"
+   },
+   "png": {
+    "name": "fig-12-02.png",
+    "bytes": 126048,
+    "sha16": "52d5a58cd589b7e5"
+   }
+  },
+  {
+   "fig": "fig-12-03",
+   "cls": "A",
+   "content": "公园/广场对照图（游线 vs 集散、硬质率示意）",
+   "intent": "两类公共场地",
+   "svg": {
+    "name": "fig-12-03.svg",
+    "bytes": 6808,
+    "sha16": "6c839e325497a223"
+   },
+   "png": {
+    "name": "fig-12-03.png",
+    "bytes": 157101,
+    "sha16": "44337ea86c01968c"
+   }
+  },
+  {
+   "fig": "fig-12-04",
+   "cls": "A",
+   "content": "居住区/庭院对照图（单元门那条路 vs 院子留白）",
+   "intent": "两类身边场地",
+   "svg": {
+    "name": "fig-12-04.svg",
+    "bytes": 6704,
+    "sha16": "1f48f2ed9d4eb608"
+   },
+   "png": {
+    "name": "fig-12-04.png",
+    "bytes": 107024,
+    "sha16": "702a3c1ece44ffda"
+   }
+  },
+  {
+   "fig": "fig-12-05",
+   "cls": "F",
+   "content": "道路/滨水对照图（连续有荫 vs 水位分级）",
+   "intent": "两类线型场地",
+   "svg": {
+    "name": "fig-12-05.svg",
+    "bytes": 5917,
+    "sha16": "3491d2abb1eb53c4"
+   },
+   "png": {
+    "name": "fig-12-05.png",
+    "bytes": 101618,
+    "sha16": "9bf1ff37130517a1"
+   }
+  },
+  {
+   "fig": "fig-12-06",
+   "cls": "F",
+   "content": "52 万分项占比条（铺装 32.6%/其他 21.8%/设施 15.6%…）",
+   "intent": "算例一图形化",
+   "svg": {
+    "name": "fig-12-06.svg",
+    "bytes": 3352,
+    "sha16": "d0a2f16183cd5d63"
+   },
+   "png": {
+    "name": "fig-12-06.png",
+    "bytes": 71807,
+    "sha16": "201028d5043b4bdc"
+   }
+  },
+  {
+   "fig": "fig-12-07",
+   "cls": "C",
+   "content": "十二笔账总表（一页纸）",
+   "intent": "全书收口",
+   "svg": {
+    "name": "fig-12-07.svg",
+    "bytes": 4150,
+    "sha16": "a5b80dc245b9a299"
+   },
+   "png": {
+    "name": "fig-12-07.png",
+    "bytes": 112303,
+    "sha16": "a5c464f2c25a3d90"
+   }
+  },
+  {
+   "fig": "fig-12-08",
+   "cls": "A",
+   "content": "三项\"如果不改\"对比条（+12.5 万/12,540 元/7,200 元）",
+   "intent": "算例二图形化",
+   "svg": {
+    "name": "fig-12-08.svg",
+    "bytes": 3220,
+    "sha16": "cd7dfeb524bf59da"
+   },
+   "png": {
+    "name": "fig-12-08.png",
+    "bytes": 101073,
+    "sha16": "a083322a80c00be5"
+   }
+  }
+ ]
+}

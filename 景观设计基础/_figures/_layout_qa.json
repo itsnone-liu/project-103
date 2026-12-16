@@ -1,0 +1,482 @@
+[
+ {
+  "f": "fig-01-01.svg",
+  "n": 30,
+  "problems": []
+ },
+ {
+  "f": "fig-01-02.svg",
+  "n": 32,
+  "problems": []
+ },
+ {
+  "f": "fig-01-03.svg",
+  "n": 49,
+  "problems": []
+ },
+ {
+  "f": "fig-01-04.svg",
+  "n": 30,
+  "problems": []
+ },
+ {
+  "f": "fig-01-05.svg",
+  "n": 28,
+  "problems": []
+ },
+ {
+  "f": "fig-01-06.svg",
+  "n": 32,
+  "problems": []
+ },
+ {
+  "f": "fig-01-07.svg",
+  "n": 30,
+  "problems": []
+ },
+ {
+  "f": "fig-01-08.svg",
+  "n": 31,
+  "problems": []
+ },
+ {
+  "f": "fig-02-01.svg",
+  "n": 44,
+  "problems": []
+ },
+ {
+  "f": "fig-02-02.svg",
+  "n": 41,
+  "problems": []
+ },
+ {
+  "f": "fig-02-03.svg",
+  "n": 23,
+  "problems": []
+ },
+ {
+  "f": "fig-02-04.svg",
+  "n": 31,
+  "problems": []
+ },
+ {
+  "f": "fig-02-05.svg",
+  "n": 39,
+  "problems": []
+ },
+ {
+  "f": "fig-02-06.svg",
+  "n": 25,
+  "problems": []
+ },
+ {
+  "f": "fig-02-07.svg",
+  "n": 24,
+  "problems": []
+ },
+ {
+  "f": "fig-02-08.svg",
+  "n": 30,
+  "problems": []
+ },
+ {
+  "f": "fig-03-01.svg",
+  "n": 30,
+  "problems": []
+ },
+ {
+  "f": "fig-03-02.svg",
+  "n": 39,
+  "problems": []
+ },
+ {
+  "f": "fig-03-03.svg",
+  "n": 25,
+  "problems": []
+ },
+ {
+  "f": "fig-03-04.svg",
+  "n": 48,
+  "problems": []
+ },
+ {
+  "f": "fig-03-05.svg",
+  "n": 35,
+  "problems": []
+ },
+ {
+  "f": "fig-03-06.svg",
+  "n": 24,
+  "problems": []
+ },
+ {
+  "f": "fig-03-07.svg",
+  "n": 26,
+  "problems": []
+ },
+ {
+  "f": "fig-03-08.svg",
+  "n": 17,
+  "problems": []
+ },
+ {
+  "f": "fig-04-01.svg",
+  "n": 28,
+  "problems": []
+ },
+ {
+  "f": "fig-04-02.svg",
+  "n": 31,
+  "problems": []
+ },
+ {
+  "f": "fig-04-03.svg",
+  "n": 25,
+  "problems": []
+ },
+ {
+  "f": "fig-04-04.svg",
+  "n": 20,
+  "problems": []
+ },
+ {
+  "f": "fig-04-05.svg",
+  "n": 24,
+  "problems": []
+ },
+ {
+  "f": "fig-04-06.svg",
+  "n": 18,
+  "problems": []
+ },
+ {
+  "f": "fig-04-07.svg",
+  "n": 36,
+  "problems": []
+ },
+ {
+  "f": "fig-04-08.svg",
+  "n": 34,
+  "problems": []
+ },
+ {
+  "f": "fig-05-01.svg",
+  "n": 31,
+  "problems": []
+ },
+ {
+  "f": "fig-05-02.svg",
+  "n": 26,
+  "problems": []
+ },
+ {
+  "f": "fig-05-03.svg",
+  "n": 23,
+  "problems": []
+ },
+ {
+  "f": "fig-05-04.svg",
+  "n": 31,
+  "problems": []
+ },
+ {
+  "f": "fig-05-05.svg",
+  "n": 21,
+  "problems": []
+ },
+ {
+  "f": "fig-05-06.svg",
+  "n": 23,
+  "problems": []
+ },
+ {
+  "f": "fig-05-07.svg",
+  "n": 29,
+  "problems": []
+ },
+ {
+  "f": "fig-05-08.svg",
+  "n": 22,
+  "problems": []
+ },
+ {
+  "f": "fig-06-01.svg",
+  "n": 34,
+  "problems": []
+ },
+ {
+  "f": "fig-06-02.svg",
+  "n": 23,
+  "problems": []
+ },
+ {
+  "f": "fig-06-03.svg",
+  "n": 34,
+  "problems": []
+ },
+ {
+  "f": "fig-06-04.svg",
+  "n": 48,
+  "problems": []
+ },
+ {
+  "f": "fig-06-05.svg",
+  "n": 27,
+  "problems": []
+ },
+ {
+  "f": "fig-06-06.svg",
+  "n": 31,
+  "problems": []
+ },
+ {
+  "f": "fig-06-07.svg",
+  "n": 24,
+  "problems": []
+ },
+ {
+  "f": "fig-06-08.svg",
+  "n": 29,
+  "problems": []
+ },
+ {
+  "f": "fig-07-01.svg",
+  "n": 15,
+  "problems": []
+ },
+ {
+  "f": "fig-07-02.svg",
+  "n": 24,
+  "problems": []
+ },
+ {
+  "f": "fig-07-03.svg",
+  "n": 21,
+  "problems": []
+ },
+ {
+  "f": "fig-07-04.svg",
+  "n": 32,
+  "problems": []
+ },
+ {
+  "f": "fig-07-05.svg",
+  "n": 21,
+  "problems": []
+ },
+ {
+  "f": "fig-07-06.svg",
+  "n": 23,
+  "problems": []
+ },
+ {
+  "f": "fig-07-07.svg",
+  "n": 31,
+  "problems": []
+ },
+ {
+  "f": "fig-07-08.svg",
+  "n": 32,
+  "problems": []
+ },
+ {
+  "f": "fig-08-01.svg",
+  "n": 18,
+  "problems": []
+ },
+ {
+  "f": "fig-08-02.svg",
+  "n": 20,
+  "problems": []
+ },
+ {
+  "f": "fig-08-03.svg",
+  "n": 27,
+  "problems": []
+ },
+ {
+  "f": "fig-08-04.svg",
+  "n": 15,
+  "problems": []
+ },
+ {
+  "f": "fig-08-05.svg",
+  "n": 36,
+  "problems": []
+ },
+ {
+  "f": "fig-08-06.svg",
+  "n": 55,
+  "problems": []
+ },
+ {
+  "f": "fig-08-07.svg",
+  "n": 31,
+  "problems": []
+ },
+ {
+  "f": "fig-08-08.svg",
+  "n": 46,
+  "problems": []
+ },
+ {
+  "f": "fig-09-01.svg",
+  "n": 16,
+  "problems": []
+ },
+ {
+  "f": "fig-09-02.svg",
+  "n": 18,
+  "problems": []
+ },
+ {
+  "f": "fig-09-03.svg",
+  "n": 45,
+  "problems": []
+ },
+ {
+  "f": "fig-09-04.svg",
+  "n": 42,
+  "problems": []
+ },
+ {
+  "f": "fig-09-05.svg",
+  "n": 19,
+  "problems": []
+ },
+ {
+  "f": "fig-09-06.svg",
+  "n": 21,
+  "problems": []
+ },
+ {
+  "f": "fig-09-07.svg",
+  "n": 21,
+  "problems": []
+ },
+ {
+  "f": "fig-09-08.svg",
+  "n": 49,
+  "problems": []
+ },
+ {
+  "f": "fig-10-01.svg",
+  "n": 28,
+  "problems": []
+ },
+ {
+  "f": "fig-10-02.svg",
+  "n": 43,
+  "problems": []
+ },
+ {
+  "f": "fig-10-03.svg",
+  "n": 31,
+  "problems": []
+ },
+ {
+  "f": "fig-10-04.svg",
+  "n": 57,
+  "problems": []
+ },
+ {
+  "f": "fig-10-05.svg",
+  "n": 44,
+  "problems": []
+ },
+ {
+  "f": "fig-10-06.svg",
+  "n": 30,
+  "problems": []
+ },
+ {
+  "f": "fig-10-07.svg",
+  "n": 32,
+  "problems": []
+ },
+ {
+  "f": "fig-10-08.svg",
+  "n": 39,
+  "problems": []
+ },
+ {
+  "f": "fig-11-01.svg",
+  "n": 33,
+  "problems": []
+ },
+ {
+  "f": "fig-11-02.svg",
+  "n": 29,
+  "problems": []
+ },
+ {
+  "f": "fig-11-03.svg",
+  "n": 37,
+  "problems": []
+ },
+ {
+  "f": "fig-11-04.svg",
+  "n": 37,
+  "problems": []
+ },
+ {
+  "f": "fig-11-05.svg",
+  "n": 34,
+  "problems": []
+ },
+ {
+  "f": "fig-11-06.svg",
+  "n": 30,
+  "problems": []
+ },
+ {
+  "f": "fig-11-07.svg",
+  "n": 19,
+  "problems": []
+ },
+ {
+  "f": "fig-11-08.svg",
+  "n": 48,
+  "problems": []
+ },
+ {
+  "f": "fig-12-01.svg",
+  "n": 28,
+  "problems": []
+ },
+ {
+  "f": "fig-12-02.svg",
+  "n": 39,
+  "problems": []
+ },
+ {
+  "f": "fig-12-03.svg",
+  "n": 26,
+  "problems": []
+ },
+ {
+  "f": "fig-12-04.svg",
+  "n": 29,
+  "problems": []
+ },
+ {
+  "f": "fig-12-05.svg",
+  "n": 30,
+  "problems": []
+ },
+ {
+  "f": "fig-12-06.svg",
+  "n": 31,
+  "problems": []
+ },
+ {
+  "f": "fig-12-07.svg",
+  "n": 46,
+  "problems": []
+ },
+ {
+  "f": "fig-12-08.svg",
+  "n": 25,
+  "problems": []
+ }
+]
