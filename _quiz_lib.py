@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """_quiz_lib.py — 随堂题产线公共库：段序、题量配额、校验、装配
 
-课程代号：cad＝计算机辅助设计，gc＝构成，dex＝设计表达
+课程代号：cad＝计算机辅助设计，gc＝构成，dex＝设计表达，gl＝设计概论
 出题 JSON：runs/_quiz_<course>/<seg>.json
 """
 import json
@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(r"D:\qjcNetDiskDownload\deepseek-harness\project\103")
-COURSE = {"cad": "计算机辅助设计", "gc": "构成", "dex": "设计表达"}
+COURSE = {"cad": "计算机辅助设计", "gc": "构成", "dex": "设计表达", "gl": "设计概论", "ine": "室内环境设计初步"}
 FORBID = ("综上", "由此可见", "所谓")
 
 

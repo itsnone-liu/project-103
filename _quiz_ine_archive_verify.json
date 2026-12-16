@@ -1,0 +1,21 @@
+{
+  "remote": "/apps/ss2archive/103/室内环境设计初步/随堂",
+  "files": [
+    {
+      "name": "随堂测验题_v1.md",
+      "bytes": 40926,
+      "sha256": "187092252d3edfd71741f10405360634a3a4bc1ac5a29d515628c34f3b0c997c"
+    },
+    {
+      "name": "manifest_suitang.json",
+      "bytes": 225,
+      "sha256": "1435716f774bceb6d30b07356a05a748c26157d1a822f7dccff540a6d1818c84"
+    }
+  ],
+  "verified_files": 2,
+  "expected_files": 2,
+  "verified_bytes": 41151,
+  "expected_bytes": 41151,
+  "sha_match": true,
+  "pass": true
+}

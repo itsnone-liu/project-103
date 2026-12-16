@@ -11,7 +11,7 @@ from pathlib import Path
 
 BD = r"D:\baidu-sync\bdpan.py"
 ROOT = Path(r"D:\qjcNetDiskDownload\deepseek-harness\project\103")
-COURSE = {"cad": "计算机辅助设计", "gc": "构成", "dex": "设计表达"}
+COURSE = {"cad": "计算机辅助设计", "gc": "构成", "dex": "设计表达", "gl": "设计概论", "ine": "室内环境设计初步"}
 REMOTE = "/apps/ss2archive/103/"
 
 
@@ -39,6 +39,6 @@ for code in (sys.argv[1:] or list(COURSE)):
     mf = ROOT / name / "manifest_suitang.json"
     mf.write_text(json.dumps(man, ensure_ascii=False, indent=2), encoding="utf-8")
     run("mkdir", rdir)
-    print(run("put", str(src), rdir + "/").strip()[-120:])
-    print(run("put", str(mf), rdir + "/").strip()[-120:])
+    print(run("upload", str(src), rdir + "/" + src.name).strip()[-120:])
+    print(run("upload", str(mf), rdir + "/" + mf.name).strip()[-120:])
     print(f"== {name} 上传完成：{src.stat().st_size} B → {rdir}/")

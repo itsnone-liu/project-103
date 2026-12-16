@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(r"D:\qjcNetDiskDownload\deepseek-harness\project\103")
 TMP = ROOT / "_labs"
 BD = r"D:\baidu-sync\bdpan.py"
-COURSE = {"cad": "计算机辅助设计", "gc": "构成", "dex": "设计表达"}
+COURSE = {"cad": "计算机辅助设计", "gc": "构成", "dex": "设计表达", "gl": "设计概论", "ine": "室内环境设计初步"}
 
 
 def sha(p):
