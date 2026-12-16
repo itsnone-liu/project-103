@@ -320,6 +320,34 @@ def cmd_tts(scene_json):
     gap = sc.get("gap", 0.25); tail = sc.get("tail", 1.5)
     t, starts, ends, rates, texts = 0.0, [], [], [], []
     rate_base = int(sc.get("rate_base", 0))  # 全局语速基线(%)：负值=整体放慢(2026-10-22 色彩课说话风格)
+    # 可选并行预合成：句间无 anchor 依赖时，先并发把缺失句合成到缓存，
+    # 再按顺序算时间轴。默认 1 保持原有逐句行为；B3 批产用 P103_TTS_WORKERS=6。
+    workers = max(1, int(os.environ.get("P103_TTS_WORKERS", "1")))
+    has_anchor = any(s.get("anchor_start") is not None for s in sc["sentences"])
+    if workers > 1 and not has_anchor:
+        todo = []
+        for k, s in enumerate(sc["sentences"]):
+            f = vdir / f"sent_{k:02d}.mp3"
+            wav = vdir / f"sent_{k:02d}.wav"
+            txt_f = vdir / f"sent_{k:02d}.txt"
+            if not (wav.exists() and wav.stat().st_size > 40000 and txt_f.exists()
+                    and txt_f.read_text(encoding="utf-8").strip() == s["text"]):
+                todo.append((k, s))
+        if todo:
+            from concurrent.futures import ThreadPoolExecutor, as_completed
+
+            def _synth_one(k, s):
+                f = vdir / f"sent_{k:02d}.mp3"
+                txt_f = vdir / f"sent_{k:02d}.txt"
+                dur = tts_sentence(s["text"], f, voice, rate_base)
+                txt_f.write_text(s["text"], encoding="utf-8")
+                return k, dur
+
+            print(f"tts parallel: {len(todo)} sentences, workers={workers}", flush=True)
+            with ThreadPoolExecutor(max_workers=workers) as ex:
+                futs = [ex.submit(_synth_one, k, s) for k, s in todo]
+                for fut in as_completed(futs):
+                    fut.result()
     for k, s in enumerate(sc["sentences"]):
         f = vdir / f"sent_{k:02d}.mp3"
         wav = vdir / f"sent_{k:02d}.wav"
@@ -392,9 +420,15 @@ def cmd_audit(nar_wav, timing_json):
 
 # ---------- 4a. 旁白字幕（2026-10-27 用户裁定：旁白做字幕，降"听猜"成本） ----------
 def _narration_texts(title):
-    """从 runs/<title>/storyboard.md 的 '## Narration' 段解析 'N. text' 句表。"""
-    sb = ROOT / "runs" / title / "storyboard.md"
-    if not sb.exists():
+    """从 <course>/runs/<title>/storyboard.md 的 '## Narration' 段解析 'N. text' 句表。
+
+    兼容两种落盘：根 runs/<title>/ 与课程子目录 */runs/<title>/。
+    2026-12-15 教训：装饰材料与构造等课程段在子目录，硬编码根 runs 会让 mux 静默跳过字幕。
+    """
+    candidates = [ROOT / "runs" / title / "storyboard.md"]
+    candidates += sorted(ROOT.glob(f"*/runs/{title}/storyboard.md"))
+    sb = next((p for p in candidates if p.exists()), None)
+    if sb is None:
         return None
     texts, in_seg = [], False
     for ln in sb.read_text(encoding="utf-8").splitlines():
@@ -450,12 +484,16 @@ def _build_ass(texts, tm, out_path):
     def ts(sec):
         h = int(sec // 3600); m = int(sec % 3600 // 60); s = sec % 60
         return f"{h}:{m:02d}:{s:05.2f}"
+    # 字幕样式可调：密排画面（如 M6 双账本）页脚有说明时，上移并缩小避免压字。
+    sub_size = int(os.environ.get("P103_SUB_SIZE", "46"))
+    sub_margin_v = int(os.environ.get("P103_SUB_MARGINV", "54"))
+    sub_width = int(os.environ.get("P103_SUB_WIDTH", "24"))
     lines = [
         "[Script Info]", "ScriptType: v4.00+", "PlayResX: 1920", "PlayResY: 1080",
         "WrapStyle: 0", "ScaledBorderAndShadow: yes", "",
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        "Style: Narr,Microsoft YaHei,46,&H00FFFFFF,&H00FFFFFF,&H00101418,&H88000000,0,0,0,0,100,100,0,0,1,2,1,2,120,120,54,1",
+        f"Style: Narr,Microsoft YaHei,{sub_size},&H00FFFFFF,&H00FFFFFF,&H00101418,&H88000000,0,0,0,0,100,100,0,0,1,2,1,2,120,120,{sub_margin_v},1",
         "",
         "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
@@ -464,7 +502,7 @@ def _build_ass(texts, tm, out_path):
     for k in range(n):
         end = tm["ends"][k] if k < n - 1 else min(tm["ends"][k], tm["starts"][k] + 14)
         lines.append(f"Dialogue: 0,{ts(tm['starts'][k])},{ts(end)},Narr,,0,0,0,,"
-                     f"{_subtitle_line(texts[k])}")
+                     f"{_subtitle_line(texts[k], sub_width)}")
     Path(out_path).write_text("\n".join(lines) + "\n", encoding="utf-8-sig")
     return out_path, n
 
@@ -493,15 +531,29 @@ def cmd_mux(video, timing_json, out=None):
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     # 旁白字幕：storyboard 句数与 timing 对得上才烧（2026-10-27 起）
     texts = _narration_texts(name)
+    if os.environ.get("P103_BURN_SUBS", "1") == "0":
+        texts = None  # 密排画面改用外挂 .ass 软轨，避免字幕压页脚/主体
     subs_note = "no"
     vf, cv = None, ["-c:v", "copy"]
+    # 2026-12-17 烧字幕要重编码 → 改 GPU 硬件编码（h264_nvenc），P103_VENC=cpu 回退 libx264
+    VENC = os.environ.get("P103_VENC", "nvenc").strip().lower()
+    GPU_ENC = ["-c:v", "h264_nvenc", "-preset", "p4", "-rc", "vbr", "-cq", "20",
+               "-b:v", "0", "-pix_fmt", "yuv420p"]
+    CPU_ENC = ["-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p"]
     if texts and len(texts) == len(tm["starts"]):
         ass = Path(out).with_name(Path(out).stem + ".ass")
         _, n = _build_ass(texts, tm, ass)
         # 盘符冒号会被滤镜参数解析吃掉——切 cwd 用裸文件名最稳
-        vf = ["-vf", f"ass={ass.name}"]
-        cv = ["-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p"]
-        subs_note = f"yes({n})"
+        if os.environ.get("P103_SUB_BAND", "0") == "1":
+            # 底部 72px 专用字幕条：主体缩到 1008 高，字幕只落黑条，不压页脚/图表。
+            # 字幕样式配合 P103_SUB_SIZE=34 / P103_SUB_MARGINV=18 / P103_SUB_WIDTH=36。
+            vf = ["-vf", f"scale=1920:1008:flags=lanczos,setsar=1,"
+                         f"pad=1920:1080:0:0:color=0x101418,ass={ass.name}"]
+            subs_note = f"band({n})"
+        else:
+            vf = ["-vf", f"ass={ass.name}"]
+            subs_note = f"yes({n})"
+        cv = CPU_ENC if VENC == "cpu" else GPU_ENC
     elif texts:
         print(f"subs: skip —— storyboard {len(texts)} 句 ≠ timing {len(tm['starts'])} 句")
     cmd = [_ffmpeg_path(), "-y", *inputs, "-filter_complex", ";".join(fc)]
@@ -509,7 +561,20 @@ def cmd_mux(video, timing_json, out=None):
         cmd += vf
     cmd += ["-map", "0:v", "-map", "[a]", *cv, "-c:a", "aac", "-b:a", "192k",
             "-t", str(vd), str(out)]
-    run(cmd, cwd=str(ass.parent) if vf else None)
+    try:
+        run(cmd, cwd=str(ass.parent) if vf else None)
+    except RuntimeError as e:
+        if cv is GPU_ENC:                      # nvenc 失败 → 回落 libx264 再跑一次
+            print("mux: nvenc 编码失败，回落 libx264:", str(e)[-200:], flush=True)
+            cmd = [_ffmpeg_path(), "-y", *inputs, "-filter_complex", ";".join(fc)]
+            if vf:
+                cmd += vf
+            cmd += ["-map", "0:v", "-map", "[a]", *CPU_ENC, "-c:a", "aac", "-b:a", "192k",
+                    "-t", str(vd), str(out)]
+            run(cmd, cwd=str(ass.parent) if vf else None)
+            subs_note += "+x264"
+        else:
+            raise
     print("final:", out, f"{dur_of(out):.2f}s  bgm={'yes' if bgm else 'no'}  subs={subs_note}")
     return out
 

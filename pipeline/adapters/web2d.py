@@ -15,6 +15,27 @@ if not FFMPEG.exists():
 # 默认 1 = 旧单进程行为，零风险回退。
 RENDER_SHARDS = max(1, int(os.environ.get("P103_RENDER_SHARDS", "1")))
 
+# 2026-12-17 编码改 GPU 硬件编码（用户要求）：原来 libx264 软编码跑 CPU，本机有 GTX 1660 SUPER 闲置。
+# 默认 h264_nvenc（NVENC）；P103_VENC=cpu 可整段回退 libx264；nvenc 编码失败自动回落 libx264 并在 meta 留痕。
+VENC = os.environ.get("P103_VENC", "nvenc").strip().lower()
+NVENC_ARGS = ["-c:v", "h264_nvenc", "-preset", "p4", "-rc", "vbr", "-cq", "20",
+              "-b:v", "0", "-pix_fmt", "yuv420p"]
+X264_ARGS = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p"]
+
+
+def _encode_frames(frames: Path, video: Path) -> tuple[object, str]:
+    """帧序列 → mp4。默认 GPU(NVENC)，失败回落 CPU(libx264)；返回 (CompletedProcess, 实际编码器)。"""
+    base = [str(FFMPEG), "-y", "-loglevel", "error", "-framerate", "24",
+            "-i", str(frames / "f%05d.jpg")]
+    tail = ["-movflags", "+faststart", str(video)]
+    args, name = (X264_ARGS, "libx264") if VENC == "cpu" else (NVENC_ARGS, "h264_nvenc")
+    enc = subprocess.run(base + args + tail, capture_output=True, timeout=1800)
+    if enc.returncode != 0 and name == "h264_nvenc":
+        print("web2d: nvenc 编码失败，回落 libx264:", (enc.stderr or b"")[-200:], flush=True)
+        enc = subprocess.run(base + X264_ARGS + tail, capture_output=True, timeout=1800)
+        name = "libx264"
+    return enc, name
+
 
 def render(workdir: Path, timing: dict, *, html: Path | None = None) -> dict:
     html = html or workdir / "code" / "index.html"
@@ -64,14 +85,11 @@ def render(workdir: Path, timing: dict, *, html: Path | None = None) -> dict:
         if r.returncode != 0 or page_errors:                    # KP-003 双通道
             return {"ok": False, "errors": page_errors or [{"kind": "render", "message": r_err[-500:]}]}
     video = workdir / "out" / "video.mp4"
-    enc = subprocess.run([str(FFMPEG), "-y", "-loglevel", "error", "-framerate", "24",
-                          "-i", str(frames / "f%05d.jpg"), "-c:v", "libx264", "-preset", "medium",
-                          "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(video)],
-                         capture_output=True, timeout=600)
+    enc, enc_name = _encode_frames(frames, video)
     if enc.returncode != 0:
         return {"ok": False, "errors": [{"kind": "render", "message": _decode(enc.stderr)[-500:]}]}
     return {"ok": True, "video": str(video),
-            "meta": {"frames": len(list(frames.glob("f*.jpg")))}}
+            "meta": {"frames": len(list(frames.glob("f*.jpg"))), "venc": enc_name}}
 
 
 def smoke(workdir: Path) -> dict:
