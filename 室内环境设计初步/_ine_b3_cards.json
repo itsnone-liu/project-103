@@ -1,0 +1,234 @@
+[
+  {
+    "sid": "ine-7-01",
+    "title": "颜色没有对错，只有关系",
+    "dur": 313.625,
+    "mb": 13.51,
+    "bytes": 13511844,
+    "chars": 31520,
+    "tokens": {
+      "decide_stepA": 7377,
+      "decide_stepB": 3693,
+      "codegen": 27382
+    },
+    "total": 38452,
+    "sections": 6
+  },
+  {
+    "sid": "ine-7-02",
+    "title": "6:3:1 怎么落地",
+    "dur": 308.5,
+    "mb": 13.25,
+    "bytes": 13249704,
+    "chars": 44130,
+    "tokens": {
+      "decide_stepA": 7820,
+      "decide_stepB": 3726,
+      "codegen": 32986
+    },
+    "total": 44532,
+    "sections": 6
+  },
+  {
+    "sid": "ine-7-03",
+    "title": "先看板，再看卡",
+    "dur": 313.833,
+    "mb": 19.13,
+    "bytes": 19129046,
+    "chars": 39613,
+    "tokens": {
+      "decide_stepA": 8523,
+      "decide_stepB": 7276,
+      "codegen": 30613,
+      "codegen_retry_subtitle_gate": 33460
+    },
+    "total": 79872,
+    "sections": 6
+  },
+  {
+    "sid": "ine-7-04",
+    "title": "灯光是颜色的第二层滤镜",
+    "dur": 302.333,
+    "mb": 14.66,
+    "bytes": 14656763,
+    "chars": 35340,
+    "tokens": {
+      "decide_stepA": 8069,
+      "decide_stepB": 3931,
+      "codegen": 31470
+    },
+    "total": 43470,
+    "sections": 6
+  },
+  {
+    "sid": "ine-7-05",
+    "title": "从色卡到面积账：把主次交给数字",
+    "dur": 302.458,
+    "mb": 22.8,
+    "bytes": 22803227,
+    "chars": 38211,
+    "tokens": {
+      "decide_stepA": 7699,
+      "decide_stepB": 4065,
+      "codegen": 33959,
+      "repair": 32240
+    },
+    "total": 77963,
+    "sections": 6
+  },
+  {
+    "sid": "ine-8-01",
+    "title": "家具的三种来路",
+    "dur": 306.958,
+    "mb": 17.59,
+    "bytes": 17594707,
+    "chars": 41351,
+    "tokens": {
+      "decide_stepA": 7680,
+      "decide_stepB": 4020,
+      "codegen": 31416,
+      "repair": 37883
+    },
+    "total": 80999,
+    "sections": 6
+  },
+  {
+    "sid": "ine-8-02",
+    "title": "买之前先坐：四道关",
+    "dur": 317.75,
+    "mb": 26.67,
+    "bytes": 26668038,
+    "chars": 48405,
+    "tokens": {
+      "decide_stepA": 8521,
+      "decide_stepB": 4472,
+      "codegen": 34979,
+      "repair": 44847
+    },
+    "total": 92819,
+    "sections": 6
+  },
+  {
+    "sid": "ine-8-03",
+    "title": "摆上去才算数",
+    "dur": 305.333,
+    "mb": 29.16,
+    "bytes": 29164499,
+    "chars": 47617,
+    "tokens": {
+      "decide_stepA": 8176,
+      "decide_stepB": 3748,
+      "codegen": 31610
+    },
+    "total": 43534,
+    "sections": 6
+  },
+  {
+    "sid": "ine-8-04",
+    "title": "点位跟着家具走",
+    "dur": 301.208,
+    "mb": 13.67,
+    "bytes": 13672313,
+    "chars": 28021,
+    "tokens": {
+      "decide_stepA": 8348,
+      "decide_stepB": 3741,
+      "codegen": 26391
+    },
+    "total": 38480,
+    "sections": 6
+  },
+  {
+    "sid": "ine-8-05",
+    "title": "一张能报价的清单与三张连着的图",
+    "dur": 310.417,
+    "mb": 15.87,
+    "bytes": 15865157,
+    "chars": 51538,
+    "tokens": {
+      "decide_stepA": 8272,
+      "decide_stepB": 3868,
+      "codegen": 35350
+    },
+    "total": 47490,
+    "sections": 6
+  },
+  {
+    "sid": "ine-9-01",
+    "title": "材料先分五族",
+    "dur": 319.625,
+    "mb": 16.29,
+    "bytes": 16291539,
+    "chars": 40088,
+    "tokens": {
+      "decide_stepA": 7999,
+      "decide_stepB": 3910,
+      "codegen": 38924
+    },
+    "total": 50833,
+    "sections": 6
+  },
+  {
+    "sid": "ine-9-02",
+    "title": "先问三个问句",
+    "dur": 310.792,
+    "mb": 19.18,
+    "bytes": 19175009,
+    "chars": 42698,
+    "tokens": {
+      "decide_stepA": 7875,
+      "decide_stepB": 3929,
+      "codegen": 23028,
+      "codegen_retry_subtitle_gate": 33004
+    },
+    "total": 67836,
+    "sections": 6
+  },
+  {
+    "sid": "ine-9-03",
+    "title": "墙布贴在哪一层：四层模型",
+    "dur": 316.542,
+    "mb": 15.05,
+    "bytes": 15050908,
+    "chars": 29709,
+    "tokens": {
+      "decide_stepA": 8140,
+      "decide_stepB": 3946,
+      "codegen": 25357
+    },
+    "total": 37443,
+    "sections": 6
+  },
+  {
+    "sid": "ine-9-04",
+    "title": "几毫米的层，为什么要算到毫米",
+    "dur": 311.0,
+    "mb": 16.54,
+    "bytes": 16536196,
+    "chars": 39482,
+    "tokens": {
+      "decide_stepA": 8144,
+      "decide_stepB": 3931,
+      "codegen": 31838,
+      "repair": 36760
+    },
+    "total": 80673,
+    "sections": 6
+  },
+  {
+    "sid": "ine-9-05",
+    "title": "选材表写到什么程度才能下单",
+    "dur": 316.125,
+    "mb": 16.86,
+    "bytes": 16858705,
+    "chars": 30086,
+    "tokens": {
+      "decide_stepA": 8723,
+      "decide_stepB": 3939,
+      "codegen": 21795,
+      "codegen_retry_subtitle_gate": 25075
+    },
+    "total": 59532,
+    "sections": 6
+  }
+]
