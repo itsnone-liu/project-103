@@ -1,0 +1,250 @@
+[
+  {
+    "sid": "ine-00",
+    "title": "三十六页风格板，答不上三个问题",
+    "dur": 299.333,
+    "mb": 14.72,
+    "bytes": 14723933,
+    "chars": 30490,
+    "tokens": {
+      "decide_stepA": 6602,
+      "decide_stepB": 3563,
+      "codegen": 49582
+    },
+    "total": 59747,
+    "sections": 6
+  },
+  {
+    "sid": "ine-1-01",
+    "title": "一间空房子先问什么：五个问题",
+    "dur": 299.958,
+    "mb": 12.84,
+    "bytes": 12843011,
+    "chars": 34569,
+    "tokens": {
+      "decide_stepA": 6825,
+      "decide_stepB": 3836,
+      "codegen": 61547
+    },
+    "total": 72208,
+    "sections": 6
+  },
+  {
+    "sid": "ine-1-02",
+    "title": "七个要素：一张地图",
+    "dur": 312.083,
+    "mb": 14.8,
+    "bytes": 14799940,
+    "chars": 45283,
+    "tokens": {
+      "decide_stepA": 6457,
+      "decide_stepB": 3747,
+      "codegen": 61109,
+      "codegen_retry_subtitle_gate": 24182,
+      "repair": 42431
+    },
+    "total": 137926,
+    "sections": 6
+  },
+  {
+    "sid": "ine-1-03",
+    "title": "从任务书到方案册：一张全流程图",
+    "dur": 306.958,
+    "mb": 12.86,
+    "bytes": 12862084,
+    "chars": 25005,
+    "tokens": {
+      "decide_stepA": 6631,
+      "decide_stepB": 3639,
+      "codegen": 53116
+    },
+    "total": 63386,
+    "sections": 6
+  },
+  {
+    "sid": "ine-1-04",
+    "title": "三方各要什么：业主、设计师、施工方",
+    "dur": 303.042,
+    "mb": 14.04,
+    "bytes": 14041942,
+    "chars": 41771,
+    "tokens": {
+      "decide_stepA": 7241,
+      "decide_stepB": 3717,
+      "codegen": 26694,
+      "codegen_retry_subtitle_gate": 78659
+    },
+    "total": 116311,
+    "sections": 6
+  },
+  {
+    "sid": "ine-1-05",
+    "title": "初学者最常见的五个误区",
+    "dur": 300.875,
+    "mb": 12.32,
+    "bytes": 12318412,
+    "chars": 28733,
+    "tokens": {
+      "decide_stepA": 7552,
+      "decide_stepB": 3807,
+      "codegen": 24904
+    },
+    "total": 36263,
+    "sections": 6
+  },
+  {
+    "sid": "ine-2-01",
+    "title": "任务书不是文案：五问怎么落成一页纸",
+    "dur": 301.375,
+    "mb": 12.74,
+    "bytes": 12744012,
+    "chars": 22887,
+    "tokens": {
+      "decide_stepA": 7411,
+      "decide_stepB": 3696,
+      "codegen": 20710
+    },
+    "total": 31817,
+    "sections": 6
+  },
+  {
+    "sid": "ine-2-02",
+    "title": "现场测量：量\"会碰到的东西\"",
+    "dur": 311.417,
+    "mb": 13.45,
+    "bytes": 13447044,
+    "chars": 36826,
+    "tokens": {
+      "decide_stepA": 7667,
+      "decide_stepB": 4255,
+      "codegen": 32001,
+      "repair": 33125
+    },
+    "total": 77048,
+    "sections": 6
+  },
+  {
+    "sid": "ine-2-03",
+    "title": "测量记录单：三个月后还看得懂",
+    "dur": 313.625,
+    "mb": 13.79,
+    "bytes": 13791776,
+    "chars": 44618,
+    "tokens": {
+      "decide_stepA": 6799,
+      "decide_stepB": 3723,
+      "codegen": 33513,
+      "repair": 40233
+    },
+    "total": 84268,
+    "sections": 6
+  },
+  {
+    "sid": "ine-2-04",
+    "title": "需求访谈：把\"舒服一点\"翻成动作",
+    "dur": 295.375,
+    "mb": 26.64,
+    "bytes": 26635631,
+    "chars": 25056,
+    "tokens": {
+      "decide_stepA": 6687,
+      "decide_stepB": 3612,
+      "codegen": 22143
+    },
+    "total": 32442,
+    "sections": 6
+  },
+  {
+    "sid": "ine-2-05",
+    "title": "三套数对账与交底清零",
+    "dur": 317.917,
+    "mb": 16.59,
+    "bytes": 16589581,
+    "chars": 35814,
+    "tokens": {
+      "decide_stepA": 6789,
+      "decide_stepB": 3808,
+      "codegen": 27962
+    },
+    "total": 38559,
+    "sections": 6
+  },
+  {
+    "sid": "ine-3-01",
+    "title": "泡泡图：先把\"关系\"画出来",
+    "dur": 306.625,
+    "mb": 19.94,
+    "bytes": 19942034,
+    "chars": 44664,
+    "tokens": {
+      "decide_stepA": 6558,
+      "decide_stepB": 3797,
+      "codegen": 35907
+    },
+    "total": 46262,
+    "sections": 6
+  },
+  {
+    "sid": "ine-3-02",
+    "title": "89.4 怎么分成七块：面积账先算再画",
+    "dur": 312.667,
+    "mb": 18.14,
+    "bytes": 18140778,
+    "chars": 76212,
+    "tokens": {
+      "decide_stepA": 10323,
+      "decide_stepB": 2514,
+      "codegen": 46488
+    },
+    "total": 59325,
+    "sections": 6
+  },
+  {
+    "sid": "ine-3-03",
+    "title": "四条动线有没有打架：四支笔，走两趟",
+    "dur": 308.875,
+    "mb": 21.84,
+    "bytes": 21840859,
+    "chars": 58449,
+    "tokens": {
+      "decide_stepA": 7056,
+      "decide_stepB": 3993,
+      "codegen": 34719,
+      "codegen_retry_subtitle_gate": 65660
+    },
+    "total": 111428,
+    "sections": 6
+  },
+  {
+    "sid": "ine-3-04",
+    "title": "五种分区原型：套一个，再改",
+    "dur": 312.5,
+    "mb": 12.7,
+    "bytes": 12702202,
+    "chars": 30494,
+    "tokens": {
+      "decide_stepA": 6677,
+      "decide_stepB": 4257,
+      "codegen": 26784
+    },
+    "total": 37718,
+    "sections": 6
+  },
+  {
+    "sid": "ine-3-05",
+    "title": "从分区到平面，再划一遍边界",
+    "dur": 315.875,
+    "mb": 13.5,
+    "bytes": 13496182,
+    "chars": 53184,
+    "tokens": {
+      "decide_stepA": 6734,
+      "decide_stepB": 3758,
+      "codegen": 39356,
+      "codegen_retry_subtitle_gate": 34233,
+      "repair": 47128
+    },
+    "total": 131209,
+    "sections": 6
+  }
+]
