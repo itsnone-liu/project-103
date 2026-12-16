@@ -1,0 +1,248 @@
+[
+  {
+    "sid": "ine-10-01",
+    "title": "陈设分五类：先分\"用\"的，再分\"看\"的",
+    "dur": 317.667,
+    "mb": 68.95,
+    "bytes": 68953003,
+    "chars": 55448,
+    "tokens": {
+      "decide_stepA": 7418,
+      "decide_stepB": 3840,
+      "codegen": 37496
+    },
+    "total": 48754,
+    "sections": 6
+  },
+  {
+    "sid": "ine-10-02",
+    "title": "先定座位，再定家具：功能陈设的排布",
+    "dur": 310.458,
+    "mb": 17.69,
+    "bytes": 17692203,
+    "chars": 35062,
+    "tokens": {
+      "decide_stepA": 8140,
+      "decide_stepB": 3945,
+      "codegen": 31334
+    },
+    "total": 43419,
+    "sections": 6
+  },
+  {
+    "sid": "ine-10-03",
+    "title": "织物：摸得到的舒服，也是最先脏的部分",
+    "dur": 310.083,
+    "mb": 12.49,
+    "bytes": 12494220,
+    "chars": 25873,
+    "tokens": {
+      "decide_stepA": 8128,
+      "decide_stepB": 3859,
+      "codegen": 23652
+    },
+    "total": 35639,
+    "sections": 6
+  },
+  {
+    "sid": "ine-10-04",
+    "title": "艺术品与标识：一个管看，一个管找得到",
+    "dur": 312.75,
+    "mb": 15.21,
+    "bytes": 15206432,
+    "chars": 30347,
+    "tokens": {
+      "decide_stepA": 8522,
+      "decide_stepB": 3924,
+      "codegen": 26031
+    },
+    "total": 38477,
+    "sections": 6
+  },
+  {
+    "sid": "ine-10-05",
+    "title": "清单与预算：先列后买，留一成机动",
+    "dur": 315.083,
+    "mb": 17.79,
+    "bytes": 17785420,
+    "chars": 36689,
+    "tokens": {
+      "decide_stepA": 8454,
+      "decide_stepB": 3778,
+      "codegen": 30192,
+      "codegen_retry_subtitle_gate": 31526
+    },
+    "total": 73950,
+    "sections": 6
+  },
+  {
+    "sid": "ine-11-01",
+    "title": "一张图，三种读者",
+    "dur": 304.083,
+    "mb": 35.04,
+    "bytes": 35039076,
+    "chars": 45585,
+    "tokens": {
+      "decide_stepA": 7206,
+      "decide_stepB": 3960,
+      "codegen": 31933
+    },
+    "total": 43099,
+    "sections": 6
+  },
+  {
+    "sid": "ine-11-02",
+    "title": "一套六张：每张图只回答一个问题",
+    "dur": 311.375,
+    "mb": 18.75,
+    "bytes": 18746220,
+    "chars": 33272,
+    "tokens": {
+      "decide_stepA": 7715,
+      "decide_stepB": 3841,
+      "codegen": 25936
+    },
+    "total": 37492,
+    "sections": 6
+  },
+  {
+    "sid": "ine-11-03",
+    "title": "比例：图上一毫米，是地上五十毫米",
+    "dur": 308.25,
+    "mb": 13.39,
+    "bytes": 13392662,
+    "chars": 30558,
+    "tokens": {
+      "decide_stepA": 7849,
+      "decide_stepB": 3759,
+      "codegen": 28347
+    },
+    "total": 39955,
+    "sections": 6
+  },
+  {
+    "sid": "ine-11-04",
+    "title": "材料板与效果图的分工",
+    "dur": 316.75,
+    "mb": 19.28,
+    "bytes": 19276201,
+    "chars": 44807,
+    "tokens": {
+      "decide_stepA": 7702,
+      "decide_stepB": 3658,
+      "codegen": 33399
+    },
+    "total": 44759,
+    "sections": 6
+  },
+  {
+    "sid": "ine-11-05",
+    "title": "三分钟：三句话，十二页",
+    "dur": 309.583,
+    "mb": 16.1,
+    "bytes": 16096314,
+    "chars": 35226,
+    "tokens": {
+      "decide_stepA": 8134,
+      "decide_stepB": 3736,
+      "codegen": 28501
+    },
+    "total": 40371,
+    "sections": 6
+  },
+  {
+    "sid": "ine-12-01",
+    "title": "一册 12 页装什么",
+    "dur": 295.417,
+    "mb": 13.76,
+    "bytes": 13755194,
+    "chars": 43212,
+    "tokens": {
+      "decide_stepA": 7499,
+      "decide_stepB": 4045,
+      "codegen": 39315,
+      "codegen_retry_subtitle_gate": 32604
+    },
+    "total": 83463,
+    "sections": 6
+  },
+  {
+    "sid": "ine-12-02",
+    "title": "页页有来源",
+    "dur": 296.208,
+    "mb": 27.19,
+    "bytes": 27192504,
+    "chars": 41454,
+    "tokens": {
+      "decide_stepA": 7222,
+      "decide_stepB": 3687,
+      "codegen": 21841,
+      "codegen_retry_subtitle_gate": 34950
+    },
+    "total": 67700,
+    "sections": 6
+  },
+  {
+    "sid": "ine-12-03",
+    "title": "自检清单：交图之前过一遍",
+    "dur": 301.75,
+    "mb": 14.75,
+    "bytes": 14746296,
+    "chars": 50059,
+    "tokens": {
+      "decide_stepA": 7297,
+      "decide_stepB": 3798,
+      "codegen": 35261,
+      "codegen_retry_subtitle_gate": 35578,
+      "repair": 44617
+    },
+    "total": 126551,
+    "sections": 6
+  },
+  {
+    "sid": "ine-12-04",
+    "title": "25 万元怎么分",
+    "dur": 313.083,
+    "mb": 17.66,
+    "bytes": 17655780,
+    "chars": 35209,
+    "tokens": {
+      "decide_stepA": 8105,
+      "decide_stepB": 3812,
+      "codegen": 29387
+    },
+    "total": 41304,
+    "sections": 6
+  },
+  {
+    "sid": "ine-12-05",
+    "title": "评图三问：好不好用、好不好养、花多少钱",
+    "dur": 297.833,
+    "mb": 14.23,
+    "bytes": 14231292,
+    "chars": 23859,
+    "tokens": {
+      "decide_stepA": 7529,
+      "decide_stepB": 3797,
+      "codegen": 21438,
+      "repair": 21848
+    },
+    "total": 54612,
+    "sections": 6
+  },
+  {
+    "sid": "ine-12-06",
+    "title": "修改：从意见到版本",
+    "dur": 302.292,
+    "mb": 14.04,
+    "bytes": 14042500,
+    "chars": 39344,
+    "tokens": {
+      "decide_stepA": 7527,
+      "decide_stepB": 3679,
+      "codegen": 30302
+    },
+    "total": 41508,
+    "sections": 6
+  }
+]
