@@ -1,0 +1,36 @@
+{
+ "dir": "/apps/ss2archive/103/室内环境设计初步/视频课件",
+ "built": "2026-12-16",
+ "files": [
+  {
+   "name": "视频课件_分段方案-v1.md",
+   "bytes": 30715,
+   "sha256": "35D57C3ED722F2EB5422D5607EED7FF4BFDA675C70C7AF8554ADEE819296954D"
+  },
+  {
+   "name": "视频课件_参考库-v1.md",
+   "bytes": 12859,
+   "sha256": "57A4F97D81D9F6DF335E3ABD9796C2ED818D0DF6A7A36BF7116E35A4BB86F1C3"
+  },
+  {
+   "name": "视频课件_种子v1记录-ine-3-02.md",
+   "bytes": 9291,
+   "sha256": "C29172C7A1C09DA9CCE1B2D8F2333734E4C24956D1E826A3900A43B9E53B4E0C"
+  },
+  {
+   "name": "ine-3-02_topic.md",
+   "bytes": 9447,
+   "sha256": "6B16D658DF08819609BA1ABBC3530130EE0F05CB8C376D4C17DD1610A704C2E5"
+  },
+  {
+   "name": "ine-3-02_storyboard.md",
+   "bytes": 15602,
+   "sha256": "966183EA2896BB9A1AB531344F4123ED43AF8E83C23EA8522FED94685CD936AD"
+  },
+  {
+   "name": "final_ine-3-02.mp4",
+   "bytes": 18140778,
+   "sha256": "E06E9E1227668F430E6D706E981EC908C32623795ECFC5E067FFEC6C18ADC66A"
+  }
+ ]
+}

@@ -73,7 +73,10 @@ def check(video: str, timing: dict, workdir: Path) -> dict:
     var = frame_variance(video)
     blank = sum(1 for v in var if v < 3.0)          # std<3 ≈ 纯色帧
     c["frame_variance"] = {"samples": var, "blank_frames": blank, "pass": blank <= max(1, len(var) // 6)}
-    sheet = contact_sheet(video, str(workdir / "out" / "qa_sheet.jpg"))
+    # 2026-12-16：contact sheet 此前固定取 0.5—21s，300s 长片只看到开场；
+    # 改为按全片时长均布 16 格（ine-3-02 种子实证：旧口径 8 格里全是开场 20 秒）。
+    ts = ",".join(f"{vd * (i + 0.5) / 16:.2f}" for i in range(16))
+    sheet = contact_sheet(video, str(workdir / "out" / "qa_sheet.jpg"), ts)
     c["contact_sheet"] = {"path": sheet, "pass": Path(sheet).exists()}
     report["pass"] = all(v["pass"] for v in c.values())
     (workdir / "out" / "qa_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2),

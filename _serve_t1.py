@@ -996,8 +996,9 @@ td,th{border:1px solid #2a3540;padding:4px 10px;text-align:left}th{color:#8fb}</
 <a href="/first10.html">▶ 前三十六段正片批产（绪论→10.3 全书收官，龙小淳配音，sol 新制 34 段+换声 2 段）</a><br>
 <a href="/dsbv.html" style="color:#e8a07f">▶《设计基础》视频课件 · 种子 1（已通过）</a> · <a href="/dsb5v.html" style="color:#e8a07f">种子 2（dsb-5-05 三层面积账 × 三方案路径）</a><br>
 <a href="/dexv.html" style="color:#6fc7b4;font-size:16px">▶《设计表达》视频课件 · 种子 1＋2 审片页（dex-3-02 信息清单法 40→3 + dex-5-01 同样的22条三秒vs三十秒，双门禁过，页面含两部播放器）</a> · <a href="/dexb.html" style="color:#6fc7b4;font-size:16px">▶ 批产画廊 B1（开篇＋第 1—2 章 10 段，门禁全过）</a><br>
+<a href="/inev.html" style="color:#a8e6b0;font-size:16px">▶《室内环境设计初步》视频线 · 种子 1 ine-3-02 89.4 怎么分成七块（astra 6.3 高推理，312.67 s，图 3-2／3-6 对证在位）</a><br>
 <a href="/glv.html" style="color:#c9a7ff;font-size:16px">▶《设计概论》视频线 · 种子 1 gl-1-01 设计是人类特有的创造性活动（astra 6.3 高推理，308.62 s，教材图 1-1 对证在位）</a><br>
-<a href="/glm4.html" style="color:#c9a7ff;font-size:16px">▶《设计概论》M4 批产试样两段：gl-1-02 需求是原动力，科技是条件（292.33 s）＋gl-2-01 中国设计概念的演变（293.83 s）</a><br>
+<a href="/glm4.html" style="color:#c9a7ff;font-size:16px">▶《设计概论》六十一段：B1 九段 M4＋B2 十四段＋B3 十六段＋B4 十二段＋B5 十段已齐（14 M4＋47 sol，全部 QA PASS；另 astra 种子单独审片）</a><br>
 🎧 <a href="/qwen3tts.html" style="color:#fe8">qwen3-tts-flash 百炼试听（Cherry·26s）</a> · 旧课已归档网盘并清理本地（人体工程学/商业空间设计/光与色彩/室内色彩与图案设计/室内空间设计/室内构造与材料学/设计标准与规范/现代设计史/设计制图/移动UI交互设计）</p>
 <table>
 <tr><th></th><th>v1 默认推理</th><th>hr 高推理</th></tr>
@@ -1409,111 +1410,252 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
 # ======== LABS AUTO BEGIN (mount_labs.py) ========
 # 本块由 _labs/mount_labs.py 生成，勿手改（重跑整块替换）
-FILES["/drwlab/liangfang_lab.html"] = ROOT / "设计制图/线上实践/labs/DRW-L01/liangfang_lab.html"
-FILES["/drwlab/liangfang_lab-qa.png"] = ROOT / "设计制图/线上实践/labs/DRW-L01/qa_initial.png"
-FILES["/drwlab/biaozhu_lab.html"] = ROOT / "设计制图/线上实践/labs/DRW-L02/biaozhu_lab.html"
-FILES["/drwlab/biaozhu_lab-qa.png"] = ROOT / "设计制图/线上实践/labs/DRW-L02/qa_initial.png"
-FILES["/drwlab/chaijie_lab.html"] = ROOT / "设计制图/线上实践/labs/DRW-L04/chaijie_lab.html"
-FILES["/drwlab/chaijie_lab-qa.png"] = ROOT / "设计制图/线上实践/labs/DRW-L04/qa_initial.png"
-FILES["/drwlab/zhouce_lab.html"] = ROOT / "设计制图/线上实践/labs/DRW-L05/zhouce_lab.html"
-FILES["/drwlab/zhouce_lab-qa.png"] = ROOT / "设计制图/线上实践/labs/DRW-L05/qa_initial.png"
-FILES["/drwlab/xunbao_lab.html"] = ROOT / "设计制图/线上实践/labs/DRW-L07/xunbao_lab.html"
-FILES["/drwlab/xunbao_lab-qa.png"] = ROOT / "设计制图/线上实践/labs/DRW-L07/qa_initial.png"
-FILES["/drwlab/buju_lab.html"] = ROOT / "设计制图/线上实践/labs/DRW-L08/buju_lab.html"
-FILES["/drwlab/buju_lab-qa.png"] = ROOT / "设计制图/线上实践/labs/DRW-L08/qa_initial.png"
-FILES["/drwlab/pouqie_lab.html"] = ROOT / "设计制图/线上实践/labs/DRW-L09/pouqie_lab.html"
-FILES["/drwlab/pouqie_lab-qa.png"] = ROOT / "设计制图/线上实践/labs/DRW-L09/qa_initial.png"
-FILES["/drwlab/mulu_lab.html"] = ROOT / "设计制图/线上实践/labs/DRW-L10/mulu_lab.html"
-FILES["/drwlab/mulu_lab-qa.png"] = ROOT / "设计制图/线上实践/labs/DRW-L10/qa_initial.png"
-FILES["/drwlab/zhengtao_lab.html"] = ROOT / "设计制图/线上实践/labs/DRW-L12/zhengtao_lab.html"
-FILES["/drwlab/zhengtao_lab-qa.png"] = ROOT / "设计制图/线上实践/labs/DRW-L12/qa_initial.png"
-FILES["/isd-l01.html"] = ROOT / "室内空间设计/线上实践/labs/ISD-L01/friction_lab.html"
-FILES["/isd-l01-qa.png"] = ROOT / "室内空间设计/线上实践/labs/ISD-L01/qa_initial.png"
-FILES["/isd-l02.html"] = ROOT / "室内空间设计/线上实践/labs/ISD-L02/human_lab.html"
-FILES["/isd-l02-qa.png"] = ROOT / "室内空间设计/线上实践/labs/ISD-L02/qa_initial.png"
-FILES["/isd-l05.html"] = ROOT / "室内空间设计/线上实践/labs/ISD-L05/route_lab.html"
-FILES["/isd-l05-qa.png"] = ROOT / "室内空间设计/线上实践/labs/ISD-L05/qa_initial.png"
-FILES["/isd-l06.html"] = ROOT / "室内空间设计/线上实践/labs/ISD-L06/enclosure_lab.html"
-FILES["/isd-l06-qa.png"] = ROOT / "室内空间设计/线上实践/labs/ISD-L06/qa_initial.png"
-FILES["/isd-l07.html"] = ROOT / "室内空间设计/线上实践/labs/ISD-L07/daylight_lab.html"
-FILES["/isd-l07-qa.png"] = ROOT / "室内空间设计/线上实践/labs/ISD-L07/qa_initial.png"
-FILES["/isd-l08.html"] = ROOT / "室内空间设计/线上实践/labs/ISD-L08/material_lab.html"
-FILES["/isd-l08-qa.png"] = ROOT / "室内空间设计/线上实践/labs/ISD-L08/qa_initial.png"
-FILES["/isd-l09.html"] = ROOT / "室内空间设计/线上实践/labs/ISD-L09/storage_lab.html"
-FILES["/isd-l09-qa.png"] = ROOT / "室内空间设计/线上实践/labs/ISD-L09/qa_initial.png"
-FILES["/isd-l10.html"] = ROOT / "室内空间设计/线上实践/labs/ISD-L10/techq_lab.html"
-FILES["/isd-l10-qa.png"] = ROOT / "室内空间设计/线上实践/labs/ISD-L10/qa_initial.png"
-FILES["/isd-l11.html"] = ROOT / "室内空间设计/线上实践/labs/ISD-L11/review_lab.html"
-FILES["/isd-l11-qa.png"] = ROOT / "室内空间设计/线上实践/labs/ISD-L11/qa_initial.png"
-FILES["/isd-l12.html"] = ROOT / "室内空间设计/线上实践/labs/ISD-L12/portfolio_lab.html"
-FILES["/isd-l12-qa.png"] = ROOT / "室内空间设计/线上实践/labs/ISD-L12/qa_initial.png"
-FILES["/bsdlab/dongxian_lab.html"] = ROOT / "商业空间设计/线上实践/labs/BSD-L05/dongxian_lab.html"
-FILES["/bsdlab/dongxian_lab-qa.png"] = ROOT / "商业空间设计/线上实践/labs/BSD-L05/qa_initial.png"
-FILES["/bsdlab/chenlie_lab.html"] = ROOT / "商业空间设计/线上实践/labs/BSD-L07/chenlie_lab.html"
-FILES["/bsdlab/chenlie_lab-qa.png"] = ROOT / "商业空间设计/线上实践/labs/BSD-L07/qa_initial.png"
-FILES["/bsdlab/zhaoming_lab.html"] = ROOT / "商业空间设计/线上实践/labs/BSD-L08/zhaoming_lab.html"
-FILES["/bsdlab/zhaoming_lab-qa.png"] = ROOT / "商业空间设计/线上实践/labs/BSD-L08/qa_initial.png"
-FILES["/bsdlab/gainian_lab.html"] = ROOT / "商业空间设计/线上实践/labs/BSD-L04/gainian_lab.html"
-FILES["/bsdlab/gainian_lab-qa.png"] = ROOT / "商业空间设计/线上实践/labs/BSD-L04/qa_initial.png"
-FILES["/bsdlab/cailiao_lab.html"] = ROOT / "商业空间设计/线上实践/labs/BSD-L09/cailiao_lab.html"
-FILES["/bsdlab/cailiao_lab-qa.png"] = ROOT / "商业空间设计/线上实践/labs/BSD-L09/qa_initial.png"
-FILES["/bsdlab/daopai_lab.html"] = ROOT / "商业空间设计/线上实践/labs/BSD-L11/daopai_lab.html"
-FILES["/bsdlab/daopai_lab-qa.png"] = ROOT / "商业空间设计/线上实践/labs/BSD-L11/qa_initial.png"
-FILES["/bsdlab/dutu_lab.html"] = ROOT / "商业空间设计/线上实践/labs/BSD-L03/dutu_lab.html"
-FILES["/bsdlab/dutu_lab-qa.png"] = ROOT / "商业空间设计/线上实践/labs/BSD-L03/qa_initial.png"
-FILES["/bsdlab/menmian_lab.html"] = ROOT / "商业空间设计/线上实践/labs/BSD-L06/menmian_lab.html"
-FILES["/bsdlab/menmian_lab-qa.png"] = ROOT / "商业空间设计/线上实践/labs/BSD-L06/qa_initial.png"
-FILES["/bsdlab/chudian_lab.html"] = ROOT / "商业空间设计/线上实践/labs/BSD-L10/chudian_lab.html"
-FILES["/bsdlab/chudian_lab-qa.png"] = ROOT / "商业空间设计/线上实践/labs/BSD-L10/qa_initial.png"
-FILES["/bsdlab/jingji_lab.html"] = ROOT / "商业空间设计/线上实践/labs/BSD-L01/jingji_lab.html"
-FILES["/bsdlab/jingji_lab-qa.png"] = ROOT / "商业空间设计/线上实践/labs/BSD-L01/qa_initial.png"
-FILES["/bsdlab/lvcheng_lab.html"] = ROOT / "商业空间设计/线上实践/labs/BSD-L02/lvcheng_lab.html"
-FILES["/bsdlab/lvcheng_lab-qa.png"] = ROOT / "商业空间设计/线上实践/labs/BSD-L02/qa_initial.png"
-FILES["/bsdlab/dabian_lab.html"] = ROOT / "商业空间设计/线上实践/labs/BSD-L12/dabian_lab.html"
-FILES["/bsdlab/dabian_lab-qa.png"] = ROOT / "商业空间设计/线上实践/labs/BSD-L12/qa_initial.png"
-FILES["/dsslab/biaozhun_lab.html"] = ROOT / "设计标准与规范/线上实践/labs/DSS-L01/biaozhun_lab.html"
-FILES["/dsslab/yiju_lab.html"] = ROOT / "设计标准与规范/线上实践/labs/DSS-L02/yiju_lab.html"
-FILES["/dsslab/mianji_lab.html"] = ROOT / "设计标准与规范/线上实践/labs/DSS-L03/mianji_lab.html"
-FILES["/dsslab/duibiao_lab.html"] = ROOT / "设计标准与规范/线上实践/labs/DSS-L04/duibiao_lab.html"
-FILES["/dsslab/tumian_lab.html"] = ROOT / "设计标准与规范/线上实践/labs/DSS-L05/tumian_lab.html"
-FILES["/dsslab/shusan_lab.html"] = ROOT / "设计标准与规范/线上实践/labs/DSS-L06/shusan_lab.html"
-FILES["/dsslab/wuzhangai_lab.html"] = ROOT / "设计标准与规范/线上实践/labs/DSS-L07/wuzhangai_lab.html"
-FILES["/dsslab/zhaodu_lab.html"] = ROOT / "设计标准与规范/线上实践/labs/DSS-L08/zhaodu_lab.html"
-FILES["/dsslab/huanbao_lab.html"] = ROOT / "设计标准与规范/线上实践/labs/DSS-L09/huanbao_lab.html"
-FILES["/dsslab/lvjian_lab.html"] = ROOT / "设计标准与规范/线上实践/labs/DSS-L10/lvjian_lab.html"
-FILES["/dsslab/jingju_lab.html"] = ROOT / "设计标准与规范/线上实践/labs/DSS-L11/jingju_lab.html"
-FILES["/dsslab/yanshou_lab.html"] = ROOT / "设计标准与规范/线上实践/labs/DSS-L12/yanshou_lab.html"
-FILES["/dsslab/shenbao_lab.html"] = ROOT / "设计标准与规范/线上实践/labs/DSS-L13/shenbao_lab.html"
-FILES["/dsslab/liuhen_lab.html"] = ROOT / "设计标准与规范/线上实践/labs/DSS-L14/liuhen_lab.html"
-FILES["/dsslab/zonghe_lab.html"] = ROOT / "设计标准与规范/线上实践/labs/DSS-L15/zonghe_lab.html"
+FILES["/isd-dsb-l01.html"] = ROOT / "设计基础/线上实践/labs/DSB-L01/xianchang_lab.html"
+FILES["/isd-dsb-l01-qa.png"] = ROOT / "设计基础/线上实践/labs/DSB-L01/qa_initial.png"
+FILES["/isd-dsb-l02.html"] = ROOT / "设计基础/线上实践/labs/DSB-L02/xingwei_lab.html"
+FILES["/isd-dsb-l02-qa.png"] = ROOT / "设计基础/线上实践/labs/DSB-L02/qa_initial.png"
+FILES["/isd-dsb-l03.html"] = ROOT / "设计基础/线上实践/labs/DSB-L03/xingtai_lab.html"
+FILES["/isd-dsb-l03-qa.png"] = ROOT / "设计基础/线上实践/labs/DSB-L03/qa_initial.png"
+FILES["/isd-dsb-l04.html"] = ROOT / "设计基础/线上实践/labs/DSB-L04/zhixu_lab.html"
+FILES["/isd-dsb-l04-qa.png"] = ROOT / "设计基础/线上实践/labs/DSB-L04/qa_initial.png"
+FILES["/isd-dsb-l05.html"] = ROOT / "设计基础/线上实践/labs/DSB-L05/kongjian_lab.html"
+FILES["/isd-dsb-l05-qa.png"] = ROOT / "设计基础/线上实践/labs/DSB-L05/qa_initial.png"
+FILES["/isd-dsb-l06.html"] = ROOT / "设计基础/线上实践/labs/DSB-L06/chidu_lab.html"
+FILES["/isd-dsb-l06-qa.png"] = ROOT / "设计基础/线上实践/labs/DSB-L06/qa_initial.png"
+FILES["/isd-dsb-l07.html"] = ROOT / "设计基础/线上实践/labs/DSB-L07/cailiao_lab.html"
+FILES["/isd-dsb-l07-qa.png"] = ROOT / "设计基础/线上实践/labs/DSB-L07/qa_initial.png"
+FILES["/isd-dsb-l08.html"] = ROOT / "设计基础/线上实践/labs/DSB-L08/guang_lab.html"
+FILES["/isd-dsb-l08-qa.png"] = ROOT / "设计基础/线上实践/labs/DSB-L08/qa_initial.png"
+FILES["/isd-dsb-l09.html"] = ROOT / "设计基础/线上实践/labs/DSB-L09/secai_lab.html"
+FILES["/isd-dsb-l09-qa.png"] = ROOT / "设计基础/线上实践/labs/DSB-L09/qa_initial.png"
+FILES["/isd-dsb-l10.html"] = ROOT / "设计基础/线上实践/labs/DSB-L10/jianzao_lab.html"
+FILES["/isd-dsb-l10-qa.png"] = ROOT / "设计基础/线上实践/labs/DSB-L10/qa_initial.png"
+FILES["/isd-dsb-l11.html"] = ROOT / "设计基础/线上实践/labs/DSB-L11/biaoda_lab.html"
+FILES["/isd-dsb-l11-qa.png"] = ROOT / "设计基础/线上实践/labs/DSB-L11/qa_initial.png"
+FILES["/isd-dsb-l12.html"] = ROOT / "设计基础/线上实践/labs/DSB-L12/zonghe_lab.html"
+FILES["/isd-dsb-l12-qa.png"] = ROOT / "设计基础/线上实践/labs/DSB-L12/qa_initial.png"
+FILES["/isd-icl-l01.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L01/guancha_lab.html"
+FILES["/isd-icl-l01-qa.png"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L01/qa_initial.png"
+FILES["/isd-icl-l02.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L02/bashou_lab.html"
+FILES["/isd-icl-l02-qa.png"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L02/qa_initial.png"
+FILES["/isd-icl-l03.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L03/seka_lab.html"
+FILES["/isd-icl-l03-qa.png"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L03/qa_initial.png"
+FILES["/isd-icl-l04.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L04/ganzhi_lab.html"
+FILES["/isd-icl-l04-qa.png"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L04/qa_initial.png"
+FILES["/isd-icl-l05.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L05/lianxiang_lab.html"
+FILES["/isd-icl-l05-qa.png"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L05/qa_initial.png"
+FILES["/isd-icl-l06.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L06/guangse_lab.html"
+FILES["/isd-icl-l06-qa.png"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L06/qa_initial.png"
+FILES["/isd-icl-l07.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L07/caizhi_lab.html"
+FILES["/isd-icl-l07-qa.png"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L07/qa_initial.png"
+FILES["/isd-icl-l08.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L08/juese_lab.html"
+FILES["/isd-icl-l08-qa.png"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L08/qa_initial.png"
+FILES["/isd-icl-l09.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L09/zhenduan_lab.html"
+FILES["/isd-icl-l09-qa.png"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L09/qa_initial.png"
+FILES["/isd-icl-l10.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L10/puxi_lab.html"
+FILES["/isd-icl-l10-qa.png"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L10/qa_initial.png"
+FILES["/isd-icl-l11.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L11/zuzhi_lab.html"
+FILES["/isd-icl-l11-qa.png"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L11/qa_initial.png"
+FILES["/isd-icl-l12.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L12/qibu_lab.html"
+FILES["/isd-icl-l12-qa.png"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L12/qa_initial.png"
+FILES["/isd-lc-l01.html"] = ROOT / "光与色彩/线上实践/labs/LC-L01/duibi_lab.html"
+FILES["/isd-lc-l01-qa.png"] = ROOT / "光与色彩/线上实践/labs/LC-L01/qa_initial.png"
+FILES["/isd-lc-l02.html"] = ROOT / "光与色彩/线上实践/labs/LC-L02/sewen_lab.html"
+FILES["/isd-lc-l02-qa.png"] = ROOT / "光与色彩/线上实践/labs/LC-L02/qa_initial.png"
+FILES["/isd-lc-l03.html"] = ROOT / "光与色彩/线上实践/labs/LC-L03/liuming_lab.html"
+FILES["/isd-lc-l03-qa.png"] = ROOT / "光与色彩/线上实践/labs/LC-L03/qa_initial.png"
+FILES["/isd-lc-l04.html"] = ROOT / "光与色彩/线上实践/labs/LC-L04/xianse_lab.html"
+FILES["/isd-lc-l04-qa.png"] = ROOT / "光与色彩/线上实践/labs/LC-L04/qa_initial.png"
+FILES["/isd-lc-l05.html"] = ROOT / "光与色彩/线上实践/labs/LC-L05/shiying_lab.html"
+FILES["/isd-lc-l05-qa.png"] = ROOT / "光与色彩/线上实践/labs/LC-L05/qa_initial.png"
+FILES["/isd-lc-l06.html"] = ROOT / "光与色彩/线上实践/labs/LC-L06/shike_lab.html"
+FILES["/isd-lc-l06-qa.png"] = ROOT / "光与色彩/线上实践/labs/LC-L06/qa_initial.png"
+FILES["/isd-lc-l07.html"] = ROOT / "光与色彩/线上实践/labs/LC-L07/dangai_lab.html"
+FILES["/isd-lc-l07-qa.png"] = ROOT / "光与色彩/线上实践/labs/LC-L07/qa_initial.png"
+FILES["/isd-lc-l08.html"] = ROOT / "光与色彩/线上实践/labs/LC-L08/dianwei_lab.html"
+FILES["/isd-lc-l08-qa.png"] = ROOT / "光与色彩/线上实践/labs/LC-L08/qa_initial.png"
+FILES["/isd-lc-l09.html"] = ROOT / "光与色彩/线上实践/labs/LC-L09/shideng_lab.html"
+FILES["/isd-lc-l09-qa.png"] = ROOT / "光与色彩/线上实践/labs/LC-L09/qa_initial.png"
+FILES["/isd-lc-l10.html"] = ROOT / "光与色彩/线上实践/labs/LC-L10/tijian_lab.html"
+FILES["/isd-lc-l10-qa.png"] = ROOT / "光与色彩/线上实践/labs/LC-L10/qa_initial.png"
+FILES["/isd-lc-l11.html"] = ROOT / "光与色彩/线上实践/labs/LC-L11/fangan_lab.html"
+FILES["/isd-lc-l11-qa.png"] = ROOT / "光与色彩/线上实践/labs/LC-L11/qa_initial.png"
+FILES["/isd-lc-l12.html"] = ROOT / "光与色彩/线上实践/labs/LC-L12/zhongji_lab.html"
+FILES["/isd-lc-l12-qa.png"] = ROOT / "光与色彩/线上实践/labs/LC-L12/qa_initial.png"
+FILES["/isd-icm-l01.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L01/gaishu_lab.html"
+FILES["/isd-icm-l01-qa.png"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L01/qa_initial.png"
+FILES["/isd-icm-l02.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L02/muzhi_lab.html"
+FILES["/isd-icm-l02-qa.png"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L02/qa_initial.png"
+FILES["/isd-icm-l03.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L03/shicai_lab.html"
+FILES["/isd-icm-l03-qa.png"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L03/qa_initial.png"
+FILES["/isd-icm-l04.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L04/taoci_lab.html"
+FILES["/isd-icm-l04-qa.png"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L04/qa_initial.png"
+FILES["/isd-icm-l05.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L05/boli_lab.html"
+FILES["/isd-icm-l05-qa.png"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L05/qa_initial.png"
+FILES["/isd-icm-l06.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L06/suliao_lab.html"
+FILES["/isd-icm-l06-qa.png"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L06/qa_initial.png"
+FILES["/isd-icm-l07.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L07/jinshu_lab.html"
+FILES["/isd-icm-l07-qa.png"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L07/qa_initial.png"
+FILES["/isd-icm-l08.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L08/tuliao_lab.html"
+FILES["/isd-icm-l08-qa.png"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L08/qa_initial.png"
+FILES["/isd-icm-l09.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L09/jiaoning_lab.html"
+FILES["/isd-icm-l09-qa.png"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L09/qa_initial.png"
+FILES["/isd-icm-l10.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L10/xianwei_lab.html"
+FILES["/isd-icm-l10-qa.png"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L10/qa_initial.png"
+FILES["/isd-icm-l11.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L11/jiaonian_lab.html"
+FILES["/isd-icm-l11-qa.png"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L11/qa_initial.png"
+FILES["/isd-icm-l12.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L12/loudimian_lab.html"
+FILES["/isd-icm-l12-qa.png"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L12/qa_initial.png"
+FILES["/isd-icm-l13.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L13/dingpeng_lab.html"
+FILES["/isd-icm-l13-qa.png"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L13/qa_initial.png"
+FILES["/isd-icm-l14.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L14/qiangmian_lab.html"
+FILES["/isd-icm-l14-qa.png"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L14/qa_initial.png"
+FILES["/isd-icm-l15.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L15/menchuang_lab.html"
+FILES["/isd-icm-l15-qa.png"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L15/qa_initial.png"
+FILES["/isd-icm-l16.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L16/zonghe_lab.html"
+FILES["/isd-icm-l16-qa.png"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L16/qa_initial.png"
+FILES["/deelab/tongxin_lab.html"] = ROOT / "设计表达/线上实践/labs/DEX-L01/tongxin_lab.html"
+FILES["/deelab/tongxin_lab-qa.png"] = ROOT / "设计表达/线上实践/labs/DEX-L01/qa_initial.png"
+FILES["/deelab/shouzhong_lab.html"] = ROOT / "设计表达/线上实践/labs/DEX-L02/shouzhong_lab.html"
+FILES["/deelab/shouzhong_lab-qa.png"] = ROOT / "设计表达/线上实践/labs/DEX-L02/qa_initial.png"
+FILES["/deelab/xinxi_lab.html"] = ROOT / "设计表达/线上实践/labs/DEX-L03/xinxi_lab.html"
+FILES["/deelab/xinxi_lab-qa.png"] = ROOT / "设计表达/线上实践/labs/DEX-L03/qa_initial.png"
+FILES["/deelab/dongxian_lab.html"] = ROOT / "设计表达/线上实践/labs/DEX-L04/dongxian_lab.html"
+FILES["/deelab/dongxian_lab-qa.png"] = ROOT / "设计表达/线上实践/labs/DEX-L04/qa_initial.png"
+FILES["/deelab/cengji_lab.html"] = ROOT / "设计表达/线上实践/labs/DEX-L05/cengji_lab.html"
+FILES["/deelab/cengji_lab-qa.png"] = ROOT / "设计表达/线上实践/labs/DEX-L05/qa_initial.png"
+FILES["/deelab/tuxing_lab.html"] = ROOT / "设计表达/线上实践/labs/DEX-L06/tuxing_lab.html"
+FILES["/deelab/tuxing_lab-qa.png"] = ROOT / "设计表达/线上实践/labs/DEX-L06/qa_initial.png"
+FILES["/deelab/fenxi_lab.html"] = ROOT / "设计表达/线上实践/labs/DEX-L07/fenxi_lab.html"
+FILES["/deelab/fenxi_lab-qa.png"] = ROOT / "设计表达/线上实践/labs/DEX-L07/qa_initial.png"
+FILES["/deelab/banmian_lab.html"] = ROOT / "设计表达/线上实践/labs/DEX-L08/banmian_lab.html"
+FILES["/deelab/banmian_lab-qa.png"] = ROOT / "设计表达/线上实践/labs/DEX-L08/qa_initial.png"
+FILES["/deelab/meijie_lab.html"] = ROOT / "设计表达/线上实践/labs/DEX-L09/meijie_lab.html"
+FILES["/deelab/meijie_lab-qa.png"] = ROOT / "设计表达/线上实践/labs/DEX-L09/qa_initial.png"
+FILES["/deelab/xushi_lab.html"] = ROOT / "设计表达/线上实践/labs/DEX-L10/xushi_lab.html"
+FILES["/deelab/xushi_lab-qa.png"] = ROOT / "设计表达/线上实践/labs/DEX-L10/qa_initial.png"
+FILES["/deelab/lunli_lab.html"] = ROOT / "设计表达/线上实践/labs/DEX-L11/lunli_lab.html"
+FILES["/deelab/lunli_lab-qa.png"] = ROOT / "设计表达/线上实践/labs/DEX-L11/qa_initial.png"
+FILES["/deelab/bao_lab.html"] = ROOT / "设计表达/线上实践/labs/DEX-L12/bao_lab.html"
+FILES["/deelab/bao_lab-qa.png"] = ROOT / "设计表达/线上实践/labs/DEX-L12/qa_initial.png"
+FILES["/gclab/yaosu_lab.html"] = ROOT / "构成/线上实践/labs/GC-L01/yaosu_lab.html"
+FILES["/gclab/yaosu_lab-qa.png"] = ROOT / "构成/线上实践/labs/GC-L01/qa_initial.png"
+FILES["/gclab/guge_lab.html"] = ROOT / "构成/线上实践/labs/GC-L02/guge_lab.html"
+FILES["/gclab/guge_lab-qa.png"] = ROOT / "构成/线上实践/labs/GC-L02/qa_initial.png"
+FILES["/gclab/zhanban_lab.html"] = ROOT / "构成/线上实践/labs/GC-L03/zhanban_lab.html"
+FILES["/gclab/zhanban_lab-qa.png"] = ROOT / "构成/线上实践/labs/GC-L03/qa_initial.png"
+FILES["/gclab/sejie_lab.html"] = ROOT / "构成/线上实践/labs/GC-L04/sejie_lab.html"
+FILES["/gclab/sejie_lab-qa.png"] = ROOT / "构成/线上实践/labs/GC-L04/qa_initial.png"
+FILES["/gclab/lianxiang_lab.html"] = ROOT / "构成/线上实践/labs/GC-L05/lianxiang_lab.html"
+FILES["/gclab/lianxiang_lab-qa.png"] = ROOT / "构成/线上实践/labs/GC-L05/qa_initial.png"
+FILES["/gclab/duibi_lab.html"] = ROOT / "构成/线上实践/labs/GC-L06/duibi_lab.html"
+FILES["/gclab/duibi_lab-qa.png"] = ROOT / "构成/线上实践/labs/GC-L06/qa_initial.png"
+FILES["/gclab/secha_lab.html"] = ROOT / "构成/线上实践/labs/GC-L07/secha_lab.html"
+FILES["/gclab/secha_lab-qa.png"] = ROOT / "构成/线上实践/labs/GC-L07/qa_initial.png"
+FILES["/gclab/peise_lab.html"] = ROOT / "构成/线上实践/labs/GC-L08/peise_lab.html"
+FILES["/gclab/peise_lab-qa.png"] = ROOT / "构成/线上实践/labs/GC-L08/qa_initial.png"
+FILES["/gclab/yaosu3d_lab.html"] = ROOT / "构成/线上实践/labs/GC-L09/yaosu3d_lab.html"
+FILES["/gclab/yaosu3d_lab-qa.png"] = ROOT / "构成/线上实践/labs/GC-L09/qa_initial.png"
+FILES["/gclab/xiancai_lab.html"] = ROOT / "构成/线上实践/labs/GC-L10/xiancai_lab.html"
+FILES["/gclab/xiancai_lab-qa.png"] = ROOT / "构成/线上实践/labs/GC-L10/qa_initial.png"
+FILES["/gclab/qiezhe_lab.html"] = ROOT / "构成/线上实践/labs/GC-L11/qiezhe_lab.html"
+FILES["/gclab/qiezhe_lab-qa.png"] = ROOT / "构成/线上实践/labs/GC-L11/qa_initial.png"
+FILES["/gclab/waimai_lab.html"] = ROOT / "构成/线上实践/labs/GC-L12/waimai_lab.html"
+FILES["/gclab/waimai_lab-qa.png"] = ROOT / "构成/线上实践/labs/GC-L12/qa_initial.png"
+FILES["/cadlab/fanshi_lab.html"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L01/fanshi_lab.html"
+FILES["/cadlab/fanshi_lab-qa.png"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L01/qa_initial.png"
+FILES["/cadlab/biaozheng_lab.html"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L02/biaozheng_lab.html"
+FILES["/cadlab/biaozheng_lab-qa.png"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L02/qa_initial.png"
+FILES["/cadlab/yueshu_lab.html"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L03/yueshu_lab.html"
+FILES["/cadlab/yueshu_lab-qa.png"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L03/qa_initial.png"
+FILES["/cadlab/cengjia_lab.html"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L04/cengjia_lab.html"
+FILES["/cadlab/cengjia_lab-qa.png"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L04/qa_initial.png"
+FILES["/cadlab/yusuan_lab.html"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L05/yusuan_lab.html"
+FILES["/cadlab/yusuan_lab-qa.png"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L05/qa_initial.png"
+FILES["/cadlab/banben_lab.html"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L06/banben_lab.html"
+FILES["/cadlab/banben_lab-qa.png"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L06/qa_initial.png"
+FILES["/cadlab/hudao_lab.html"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L07/hudao_lab.html"
+FILES["/cadlab/hudao_lab-qa.png"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L07/qa_initial.png"
+FILES["/cadlab/moxing_lab.html"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L08/moxing_lab.html"
+FILES["/cadlab/moxing_lab-qa.png"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L08/qa_initial.png"
+FILES["/cadlab/xuanran_lab.html"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L09/xuanran_lab.html"
+FILES["/cadlab/xuanran_lab-qa.png"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L09/qa_initial.png"
+FILES["/cadlab/xiushi_lab.html"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L10/xiushi_lab.html"
+FILES["/cadlab/xiushi_lab-qa.png"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L10/qa_initial.png"
+FILES["/cadlab/gongju_lab.html"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L11/gongju_lab.html"
+FILES["/cadlab/gongju_lab-qa.png"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L11/qa_initial.png"
+FILES["/cadlab/jiaofu_lab.html"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L12/jiaofu_lab.html"
+FILES["/cadlab/jiaofu_lab-qa.png"] = ROOT / "计算机辅助设计/线上实践/labs/CAD-L12/qa_initial.png"
+FILES["/glnlab/xingwei_lab.html"] = ROOT / "设计概论/线上实践/labs/GLN-L01/xingwei_lab.html"
+FILES["/glnlab/xingwei_lab-qa.png"] = ROOT / "设计概论/线上实践/labs/GLN-L01/qa_initial.png"
+FILES["/glnlab/yanbian_lab.html"] = ROOT / "设计概论/线上实践/labs/GLN-L02/yanbian_lab.html"
+FILES["/glnlab/yanbian_lab-qa.png"] = ROOT / "设计概论/线上实践/labs/GLN-L02/qa_initial.png"
+FILES["/glnlab/yuanze_lab.html"] = ROOT / "设计概论/线上实践/labs/GLN-L03/yuanze_lab.html"
+FILES["/glnlab/yuanze_lab-qa.png"] = ROOT / "设计概论/线上实践/labs/GLN-L03/qa_initial.png"
+FILES["/glnlab/shehui_lab.html"] = ROOT / "设计概论/线上实践/labs/GLN-L04/shehui_lab.html"
+FILES["/glnlab/shehui_lab-qa.png"] = ROOT / "设计概论/线上实践/labs/GLN-L04/qa_initial.png"
+FILES["/glnlab/yuansu_lab.html"] = ROOT / "设计概论/线上实践/labs/GLN-L05/yuansu_lab.html"
+FILES["/glnlab/yuansu_lab-qa.png"] = ROOT / "设计概论/线上实践/labs/GLN-L05/qa_initial.png"
+FILES["/glnlab/faze_lab.html"] = ROOT / "设计概论/线上实践/labs/GLN-L06/faze_lab.html"
+FILES["/glnlab/faze_lab-qa.png"] = ROOT / "设计概论/线上实践/labs/GLN-L06/qa_initial.png"
+FILES["/glnlab/siwei_lab.html"] = ROOT / "设计概论/线上实践/labs/GLN-L07/siwei_lab.html"
+FILES["/glnlab/siwei_lab-qa.png"] = ROOT / "设计概论/线上实践/labs/GLN-L07/qa_initial.png"
+FILES["/glnlab/guanli_lab.html"] = ROOT / "设计概论/线上实践/labs/GLN-L08/guanli_lab.html"
+FILES["/glnlab/guanli_lab-qa.png"] = ROOT / "设计概论/线上实践/labs/GLN-L08/qa_initial.png"
+FILES["/glnlab/shilue_lab.html"] = ROOT / "设计概论/线上实践/labs/GLN-L09/shilue_lab.html"
+FILES["/glnlab/shilue_lab-qa.png"] = ROOT / "设计概论/线上实践/labs/GLN-L09/qa_initial.png"
+FILES["/glnlab/meixue_lab.html"] = ROOT / "设计概论/线上实践/labs/GLN-L10/meixue_lab.html"
+FILES["/glnlab/meixue_lab-qa.png"] = ROOT / "设计概论/线上实践/labs/GLN-L10/qa_initial.png"
+FILES["/glnlab/lingyu_lab.html"] = ROOT / "设计概论/线上实践/labs/GLN-L11/lingyu_lab.html"
+FILES["/glnlab/lingyu_lab-qa.png"] = ROOT / "设计概论/线上实践/labs/GLN-L11/qa_initial.png"
+FILES["/glnlab/shejishi_lab.html"] = ROOT / "设计概论/线上实践/labs/GLN-L12/shejishi_lab.html"
+FILES["/glnlab/shejishi_lab-qa.png"] = ROOT / "设计概论/线上实践/labs/GLN-L12/qa_initial.png"
+FILES["/zsglab/mucaci_lab.html"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L01/mucaci_lab.html"
+FILES["/zsglab/mucaci_lab-qa.png"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L01/qa_initial.png"
+FILES["/zsglab/shicai_lab.html"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L02/shicai_lab.html"
+FILES["/zsglab/shicai_lab-qa.png"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L02/qa_initial.png"
+FILES["/zsglab/taoci_lab.html"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L03/taoci_lab.html"
+FILES["/zsglab/taoci_lab-qa.png"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L03/qa_initial.png"
+FILES["/zsglab/boli_lab.html"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L04/boli_lab.html"
+FILES["/zsglab/boli_lab-qa.png"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L04/qa_initial.png"
+FILES["/zsglab/suliao_lab.html"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L05/suliao_lab.html"
+FILES["/zsglab/suliao_lab-qa.png"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L05/qa_initial.png"
+FILES["/zsglab/jinshu_lab.html"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L06/jinshu_lab.html"
+FILES["/zsglab/jinshu_lab-qa.png"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L06/qa_initial.png"
+FILES["/zsglab/tuliao_lab.html"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L07/tuliao_lab.html"
+FILES["/zsglab/tuliao_lab-qa.png"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L07/qa_initial.png"
+FILES["/zsglab/ningcai_lab.html"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L08/ningcai_lab.html"
+FILES["/zsglab/ningcai_lab-qa.png"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L08/qa_initial.png"
+FILES["/zsglab/zhiwu_lab.html"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L09/zhiwu_lab.html"
+FILES["/zsglab/zhiwu_lab-qa.png"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L09/qa_initial.png"
+FILES["/zsglab/dimian_lab.html"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L10/dimian_lab.html"
+FILES["/zsglab/dimian_lab-qa.png"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L10/qa_initial.png"
+FILES["/zsglab/dingpeng_lab.html"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L11/dingpeng_lab.html"
+FILES["/zsglab/dingpeng_lab-qa.png"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L11/qa_initial.png"
+FILES["/zsglab/qiangzhu_lab.html"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L12/qiangzhu_lab.html"
+FILES["/zsglab/qiangzhu_lab-qa.png"] = ROOT / "装饰材料与构造/线上实践/labs/ZSG-L12/qa_initial.png"
 
-# ===== DSB LABS BEGIN（2026-11-28 设计基础线上实践 12 卡） =====
-FILES["/dsblab/xianchang_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L01/xianchang_lab.html"
-FILES["/dsblab/xingwei_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L02/xingwei_lab.html"
-FILES["/dsblab/xingtai_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L03/xingtai_lab.html"
-FILES["/dsblab/zhixu_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L04/zhixu_lab.html"
-FILES["/dsblab/kongjian_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L05/kongjian_lab.html"
-FILES["/dsblab/chidu_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L06/chidu_lab.html"
-FILES["/dsblab/cailiao_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L07/cailiao_lab.html"
-FILES["/dsblab/guang_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L08/guang_lab.html"
-FILES["/dsblab/secai_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L09/secai_lab.html"
-FILES["/dsblab/jianzao_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L10/jianzao_lab.html"
-FILES["/dsblab/biaoda_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L11/biaoda_lab.html"
-FILES["/dsblab/zonghe_lab.html"] = ROOT / "设计基础/线上实践/labs/DSB-L12/zonghe_lab.html"
-_DSB_ROWS = [["DSB-L01", "现场初记★（灰空间 30 分钟·三时段记录台账）", "第1章", "online", "/dsblab/xianchang_lab.html"], ["DSB-L02", "北门三时段行为地图（观察档案·证据分级）", "第2章", "online", "/dsblab/xingwei_lab.html"], ["DSB-L03", "十二张形态抽象图（点线面体肌理提炼）", "第3章", "online", "/dsblab/xingtai_lab.html"], ["DSB-L04", "六组秩序变体与一次选择（300mm 模块×9m 场地）", "第4章", "online", "/dsblab/zhixu_lab.html"], ["DSB-L05", "三个 1:50 空间模型与纸人测试（围合·路径）", "第5章", "online", "/dsblab/kongjian_lab.html"], ["DSB-L06", "1:1 身体测试与尺度校正（净距·动作包络）", "第6章", "online", "/dsblab/chidu_lab.html"], ["DSB-L07", "三套材料板与 1:1 连接样品（性能·表面·节点）", "第7章", "online", "/dsblab/cailiao_lab.html"], ["DSB-L08", "三次光记录与 1:20 模型光照测试", "第8章", "online", "/dsblab/guang_lab.html"], ["DSB-L09", "场地六色提取与三套色彩方案（上色表面面积账）", "第9章", "online", "/dsblab/secai_lab.html"], ["DSB-L10", "1:20 结构模型·加载测试·1:1 连接样品", "第10章", "online", "/dsblab/jianzao_lab.html"], ["DSB-L11", "一块 A3·三分钟讲述·一次互评", "第11章", "online", "/dsblab/biaoda_lab.html"], ["DSB-L12", "最终方案包与答辩（6m×9m 北门廊架决定链）", "第12章", "online", "/dsblab/zonghe_lab.html"]]
-FILES["/dsblab/"] = ROOT / "_labs/dsb_labs_index.html"
-# ===== DSB LABS END =====
-
-_ISD_STATUS = {"L03": "online", "L04": "online", "L04K": "online", "L06P": "preview", "L01": "online", "L02": "online", "L05": "online", "L06": "online", "L07": "online", "L08": "online", "L09": "online", "L10": "online", "L11": "online", "L12": "online"}
+_ISD_STATUS = {"L03": "规划中", "L04": "规划中", "L04K": "规划中", "L06P": "规划中", "L01": "规划中", "L02": "规划中", "L05": "规划中", "L06": "规划中", "L07": "规划中", "L08": "规划中", "L09": "规划中", "L10": "规划中", "L11": "规划中", "L12": "规划中"}
 _LAB_ROUTES = {"L01": "/isd-l01.html", "L02": "/isd-l02.html", "L03": "/isd-l03.html", "L04": "/isd-l04.html", "L04K": "/isd-l04k.html", "L05": "/isd-l05.html", "L06P": "/isd-l06-preview.html", "L06": "/isd-l06.html", "L07": "/isd-l07.html", "L08": "/isd-l08.html", "L09": "/isd-l09.html", "L10": "/isd-l10.html", "L11": "/isd-l11.html", "L12": "/isd-l12.html"}
 _ISD_LABS = [["L01", "观察与问题标注：居住摩擦证据图", "第1–2章"], ["L02", "人体尺度与动作包络叠加", "第3章"], ["L03", "居住需求档案与气泡图任务书", "第2章"], ["L04", "U90全户型功能组织与动线冲突", "第4章"], ["L04K", "厨房工作三角与折返计数", "第7章"], ["L05", "动线与通达：起终点与障碍路径", "第4章"], ["L06P", "U90 双档3D渲染预演（L06渲染层）", "第5–6章"], ["L06", "空间围合与视线分析", "第5–6章"], ["L07", "采光与照明四场景切换", "第8章"], ["L08", "材料色彩七属性对比", "第9章"], ["L09", "家具收纳与多情境切换", "第10章"], ["L10", "技术疑点三层分类与待核单", "第11章"], ["L11", "A/B 表达与同伴评议", "第12章"], ["L12", "综合项目作品包（承接各实验）", "第12章"]]
-_DRW_ROWS = [["DRW-L01", "量你自己的房间（尺寸账·闭合检查）", "第1章", "online", "/drwlab/liangfang_lab.html"], ["DRW-L02", "尺寸标注工作台★（四要素·三层）", "第2章", "online", "/drwlab/biaozhu_lab.html"], ["DRW-L04", "形体拆解实验（爆炸拆解·三视图）", "第4章", "online", "/drwlab/chaijie_lab.html"], ["DRW-L05", "轴测参数工作台（斜二测/正等测双窗）", "第5章", "online", "/drwlab/zhouce_lab.html"], ["DRW-L07", "建施图寻宝（分层·三问·跨图对数）", "第7章", "online", "/drwlab/xunbao_lab.html"], ["DRW-L08", "平面布置工作台★（家具·动线净宽）", "第8章", "online", "/drwlab/buju_lab.html"], ["DRW-L09", "剖切位置选择器（节点轮廓·索引闭环）", "第9章", "online", "/drwlab/pouqie_lab.html"], ["DRW-L10", "图纸目录拼装（五类错·版本账）", "第10章", "online", "/drwlab/mulu_lab.html"], ["DRW-L12", "全套整合＋答辩导出（三笔账）", "第12章", "online", "/drwlab/zhengtao_lab.html"]]
-_BSD_ROWS = [["BSD-L05", "动线与坪效★（拖拽布局·三读数联动）", "第5章", "online", "/bsdlab/dongxian_lab.html"], ["BSD-L07", "陈列布点★（VP/PP/IP分层·五画像路径）", "第7章", "online", "/bsdlab/chenlie_lab.html"], ["BSD-L08", "照明方案与验收★（三层光·E=I÷d²）", "第8章", "online", "/bsdlab/zhaoming_lab.html"], ["BSD-L04", "品牌概念板★（三轨令牌·删词测试）", "第4章", "online", "/bsdlab/gainian_lab.html"], ["BSD-L09", "材料板与工艺方案★（样板·对色·全周期账）", "第9章", "online", "/bsdlab/cailiao_lab.html"], ["BSD-L11", "开业倒排计划与预算表★（关键路径·延误代价）", "第11章", "online", "/bsdlab/daopai_lab.html"], ["BSD-L03", "商场平面读图（业态配比·主力店·走线）", "第3章", "online", "/bsdlab/dutu_lab.html"], ["BSD-L06", "门面三视角（店招·橱窗·三秒可读）", "第6章", "online", "/bsdlab/menmian_lab.html"], ["BSD-L10", "触点地图与整改清单★（旅程×触点·硬规则排期）", "第10章", "online", "/bsdlab/chudian_lab.html"], ["BSD-L01", "同场竞技（三店×指标×时段蹲点对照）", "第1章", "online", "/bsdlab/jingji_lab.html"], ["BSD-L02", "顾客旅程图（时间轴·情绪曲线·掉队标记）", "第2章", "online", "/bsdlab/lvcheng_lab.html"], ["BSD-L12", "课程总答辩★（方案总包·满月对账·一分钟版）", "第12章", "online", "/bsdlab/dabian_lab.html"]]
-_DSS_ROWS = [["DSS-L01", "标准登记台★（5部×六项信息·检索渠道）", "第1章", "online", "/dsslab/biaozhun_lab.html"], ["DSS-L02", "设计依据清单编制（六板块·冲突优先次序）", "第2章", "online", "/dsslab/yiju_lab.html"], ["DSS-L03", "面积判定标注（2.20m分界·全面积/1/2）", "第3章", "online", "/dsslab/mianji_lab.html"], ["DSS-L04", "新旧住宅指标对照卡（8组·旧值标废止）", "第4章", "online", "/dsslab/duibiao_lab.html"], ["DSS-L05", "图面符号自查（目录编排·符号必要性）", "第5章", "online", "/dsslab/tumian_lab.html"], ["DSS-L06", "疏散宽度计算台★（四步同屏·双线核净宽）", "第6章", "online", "/dsslab/shusan_lab.html"], ["DSS-L07", "无障碍路径核查（1:12·1.20·850/650·1.50）", "第7章", "online", "/dsslab/wuzhangai_lab.html"], ["DSS-L08", "照度实测比对（测点·均匀度·偏差整改）", "第8章", "online", "/dsslab/zhaodu_lab.html"], ["DSS-L09", "材料环保验收计划（限量·报告·节点）", "第9章", "online", "/dsslab/huanbao_lab.html"], ["DSS-L10", "绿色建材选样表（认证·限量·节能）", "第10章", "online", "/dsslab/lvjian_lab.html"], ["DSS-L11", "家具净距校核（主通道900·次通道600）", "第11章", "online", "/dsslab/jingju_lab.html"], ["DSS-L12", "分项工程验收计划（层级·隐蔽节点）", "第12章", "online", "/dsslab/yanshou_lab.html"], ["DSS-L13", "开工申报材料清单（材料·禁止行为·作业时间）", "第13章", "online", "/dsslab/shenbao_lab.html"], ["DSS-L14", "四阶段合规留痕（方案/初设/施工图/验收）", "第14章", "online", "/dsslab/liuhen_lab.html"], ["DSS-L15", "综合审查台★（四张表＋计算书＋四段报告）", "附录", "online", "/dsslab/zonghe_lab.html"]]
+_DRW_ROWS = [["DRW-L01", "量你自己的房间（尺寸账·闭合检查）", "第1章", "规划中", "/drwlab/liangfang_lab.html"], ["DRW-L02", "尺寸标注工作台★（四要素·三层）", "第2章", "规划中", "/drwlab/biaozhu_lab.html"], ["DRW-L04", "形体拆解实验（爆炸拆解·三视图）", "第4章", "规划中", "/drwlab/chaijie_lab.html"], ["DRW-L05", "轴测参数工作台（斜二测/正等测双窗）", "第5章", "规划中", "/drwlab/zhouce_lab.html"], ["DRW-L07", "建施图寻宝（分层·三问·跨图对数）", "第7章", "规划中", "/drwlab/xunbao_lab.html"], ["DRW-L08", "平面布置工作台★（家具·动线净宽）", "第8章", "规划中", "/drwlab/buju_lab.html"], ["DRW-L09", "剖切位置选择器（节点轮廓·索引闭环）", "第9章", "规划中", "/drwlab/pouqie_lab.html"], ["DRW-L10", "图纸目录拼装（五类错·版本账）", "第10章", "规划中", "/drwlab/mulu_lab.html"], ["DRW-L12", "全套整合＋答辩导出（三笔账）", "第12章", "规划中", "/drwlab/zhengtao_lab.html"]]
+_BSD_ROWS = [["BSD-L05", "动线与坪效★（拖拽布局·三读数联动）", "第5章", "规划中", "/bsdlab/dongxian_lab.html"], ["BSD-L07", "陈列布点★（VP/PP/IP分层·五画像路径）", "第7章", "规划中", "/bsdlab/chenlie_lab.html"], ["BSD-L08", "照明方案与验收★（三层光·E=I÷d²）", "第8章", "规划中", "/bsdlab/zhaoming_lab.html"], ["BSD-L04", "品牌概念板★（三轨令牌·删词测试）", "第4章", "规划中", "/bsdlab/gainian_lab.html"], ["BSD-L09", "材料板与工艺方案★（样板·对色·全周期账）", "第9章", "规划中", "/bsdlab/cailiao_lab.html"], ["BSD-L11", "开业倒排计划与预算表★（关键路径·延误代价）", "第11章", "规划中", "/bsdlab/daopai_lab.html"], ["BSD-L03", "商场平面读图（业态配比·主力店·走线）", "第3章", "规划中", "/bsdlab/dutu_lab.html"], ["BSD-L06", "门面三视角（店招·橱窗·三秒可读）", "第6章", "规划中", "/bsdlab/menmian_lab.html"], ["BSD-L10", "触点地图与整改清单★（旅程×触点·硬规则排期）", "第10章", "规划中", "/bsdlab/chudian_lab.html"], ["BSD-L01", "同场竞技（三店×指标×时段蹲点对照）", "第1章", "规划中", "/bsdlab/jingji_lab.html"], ["BSD-L02", "顾客旅程图（时间轴·情绪曲线·掉队标记）", "第2章", "规划中", "/bsdlab/lvcheng_lab.html"], ["BSD-L12", "课程总答辩★（方案总包·满月对账·一分钟版）", "第12章", "规划中", "/bsdlab/dabian_lab.html"]]
+_DSS_ROWS = [["DSS-L01", "标准登记台★（5部×六项信息·检索渠道）", "第1章", "规划中", "/dsslab/biaozhun_lab.html"], ["DSS-L02", "设计依据清单编制（六板块·冲突优先次序）", "第2章", "规划中", "/dsslab/yiju_lab.html"], ["DSS-L03", "面积判定标注（2.20m分界·全面积/1/2）", "第3章", "规划中", "/dsslab/mianji_lab.html"], ["DSS-L04", "新旧住宅指标对照卡（8组·旧值标废止）", "第4章", "规划中", "/dsslab/duibiao_lab.html"], ["DSS-L05", "图面符号自查（目录编排·符号必要性）", "第5章", "规划中", "/dsslab/tumian_lab.html"], ["DSS-L06", "疏散宽度计算台★（四步同屏·双线核净宽）", "第6章", "规划中", "/dsslab/shusan_lab.html"], ["DSS-L07", "无障碍路径核查（1:12·1.20·850/650·1.50）", "第7章", "规划中", "/dsslab/wuzhangai_lab.html"], ["DSS-L08", "照度实测比对（测点·均匀度·偏差整改）", "第8章", "规划中", "/dsslab/zhaodu_lab.html"], ["DSS-L09", "材料环保验收计划（限量·报告·节点）", "第9章", "规划中", "/dsslab/huanbao_lab.html"], ["DSS-L10", "绿色建材选样表（认证·限量·节能）", "第10章", "规划中", "/dsslab/lvjian_lab.html"], ["DSS-L11", "家具净距校核（主通道900·次通道600）", "第11章", "规划中", "/dsslab/jingju_lab.html"], ["DSS-L12", "分项工程验收计划（层级·隐蔽节点）", "第12章", "规划中", "/dsslab/yanshou_lab.html"], ["DSS-L13", "开工申报材料清单（材料·禁止行为·作业时间）", "第13章", "规划中", "/dsslab/shenbao_lab.html"], ["DSS-L14", "四阶段合规留痕（方案/初设/施工图/验收）", "第14章", "规划中", "/dsslab/liuhen_lab.html"], ["DSS-L15", "综合审查台★（四张表＋计算书＋四段报告）", "附录", "规划中", "/dsslab/zonghe_lab.html"]]
 FILES["/dsslab/"] = ROOT / "_labs/dss_labs_index.html"
+_DEX_ROWS = [["DEX-L01", "失败汇报解剖", "第1章", "online", "/deelab/tongxin_lab.html"], ["DEX-L02", "三份受众信息单", "第2章", "online", "/deelab/shouzhong_lab.html"], ["DEX-L03", "信息清单删减", "第3章", "online", "/deelab/xinxi_lab.html"], ["DEX-L04", "图版动线走查", "第4章", "online", "/deelab/dongxian_lab.html"], ["DEX-L05", "过载图版重排", "第5章", "online", "/deelab/cengji_lab.html"], ["DEX-L06", "图型选型", "第6章", "online", "/deelab/tuxing_lab.html"], ["DEX-L07", "证据→判断→动作", "第7章", "online", "/deelab/fenxi_lab.html"], ["DEX-L08", "A3 图版十二栏网格排版稿", "第8章", "online", "/deelab/banmian_lab.html"], ["DEX-L09", "三场合媒介选择单与可读极限", "第9章", "online", "/deelab/meijie_lab.html"], ["DEX-L10", "汇报结构稿", "第10章", "online", "/deelab/xushi_lab.html"], ["DEX-L11", "3 人×3 秒可读性测试＋伦理红线自查", "第11章", "online", "/deelab/lunli_lab.html"], ["DEX-L12", "青禾巷表达包整合与三受众终审自检", "第12章", "online", "/deelab/bao_lab.html"]]
+FILES["/deelab/"] = ROOT / "_labs/dex_labs_index.html"
+_GC_ROWS = [["GC-L01", "点线面要素判读", "第1章", "online", "/gclab/yaosu_lab.html"], ["GC-L02", "骨格七式选三", "第2章", "online", "/gclab/guge_lab.html"], ["GC-L03", "青禾巷开业展板", "第3章", "online", "/gclab/zhanban_lab.html"], ["GC-L04", "色相环＋明度九阶＋纯度阶梯拼装", "第4章", "online", "/gclab/sejie_lab.html"], ["GC-L05", "联想矩阵", "第5章", "online", "/gclab/lianxiang_lab.html"], ["GC-L06", "六对比推演＋歌德面积平衡账", "第6章", "online", "/gclab/duibi_lab.html"], ["GC-L07", "屏显与打样色差推演（闻笛打样翻车）", "第7章", "online", "/gclab/secha_lab.html"], ["GC-L08", "青禾巷空间配色", "第8章", "online", "/gclab/peise_lab.html"], ["GC-L09", "线面块要素分类与 2.5 维判读", "第9章", "online", "/gclab/yaosu3d_lab.html"], ["GC-L10", "线材 30 根构成", "第10章", "online", "/gclab/xiancai_lab.html"], ["GC-L11", "切折/插接/垒积选型", "第11章", "online", "/gclab/qiezhe_lab.html"], ["GC-L12", "青禾巷外摆隔断 1:20 预演", "第12章", "online", "/gclab/waimai_lab.html"]]
+FILES["/gclab/"] = ROOT / "_labs/gc_labs_index.html"
+_CAD_ROWS = [["CAD-L01", "四次范式转移", "第1章", "online", "/cadlab/fanshi_lab.html"], ["CAD-L02", "图纸≠图画", "第2章", "online", "/cadlab/biaozheng_lab.html"], ["CAD-L03", "约束与参数工作台★", "第3章", "online", "/cadlab/yueshu_lab.html"], ["CAD-L04", "图层分类学", "第4章", "online", "/cadlab/cengjia_lab.html"], ["CAD-L05", "信息预算矩阵", "第5章", "online", "/cadlab/yusuan_lab.html"], ["CAD-L06", "版本治理账", "第6章", "online", "/cadlab/banben_lab.html"], ["CAD-L07", "互导损耗类型学", "第7章", "online", "/cadlab/hudao_lab.html"], ["CAD-L08", "信息模型三元", "第8章", "online", "/cadlab/moxing_lab.html"], ["CAD-L09", "渲染物理决策★", "第9章", "online", "/cadlab/xuanran_lab.html"], ["CAD-L10", "修饰的边界", "第10章", "online", "/cadlab/xiushi_lab.html"], ["CAD-L11", "新工具评估卡", "第11章", "online", "/cadlab/gongju_lab.html"], ["CAD-L12", "全链交付总装", "第12章", "online", "/cadlab/jiaofu_lab.html"]]
+FILES["/cadlab/"] = ROOT / "_labs/cad_labs_index.html"
+_GLN_ROWS = [["GLN-L01", "设计的行为来源", "第1章", "online", "/glnlab/xingwei_lab.html"], ["GLN-L02", "设计概念演变时间轴", "第2章", "online", "/glnlab/yanbian_lab.html"], ["GLN-L03", "设计基本原则判定台", "第3章", "online", "/glnlab/yuanze_lab.html"], ["GLN-L04", "设计的社会意义", "第4章", "online", "/glnlab/shehui_lab.html"], ["GLN-L05", "形式元素辨认", "第5章", "online", "/glnlab/yuansu_lab.html"], ["GLN-L06", "形式法则工作台★", "第6章", "online", "/glnlab/faze_lab.html"], ["GLN-L07", "设计思维与设计程序（第7、8 章合卡）", "第7–8章", "online", "/glnlab/siwei_lab.html"], ["GLN-L08", "设计管理", "第9章", "online", "/glnlab/guanli_lab.html"], ["GLN-L09", "现代设计史略", "第10章", "online", "/glnlab/shilue_lab.html"], ["GLN-L10", "美学·心理学·批评三棱镜（第11—13 章合卡）", "第11–13章", "online", "/glnlab/meixue_lab.html"], ["GLN-L11", "设计四大领域辨认（第14—17 章合卡）", "第14–17章", "online", "/glnlab/lingyu_lab.html"], ["GLN-L12", "设计师论终审（第18—21 章合卡）", "第18–21章", "online", "/glnlab/shejishi_lab.html"]]
+FILES["/glnlab/"] = ROOT / "_labs/gln_labs_index.html"
+_ZSG_ROWS = [["ZSG-L01", "木材与木制品", "第1章", "online", "/zsglab/mucaci_lab.html"], ["ZSG-L02", "装修石材", "第2章", "online", "/zsglab/shicai_lab.html"], ["ZSG-L03", "装修陶瓷", "第3章", "online", "/zsglab/taoci_lab.html"], ["ZSG-L04", "装饰玻璃", "第4章", "online", "/zsglab/boli_lab.html"], ["ZSG-L05", "装修塑料", "第5章", "online", "/zsglab/suliao_lab.html"], ["ZSG-L06", "金属装修材料", "第6章", "online", "/zsglab/jinshu_lab.html"], ["ZSG-L07", "装修涂料", "第7章", "online", "/zsglab/tuliao_lab.html"], ["ZSG-L08", "无机胶凝材料", "第8章", "online", "/zsglab/ningcai_lab.html"], ["ZSG-L09", "织物与卷材", "第9章", "online", "/zsglab/zhiwu_lab.html"], ["ZSG-L10", "地面构造分层★", "第10章", "online", "/zsglab/dimian_lab.html"], ["ZSG-L11", "顶棚构造", "第11章", "online", "/zsglab/dingpeng_lab.html"], ["ZSG-L12", "墙柱面构造终审", "第12章", "online", "/zsglab/qiangzhu_lab.html"]]
+FILES["/zsglab/"] = ROOT / "_labs/zsg_labs_index.html"
+_NEW5_ROWS = {"DEX": [["DEX-L01", "失败汇报解剖", "第1章", "online", "/deelab/tongxin_lab.html"], ["DEX-L02", "三份受众信息单", "第2章", "online", "/deelab/shouzhong_lab.html"], ["DEX-L03", "信息清单删减", "第3章", "online", "/deelab/xinxi_lab.html"], ["DEX-L04", "图版动线走查", "第4章", "online", "/deelab/dongxian_lab.html"], ["DEX-L05", "过载图版重排", "第5章", "online", "/deelab/cengji_lab.html"], ["DEX-L06", "图型选型", "第6章", "online", "/deelab/tuxing_lab.html"], ["DEX-L07", "证据→判断→动作", "第7章", "online", "/deelab/fenxi_lab.html"], ["DEX-L08", "A3 图版十二栏网格排版稿", "第8章", "online", "/deelab/banmian_lab.html"], ["DEX-L09", "三场合媒介选择单与可读极限", "第9章", "online", "/deelab/meijie_lab.html"], ["DEX-L10", "汇报结构稿", "第10章", "online", "/deelab/xushi_lab.html"], ["DEX-L11", "3 人×3 秒可读性测试＋伦理红线自查", "第11章", "online", "/deelab/lunli_lab.html"], ["DEX-L12", "青禾巷表达包整合与三受众终审自检", "第12章", "online", "/deelab/bao_lab.html"]], "GC": [["GC-L01", "点线面要素判读", "第1章", "online", "/gclab/yaosu_lab.html"], ["GC-L02", "骨格七式选三", "第2章", "online", "/gclab/guge_lab.html"], ["GC-L03", "青禾巷开业展板", "第3章", "online", "/gclab/zhanban_lab.html"], ["GC-L04", "色相环＋明度九阶＋纯度阶梯拼装", "第4章", "online", "/gclab/sejie_lab.html"], ["GC-L05", "联想矩阵", "第5章", "online", "/gclab/lianxiang_lab.html"], ["GC-L06", "六对比推演＋歌德面积平衡账", "第6章", "online", "/gclab/duibi_lab.html"], ["GC-L07", "屏显与打样色差推演（闻笛打样翻车）", "第7章", "online", "/gclab/secha_lab.html"], ["GC-L08", "青禾巷空间配色", "第8章", "online", "/gclab/peise_lab.html"], ["GC-L09", "线面块要素分类与 2.5 维判读", "第9章", "online", "/gclab/yaosu3d_lab.html"], ["GC-L10", "线材 30 根构成", "第10章", "online", "/gclab/xiancai_lab.html"], ["GC-L11", "切折/插接/垒积选型", "第11章", "online", "/gclab/qiezhe_lab.html"], ["GC-L12", "青禾巷外摆隔断 1:20 预演", "第12章", "online", "/gclab/waimai_lab.html"]], "CAD": [["CAD-L01", "四次范式转移", "第1章", "online", "/cadlab/fanshi_lab.html"], ["CAD-L02", "图纸≠图画", "第2章", "online", "/cadlab/biaozheng_lab.html"], ["CAD-L03", "约束与参数工作台★", "第3章", "online", "/cadlab/yueshu_lab.html"], ["CAD-L04", "图层分类学", "第4章", "online", "/cadlab/cengjia_lab.html"], ["CAD-L05", "信息预算矩阵", "第5章", "online", "/cadlab/yusuan_lab.html"], ["CAD-L06", "版本治理账", "第6章", "online", "/cadlab/banben_lab.html"], ["CAD-L07", "互导损耗类型学", "第7章", "online", "/cadlab/hudao_lab.html"], ["CAD-L08", "信息模型三元", "第8章", "online", "/cadlab/moxing_lab.html"], ["CAD-L09", "渲染物理决策★", "第9章", "online", "/cadlab/xuanran_lab.html"], ["CAD-L10", "修饰的边界", "第10章", "online", "/cadlab/xiushi_lab.html"], ["CAD-L11", "新工具评估卡", "第11章", "online", "/cadlab/gongju_lab.html"], ["CAD-L12", "全链交付总装", "第12章", "online", "/cadlab/jiaofu_lab.html"]], "GLN": [["GLN-L01", "设计的行为来源", "第1章", "online", "/glnlab/xingwei_lab.html"], ["GLN-L02", "设计概念演变时间轴", "第2章", "online", "/glnlab/yanbian_lab.html"], ["GLN-L03", "设计基本原则判定台", "第3章", "online", "/glnlab/yuanze_lab.html"], ["GLN-L04", "设计的社会意义", "第4章", "online", "/glnlab/shehui_lab.html"], ["GLN-L05", "形式元素辨认", "第5章", "online", "/glnlab/yuansu_lab.html"], ["GLN-L06", "形式法则工作台★", "第6章", "online", "/glnlab/faze_lab.html"], ["GLN-L07", "设计思维与设计程序（第7、8 章合卡）", "第7–8章", "online", "/glnlab/siwei_lab.html"], ["GLN-L08", "设计管理", "第9章", "online", "/glnlab/guanli_lab.html"], ["GLN-L09", "现代设计史略", "第10章", "online", "/glnlab/shilue_lab.html"], ["GLN-L10", "美学·心理学·批评三棱镜（第11—13 章合卡）", "第11–13章", "online", "/glnlab/meixue_lab.html"], ["GLN-L11", "设计四大领域辨认（第14—17 章合卡）", "第14–17章", "online", "/glnlab/lingyu_lab.html"], ["GLN-L12", "设计师论终审（第18—21 章合卡）", "第18–21章", "online", "/glnlab/shejishi_lab.html"]], "ZSG": [["ZSG-L01", "木材与木制品", "第1章", "online", "/zsglab/mucaci_lab.html"], ["ZSG-L02", "装修石材", "第2章", "online", "/zsglab/shicai_lab.html"], ["ZSG-L03", "装修陶瓷", "第3章", "online", "/zsglab/taoci_lab.html"], ["ZSG-L04", "装饰玻璃", "第4章", "online", "/zsglab/boli_lab.html"], ["ZSG-L05", "装修塑料", "第5章", "online", "/zsglab/suliao_lab.html"], ["ZSG-L06", "金属装修材料", "第6章", "online", "/zsglab/jinshu_lab.html"], ["ZSG-L07", "装修涂料", "第7章", "online", "/zsglab/tuliao_lab.html"], ["ZSG-L08", "无机胶凝材料", "第8章", "online", "/zsglab/ningcai_lab.html"], ["ZSG-L09", "织物与卷材", "第9章", "online", "/zsglab/zhiwu_lab.html"], ["ZSG-L10", "地面构造分层★", "第10章", "online", "/zsglab/dimian_lab.html"], ["ZSG-L11", "顶棚构造", "第11章", "online", "/zsglab/dingpeng_lab.html"], ["ZSG-L12", "墙柱面构造终审", "第12章", "online", "/zsglab/qiangzhu_lab.html"]]}
 
 def _labs_page():
-    rows, featured, drw, bsd, dss, icl, lc, icm = [], [], [], [], [], [], [], []
+    rows, featured, drw, bsd, dss = [], [], [], [], []
     for _id, _name, _ch in _ISD_LABS:
         _status = _ISD_STATUS.get(_id, "规划中")
         _url = _LAB_ROUTES.get(_id, f"/isd-{_id.lower().replace('isd-', '', 1)}.html")
@@ -1554,56 +1696,15 @@ def _labs_page():
             _t = "试玩" if _st == "试玩" else "规划中"
             dss.append(f'<tr><td>{_id}</td><td>{_name}</td><td>{_ch}</td>'
                        f'<td><span class="tag todo">{_t}</span></td></tr>')
-    dsb = []
-    for _id, _name, _ch, _st, _url in _DSB_ROWS:
-        if _st == "online":
-            dsb.append(f'<tr><td><b>{_id}</b></td><td><a href="{_url}">{_name}</a></td>'
-                       f'<td>{_ch}</td><td><span class="tag">✅ 可玩</span></td></tr>')
-        else:
-            _t = "试玩" if _st == "试玩" else "规划中"
-            dsb.append(f'<tr><td>{_id}</td><td>{_name}</td><td>{_ch}</td>'
-                       f'<td><span class="tag todo">{_t}</span></td></tr>')
-    for _id, _name, _ch, _st, _url in _ICL_ROWS:
-        if _st == "online":
-            icl.append(f'<tr><td><b>{_id}</b></td><td><a href="{_url}">{_name}</a></td>'
-                       f'<td>{_ch}</td><td><span class="tag">✅ 可玩</span></td></tr>')
-        else:
-            _t = "试玩" if _st == "试玩" else "规划中"
-            icl.append(f'<tr><td>{_id}</td><td>{_name}</td><td>{_ch}</td>'
-                       f'<td><span class="tag todo">{_t}</span></td></tr>')
-    for _id, _name, _ch, _st, _url in _LC_ROWS:
-        if _st == "online":
-            lc.append(f'<tr><td><b>{_id}</b></td><td><a href="{_url}">{_name}</a></td>'
-                      f'<td>{_ch}</td><td><span class="tag">✅ 可玩</span></td></tr>')
-        else:
-            _t = "试玩" if _st == "试玩" else "规划中"
-            lc.append(f'<tr><td>{_id}</td><td>{_name}</td><td>{_ch}</td>'
-                      f'<td><span class="tag todo">{_t}</span></td></tr>')
-    for _id, _name, _ch, _st, _url in _ICM_ROWS:
-        if _st == "online":
-            icm.append(f'<tr><td><b>{_id}</b></td><td><a href="{_url}">{_name}</a></td>'
-                       f'<td>{_ch}</td><td><span class="tag">✅ 可玩</span></td></tr>')
-        else:
-            _t = "试玩" if _st == "试玩" else "规划中"
-            icm.append(f'<tr><td>{_id}</td><td>{_name}</td><td>{_ch}</td>'
-                       f'<td><span class="tag todo">{_t}</span></td></tr>')
     return (LABS_PAGE.replace("{{ROWS}}", "".join(rows))
                      .replace("{{FEATURED}}", "".join(featured))
                      .replace("{{DRWROWS}}", "".join(drw))
                      .replace("{{BSDROWS}}", "".join(bsd))
-                     .replace("{{ICLROWS}}", "".join(icl))
-                     .replace("{{LCROWS}}", "".join(lc))
-                     .replace("{{ICMROWS}}", "".join(icm))
-                     .replace("{{DSSROWS}}", "".join(dss))
-                     .replace("{{DSBROWS}}", "".join(dsb)))
+                     .replace("{{DSSROWS}}", "".join(dss)))
 
 
 _H1_OLD = "<h1>《室内空间设计》线上实践 · 实验目录</h1>"
 _H1_NEW = "<h1>线上实践 · 交互实验目录（《室内空间设计》＋《设计制图》）</h1>"
-if _H1_NEW in LABS_PAGE:
-    LABS_PAGE = LABS_PAGE.replace(
-        "（《室内空间设计》＋《设计制图》）</h1>",
-        "（《室内空间设计》＋《设计制图》＋《设计基础》）</h1>", 1)
 if _H1_OLD in LABS_PAGE:
     LABS_PAGE = LABS_PAGE.replace(_H1_OLD, _H1_NEW)
 LABS_PAGE = LABS_PAGE.replace("（《室内空间设计》＋《设计制图》）</h1>", "（《室内空间设计》＋《设计制图》＋《商业空间设计》）</h1>", 1)
@@ -1632,99 +1733,69 @@ if "{{DSSROWS}}" not in LABS_PAGE and "{{BSDROWS}}</table>" in LABS_PAGE:
         '<p class="meta">配套教材 14 章 ＋ 附录综合实训（15 个实验，一章一实训）· 云岫路18号 200㎡餐饮空间教学案例；'
         '统一契约 lab-submit-v1（window.LAB.submit）· 提交栏常驻可部分提交；三层反馈分列，不合成总分。</p>'
         '<table><tr><th>编号</th><th>实验</th><th>教材锚点</th><th>状态</th></tr>{{DSSROWS}}</table>', 1)
-if "{{DSBROWS}}" not in LABS_PAGE and "{{DSSROWS}}</table>" in LABS_PAGE:
-    LABS_PAGE = LABS_PAGE.replace(
-        "{{DSSROWS}}</table>",
-        "{{DSSROWS}}</table>"
-        '\n<h2>《设计基础》线上实践 · 实验目录</h2>'
-        '<p class="meta">配套读本 v0.1（12章）· 一章一实验（B型任务卡线上化）· 贯穿案例 K\'\' 北门场地 6m×9m 廊架微空间；'
-        '平台内嵌回传 COURSE_PRACTICE_SUBMIT（parentOrigin→postMessage，报告与下载字节一致）；三层反馈分列，不合成总分。</p>'
-        '<table><tr><th>编号</th><th>实验</th><th>教材锚点</th><th>状态</th></tr>{{DSBROWS}}</table>', 1)
-if "{{ICLROWS}}" not in LABS_PAGE and "{{DSBROWS}}</table>" in LABS_PAGE:
-    LABS_PAGE = LABS_PAGE.replace(
-        "{{DSBROWS}}</table>",
-        "{{DSBROWS}}</table>"
-        '\n<h2>《室内色彩与图案设计》线上实践 · 实验目录</h2>'
-        '<p class="meta">配套读本 v0.2（12章）· 一章一实验（B型任务卡线上化）· 贯穿案例＝沈家（青枫里401·U90 同源），案例数据一律引自《沈家色彩冻结包 v0.1》（不虚构精确色号）；'
-        '统一契约 icl-lab-v1（window.__LAB）· 平台内嵌回传 COURSE_PRACTICE_SUBMIT；三层反馈分列，不合成总分；单变量纪律。</p>'
-        '<table><tr><th>编号</th><th>实验</th><th>教材锚点</th><th>状态</th></tr>{{ICLROWS}}</table>', 1)
-if "{{LCROWS}}" not in LABS_PAGE and "{{ICLROWS}}</table>" in LABS_PAGE:
-    LABS_PAGE = LABS_PAGE.replace(
-        "{{ICLROWS}}</table>",
-        "{{ICLROWS}}</table>"
-        '\n<h2>《光与色彩》线上实践 · 实验目录</h2>'
-        '<p class="meta">配套读本 v1.0 配图版（12章）· 一章一实验（B型任务卡线上化，四★工作台：色温尺/显色比对/照明点位/终局整合）· 贯穿案例＝青枫里·南院，案例数据一律引自《南院数据冻结表 v0.1》（不虚构精确读数，全部教学假设标注）；'
-        '统一契约 lc-lab-v1（window.__LAB）· 平台内嵌回传 COURSE_PRACTICE_SUBMIT；三层反馈分列，不合成总分；单变量纪律；L12 只串不重算。</p>'
-        '<table><tr><th>编号</th><th>实验</th><th>教材锚点</th><th>状态</th></tr>{{LCROWS}}</table>', 1)
-if "{{ICMROWS}}" not in LABS_PAGE and "{{LCROWS}}</table>" in LABS_PAGE:
-    LABS_PAGE = LABS_PAGE.replace(
-        "{{LCROWS}}</table>",
-        "{{LCROWS}}</table>"
-        '\n<h2>《室内构造与材料学》线上实践 · 实验目录</h2>'
-        '<p class="meta">配套教材 2026 版（15 章＋附录综合实训）· 一章一实验（章内「实训任务」三任务卡线上化，16 个）· 终局整合＝附录综合实训（咖啡厅洽谈区 30㎡ 冻结项目）——案例与构造数据一律引自教材正文，不另编数值；'
-        '统一契约 icm-lab-v1（window.__LAB）· 平台内嵌回传 COURSE_PRACTICE_SUBMIT；三层反馈分列，不合成总分；L16 只串不重算。</p>'
-        '<table><tr><th>编号</th><th>实验</th><th>教材锚点</th><th>状态</th></tr>{{ICMROWS}}</table>', 1)
 
-# ===== ICL LABS =====
-FILES["/icllab/guancha_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L01/guancha_lab.html"
-FILES["/icllab/bashou_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L02/bashou_lab.html"
-FILES["/icllab/seka_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L03/seka_lab.html"
-FILES["/icllab/ganzhi_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L04/ganzhi_lab.html"
-FILES["/icllab/lianxiang_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L05/lianxiang_lab.html"
-FILES["/icllab/guangse_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L06/guangse_lab.html"
-FILES["/icllab/caizhi_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L07/caizhi_lab.html"
-FILES["/icllab/juese_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L08/juese_lab.html"
-FILES["/icllab/zhenduan_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L09/zhenduan_lab.html"
-FILES["/icllab/puxi_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L10/puxi_lab.html"
-FILES["/icllab/zuzhi_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L11/zuzhi_lab.html"
-FILES["/icllab/qibu_lab.html"] = ROOT / "室内色彩与图案设计/线上实践/labs/ICL-L12/qibu_lab.html"
-_ICL_ROWS = [["ICL-L01", "观察起步★（三条观察·白盒子时刻）", "第1章", "online", "/icllab/guancha_lab.html"], ["ICL-L02", "三个把手（冷清→色相/明度/纯度·单变量）", "第2章", "online", "/icllab/bashou_lab.html"], ["ICL-L03", "感觉翻译（三张色卡·孟塞尔/NCS 记法）", "第3章", "online", "/icllab/seka_lab.html"], ["ICL-L04", "感知三现象（对比·适应·恒常三分记录）", "第4章", "online", "/icllab/ganzhi_lab.html"], ["ICL-L05", "联想小调查（十人五色·证据分层）", "第5章", "online", "/icllab/lianxiang_lab.html"], ["ICL-L06", "光与色★（灰蓝窗帘两光剧本·F6 冻结）", "第6章", "online", "/icllab/guangse_lab.html"], ["ICL-L07", "材质对照（肌理/光泽/透光三轴·F7）", "第7章", "online", "/icllab/caizhi_lab.html"], ["ICL-L08", "角色拆解★（背景/主体/点缀＋三版推演·F8）", "第8章", "online", "/icllab/juese_lab.html"], ["ICL-L09", "图案诊断★（四抱枕三步拆解·四病因·F9）", "第9章", "online", "/icllab/zhenduan_lab.html"], ["ICL-L10", "图案认亲（谱系归位·几何×自然）", "第10章", "online", "/icllab/puxi_lab.html"], ["ICL-L11", "两面墙推演（尺度/密度/边界三次调案·F11）", "第11章", "online", "/icllab/zuzhi_lab.html"], ["ICL-L12", "迷你七步方案★（决定链·只串不重算·F12）", "第12章", "online", "/icllab/qibu_lab.html"]]
-FILES["/icllab/"] = ROOT / "_labs/icl_labs_index.html"
-# ===== ICL LABS END =====
 
-# ===== LC LABS =====
-FILES["/lclab/duibi_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L01/duibi_lab.html"
-FILES["/lclab/sewen_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L02/sewen_lab.html"
-FILES["/lclab/liuming_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L03/liuming_lab.html"
-FILES["/lclab/xianse_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L04/xianse_lab.html"
-FILES["/lclab/shiying_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L05/shiying_lab.html"
-FILES["/lclab/shike_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L06/shike_lab.html"
-FILES["/lclab/dangai_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L07/dangai_lab.html"
-FILES["/lclab/dianwei_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L08/dianwei_lab.html"
-FILES["/lclab/shideng_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L09/shideng_lab.html"
-FILES["/lclab/tijian_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L10/tijian_lab.html"
-FILES["/lclab/fangan_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L11/fangan_lab.html"
-FILES["/lclab/zhongji_lab.html"] = ROOT / "光与色彩/线上实践/labs/LC-L12/zhongji_lab.html"
-_LC_ROWS = [["LC-L01", "两屋对照（白天/晚上·事实与偏好分离）", "第1章", "online", "/lclab/duibi_lab.html"], ["LC-L02", "色温尺工作台★（十七灯位排尺·三档策略）", "第2章", "online", "/lclab/sewen_lab.html"], ["LC-L03", "流明估算器（照度×面积÷利用系数·8000 lm 式）", "第3章", "online", "/lclab/liuming_lab.html"], ["LC-L04", "显色比对★（Ra/R9·菜色发灰案）", "第4章", "online", "/lclab/xianse_lab.html"], ["LC-L05", "换挡计时（明暗适应自测·单变量）", "第5章", "online", "/lclab/shiying_lab.html"], ["LC-L06", "采光时刻表（四档四时刻·单变量）", "第6章", "online", "/lclab/shike_lab.html"], ["LC-L07", "光源档案卡（灯位普查·十七位同构）", "第7章", "online", "/lclab/dangai_lab.html"], ["LC-L08", "照明点位★（五点推演 100/70/28/9/15→250/90/45/30/35）", "第8章", "online", "/lclab/dianwei_lab.html"], ["LC-L09", "材质试灯卡（同料不同灯·单变量）", "第9章", "online", "/lclab/shideng_lab.html"], ["LC-L10", "光色体检单（诊断先于处方）", "第10章", "online", "/lclab/tijian_lab.html"], ["LC-L11", "实施方案一页纸（分期/预算/回访·电气红线）", "第11章", "online", "/lclab/fangan_lab.html"], ["LC-L12", "终局整合★（五点验收对照·只串不重算）", "第12章", "online", "/lclab/zhongji_lab.html"]]
-FILES["/lclab/"] = ROOT / "_labs/lc_labs_index.html"
-# ===== LC LABS END =====
+# ---- NEW5 五门新课目录（DEX/GC/CAD/GLN/ZSG，mount_labs 2026-12-10）----
+_NEW5_SECTIONS = [["DEX", "《设计表达》线上实践 · 实验目录", "配套读本 v0.2.1（12 章）· 推进线十二站 · 青禾巷冻结包只引用不另编 · 纸底亮色系；平台回传 COURSE_PRACTICE_SUBMIT；三层反馈分列，不合成总分。"], ["GC", "《构成》线上实践 · 实验目录", "配套读本三篇 12 章 · 一章一实验 · L04–L08 真色训练 · 白底浅青灰；平台回传 COURSE_PRACTICE_SUBMIT；三层反馈分列。"], ["CAD", "《计算机辅助设计》线上实践 · 实验目录", "配套教材 v0.1.1（12 章 96/96 配图）· 一章一实验 · 青禾巷冻结包（沿用设计表达）只引用 · 浅青灰阶；平台回传 COURSE_PRACTICE_SUBMIT。"], ["GLN", "《设计概论》线上实践 · 实验目录", "指定教材 2025 年版 21 章＋考纲 · 12 卡分组覆盖 · 引文带页级锚注（印刷页＝PDF页−11）· 纸面；平台回传 COURSE_PRACTICE_SUBMIT。"], ["ZSG", "《装饰材料与构造》线上实践 · 实验目录", "配套教材 v1.0 三篇 12 章 · 材料 9＋构造 3 · 数值区间只引教材不另编 · 白底墨灰；平台回传 COURSE_PRACTICE_SUBMIT。"]]
+_prev = "{{DSSROWS}}</table>"
+for _pfx, _title, _meta in _NEW5_SECTIONS:
+    _tag = "{{" + _pfx + "ROWS}}"
+    if _tag not in LABS_PAGE and _prev in LABS_PAGE:
+        LABS_PAGE = LABS_PAGE.replace(
+            _prev, _prev + "<h2>" + _title + "</h2>" +
+            '<p class="meta">' + _meta + "</p>" +
+            '<table><tr><th>编号</th><th>实验</th><th>教材锚点</th><th>状态</th></tr>' + _tag + "</table>", 1)
+    _prev = _tag + "</table>"
+LABS_PAGE = LABS_PAGE.replace("（《室内空间设计》＋《设计制图》＋《商业空间设计》）</h1>",
+                              "（103 课程库 · 分课目录）</h1>", 1)
 
-# ===== ICM LABS =====
-FILES["/icmlab/gaishu_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L01/gaishu_lab.html"
-FILES["/icmlab/muzhi_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L02/muzhi_lab.html"
-FILES["/icmlab/shicai_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L03/shicai_lab.html"
-FILES["/icmlab/taoci_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L04/taoci_lab.html"
-FILES["/icmlab/boli_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L05/boli_lab.html"
-FILES["/icmlab/suliao_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L06/suliao_lab.html"
-FILES["/icmlab/jinshu_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L07/jinshu_lab.html"
-FILES["/icmlab/tuliao_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L08/tuliao_lab.html"
-FILES["/icmlab/jiaoning_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L09/jiaoning_lab.html"
-FILES["/icmlab/xianwei_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L10/xianwei_lab.html"
-FILES["/icmlab/jiaonian_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L11/jiaonian_lab.html"
-FILES["/icmlab/loudimian_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L12/loudimian_lab.html"
-FILES["/icmlab/dingpeng_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L13/dingpeng_lab.html"
-FILES["/icmlab/qiangmian_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L14/qiangmian_lab.html"
-FILES["/icmlab/menchuang_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L15/menchuang_lab.html"
-FILES["/icmlab/zonghe_lab.html"] = ROOT / "室内构造与材料学/线上实践/labs/ICM-L16/zonghe_lab.html"
-_ICM_ROWS = [["ICM-L01", "材料构造总览（辨认＋抄绘＋调研入门）", "第1章", "online", "/icmlab/gaishu_lab.html"], ["ICM-L02", "木质板材辨认＋木饰面挂条节点（30×40/9–12mm）", "第2章", "online", "/icmlab/muzhi_lab.html"], ["ICM-L03", "石材辨认＋铺贴节点（1:3 干硬性砂浆 30mm）", "第3章", "online", "/icmlab/shicai_lab.html"], ["ICM-L04", "陶瓷面砖辨认＋薄贴节点（3–5mm）", "第4章", "online", "/icmlab/taoci_lab.html"], ["ICM-L05", "玻璃品种辨认＋隔断节点", "第5章", "online", "/icmlab/boli_lab.html"], ["ICM-L06", "装饰塑料辨认＋节点抄绘", "第6章", "online", "/icmlab/suliao_lab.html"], ["ICM-L07", "金属材料辨认＋包柱节点", "第7章", "online", "/icmlab/jinshu_lab.html"], ["ICM-L08", "涂料品种辨认＋节点抄绘（环保限量）", "第8章", "online", "/icmlab/tuliao_lab.html"], ["ICM-L09", "胶凝材料辨认＋隔墙节点（9.5mm 石膏板）", "第9章", "online", "/icmlab/jiaoning_lab.html"], ["ICM-L10", "纤维织品辨认＋楼梯地毯节点", "第10章", "online", "/icmlab/xianwei_lab.html"], ["ICM-L11", "胶粘剂辨认＋节点抄绘", "第11章", "online", "/icmlab/jiaonian_lab.html"], ["ICM-L12", "楼地面辨认＋交接收口节点（收边条）", "第12章", "online", "/icmlab/loudimian_lab.html"], ["ICM-L13", "吊顶材料辨认＋吊顶节点（Φ8≤1200/副龙骨 400）", "第13章", "online", "/icmlab/dingpeng_lab.html"], ["ICM-L14", "墙柱面辨认＋墙柱面节点", "第14章", "online", "/icmlab/qiangmian_lab.html"], ["ICM-L15", "门扇五金辨认＋门窗节点", "第15章", "online", "/icmlab/menchuang_lab.html"], ["ICM-L16", "综合实训★（咖啡厅 30㎡·选材/节点/清单·只串不重算）", "附录", "online", "/icmlab/zonghe_lab.html"]]
-FILES["/icmlab/"] = ROOT / "_labs/icm_labs_index.html"
-# ===== ICM LABS END =====
-
-# ===== H3 LORA LINKS（直链页，不进首页/目录；物理文件在 103 git 仓库外） =====
-FILES["/h3lora.html"] = Path(r"D:\qjcNetDiskDownload\deepseek-harness\project\820-restricted\docs_adult\h3_lora_links.html")
-# ===== H3 LORA LINKS END =====
+_orig_labs_page = _labs_page
+def _labs_page():
+    html = _orig_labs_page()
+    for _pfx, _t_, _m_ in _NEW5_SECTIONS:
+        _out = []
+        for _id, _name, _ch, _st, _url in _NEW5_ROWS.get(_pfx, []):
+            if _st == "online":
+                _out.append(f'<tr><td><b>{_id}</b></td><td><a href="{_url}">{_name}</a></td>'
+                            f'<td>{_ch}</td><td><span class="tag">✅ 可玩</span></td></tr>')
+            else:
+                _t = "试玩" if _st == "试玩" else "规划中"
+                _out.append(f'<tr><td>{_id}</td><td>{_name}</td><td>{_ch}</td>'
+                            f'<td><span class="tag todo">{_t}</span></td></tr>')
+        html = html.replace("{{" + _pfx + "ROWS}}", "".join(_out))
+    return html
 
 # ======== LABS AUTO END ========
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2233,18 +2304,87 @@ FILES["/glv/topic.md"] = _gl1 / "topic-gl-1-01.md"
 FILES["/glv/sheet.jpg"] = _gl1 / "out" / "qa_sheet.jpg"
 # ===== GL GALLERY END =====
 
-# ===== GL M4 SAMPLE BEGIN（设计概论 M4 批产试样两段，2026-12-13）=====
+# ===== INE GALLERY BEGIN（室内环境设计初步视频线 · 种子 ine-3-02，2026-12-16）=====
+_ine = ROOT / "室内环境设计初步"
+_ine1 = ROOT / "runs" / "ine-3-02"
+FILES["/inev.html"] = _ine / "_gallery_ine.html"
+FILES["/inev/final_ine-3-02.mp4"] = _ine1 / "out" / "final_ine-3-02.mp4"
+FILES["/inev/ine-3-02-poster.jpg"] = _ine1 / "out" / "poster.jpg"
+FILES["/inev/ine-3-02-sheet.jpg"] = _ine1 / "out" / "qa_sheet.jpg"
+for _j in range(1, 7):
+    FILES[f"/inev/ine-3-02-frame-0{_j}.jpg"] = _ine1 / "out" / f"ine-3-02-frame-0{_j}.jpg"
+FILES["/inev/plan.md"] = _ine / "视频课件_分段方案-v1.md"
+FILES["/inev/ref.md"] = _ine / "视频课件_参考库-v1.md"
+FILES["/inev/seed.md"] = _ine / "视频课件_种子v1记录-ine-3-02.md"
+FILES["/inev/storyboard.md"] = _ine1 / "storyboard.md"
+FILES["/inev/topic.md"] = _ine1 / "topic-ine-3-02.md"
+FILES["/inev/sheet.jpg"] = _ine1 / "out" / "qa_sheet.jpg"
+# ===== INE GALLERY END =====
+
+# ===== GL M4 SAMPLE BEGIN（设计概论 M4 试跑九段，2026-12-13）=====
 _glm4 = ROOT / "设计概论"
 FILES["/glm4.html"] = _glm4 / "_gallery_gl_m4.html"
-for _sid in ("gl-1-02", "gl-2-01"):
+for _sid, _short in (("gl-00", "00"), ("gl-1-02", "1-02"), ("gl-2-01", "2-01"), ("gl-2-02", "2-02"), ("gl-3-01", "3-01"), ("gl-3-02", "3-02"), ("gl-3-03", "3-03"), ("gl-4-01", "4-01"), ("gl-4-02", "4-02"), ("gl-5-01", "5-01"), ("gl-5-02", "5-02"), ("gl-5-03", "5-03"), ("gl-6-01", "6-01"), ("gl-6-02", "6-02"), ("gl-6-03", "6-03"), ("gl-7-01", "7-01"), ("gl-7-02", "7-02"), ("gl-7-03", "7-03"), ("gl-8-01", "8-01"), ("gl-8-02", "8-02"), ("gl-8-03", "8-03"), ("gl-9-01", "9-01"), ("gl-9-02", "9-02"), ("gl-10-01", "10-01"), ("gl-10-02", "10-02"), ("gl-10-03", "10-03"), ("gl-10-04", "10-04"), ("gl-10-05", "10-05"), ("gl-11-01", "11-01"), ("gl-11-02", "11-02"), ("gl-11-03", "11-03"), ("gl-11-04", "11-04"), ("gl-11-05", "11-05"), ("gl-12-01", "12-01"), ("gl-12-02", "12-02"), ("gl-12-03", "12-03"), ("gl-13-01", "13-01"), ("gl-13-02", "13-02"), ("gl-13-03", "13-03")):
     _o = ROOT / "runs" / _sid / "out"
     FILES[f"/glm4/final_{_sid}.mp4"] = _o / f"final_{_sid}.mp4"
     FILES[f"/glm4/{_sid}-poster.jpg"] = _o / "poster.jpg"
-    for _j in range(1, 6):
-        FILES[f"/glm4/{_sid}-frame-0{_j}.jpg"] = _o / f"{_sid}-frame-0{_j}.jpg"
+    FILES[f"/glm4/{_sid}-frame-01.jpg"] = _o / f"{_sid}-frame-01.jpg"
+    FILES[f"/glm4/{_sid}-frame-02.jpg"] = _o / f"{_sid}-frame-02.jpg"
+    FILES[f"/glm4/{_sid}-frame-03.jpg"] = _o / f"{_sid}-frame-03.jpg"
+    FILES[f"/glm4/{_sid}-frame-04.jpg"] = _o / f"{_sid}-frame-04.jpg"
+    FILES[f"/glm4/{_sid}-frame-05.jpg"] = _o / f"{_sid}-frame-05.jpg"
+    FILES[f"/glm4/{_sid}-frame-06.jpg"] = _o / f"{_sid}-frame-06.jpg"
+FILES["/glm4/topic-00.md"] = ROOT / "runs" / "gl-00" / "topic-gl-00.md"
 FILES["/glm4/topic-1-02.md"] = ROOT / "runs" / "gl-1-02" / "topic-gl-1-02.md"
 FILES["/glm4/topic-2-01.md"] = ROOT / "runs" / "gl-2-01" / "topic-gl-2-01.md"
+FILES["/glm4/topic-2-02.md"] = ROOT / "runs" / "gl-2-02" / "topic-gl-2-02.md"
+FILES["/glm4/topic-3-01.md"] = ROOT / "runs" / "gl-3-01" / "topic-gl-3-01.md"
+FILES["/glm4/topic-3-02.md"] = ROOT / "runs" / "gl-3-02" / "topic-gl-3-02.md"
+FILES["/glm4/topic-3-03.md"] = ROOT / "runs" / "gl-3-03" / "topic-gl-3-03.md"
+FILES["/glm4/topic-4-01.md"] = ROOT / "runs" / "gl-4-01" / "topic-gl-4-01.md"
+FILES["/glm4/topic-4-02.md"] = ROOT / "runs" / "gl-4-02" / "topic-gl-4-02.md"
+FILES["/glm4/topic-5-01.md"] = ROOT / "runs" / "gl-5-01" / "topic-gl-5-01.md"
+FILES["/glm4/topic-5-02.md"] = ROOT / "runs" / "gl-5-02" / "topic-gl-5-02.md"
+FILES["/glm4/topic-5-03.md"] = ROOT / "runs" / "gl-5-03" / "topic-gl-5-03.md"
+FILES["/glm4/topic-6-01.md"] = ROOT / "runs" / "gl-6-01" / "topic-gl-6-01.md"
+FILES["/glm4/topic-6-02.md"] = ROOT / "runs" / "gl-6-02" / "topic-gl-6-02.md"
+FILES["/glm4/topic-6-03.md"] = ROOT / "runs" / "gl-6-03" / "topic-gl-6-03.md"
+FILES["/glm4/topic-7-01.md"] = ROOT / "runs" / "gl-7-01" / "topic-gl-7-01.md"
+FILES["/glm4/topic-7-02.md"] = ROOT / "runs" / "gl-7-02" / "topic-gl-7-02.md"
+FILES["/glm4/topic-7-03.md"] = ROOT / "runs" / "gl-7-03" / "topic-gl-7-03.md"
+FILES["/glm4/topic-8-01.md"] = ROOT / "runs" / "gl-8-01" / "topic-gl-8-01.md"
+FILES["/glm4/topic-8-02.md"] = ROOT / "runs" / "gl-8-02" / "topic-gl-8-02.md"
+FILES["/glm4/topic-8-03.md"] = ROOT / "runs" / "gl-8-03" / "topic-gl-8-03.md"
+FILES["/glm4/topic-9-01.md"] = ROOT / "runs" / "gl-9-01" / "topic-gl-9-01.md"
+FILES["/glm4/topic-9-02.md"] = ROOT / "runs" / "gl-9-02" / "topic-gl-9-02.md"
+for _sid in ("gl-10-01", "gl-10-02", "gl-10-03", "gl-10-04", "gl-10-05",
+             "gl-11-01", "gl-11-02", "gl-11-03", "gl-11-04", "gl-11-05",
+             "gl-12-01", "gl-12-02", "gl-12-03", "gl-13-01", "gl-13-02", "gl-13-03"):
+    FILES[f"/glm4/topic-{_sid[3:]}.md"] = ROOT / "runs" / _sid / f"topic-{_sid}.md"
+for _sid in ("gl-14-01", "gl-14-02", "gl-14-03", "gl-15-01", "gl-15-02", "gl-15-03",
+             "gl-16-01", "gl-16-02", "gl-16-03", "gl-17-01", "gl-17-02", "gl-17-03"):
+    _o = ROOT / "runs" / _sid / "out"
+    FILES[f"/glm4/final_{_sid}.mp4"] = _o / f"final_{_sid}.mp4"
+    FILES[f"/glm4/{_sid}-poster.jpg"] = _o / "poster.jpg"
+    for _j in range(1, 7):
+        FILES[f"/glm4/{_sid}-frame-0{_j}.jpg"] = _o / f"{_sid}-frame-0{_j}.jpg"
+    FILES[f"/glm4/topic-{_sid[3:]}.md"] = ROOT / "runs" / _sid / f"topic-{_sid}.md"
+for _sid in ("gl-18-01", "gl-18-02", "gl-19-01", "gl-19-02", "gl-20-01",
+             "gl-20-02", "gl-21-01", "gl-21-02", "gl-ca1", "gl-ca2"):
+    _o = ROOT / "runs" / _sid / "out"
+    FILES[f"/glm4/final_{_sid}.mp4"] = _o / f"final_{_sid}.mp4"
+    FILES[f"/glm4/{_sid}-poster.jpg"] = _o / "poster.jpg"
+    for _j in range(1, 7):
+        FILES[f"/glm4/{_sid}-frame-0{_j}.jpg"] = _o / f"{_sid}-frame-0{_j}.jpg"
+    FILES[f"/glm4/topic-{_sid[3:]}.md"] = ROOT / "runs" / _sid / f"topic-{_sid}.md"
 FILES["/glm4/record.md"] = ROOT / "设计概论" / "视频课件_M4试样记录-v1.md"
+FILES["/glm4/token-b2c.md"] = ROOT / "设计概论" / "视频课件_B2后八段_token台账-v1.md"
+FILES["/glm4/token-b3.md"] = ROOT / "设计概论" / "视频课件_B3十六段_token台账-v1.md"
+FILES["/glm4/audit-b3.md"] = ROOT / "设计概论" / "视频课件_B3十六段_交付审计-v1.md"
+FILES["/glm4/token-b4.md"] = ROOT / "设计概论" / "视频课件_B4十二段_token台账-v1.md"
+FILES["/glm4/audit-b4.md"] = ROOT / "设计概论" / "视频课件_B4十二段_交付审计-v1.md"
+FILES["/glm4/token-b5.md"] = ROOT / "设计概论" / "视频课件_B5十段_token台账-v1.md"
+FILES["/glm4/audit-b5.md"] = ROOT / "设计概论" / "视频课件_B5十段_交付审计-v1.md"
 # ===== GL M4 SAMPLE END =====
 
 

@@ -33,6 +33,17 @@ def _sh(cmd: list[str], **kw) -> subprocess.CompletedProcess:
                           errors="replace", **kw)
 
 
+def _record_usage(wd: Path, stage: str, meta: dict) -> None:
+    """把每次 M4 调用的 usage 追加到 workdir，供交付 token 台账复核。"""
+    try:
+        rec = {"stage": stage, "usage": (meta or {}).get("usage", {}) or {},
+               "finish": (meta or {}).get("finish", "")}
+        with open(wd / "usage_ledger.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+
+
 def parse_storyboard(text: str) -> dict:
     def sec(name):
         m = re.search(rf"##\s*{name}.*?\n(.*?)(?=\n##|\Z)", text, re.S)
@@ -41,6 +52,23 @@ def parse_storyboard(text: str) -> dict:
     if not narr:
         raise ValueError("分镜缺 ## Narration 编号句")
     return {"narration": narr, "parameters": sec("Parameters"), "math_check": sec("Math-check"), "raw": text}
+
+
+def _strip_burned_subtitles(code: str) -> str:
+    """兜底清除 codegen 自带的画布字幕层（字幕只由 mux 的 .ass 烧入）。
+    2026-12-15 实测 gpt-6.2-sol 会用 drawSubtitle + y=920 绕过 y>=930 静态门禁。"""
+    if "drawSubtitle" not in code and "sentences[" not in code:
+        return code
+    # 删除 drawSubtitle 函数体（到下一个顶层 function 声明为止）
+    code = re.sub(r"\n\s*function\s+drawSubtitle\b.*?(?=\n\s*function\s+|\Z)",
+                  "\n", code, flags=re.S)
+    # 删除所有调用
+    code = re.sub(r"\n\s*drawSubtitle\s*\([^;]*\)\s*;?", "", code)
+    # 若 sentences 只剩声明、没有引用了，连声明一起删
+    if "sentences[" not in code:
+        code = re.sub(r"\n\s*const\s+sentences\s*=\s*\[.*?\];\s*(?=\n)",
+                      "\n", code, flags=re.S)
+    return code
 
 
 def scene_json(sb: dict, title: str) -> dict:
@@ -108,8 +136,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("workdir", type=Path)
     ap.add_argument("--topic", type=Path, required=True)
-    ap.add_argument("--model", default="sol", choices=["luna", "sol", "glm", "ds", "grok", "m4", "opus", "astra"],
-                    help="缺省＝sol（2026-12-07 与批产口径对齐，原技术缺省 luna 从未用于批产）；opus＝claude-opus-5-5 走 llmapi.pro 中转（2026-12-07 接入）")
+    ap.add_argument("--model", default="sol", choices=["luna", "sol", "solapi", "glm", "ds", "grok", "m4", "opus", "astra"],
+                    help="缺省＝sol（2026-12-07 与批产口径对齐，原技术缺省 luna 从未用于批产）；opus＝claude-opus-5-5 走 llmapi.pro 中转（2026-12-07 接入）；solapi＝gpt-6.2-sol 走 llmapi.pro（2026-12-14 接入）")
     ap.add_argument("--mode", default=None, choices=["open", "assisted", "project-route"])
     ap.add_argument("--profile", type=Path, default=None)
     ap.add_argument("--title", default=None)
@@ -141,6 +169,7 @@ def main() -> int:
     else:
         log("storyboard: 生成中…")
         out, meta = llm.call(args.model, prompts.storyboard_prompt(topic, prof), think="on", effort=args.effort)
+        _record_usage(wd, "storyboard", meta)  # 2026-12-16：storyboard 调用此前不落账，token 台账缺一块
         sb_path.write_text(out, encoding="utf-8")
         sb = parse_storyboard(out); log(f"storyboard: {len(sb['narration'])} 句 ({meta['usage'].get('completion_tokens', '?')} tok)")
 
@@ -182,7 +211,8 @@ def main() -> int:
         decision = json.loads(dec_path.read_text(encoding="utf-8")); log("decide: 复用", decision.get("backend"))
     else:
         steps = prompts.decision_prompts(topic, sb_path.read_text(encoding="utf-8"), prof, blind=args.blind_sample)
-        plan_free, _ = llm.call(args.model, steps[0], think="on", effort=args.effort)
+        plan_free, _meta = llm.call(args.model, steps[0], think="on", effort=args.effort)
+        _record_usage(wd, "decide_stepA", _meta)
         (wd / "decision_stepA.md").write_text(plan_free, encoding="utf-8")
         steps = prompts.decision_prompts(topic, sb_path.read_text(encoding="utf-8"), prof,
                                         blind=args.blind_sample, visual_plan=plan_free)
@@ -190,7 +220,8 @@ def main() -> int:
             decision = {"backend": "CUSTOM", "blind_sample": True, "reason": plan_free[:400],
                         "alternative": None, "risk": None, "why_not": {}}
         else:
-            raw, _ = llm.call(args.model, steps[1], think="on", effort=args.effort)
+            raw, _meta = llm.call(args.model, steps[1], think="on", effort=args.effort)
+            _record_usage(wd, "decide_stepB", _meta)
             m = re.search(r"\{.*\}", raw, re.S)
             decision = json.loads(m.group(0)) if m else {"backend": prof["backend"]["preferred"] or "WEB_2D",
                                                           "reason": "fallback(决策解析失败)", "alternative": None,
@@ -242,7 +273,13 @@ def main() -> int:
         code = (m.group(1) if m else code).strip()
         if len(code) < 200:
             log("codegen 产出过短，失败"); return 1
+        if backend in ("web_2d", "three_3d") and code_path.suffix == ".html":
+            _before = code
+            code = _strip_burned_subtitles(code)
+            if code != _before:
+                log("codegen 自带画布字幕层：已剥离（字幕只走 mux）")
         code_path.write_text(code, encoding="utf-8"); code_sig.write_text("ok")
+        _record_usage(wd, "codegen", meta)
         log(f"codegen: {len(code)} chars ({meta['usage'].get('completion_tokens', '?')} tok)")
 
     # ---------- 字幕带静态门禁 v2（2026-11-17 B1/B2全批重影教训；5-1 footer漏网后升级） ----------
@@ -383,10 +420,12 @@ def main() -> int:
                 include_visual_context=True)
             _msgs.append({"role": "user", "content": _fb})   # 返工反馈作为追加消息（2026-11-18修：列表不可str拼接）
             code2, meta = llm.call(args.model, _msgs, think="low", effort=args.effort)
+            _record_usage(wd, "codegen_retry_subtitle_gate", meta)
             m2 = re.search(r"```(?:\w+)?\n(.*?)```", code2, re.S)
             code2 = (m2.group(1) if m2 else code2).strip()
             if len(code2) < 200:
                 log("重生成产出过短，放弃"); return 1
+            code2 = _strip_burned_subtitles(code2)
             code_path.write_text(code2, encoding="utf-8"); code_sig.write_text("ok")
             log(f"重生成: {len(code2)} chars")
             _viol = _gate_violations(code_path.read_text(encoding="utf-8"))
@@ -456,7 +495,8 @@ def main() -> int:
         if round_i >= args.repair_rounds:
             log("repair 轮次耗尽，终止"); return 1
         log(f"repair round {round_i + 1}…")
-        fixed, _ = llm.call(args.model, think="low", effort=args.effort, messages=prompts.repair_prompt(decision, code, errors, "（帧证据见 qa_report）"))
+        fixed, _meta = llm.call(args.model, think="low", effort=args.effort, messages=prompts.repair_prompt(decision, code, errors, "（帧证据见 qa_report）"))
+        _record_usage(wd, "repair", _meta)
         m = re.search(r"```(?:\w+)?\n(.*?)```", fixed, re.S)
         if m:
             _new = m.group(1).strip()
@@ -464,6 +504,7 @@ def main() -> int:
             if "</html>" not in _new[-2000:] or len(_new) < 8000:
                 log(f"repair产物可疑（{len(_new)} chars/缺</html>），拒写盘")
                 break
+            _new = _strip_burned_subtitles(_new)
             code = _new; code_path.write_text(code, encoding="utf-8")
             # 2026-11-20 B4教训：repair产物必须回闸（曾绕闸重引入画布字幕）
             _rv = _gate_violations(code)
