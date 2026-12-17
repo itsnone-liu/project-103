@@ -9,7 +9,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(r"D:\qjcNetDiskDownload\deepseek-harness\project\103")
-COURSE = {"cad": "计算机辅助设计", "gc": "构成", "dex": "设计表达", "gl": "设计概论", "ine": "室内环境设计初步"}
+COURSE = {"cad": "计算机辅助设计", "gc": "构成", "dex": "设计表达", "gl": "设计概论", "ine": "室内环境设计初步",
+          "ls": "景观设计基础"}
 FORBID = ("综上", "由此可见", "所谓")
 
 

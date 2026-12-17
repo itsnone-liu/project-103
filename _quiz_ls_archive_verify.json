@@ -1,0 +1,22 @@
+{
+  "remote": "/apps/ss2archive/103/景观设计基础/随堂",
+  "remote_files": 2,
+  "files": [
+    {
+      "name": "随堂测验题_v1.md",
+      "bytes": 57058,
+      "sha256": "0e00f4f54fb203ba835bb938c7caaf1069c88bd14d4f43e35dee8258e1601125"
+    },
+    {
+      "name": "manifest_suitang.json",
+      "bytes": 219,
+      "sha256": "f1370b4de5e0f181a40656f7deb3ea9d88b4ee87cf003e559f5e2f605414e278"
+    }
+  ],
+  "verified_files": 2,
+  "expected_files": 2,
+  "verified_bytes": 57277,
+  "expected_bytes": 57277,
+  "sha_match": true,
+  "pass": true
+}

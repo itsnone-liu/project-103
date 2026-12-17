@@ -1,0 +1,29 @@
+{
+  "course": "景观设计基础",
+  "segments": 62,
+  "questions": 62,
+  "dan": 38,
+  "jian": 24,
+  "md_bytes": 57058,
+  "md_sha256": "0e00f4f54fb203ba835bb938c7caaf1069c88bd14d4f43e35dee8258e1601125",
+  "time_ratio_min": 0.3463,
+  "time_ratio_max": 0.7653,
+  "sent_min": 20,
+  "sent_max": 46,
+  "sections": 62,
+  "index_rows": 62,
+  "banned": [],
+  "software": [],
+  "english_tokens": [
+    "MM",
+    "SS",
+    "audio",
+    "json",
+    "ls",
+    "texts",
+    "timing",
+    "topic"
+  ],
+  "problems": [],
+  "pass": true
+}
