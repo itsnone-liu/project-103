@@ -2,7 +2,7 @@
 """_ls_build_sb.py — 由人工定稿 topic 生成 runs/<seg>/storyboard.md（不调用 LLM）。
 
 用法: python 景观设计基础/_ls_build_sb.py ls-00 ls-1-01 …
-依据 2026-12-17 室内 B1—B4 同法：口播稿定稿（54 句/1,420—1,490 字）= TTS 文本，
+依据 2026-12-17 室内 B1—B4 同法：口播稿定稿（54 句／B3 起 1,460—1,520 字）= TTS 文本，
 storyboard 只做机读封装（Narration / Parameters / Math-check），token 记 0。
 """
 import json
@@ -56,7 +56,7 @@ def build(seg: str) -> str:
     out.append("- anchors=" + "；".join(sp.get("anchors", [])))
     out += ["", "## Math-check", ""]
     out.append("- 本段 54 句＝6 节，句数小计 " + "＋".join(str(c) for c in counts))
-    out.append(f"- 旁白字符数（含标点）={chars}（目标 1,440—1,480）")
+    out.append(f"- 旁白字符数（含标点）={chars}（B3 起目标 1,470—1,500，门禁 1,460—1,520）")
     if figs:
         out.append("- 对证图：" + "、".join(figs))
     else:

@@ -1,0 +1,240 @@
+[
+  {
+    "sid": "ls-7-01",
+    "title": "三型水，三种表情，三笔账",
+    "dur": 311.625,
+    "mb": 31.76,
+    "bytes": 31763633,
+    "chars": 41981,
+    "tokens": {
+      "decide_stepA": 8275,
+      "decide_stepB": 3937,
+      "codegen": 31945,
+      "probe_repair_1": 35794,
+      "probe_repair_2": 36240
+    },
+    "total": 116191,
+    "sections": 6
+  },
+  {
+    "sid": "ls-7-02",
+    "title": "亲水不是围起来：把危险藏进构造里",
+    "dur": 304.833,
+    "mb": 14.22,
+    "bytes": 14223174,
+    "chars": 35358,
+    "tokens": {
+      "decide_stepA": 8155,
+      "decide_stepB": 3762,
+      "codegen": 30026,
+      "probe_repair_1": 35976
+    },
+    "total": 77919,
+    "sections": 6
+  },
+  {
+    "sid": "ls-7-03",
+    "title": "80 平方米接住 1200 平方米：雨水花园的三笔账",
+    "dur": 307.292,
+    "mb": 14.15,
+    "bytes": 14145947,
+    "chars": 53272,
+    "tokens": {
+      "decide_stepA": 9083,
+      "decide_stepB": 4233,
+      "codegen": 42967
+    },
+    "total": 56283,
+    "sections": 6
+  },
+  {
+    "sid": "ls-7-04",
+    "title": "关闸账：水景能不能活下来，看停水以后",
+    "dur": 304.083,
+    "mb": 17.25,
+    "bytes": 17248958,
+    "chars": 41332,
+    "tokens": {
+      "decide_stepA": 8307,
+      "decide_stepB": 4201,
+      "codegen": 32598
+    },
+    "total": 45106,
+    "sections": 6
+  },
+  {
+    "sid": "ls-7-05",
+    "title": "海绵不是吸水魔术：给每一滴水画一张去处图",
+    "dur": 304.917,
+    "mb": 23.91,
+    "bytes": 23913790,
+    "chars": 46641,
+    "tokens": {
+      "decide_stepA": 8329,
+      "decide_stepB": 3964,
+      "codegen": 37540
+    },
+    "total": 49833,
+    "sections": 6
+  },
+  {
+    "sid": "ls-8-01",
+    "title": "路的四张身份证：路宽是一道三个人错身的算术题",
+    "dur": 303.667,
+    "mb": 15.5,
+    "bytes": 15504632,
+    "chars": 35182,
+    "tokens": {
+      "decide_stepA": 8977,
+      "decide_stepB": 3778,
+      "codegen": 33594,
+      "codegen_retry_subtitle_gate": 32389
+    },
+    "total": 78738,
+    "sections": 6
+  },
+  {
+    "sid": "ls-8-02",
+    "title": "直线管效率，曲线管场地：每个弯都要有理由",
+    "dur": 304.625,
+    "mb": 14.24,
+    "bytes": 14236474,
+    "chars": 36477,
+    "tokens": {
+      "decide_stepA": 8318,
+      "decide_stepB": 3797,
+      "codegen": 31598,
+      "probe_repair_1": 31408
+    },
+    "total": 75121,
+    "sections": 6
+  },
+  {
+    "sid": "ls-8-03",
+    "title": "园路是线，游线是走完这一遍的全过程",
+    "dur": 300.667,
+    "mb": 13.93,
+    "bytes": 13927066,
+    "chars": 37968,
+    "tokens": {
+      "decide_stepA": 8042,
+      "decide_stepB": 3861,
+      "codegen": 29099,
+      "codegen_retry_subtitle_gate": 31275
+    },
+    "total": 72277,
+    "sections": 6
+  },
+  {
+    "sid": "ls-8-04",
+    "title": "铺装：脚底下的设计，先答脚再答眼",
+    "dur": 301.5,
+    "mb": 16.77,
+    "bytes": 16766808,
+    "chars": 37297,
+    "tokens": {
+      "decide_stepA": 8296,
+      "decide_stepB": 3817,
+      "codegen": 26279,
+      "probe_repair_1": 34103
+    },
+    "total": 72495,
+    "sections": 6
+  },
+  {
+    "sid": "ls-8-05",
+    "title": "直角 20 米、斜边 14.4 米：那条泥线替你算清了改线账",
+    "dur": 307.917,
+    "mb": 17.67,
+    "bytes": 17671329,
+    "chars": 32311,
+    "tokens": {
+      "decide_stepA": 7835,
+      "decide_stepB": 3901,
+      "codegen": 25768
+    },
+    "total": 37504,
+    "sections": 6
+  },
+  {
+    "sid": "ls-9-01",
+    "title": "六个花钵七千二百元，不如一张能坐的凳子",
+    "dur": 302.542,
+    "mb": 13.99,
+    "bytes": 13988638,
+    "chars": 39609,
+    "tokens": {
+      "decide_stepA": 8219,
+      "decide_stepB": 5056,
+      "codegen": 33009,
+      "probe_repair_1": 34256
+    },
+    "total": 80540,
+    "sections": 6
+  },
+  {
+    "sid": "ls-9-02",
+    "title": "八十人乘百分之五十五：四十四座是一笔算出来的账",
+    "dur": 295.208,
+    "mb": 11.74,
+    "bytes": 11739354,
+    "chars": 45498,
+    "tokens": {
+      "decide_stepA": 8036,
+      "decide_stepB": 3839,
+      "codegen": 36525,
+      "codegen_retry_subtitle_gate": 31573,
+      "repair": 41646
+    },
+    "total": 121619,
+    "sections": 6
+  },
+  {
+    "sid": "ls-9-03",
+    "title": "照明：问最暗的那一段够不够走",
+    "dur": 300.75,
+    "mb": 17.6,
+    "bytes": 17598251,
+    "chars": 38003,
+    "tokens": {
+      "decide_stepA": 8937,
+      "decide_stepB": 5853,
+      "codegen": 29596,
+      "codegen_retry_subtitle_gate": 29977
+    },
+    "total": 74363,
+    "sections": 6
+  },
+  {
+    "sid": "ls-9-04",
+    "title": "牌子立对了地方，人才找得到井台",
+    "dur": 296.667,
+    "mb": 16.45,
+    "bytes": 16445096,
+    "chars": 39584,
+    "tokens": {
+      "decide_stepA": 12844,
+      "decide_stepB": 7233,
+      "codegen": 33169,
+      "codegen_retry_subtitle_gate": 33739
+    },
+    "total": 86985,
+    "sections": 6
+  },
+  {
+    "sid": "ls-9-05",
+    "title": "旧井台不做雕塑，小品先能用再好看",
+    "dur": 304.958,
+    "mb": 20.74,
+    "bytes": 20740933,
+    "chars": 43177,
+    "tokens": {
+      "decide_stepA": 8239,
+      "decide_stepB": 4189,
+      "codegen": 25886,
+      "codegen_retry_subtitle_gate": 34964
+    },
+    "total": 73278,
+    "sections": 6
+  }
+]

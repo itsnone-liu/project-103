@@ -43,8 +43,10 @@ def check(seg: str):
         errs.append(f"句号不是 1—54（共 {len(nums)} 句，缺 {miss}）")
     sents = [re.sub(r"^\s*\d+\.\s*", "", l).strip() for l in lines]
     chars = sum(len(s) for s in sents)
-    if not (1420 <= chars <= 1490):
-        errs.append(f"字数 {chars} 不在 1420—1490")
+    # 2026-12-18 B3 起：用户定「增加字数」——默认语速（rate_base=0）下把目标抬到 1,460—1,520
+    # （B2 实测 0.205 s/字 → 1,460 字≈299 s，1,520 字≈312 s，离 280 s 下限留 ≥19 s 余量）
+    if not (1460 <= chars <= 1520):
+        errs.append(f"字数 {chars} 不在 1460—1520")
     short = [i + 1 for i, s in enumerate(sents) if len(s) < 6]
     if short:
         errs.append(f"过短句 {short[:6]}")

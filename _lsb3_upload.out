@@ -1,0 +1,682 @@
+mkdir /apps/ss2archive/103/景观设计基础/视频课件/B3 -> 0
+mkdir /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-01 -> 0
+mkdir /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02 -> 0
+mkdir /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-03 -> 0
+mkdir /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-04 -> 0
+mkdir /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-05 -> 0
+mkdir /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-01 -> 0
+mkdir /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-02 -> 0
+mkdir /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-03 -> 0
+mkdir /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-04 -> 0
+mkdir /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-05 -> 0
+mkdir /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-01 -> 0
+mkdir /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-02 -> 0
+mkdir /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-03 -> 0
+mkdir /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-04 -> 0
+mkdir /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-05 -> 0
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-01\final_ls-7-01.mp4 -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-01/final_ls-7-01.mp4 size: 31763633
+  part 1/8 ok
+  part 2/8 ok
+  part 3/8 ok
+  part 4/8 ok
+  part 5/8 ok
+  part 6/8 ok
+  part 7/8 ok
+  part 8/8 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-01/final_ls-7-01.mp4
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-02\final_ls-7-02.mp4 -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/final_ls-7-02.mp4 size: 14223174
+  part 0 unexpected response: {"http_error": 504, "body": "<html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>JSP3/2.0.14</center>\r\n</body>\r\n</html>\r\n"}
+RETRY /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/final_ls-7-02.mp4 1
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-02\final_ls-7-02.mp4 -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/final_ls-7-02.mp4 size: 14223174
+  part 1/4 ok
+  part 2/4 ok
+  part 3/4 ok
+  part 4/4 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/final_ls-7-02.mp4
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-03\final_ls-7-03.mp4 -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-03/final_ls-7-03.mp4 size: 14145947
+  part 1/4 ok
+  part 2/4 ok
+  part 3/4 ok
+  part 4/4 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-03/final_ls-7-03.mp4
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-04\final_ls-7-04.mp4 -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-04/final_ls-7-04.mp4 size: 17248958
+  part 1/5 ok
+  part 2/5 ok
+  part 3/5 ok
+  part 4/5 ok
+  part 5/5 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-04/final_ls-7-04.mp4
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-05\final_ls-7-05.mp4 -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-05/final_ls-7-05.mp4 size: 23913790
+  part 1/6 ok
+  part 2/6 ok
+  part 3/6 ok
+  part 4/6 ok
+  part 5/6 ok
+  part 6/6 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-05/final_ls-7-05.mp4
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-01\final_ls-8-01.mp4 -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-01/final_ls-8-01.mp4 size: 15504632
+  part 1/4 ok
+  part 2/4 ok
+  part 3/4 ok
+  part 4/4 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-01/final_ls-8-01.mp4
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-02\final_ls-8-02.mp4 -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-02/final_ls-8-02.mp4 size: 14236474
+  part 1/4 ok
+  part 2/4 ok
+  part 3/4 ok
+  part 4/4 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-02/final_ls-8-02.mp4
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-03\final_ls-8-03.mp4 -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-03/final_ls-8-03.mp4 size: 13927066
+  part 1/4 ok
+  part 2/4 ok
+  part 3/4 ok
+  part 4/4 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-03/final_ls-8-03.mp4
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-04\final_ls-8-04.mp4 -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-04/final_ls-8-04.mp4 size: 16766808
+  part 1/4 ok
+  part 2/4 ok
+  part 3/4 ok
+  part 4/4 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-04/final_ls-8-04.mp4
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-05\final_ls-8-05.mp4 -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-05/final_ls-8-05.mp4 size: 17671329
+  part 1/5 ok
+  part 2/5 ok
+  part 3/5 ok
+  part 4/5 ok
+  part 5/5 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-05/final_ls-8-05.mp4
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-01\final_ls-9-01.mp4 -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-01/final_ls-9-01.mp4 size: 13988638
+  part 1/4 ok
+  part 2/4 ok
+  part 3/4 ok
+  part 4/4 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-01/final_ls-9-01.mp4
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-02\final_ls-9-02.mp4 -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-02/final_ls-9-02.mp4 size: 11739354
+  part 1/3 ok
+  part 2/3 ok
+  part 3/3 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-02/final_ls-9-02.mp4
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-03\final_ls-9-03.mp4 -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-03/final_ls-9-03.mp4 size: 17598251
+  part 1/5 ok
+  part 2/5 ok
+  part 3/5 ok
+  part 4/5 ok
+  part 5/5 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-03/final_ls-9-03.mp4
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-04\final_ls-9-04.mp4 -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-04/final_ls-9-04.mp4 size: 16445096
+  part 1/4 ok
+  part 2/4 ok
+  part 3/4 ok
+  part 4/4 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-04/final_ls-9-04.mp4
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-05\final_ls-9-05.mp4 -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-05/final_ls-9-05.mp4 size: 20740933
+  part 1/5 ok
+  part 2/5 ok
+  part 3/5 ok
+  part 4/5 ok
+  part 5/5 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-05/final_ls-9-05.mp4
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-01\final_ls-7-01.ass -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-01/final_ls-7-01.ass size: 7661
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-01\poster.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-01/poster.jpg size: 110820
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-01\qa_sheet.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-01/qa_sheet.jpg size: 173891
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-01/final_ls-7-01.ass
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-01\ls-7-01-frame-01.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-01/ls-7-01-frame-01.jpg size: 97918
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-01/poster.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-01\ls-7-01-frame-02.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-01/ls-7-01-frame-02.jpg size: 94703
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-01/qa_sheet.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-01\ls-7-01-frame-03.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-01/ls-7-01-frame-03.jpg size: 101072
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-01/ls-7-01-frame-02.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-01\ls-7-01-frame-04.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-01/ls-7-01-frame-04.jpg size: 131688
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-01/ls-7-01-frame-03.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-01\meta.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-01/meta.json size: 2117
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-01/ls-7-01-frame-01.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-01\manifest.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-01/manifest.json size: 1212
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-01/manifest.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-02\final_ls-7-02.ass -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/final_ls-7-02.ass size: 7651
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-01/meta.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-02\poster.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/poster.jpg size: 143334
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-01/ls-7-01-frame-04.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-02\qa_sheet.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/qa_sheet.jpg size: 213400
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/final_ls-7-02.ass
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-02\ls-7-02-frame-01.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/ls-7-02-frame-01.jpg size: 138706
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/poster.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-02\ls-7-02-frame-02.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/ls-7-02-frame-02.jpg size: 149341
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/qa_sheet.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-02\ls-7-02-frame-03.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/ls-7-02-frame-03.jpg size: 138341
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/ls-7-02-frame-01.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-02\ls-7-02-frame-04.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/ls-7-02-frame-04.jpg size: 119899
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/ls-7-02-frame-02.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-02\meta.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/meta.json size: 2119
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/ls-7-02-frame-03.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-02\manifest.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/manifest.json size: 1214
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/ls-7-02-frame-04.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-03\final_ls-7-03.ass -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-03/final_ls-7-03.ass size: 7673
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/meta.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-03\poster.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-03/poster.jpg size: 132652
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-02/manifest.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-03\qa_sheet.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-03/qa_sheet.jpg size: 194629
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-03/final_ls-7-03.ass
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-03\ls-7-03-frame-01.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-03/ls-7-03-frame-01.jpg size: 126782
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-03/poster.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-03\ls-7-03-frame-02.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-03/ls-7-03-frame-02.jpg size: 116013
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-03/qa_sheet.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-03\ls-7-03-frame-03.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-03/ls-7-03-frame-03.jpg size: 97486
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-03/ls-7-03-frame-01.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-03\ls-7-03-frame-04.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-03/ls-7-03-frame-04.jpg size: 107035
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-03/ls-7-03-frame-02.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-03\meta.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-03/meta.json size: 2105
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-03/ls-7-03-frame-03.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-03\manifest.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-03/manifest.json size: 1213
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-03/ls-7-03-frame-04.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-04\final_ls-7-04.ass -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-04/final_ls-7-04.ass size: 7629
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-03/meta.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-04\poster.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-04/poster.jpg size: 129027
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-03/manifest.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-04\qa_sheet.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-04/qa_sheet.jpg size: 238673
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-04/final_ls-7-04.ass
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-04\ls-7-04-frame-01.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-04/ls-7-04-frame-01.jpg size: 148968
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-04/poster.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-04\ls-7-04-frame-02.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-04/ls-7-04-frame-02.jpg size: 175712
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-04/qa_sheet.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-04\ls-7-04-frame-03.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-04/ls-7-04-frame-03.jpg size: 168243
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-04/ls-7-04-frame-01.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-04\ls-7-04-frame-04.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-04/ls-7-04-frame-04.jpg size: 127216
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-04/ls-7-04-frame-02.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-04\meta.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-04/meta.json size: 2102
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-04/ls-7-04-frame-03.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-04\manifest.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-04/manifest.json size: 1214
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-04/ls-7-04-frame-04.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-05\final_ls-7-05.ass -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-05/final_ls-7-05.ass size: 7664
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-04/meta.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-05\poster.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-05/poster.jpg size: 140167
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-04/manifest.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-05\qa_sheet.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-05/qa_sheet.jpg size: 233863
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-05/final_ls-7-05.ass
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-05\ls-7-05-frame-01.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-05/ls-7-05-frame-01.jpg size: 165358
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-05/poster.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-05\ls-7-05-frame-02.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-05/ls-7-05-frame-02.jpg size: 134958
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-05/qa_sheet.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-05\ls-7-05-frame-03.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-05/ls-7-05-frame-03.jpg size: 193265
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-05/ls-7-05-frame-01.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-05\ls-7-05-frame-04.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-05/ls-7-05-frame-04.jpg size: 145388
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-05/ls-7-05-frame-02.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-05\meta.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-05/meta.json size: 2115
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-05/ls-7-05-frame-03.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-7-05\manifest.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-05/manifest.json size: 1214
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-05/ls-7-05-frame-04.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-01\final_ls-8-01.ass -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-01/final_ls-8-01.ass size: 7649
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-05/manifest.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-01\poster.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-01/poster.jpg size: 101351
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-7-05/meta.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-01\qa_sheet.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-01/qa_sheet.jpg size: 152094
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-01/final_ls-8-01.ass
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-01\ls-8-01-frame-01.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-01/ls-8-01-frame-01.jpg size: 108226
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-01/qa_sheet.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-01\ls-8-01-frame-02.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-01/ls-8-01-frame-02.jpg size: 97241
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-01/poster.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-01\ls-8-01-frame-03.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-01/ls-8-01-frame-03.jpg size: 121953
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-01/ls-8-01-frame-01.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-01\ls-8-01-frame-04.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-01/ls-8-01-frame-04.jpg size: 89490
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-01/ls-8-01-frame-02.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-01\meta.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-01/meta.json size: 2157
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-01/ls-8-01-frame-03.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-01\manifest.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-01/manifest.json size: 1212
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-01/ls-8-01-frame-04.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-02\final_ls-8-02.ass -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-02/final_ls-8-02.ass size: 7649
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-01/manifest.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-02\poster.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-02/poster.jpg size: 153884
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-02/final_ls-8-02.ass
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-02\qa_sheet.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-02/qa_sheet.jpg size: 210315
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-01/meta.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-02\ls-8-02-frame-01.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-02/ls-8-02-frame-01.jpg size: 174986
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-02/poster.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-02\ls-8-02-frame-02.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-02/ls-8-02-frame-02.jpg size: 124618
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-02/qa_sheet.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-02\ls-8-02-frame-03.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-02/ls-8-02-frame-03.jpg size: 116732
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-02/ls-8-02-frame-01.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-02\ls-8-02-frame-04.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-02/ls-8-02-frame-04.jpg size: 142075
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-02/ls-8-02-frame-02.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-02\meta.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-02/meta.json size: 2128
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-02/ls-8-02-frame-03.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-02\manifest.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-02/manifest.json size: 1214
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-02/ls-8-02-frame-04.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-03\final_ls-8-03.ass -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-03/final_ls-8-03.ass size: 7615
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-02/meta.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-03\poster.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-03/poster.jpg size: 117381
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-02/manifest.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-03\qa_sheet.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-03/qa_sheet.jpg size: 213089
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-03/final_ls-8-03.ass
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-03\ls-8-03-frame-01.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-03/ls-8-03-frame-01.jpg size: 136233
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-03/poster.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-03\ls-8-03-frame-02.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-03/ls-8-03-frame-02.jpg size: 158897
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-03/qa_sheet.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-03\ls-8-03-frame-03.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-03/ls-8-03-frame-03.jpg size: 138796
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-03/ls-8-03-frame-01.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-03\ls-8-03-frame-04.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-03/ls-8-03-frame-04.jpg size: 118158
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-03/ls-8-03-frame-02.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-03\meta.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-03/meta.json size: 2135
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-03/ls-8-03-frame-03.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-03\manifest.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-03/manifest.json size: 1214
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-03/ls-8-03-frame-04.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-04\final_ls-8-04.ass -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-04/final_ls-8-04.ass size: 7632
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-04/final_ls-8-04.ass
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-04\poster.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-04/poster.jpg size: 161418
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-03/manifest.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-04\qa_sheet.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-04/qa_sheet.jpg size: 319894
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-03/meta.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-04\ls-8-04-frame-01.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-04/ls-8-04-frame-01.jpg size: 203512
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-04/poster.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-04\ls-8-04-frame-02.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-04/ls-8-04-frame-02.jpg size: 228466
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-04/ls-8-04-frame-01.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-04\ls-8-04-frame-03.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-04/ls-8-04-frame-03.jpg size: 177299
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-04/qa_sheet.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-04\ls-8-04-frame-04.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-04/ls-8-04-frame-04.jpg size: 182811
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-04/ls-8-04-frame-02.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-04\meta.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-04/meta.json size: 2114
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-04/ls-8-04-frame-03.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-04\manifest.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-04/manifest.json size: 1214
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-04/ls-8-04-frame-04.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-05\final_ls-8-05.ass -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-05/final_ls-8-05.ass size: 7658
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-04/meta.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-05\poster.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-05/poster.jpg size: 107591
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-05/final_ls-8-05.ass
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-05\qa_sheet.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-05/qa_sheet.jpg size: 231584
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-04/manifest.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-05\ls-8-05-frame-01.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-05/ls-8-05-frame-01.jpg size: 124447
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-05/poster.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-05\ls-8-05-frame-02.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-05/ls-8-05-frame-02.jpg size: 122225
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-05/ls-8-05-frame-01.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-05\ls-8-05-frame-03.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-05/ls-8-05-frame-03.jpg size: 154584
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-05/qa_sheet.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-05\ls-8-05-frame-04.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-05/ls-8-05-frame-04.jpg size: 160294
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-05/ls-8-05-frame-02.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-05\meta.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-05/meta.json size: 2159
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-05/ls-8-05-frame-03.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-8-05\manifest.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-05/manifest.json size: 1214
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-05/ls-8-05-frame-04.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-01\final_ls-9-01.ass -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-01/final_ls-9-01.ass size: 7658
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-05/meta.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-01\poster.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-01/poster.jpg size: 119202
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-01/poster.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-01\qa_sheet.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-01/qa_sheet.jpg size: 197639
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-8-05/manifest.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-01\ls-9-01-frame-01.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-01/ls-9-01-frame-01.jpg size: 149555
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-01/final_ls-9-01.ass
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-01\ls-9-01-frame-02.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-01/ls-9-01-frame-02.jpg size: 143058
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-01/ls-9-01-frame-01.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-01\ls-9-01-frame-03.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-01/ls-9-01-frame-03.jpg size: 93299
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-01/qa_sheet.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-01\ls-9-01-frame-04.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-01/ls-9-01-frame-04.jpg size: 107421
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-01/ls-9-01-frame-02.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-01\meta.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-01/meta.json size: 2145
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-01/meta.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-01\manifest.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-01/manifest.json size: 1213
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-01/ls-9-01-frame-03.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-02\final_ls-9-02.ass -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-02/final_ls-9-02.ass size: 7662
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-01/ls-9-01-frame-04.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-02\poster.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-02/poster.jpg size: 109161
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-01/manifest.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-02\qa_sheet.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-02/qa_sheet.jpg size: 166712
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-02/final_ls-9-02.ass
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-02\ls-9-02-frame-01.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-02/ls-9-02-frame-01.jpg size: 133374
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-02/poster.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-02\ls-9-02-frame-02.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-02/ls-9-02-frame-02.jpg size: 135216
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-02/ls-9-02-frame-01.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-02\ls-9-02-frame-03.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-02/ls-9-02-frame-03.jpg size: 95999
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-02/qa_sheet.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-02\ls-9-02-frame-04.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-02/ls-9-02-frame-04.jpg size: 91879
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-02/ls-9-02-frame-02.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-02\meta.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-02/meta.json size: 2188
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-02/meta.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-02\manifest.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-02/manifest.json size: 1212
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-02/ls-9-02-frame-04.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-03\final_ls-9-03.ass -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-03/final_ls-9-03.ass size: 7618
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-02/ls-9-02-frame-03.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-03\poster.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-03/poster.jpg size: 146774
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-02/manifest.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-03\qa_sheet.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-03/qa_sheet.jpg size: 284261
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-03/final_ls-9-03.ass
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-03\ls-9-03-frame-01.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-03/ls-9-03-frame-01.jpg size: 169324
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-03/poster.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-03\ls-9-03-frame-02.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-03/ls-9-03-frame-02.jpg size: 197876
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-03/qa_sheet.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-03\ls-9-03-frame-03.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-03/ls-9-03-frame-03.jpg size: 183997
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-03/ls-9-03-frame-01.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-03\ls-9-03-frame-04.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-03/ls-9-03-frame-04.jpg size: 180670
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-03/ls-9-03-frame-02.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-03\meta.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-03/meta.json size: 2140
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-03/ls-9-03-frame-03.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-03\manifest.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-03/manifest.json size: 1214
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-03/meta.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-04\final_ls-9-04.ass -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-04/final_ls-9-04.ass size: 7615
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-03/ls-9-03-frame-04.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-04\poster.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-04/poster.jpg size: 130458
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-04/final_ls-9-04.ass
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-04\qa_sheet.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-04/qa_sheet.jpg size: 265756
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-04/poster.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-04\ls-9-04-frame-01.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-04/ls-9-04-frame-01.jpg size: 122792
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-03/manifest.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-04\ls-9-04-frame-02.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-04/ls-9-04-frame-02.jpg size: 193808
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-04/qa_sheet.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-04\ls-9-04-frame-03.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-04/ls-9-04-frame-03.jpg size: 120018
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-04/ls-9-04-frame-02.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-04\ls-9-04-frame-04.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-04/ls-9-04-frame-04.jpg size: 102426
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-04/ls-9-04-frame-01.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-04\meta.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-04/meta.json size: 2157
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-04/ls-9-04-frame-03.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-04\manifest.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-04/manifest.json size: 1214
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-04/meta.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-05\final_ls-9-05.ass -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-05/final_ls-9-05.ass size: 7658
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-04/ls-9-04-frame-04.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-05\poster.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-05/poster.jpg size: 74785
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-04/manifest.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-05\qa_sheet.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-05/qa_sheet.jpg size: 184475
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-05/poster.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-05\ls-9-05-frame-01.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-05/ls-9-05-frame-01.jpg size: 89250
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-05/final_ls-9-05.ass
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-05\ls-9-05-frame-02.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-05/ls-9-05-frame-02.jpg size: 110645
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-05/qa_sheet.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-05\ls-9-05-frame-03.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-05/ls-9-05-frame-03.jpg size: 111221
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-05/ls-9-05-frame-01.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-05\ls-9-05-frame-04.jpg -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-05/ls-9-05-frame-04.jpg size: 110470
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-05/ls-9-05-frame-02.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-05\meta.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-05/meta.json size: 2189
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-05/ls-9-05-frame-03.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\ls-9-05\manifest.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-05/manifest.json size: 1212
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-05/ls-9-05-frame-04.jpg
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\batch_meta.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/batch_meta.json size: 550
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-05/meta.json
+upload: D:\qjcNetDiskDownload\deepseek-harness\project\103\_archive_ls_b3_20261218\manifest_B3_十五段.json -> /apps/ss2archive/103/景观设计基础/视频课件/B3/manifest_B3_十五段.json size: 18917
+  part 1/1 ok
+  part 1/1 ok
+  part 1/1 ok
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/ls-9-05/manifest.json
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/batch_meta.json
+  create -> OK
+OK /apps/ss2archive/103/景观设计基础/视频课件/B3/manifest_B3_十五段.json
+DONE fail 0 small 137
