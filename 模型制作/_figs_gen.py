@@ -78,13 +78,14 @@ def call_astra(prompt):
     for attempt in range(3):
         t0 = time.time()
         try:
-            content, usage = llm.call('astra', msgs, max_tokens=65536, effort='high')
-            return content, usage, 'astra', round(time.time() - t0, 1)
+            # 2026-12-17 用户口径：astra6.3 必须走 llmapi.pro（astra_llmapi 通道），不走 codex 代理。
+            content, usage = llm.call('astra_llmapi', msgs, max_tokens=65536, effort='high')
+            return content, usage, 'astra_llmapi', round(time.time() - t0, 1)
         except Exception as e:  # noqa: BLE001
             last = e
-            print(f'  astra 第{attempt + 1}次失败: {repr(e)[:160]}', flush=True)
+            print(f'  astra_llmapi 第{attempt + 1}次失败: {repr(e)[:160]}', flush=True)
             time.sleep(8)
-    raise RuntimeError(f'astra 通道失败: {last!r}')
+    raise RuntimeError(f'astra_llmapi 通道失败: {last!r}')
 
 
 def main():

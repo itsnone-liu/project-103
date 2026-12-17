@@ -14,6 +14,9 @@ ENDPOINTS = {
     # （LUNA_API_KEY 从未设置——2026-10-10 修正，此前 401 的根因）
     "luna": ("http://127.0.0.1:8080/v1/chat/completions", "CODEX_PROXY_API_KEY", "gpt-6-luna"),
     "sol":  ("http://127.0.0.1:8080/v1/chat/completions", "CODEX_PROXY_API_KEY", "gpt-6.2-sol"),  # 2026-11-18 用户令：sol高推理→sol-6.2
+    # 2026-12-14 接入：llmapi.pro 中转 gpt-6.2-sol（用户令“用 llmapi 的 sol 高推理做 B3”）。
+    # /v1/models 51 个含 gpt-6.2-sol；OpenAI 兼容 chat completions；reasoning_effort=high 透传。
+    "solapi": ("https://llmapi.pro/v1/chat/completions", "LMAPI_RELAY_KEY", "gpt-6.2-sol"),
     "sol61": ("http://127.0.0.1:8080/v1/chat/completions", "CODEX_PROXY_API_KEY", "gpt-6.1-sol"),  # 旧版回滚口
     "glm":  ("https://open.bigmodel.cn/api/coding/paas/v4/chat/completions", "GLM_API_KEY", "glm-5.3"),
     # 2026-11-05 接入：bailian-ds 走本地 moderation-shim 17845（SSE 强制流式，见 _post）。
@@ -35,6 +38,8 @@ ENDPOINTS = {
     # reasoning_effort=high 生效（codegen 1,658 reasoning tokens／134 s，low 38 s）；max_tokens=131072 接受；
     # llmapi.pro 侧同模型亦通（51 模型清单含 gpt-6.3-astra），可作备份口。
     "astra": ("http://127.0.0.1:8080/v1/chat/completions", "CODEX_PROXY_API_KEY", "gpt-6.3-astra"),
+    # 2026-12-17 接入：llmapi.pro 直连 gpt-6.3-astra（用户令"astra6.3 要用 llmapi 的"——模型制作配图产线走此口，不走 codex 代理）。
+    "astra_llmapi": ("https://llmapi.pro/v1/chat/completions", "LMAPI_RELAY_KEY", "gpt-6.3-astra"),
 }
 
 
@@ -141,7 +146,7 @@ def call(model: str, messages: list, *, max_tokens: int | None = None,
             payload["thinking"] = {"type": "disabled"}
     if model == "grok":
         payload["stream"] = True   # 网关流式透传；长 codegen 保活 + 聚合器兼容 reasoning_content
-    if effort and model in ("luna", "sol", "m4", "opus", "astra"):
+    if effort and model in ("luna", "sol", "solapi", "m4", "opus", "astra", "astra_llmapi"):
         payload["reasoning_effort"] = effort
     for attempt in range(6):
         try:

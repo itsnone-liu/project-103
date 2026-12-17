@@ -24,7 +24,8 @@ def job(n, batch):
     for fid, svg in zip(ids, svgs):
         (SVG_DIR / f'{fid}.svg').write_text(svg.strip() + '\n', encoding='utf-8')
     with G.LOG.open('a', encoding='utf-8') as f:
-        f.write(json.dumps({'ch': n, 'batch': batch, 'ids': ids, 'model': model, 'secs': secs},
+        f.write(json.dumps({'ch': n, 'batch': batch, 'ids': ids, 'model': model, 'secs': secs,
+                            'usage': usage.get('usage') if isinstance(usage, dict) else usage},
                            ensure_ascii=False) + '\n')
     return (n, batch, f'ok {model} {secs}s', ids)
 
