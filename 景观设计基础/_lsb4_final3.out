@@ -1,0 +1,4 @@
+[22:11:20] ls-12-06: OK 9.5min
+[22:11:36] ls-12-03: OK 9.7min
+[22:11:41] ls-12-01: OK 9.8min
+STAGE=final DONE ok=3/3 fail=[]

@@ -1,0 +1,246 @@
+[
+  {
+    "sid": "ls-10-01",
+    "title": "四类图，四个读者：一张图只回答一个问题",
+    "dur": 297.208,
+    "mb": 17.04,
+    "bytes": 17038002,
+    "chars": 33015,
+    "tokens": {
+      "decide_stepA": 7520,
+      "decide_stepB": 3696,
+      "codegen": 35278,
+      "codegen_retry_subtitle_gate": 28019
+    },
+    "total": 74513,
+    "sections": 6
+  },
+  {
+    "sid": "ls-10-02",
+    "title": "制图规范：图纸的语法，六件事让所有人看同一张图不误会",
+    "dur": 300.375,
+    "mb": 14.6,
+    "bytes": 14602555,
+    "chars": 33353,
+    "tokens": {
+      "decide_stepA": 8448,
+      "decide_stepB": 3788,
+      "codegen": 27965
+    },
+    "total": 40201,
+    "sections": 6
+  },
+  {
+    "sid": "ls-10-03",
+    "title": "草图与图解：想清楚再画漂亮",
+    "dur": 302.958,
+    "mb": 13.97,
+    "bytes": 13972341,
+    "chars": 40752,
+    "tokens": {
+      "decide_stepA": 7728,
+      "decide_stepB": 3912,
+      "codegen": 27397,
+      "codegen_retry_subtitle_gate": 30516
+    },
+    "total": 69553,
+    "sections": 6
+  },
+  {
+    "sid": "ls-10-04",
+    "title": "五张分析图：让判断看得见",
+    "dur": 301.917,
+    "mb": 27.48,
+    "bytes": 27482864,
+    "chars": 34441,
+    "tokens": {
+      "decide_stepA": 8084,
+      "decide_stepB": 3732,
+      "codegen": 28561
+    },
+    "total": 40377,
+    "sections": 6
+  },
+  {
+    "sid": "ls-10-05",
+    "title": "方案表达：从判断到成果——三张图，各说一件事",
+    "dur": 299.0,
+    "mb": 13.32,
+    "bytes": 13323286,
+    "chars": 43271,
+    "tokens": {
+      "decide_stepA": 8599,
+      "decide_stepB": 3957,
+      "codegen": 30640
+    },
+    "total": 43196,
+    "sections": 6
+  },
+  {
+    "sid": "ls-11-01",
+    "title": "两种做法：先查后画与先画后补——半天，省七天",
+    "dur": 300.0,
+    "mb": 21.94,
+    "bytes": 21936969,
+    "chars": 47122,
+    "tokens": {
+      "decide_stepA": 8091,
+      "decide_stepB": 4065,
+      "codegen": 28161,
+      "codegen_retry_subtitle_gate": 32494
+    },
+    "total": 72811,
+    "sections": 6
+  },
+  {
+    "sid": "ls-11-02",
+    "title": "五阶段与检查点：一份方案的时间骨架——交不出，就别进下一段",
+    "dur": 298.0,
+    "mb": 16.55,
+    "bytes": 16552014,
+    "chars": 40811,
+    "tokens": {
+      "decide_stepA": 7753,
+      "decide_stepB": 3850,
+      "codegen": 30193
+    },
+    "total": 41796,
+    "sections": 6
+  },
+  {
+    "sid": "ls-11-03",
+    "title": "调研：五件事、四种工具——把现场变成能查的数",
+    "dur": 298.333,
+    "mb": 15.19,
+    "bytes": 15189900,
+    "chars": 35098,
+    "tokens": {
+      "decide_stepA": 7955,
+      "decide_stepB": 4065,
+      "codegen": 28678
+    },
+    "total": 40698,
+    "sections": 6
+  },
+  {
+    "sid": "ls-11-04",
+    "title": "立意与概念：好概念不是漂亮话，是只有这儿成立的那句话",
+    "dur": 297.667,
+    "mb": 14.28,
+    "bytes": 14281347,
+    "chars": 32981,
+    "tokens": {
+      "decide_stepA": 7521,
+      "decide_stepB": 4558,
+      "codegen": 29436
+    },
+    "total": 41515,
+    "sections": 6
+  },
+  {
+    "sid": "ls-11-05",
+    "title": "工期与分工：四十五天是按活儿的重量分的",
+    "dur": 300.917,
+    "mb": 23.21,
+    "bytes": 23205633,
+    "chars": 41691,
+    "tokens": {
+      "decide_stepA": 8574,
+      "decide_stepB": 3853,
+      "codegen": 35768
+    },
+    "total": 48195,
+    "sections": 6
+  },
+  {
+    "sid": "ls-12-01",
+    "title": "六类场地：八公顷和八百平方米，回答的是同样三句话",
+    "dur": 300.333,
+    "mb": 18.31,
+    "bytes": 18310785,
+    "chars": 46383,
+    "tokens": {
+      "decide_stepA": 8286,
+      "decide_stepB": 3820,
+      "codegen": 31072,
+      "codegen_retry_subtitle_gate": 40681
+    },
+    "total": 83859,
+    "sections": 6
+  },
+  {
+    "sid": "ls-12-02",
+    "title": "公园与广场：一个可以绕，一个必须通",
+    "dur": 300.75,
+    "mb": 26.91,
+    "bytes": 26907197,
+    "chars": 39196,
+    "tokens": {
+      "decide_stepA": 7934,
+      "decide_stepB": 4031,
+      "codegen": 30180
+    },
+    "total": 42145,
+    "sections": 6
+  },
+  {
+    "sid": "ls-12-03",
+    "title": "两类身边的场地：住区靠机制，庭院靠细节",
+    "dur": 300.958,
+    "mb": 16.93,
+    "bytes": 16930666,
+    "chars": 29985,
+    "tokens": {
+      "decide_stepA": 8083,
+      "decide_stepB": 3786,
+      "codegen": 27414
+    },
+    "total": 39283,
+    "sections": 6
+  },
+  {
+    "sid": "ls-12-04",
+    "title": "两类线型：道路怕断，滨水怕低",
+    "dur": 303.208,
+    "mb": 13.79,
+    "bytes": 13794954,
+    "chars": 45476,
+    "tokens": {
+      "decide_stepA": 7987,
+      "decide_stepB": 3806,
+      "codegen": 33650
+    },
+    "total": 45443,
+    "sections": 6
+  },
+  {
+    "sid": "ls-12-05",
+    "title": "52 万怎么花：每一分钱都追得到一章",
+    "dur": 300.667,
+    "mb": 18.1,
+    "bytes": 18104206,
+    "chars": 30487,
+    "tokens": {
+      "decide_stepA": 8600,
+      "decide_stepB": 3841,
+      "codegen": 25001
+    },
+    "total": 37442,
+    "sections": 6
+  },
+  {
+    "sid": "ls-12-06",
+    "title": "全书收口：十二笔账，三张纸，先查后画",
+    "dur": 306.708,
+    "mb": 15.76,
+    "bytes": 15756011,
+    "chars": 46322,
+    "tokens": {
+      "decide_stepA": 8424,
+      "decide_stepB": 4407,
+      "codegen": 34019
+    },
+    "total": 46850,
+    "sections": 6
+  }
+]

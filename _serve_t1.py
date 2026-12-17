@@ -998,7 +998,7 @@ td,th{border:1px solid #2a3540;padding:4px 10px;text-align:left}th{color:#8fb}</
 <a href="/dexv.html" style="color:#6fc7b4;font-size:16px">▶《设计表达》视频课件 · 种子 1＋2 审片页（dex-3-02 信息清单法 40→3 + dex-5-01 同样的22条三秒vs三十秒，双门禁过，页面含两部播放器）</a> · <a href="/dexb.html" style="color:#6fc7b4;font-size:16px">▶ 批产画廊 B1（开篇＋第 1—2 章 10 段，门禁全过）</a><br>
 <a href="/inev.html" style="color:#a8e6b0;font-size:16px">▶《室内环境设计初步》B1 十六段批产画廊（绪论＋第 1—3 章；15 段 sol 高推理＋种子 ine-3-02 astra 6.3，全部 QA PASS，250.9 MB；全课 16/62）</a> · <a href="/inev2.html" style="color:#a8e6b0;font-size:16px">B2 十五段（第 4—6 章：尺度·界面·光环境；15 段 sol 高推理，全部 QA PASS，242.9 MB；全课 31/62）</a> · <a href="/inev3.html" style="color:#a8e6b0;font-size:16px">B3 十五段（第 7—9 章：色彩·家具设备·材料构造；全部 QA PASS，270.3 MB；全课 46/62）</a> · <a href="/inev4.html" style="color:#a8e6b0;font-size:16px">B4 十六段（第 10—12 章：软装·图纸·综合实践；全课 62/62 收官）</a><br>
 <a href="/glv.html" style="color:#c9a7ff;font-size:16px">▶《设计概论》视频线 · 种子 1 gl-1-01 设计是人类特有的创造性活动（astra 6.3 高推理，308.62 s，教材图 1-1 对证在位）</a><br>
-<a href="/lsv.html" style="color:#a8e6b0;font-size:16px">▶《景观设计基础》B1 十六段批产画廊（绪论＋第 1—3 章；16 段 llmapi sol 高推理，GPU NVENC 硬编码，全部 QA PASS；全课 17/62 含种子）</a> · <a href="/lsv2.html" style="color:#a8e6b0;font-size:16px">B2 十五段（第 4—6 章：原则·地形·植物；15 段 sol 高推理，默认语速，文字探针前置硬门禁；全课 32/62）</a> · <a href="/lsv3.html" style="color:#a8e6b0;font-size:16px">B3 十五段（第 7—9 章：水体·道路·环境设施；15 段 sol 高推理，含种子 ls-7-03 统一重做版；全课 46/62）</a> · <a href="/lsv/seed.md" style="color:#a8e6b0">种子 ls-7-03 记录</a><br>
+<a href="/lsv.html" style="color:#a8e6b0;font-size:16px">▶《景观设计基础》B1 十六段批产画廊（绪论＋第 1—3 章；16 段 llmapi sol 高推理，GPU NVENC 硬编码，全部 QA PASS；全课 17/62 含种子）</a> · <a href="/lsv2.html" style="color:#a8e6b0;font-size:16px">B2 十五段（第 4—6 章：原则·地形·植物；15 段 sol 高推理，默认语速，文字探针前置硬门禁；全课 32/62）</a> · <a href="/lsv3.html" style="color:#a8e6b0;font-size:16px">B3 十五段（第 7—9 章：水体·道路·环境设施；15 段 sol 高推理，含种子 ls-7-03 统一重做版；全课 46/62）</a> · <a href="/lsv4.html" style="color:#a8e6b0;font-size:16px">B4 十六段（第 10—12 章：表现形式·方法与程序·案例复盘；全书 62/62 收官）</a> · <a href="/lsv/seed.md" style="color:#a8e6b0">种子 ls-7-03 记录</a><br>
 <a href="/glm4.html" style="color:#c9a7ff;font-size:16px">▶《设计概论》六十一段：B1 九段 M4＋B2 十四段＋B3 十六段＋B4 十二段＋B5 十段已齐（14 M4＋47 sol，全部 QA PASS；另 astra 种子单独审片）</a><br>
 🎧 <a href="/qwen3tts.html" style="color:#fe8">qwen3-tts-flash 百炼试听（Cherry·26s）</a> · 旧课已归档网盘并清理本地（人体工程学/商业空间设计/光与色彩/室内色彩与图案设计/室内空间设计/室内构造与材料学/设计标准与规范/现代设计史/设计制图/移动UI交互设计）</p>
 <table>
@@ -2405,6 +2405,22 @@ for _seg in [f"ls-{_c}-{_i:02d}" for _c in (7, 8, 9) for _i in range(1, 6)]:
     for _j in range(1, 5):
         FILES[f"/lsv3/{_seg}-frame-0{_j}.jpg"] = _o / f"{_seg}-frame-0{_j}.jpg"
 # ===== LS B3 GALLERY END =====
+
+# ===== LS B4 GALLERY BEGIN（景观设计基础 B4 十六段，2026-12-18；ch10—12 收尾批）=====
+_ls = ROOT / "景观设计基础"
+FILES["/lsv4.html"] = _ls / "_gallery_ls_b4.html"
+FILES["/lsv4/token.md"] = _ls / "视频课件_B4_token台账.md"
+FILES["/lsv4/summary.md"] = _ls / "视频课件_B4_交付摘要.md"
+FILES["/lsv4/plan.md"] = _ls / "视频课件_分段方案-v1.md"
+FILES["/lsv4/ref.md"] = _ls / "视频课件_参考库-v1.md"
+FILES["/lsv4/repairs.md"] = _ls / "_lsb4_repairs.md"
+for _seg in [f"ls-{_c}-{_i:02d}" for _c in (10, 11) for _i in range(1, 6)] + [f"ls-12-{_i:02d}" for _i in range(1, 7)]:
+    _o = ROOT / "runs" / _seg / "out"
+    FILES[f"/lsv4/final_{_seg}.mp4"] = _o / f"final_{_seg}.mp4"
+    FILES[f"/lsv4/{_seg}-poster.jpg"] = _o / "poster.jpg"
+    for _j in range(1, 5):
+        FILES[f"/lsv4/{_seg}-frame-0{_j}.jpg"] = _o / f"{_seg}-frame-0{_j}.jpg"
+# ===== LS B4 GALLERY END =====
 
 # ===== GL M4 SAMPLE BEGIN（设计概论 M4 试跑九段，2026-12-13）=====
 _glm4 = ROOT / "设计概论"

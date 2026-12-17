@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《景观设计基础》视频课件 · B4 十六段（第 10—12 章）· 全课 62/62 收官</title>
+<style>
+:root{
+  --bg:#0c0d10; --panel:#14161b; --panel2:#191c22; --line:#2a2e37;
+  --ink:#f1eee7; --sub:#a7a399; --muted:#706d65;
+  --accent:#2e8f7c; --accent2:#6fc7b4; --ok:#7cc6a1; --warn:#e2b45f; --purple:#c9a7ff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 75% -10%,#10231e 0,var(--bg) 55%);color:var(--ink);font:16px/1.75 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:46px 22px 70px}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--accent2);text-transform:uppercase}
+h1{font-size:clamp(28px,4.2vw,48px);line-height:1.18;margin:14px 0 10px;font-weight:650;letter-spacing:-.02em}
+.lead{color:var(--sub);max-width:900px;margin:0 0 22px;font-size:17px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 30px}
+.badge{font-size:12px;color:var(--sub);border:1px solid var(--line);background:#111318;border-radius:999px;padding:4px 11px}
+.badge.ok{color:var(--ok);border-color:#2e5544}
+.badge.warm{color:var(--warn);border-color:#5a4522}
+.badge.purple{color:var(--purple);border-color:#4a3a66}
+.seg{margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+.seg-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px}
+.seg-head h2{font-size:24px;margin:0;font-weight:640}
+.seg-head .code{font-size:13px;color:var(--accent2);letter-spacing:.06em}
+.hero{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,.86fr);gap:22px;align-items:start}
+.player{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.player-note{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;color:var(--muted);font-size:12px;background:#0f1115;border-top:1px solid var(--line)}
+.side{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px}
+.side h3{font-size:13px;letter-spacing:.12em;color:var(--accent2);margin:0 0 12px;font-weight:600}
+.claim{padding:10px 0;border-top:1px solid var(--line)}
+.claim:first-of-type{border-top:0;padding-top:0}
+.claim b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:2px}
+.claim span{display:block;font-size:12.5px;color:var(--sub);line-height:1.65}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 12px}
+.stat .n{font-size:21px;font-weight:650;color:var(--ink);letter-spacing:-.02em}
+.stat .l{font-size:11px;color:var(--muted);margin-top:2px}
+.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.frames figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.frames img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.frames figcaption{padding:8px 10px;color:var(--muted);font-size:11.5px}
+.section{margin-top:46px}
+.section h2{font-size:20px;margin:0 0 6px;font-weight:620}
+.section .hint{color:var(--sub);font-size:13px;margin:0 0 16px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.note h3{font-size:14px;margin:0 0 8px;color:var(--accent2)}
+.note ul{margin:0;padding-left:18px;color:var(--sub);font-size:13px}
+.note li{margin:5px 0}
+.docs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.doc{font-size:12.5px;color:var(--accent2);border:1px solid var(--line);background:#101216;border-radius:999px;padding:7px 14px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.frames{grid-template-columns:repeat(2,1fr)}.notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">103 · 景观设计基础 · 视频线 · B4 批产交付</div>
+  <h1>十六段：图纸、程序与六类场地（全课收官）</h1>
+  <p class="lead">B4 十六段（第 10—12 章：景观设计的表现形式、景观设计的方法与程序、各类型的景观设计案例）走完全线：topic 定稿 → storyboard（确定性封装）→ TTS → decide → codegen → <b>文字探针硬门禁</b> → render → QA → mux。每段 54 句、单层烧入字幕，画布正文收在 y&lt;930 字幕安全区。<b>本批是全课收尾批</b>：ls-12-06 以十二笔账与 52 万总账收全书，片尾不点下一段。16 段均由 llmapi.pro <b>gpt-6.2-sol 高推理</b>完成 decide/codegen，渲染走 <b>GPU 硬编码 h264_nvenc</b>。合计 4809.00 s、287.4 MB、807,877 tokens；<b>全课 62/62＝100%</b>（B1 16＋B2 15＋B3 15＋B4 16），无余段。</p>
+
+  <div class="badges">
+    <span class="badge ok">B4 十六段 QA 全 PASS</span>
+    <span class="badge ok">各 54 条字幕 · 单层烧入</span>
+    <span class="badge purple">16 段 sol high（无种子段）</span>
+    <span class="badge">297.2—306.7 s（均在 280—330）</span>
+    <span class="badge ok">GPU NVENC 硬编码 16/16</span>
+    <span class="badge">2026-12-18</span>
+  </div>
+
+  <!-- ============ ls-10-01 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>四类图，四个读者：一张图只回答一个问题</h2>
+      <span class="code">ls-10-01 · 第 10 章 景观设计的表现形式·10.1 四类图，四个读者（《景观设计基础》13898，B4 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv4/ls-10-01-poster.jpg" src="/lsv4/final_ls-10-01.mp4"></video>
+        <div class="player-note"><span>297.21 s · 17.0 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 一张画不是一张图</b><span>反例：马克笔图涂满却答不出入口与水；图是给具体读者看的；先问谁看</span></div>
+        <div class="claim"><b>02 四类图，四个读者</b><span>示意图给自己／分析图给同行评审／方案图给甲方公众／施工图给工人；四套语速</span></div>
+        <div class="claim"><b>03 常规顺序不能倒着走</b><span>草图→分析图→方案图→施工图；先画效果再补理由＝事后编理由</span></div>
+        <div class="claim"><b>04 错在哪与图文分工</b><span>一张图干六件事；图管关系形状、文字管名字数字；25 字上限；遮图遮字自检</span></div>
+        <div class="claim"><b>05 程野的图层思想</b><span>地形层／植物层／道路层／设施层；抽出一层答一问；能拆开讲才能改能核对</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>分析图的铁律；读一张图找读者；下一段 ls-10-02</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">297.21 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">33,015</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">74,513</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv4/ls-10-01-frame-01.jpg" alt=""><figcaption>28.8 s · 一张画不是一张图</figcaption></figure>
+      <figure><img src="/lsv4/ls-10-01-frame-02.jpg" alt=""><figcaption>75.3 s · 四类图，四个读者</figcaption></figure>
+      <figure><img src="/lsv4/ls-10-01-frame-03.jpg" alt=""><figcaption>207.6 s · 错在哪与图文分工</figcaption></figure>
+      <figure><img src="/lsv4/ls-10-01-frame-04.jpg" alt=""><figcaption>287.4 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-10-02 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>制图规范：图纸的语法，六件事让所有人看同一张图不误会</h2>
+      <span class="code">ls-10-02 · 第 10 章 景观设计的表现形式·10.2 制图规范：图纸的&quot;语法&quot;（《景观设计基础》13898，B4 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv4/ls-10-02-poster.jpg" src="/lsv4/final_ls-10-02.mp4"></video>
+        <div class="player-note"><span>300.38 s · 14.6 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 规范不是束缚</b><span>同一张图三个人三个版本；六件事＝比例、线型、图例、尺寸与标高、图签、图幅</span></div>
+        <div class="claim"><b>02 比例与三档线型</b><span>四组常用比例；一图一比例；粗 0.5 mm／中 0.25 mm／细 0.15 mm；剖切、标高、指北针</span></div>
+        <div class="claim"><b>03 图例、尺寸标高、图签、图幅</b><span>图例是翻译器；尺寸三道、平面标尺寸剖面标标高；米两位小数／毫米整；图签右下；A3／A4</span></div>
+        <div class="claim"><b>04 错在哪 · 比例对字高不对</b><span>1 mm 字半个芝麻大；2.5 mm 是纸上高度；毫米写高程的低级事故；正例清单</span></div>
+        <div class="claim"><b>05 算给你看·1:300 账</b><span>40×24 m→133.3×80.0 mm；A3 余量 70%、A4 余量 52%；字高与图例按比例；1 cm²＝9 ㎡</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>规范只为不误会；量最小字高、查标高单位；下一段 ls-10-03</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">300.38 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">33,353</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">40,201</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv4/ls-10-02-frame-01.jpg" alt=""><figcaption>26.4 s · 规范不是束缚</figcaption></figure>
+      <figure><img src="/lsv4/ls-10-02-frame-02.jpg" alt=""><figcaption>78.6 s · 比例与三档线型</figcaption></figure>
+      <figure><img src="/lsv4/ls-10-02-frame-03.jpg" alt=""><figcaption>208.2 s · 错在哪：比例对字高不对</figcaption></figure>
+      <figure><img src="/lsv4/ls-10-02-frame-04.jpg" alt=""><figcaption>288.7 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-10-03 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>草图与图解：想清楚再画漂亮</h2>
+      <span class="code">ls-10-03 · 第 10 章 景观设计的表现形式·10.3 草图与图解：想清楚再画漂亮（《景观设计基础》13898，B4 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv4/ls-10-03-poster.jpg" src="/lsv4/final_ls-10-03.mp4"></video>
+        <div class="player-note"><span>302.96 s · 14.0 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 一张漂亮但没想过的图</b><span>反例：直接上电脑，线条顺却答不出关系；手速决定试了多少想法，电脑负责画准</span></div>
+        <div class="claim"><b>02 草图三阶段与三条纪律</b><span>猜想草图／推敲草图（叠图）／成果草图；笔要快、一张纸只画一件事、标日期</span></div>
+        <div class="claim"><b>03 图解思考三工具</b><span>气泡图管距离与邻接；矩阵表管关系判断；剖面图解管竖向；先画高低再画形状</span></div>
+        <div class="claim"><b>04 错在哪与三种线条</b><span>跳过草图直接上电脑；纸上—机上—纸上；10 分钟气泡图；轮廓线／辅助线／排线</span></div>
+        <div class="claim"><b>05 共建会 · 让人找到自己</b><span>周慧兰三分钟问哪块能坐；带图例简易图解；图纸给住在这儿的人看</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>赶工期也要先画 10 分钟气泡图；画一张气泡图＋一条剖面图解；下一段 ls-10-04</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">302.96 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">40,752</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">69,553</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv4/ls-10-03-frame-01.jpg" alt=""><figcaption>28.0 s · 一张漂亮但没想过的图</figcaption></figure>
+      <figure><img src="/lsv4/ls-10-03-frame-02.jpg" alt=""><figcaption>79.6 s · 草图三阶段与三条纪律</figcaption></figure>
+      <figure><img src="/lsv4/ls-10-03-frame-03.jpg" alt=""><figcaption>211.9 s · 错在哪与三种线条</figcaption></figure>
+      <figure><img src="/lsv4/ls-10-03-frame-04.jpg" alt=""><figcaption>292.8 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-10-04 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>五张分析图：让判断看得见</h2>
+      <span class="code">ls-10-04 · 第 10 章 景观设计的表现形式·10.4 五张分析图：让判断看得见（《景观设计基础》13898，B4 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv4/ls-10-04-poster.jpg" src="/lsv4/final_ls-10-04.mp4"></video>
+        <div class="player-note"><span>301.92 s · 27.5 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 分析图是判断的图纸化</b><span>同底图同比例五张并排；一套方案常用五张；分析图是答辩证据</span></div>
+        <div class="claim"><b>02 五张图各答一问</b><span>区位与周边／现状条件／交通与流线／功能结构与分区／竖向与排水；各答一句</span></div>
+        <div class="claim"><b>03 三条共通规矩与顺序</b><span>指北针与比例尺；2—3 色；图注写结论；三模板；现状→流线→结构→竖向→区位</span></div>
+        <div class="claim"><b>04 错在哪 · 装饰图与下工地</b><span>五张换五种颜色＝信息量 1；每张只有它才有的信息；郑师傅先翻竖向与排水</span></div>
+        <div class="claim"><b>05 算给你看·工时账</b><span>五张 10.5 小时；整套 23.5 小时；大图 4 h 表面省 19.5 h；分析图是返工的保险</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>分析图是把判断传给下一个人；给五张各写一句结论图注；下一段 ls-10-05</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">301.92 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">34,441</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">40,377</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv4/ls-10-04-frame-01.jpg" alt=""><figcaption>26.7 s · 分析图是判断的图纸化</figcaption></figure>
+      <figure><img src="/lsv4/ls-10-04-frame-02.jpg" alt=""><figcaption>78.5 s · 五张图各答一问</figcaption></figure>
+      <figure><img src="/lsv4/ls-10-04-frame-03.jpg" alt=""><figcaption>206.3 s · 错在哪：装饰图与下工地</figcaption></figure>
+      <figure><img src="/lsv4/ls-10-04-frame-04.jpg" alt=""><figcaption>291.5 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-10-05 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>方案表达：从判断到成果——三张图，各说一件事</h2>
+      <span class="code">ls-10-05 · 第 10 章 景观设计的表现形式·10.5 方案表达：从判断到成果＋10.6 考点与作业（《景观设计基础》13898，B4 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv4/ls-10-05-poster.jpg" src="/lsv4/final_ls-10-05.mp4"></video>
+        <div class="player-note"><span>299.00 s · 13.3 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 一张效果图不是方案</b><span>反例：大效果图＋一句&quot;这是概念&quot;，三问答不上；效果图请人想象，总平面请人核实；三图分工</span></div>
+        <div class="claim"><b>02 三图分工</b><span>总平面看关系＋要素；1:300 下 8 m 树＝26.7 mm、2.4 m 路＝8.0 mm；剖立面看层次＋人形；透视看现场感</span></div>
+        <div class="claim"><b>03 标注三层与主图排版</b><span>大字／中字／小字三层；一主图＋两辅图；同比例同排；短句 ≤25 字；图签右下</span></div>
+        <div class="claim"><b>04 自检、错在哪与报价</b><span>三句自检；用效果图代替方案；图面不写价格替你写；剖立面三看点；数据一致</span></div>
+        <div class="claim"><b>05 六件套与 1:300 算例</b><span>交图六件套；960 ㎡ 在 1:300 下 133.3×80.0 mm；图例与路宽量得出来；规范是地板</span></div>
+        <div class="claim"><b>06 作业、动作与路标</b><span>作业 CP6；四件别漏；量一量 1:300 总平面上的香樟图例；下一段 ls-11-01</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">299.00 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">43,271</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">43,196</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv4/ls-10-05-frame-01.jpg" alt=""><figcaption>23.6 s · 一张效果图不是方案</figcaption></figure>
+      <figure><img src="/lsv4/ls-10-05-frame-02.jpg" alt=""><figcaption>81.4 s · 三图分工</figcaption></figure>
+      <figure><img src="/lsv4/ls-10-05-frame-03.jpg" alt=""><figcaption>211.9 s · 自检、错在哪与报价</figcaption></figure>
+      <figure><img src="/lsv4/ls-10-05-frame-04.jpg" alt=""><figcaption>287.4 s · 作业、动作与路标</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-11-01 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>两种做法：先查后画与先画后补——半天，省七天</h2>
+      <span class="code">ls-11-01 · 第 11 章 景观设计的方法与程序·11.1 两种做法：先查后画与先画后补（《景观设计基础》13898，B4 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv4/ls-11-01-poster.jpg" src="/lsv4/final_ls-11-01.mp4"></video>
+        <div class="player-note"><span>300.00 s · 21.9 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 三组返工的三问</b><span>开篇：三组没去现场直接开画，三问全答不上，七天的画图时间毁在三天的没看</span></div>
+        <div class="claim"><b>02 半天省七天</b><span>闻笛组四样东西；高老师六字&quot;先查了，再画&quot;；郑师傅半天省七天；本章主题</span></div>
+        <div class="claim"><b>03 两大流派交替</b><span>理性分析（先查后画）与直觉构想；各自优缺点；交替：直觉找方向、分析校方向</span></div>
+        <div class="claim"><b>04 方法与程序</b><span>方法＝怎么想，程序＝什么时候做；错在哪：跳过调研直接画图；合题先分两句</span></div>
+        <div class="claim"><b>05 四法口诀与代价</b><span>分析归纳、类比、图解思考、多方案比较；四法是一套流程四段；精度与时间的权衡</span></div>
+        <div class="claim"><b>06 够用标准与动作</b><span>五个数到手就往下走；动作：写下最想画的形状＋一句为什么；下一段 ls-11-02</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">300.00 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">47,122</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">72,811</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv4/ls-11-01-frame-01.jpg" alt=""><figcaption>25.8 s · 三组返工的三问</figcaption></figure>
+      <figure><img src="/lsv4/ls-11-01-frame-02.jpg" alt=""><figcaption>75.8 s · 半天省七天</figcaption></figure>
+      <figure><img src="/lsv4/ls-11-01-frame-03.jpg" alt=""><figcaption>207.6 s · 方法与程序</figcaption></figure>
+      <figure><img src="/lsv4/ls-11-01-frame-04.jpg" alt=""><figcaption>287.3 s · 够用标准与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-11-02 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>五阶段与检查点：一份方案的时间骨架——交不出，就别进下一段</h2>
+      <span class="code">ls-11-02 · 第 11 章 景观设计的方法与程序·11.2 五阶段与检查点：一份方案的时间骨架（《景观设计基础》13898，B4 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv4/ls-11-02-poster.jpg" src="/lsv4/final_ls-11-02.mp4"></video>
+        <div class="player-note"><span>298.00 s · 16.6 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 阶段不排，事堆最后</b><span>反例：三组跳过阶段变返工；程序是把大事拆成能检查的小事；五阶段骨架；交不出别进下一段</span></div>
+        <div class="claim"><b>02 承接与调研</b><span>承接：任务书解读表、三定；调研：现状图＋问题清单＋五张分析图、五个数；五阶段骨架表</span></div>
+        <div class="claim"><b>03 概念、扩初、施工</b><span>概念：一句话说清＋四闸走查；扩初：钱能对比＋数据一致；施工：能施工／能养活／能用；铁律</span></div>
+        <div class="claim"><b>04 五个数与时间条</b><span>1.2 m／960 ㎡／80 ㎡／80 人／3 株香樟＋1 口井；反过来核对；五阶段时间条、45 天、人日</span></div>
+        <div class="claim"><b>05 调天数，不调次序</b><span>判断题：可以调天数，不能调次序；小场地压缩；没概算不能交图；不能跳过</span></div>
+        <div class="claim"><b>06 背表与动作</b><span>背五阶段成果与检查点；动作：填任务书解读表三格；下一段 ls-11-03</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">298.00 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">40,811</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">41,796</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv4/ls-11-02-frame-01.jpg" alt=""><figcaption>25.4 s · 阶段不排，事堆最后</figcaption></figure>
+      <figure><img src="/lsv4/ls-11-02-frame-02.jpg" alt=""><figcaption>90.1 s · 承接与调研</figcaption></figure>
+      <figure><img src="/lsv4/ls-11-02-frame-03.jpg" alt=""><figcaption>224.4 s · 五个数与时间条</figcaption></figure>
+      <figure><img src="/lsv4/ls-11-02-frame-04.jpg" alt=""><figcaption>287.9 s · 背表与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-11-03 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>调研：五件事、四种工具——把现场变成能查的数</h2>
+      <span class="code">ls-11-03 · 第 11 章 景观设计的方法与程序·11.3 调研：五件事、四种工具（《景观设计基础》13898，B4 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv4/ls-11-03-poster.jpg" src="/lsv4/final_ls-11-03.mp4"></video>
+        <div class="player-note"><span>298.33 s · 15.2 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 拍照不是调研</b><span>反例：三十张照片没尺寸没记录；正例：照片＋尺寸＋一句记录；调研产出是数不是感觉</span></div>
+        <div class="claim"><b>02 调研五件事</b><span>地形与高差、植物与树、水、交通与人、边界与关系；再加规范与不可动之物</span></div>
+        <div class="claim"><b>03 四种工具</b><span>现场踏勘、访谈、行为观察、资料与规范；各自看什么、问谁、记什么、划什么边界</span></div>
+        <div class="claim"><b>04 访谈与观察表</b><span>三句话问出使用、施工、价值；三角地 18:40—19:30 表：104 人／22 人／18 分钟；变 44 座输入</span></div>
+        <div class="claim"><b>05 成果与三条纪律</b><span>问题清单／现状图／访谈摘录；去三次；现象—判断—结论；能问就问</span></div>
+        <div class="claim"><b>06 动作与路标</b><span>画得出来才叫看够；动作：站 15 分钟记三列；下一段 ls-11-04</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">298.33 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">35,098</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">40,698</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv4/ls-11-03-frame-01.jpg" alt=""><figcaption>25.3 s · 拍照不是调研</figcaption></figure>
+      <figure><img src="/lsv4/ls-11-03-frame-02.jpg" alt=""><figcaption>80.0 s · 调研五件事</figcaption></figure>
+      <figure><img src="/lsv4/ls-11-03-frame-03.jpg" alt=""><figcaption>210.5 s · 访谈与观察表</figcaption></figure>
+      <figure><img src="/lsv4/ls-11-03-frame-04.jpg" alt=""><figcaption>287.3 s · 动作与路标</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-11-04 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>立意与概念：好概念不是漂亮话，是只有这儿成立的那句话</h2>
+      <span class="code">ls-11-04 · 第 11 章 景观设计的方法与程序·11.4 立意与概念：从问题到一句话（《景观设计基础》13898，B4 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv4/ls-11-04-poster.jpg" src="/lsv4/final_ls-11-04.mp4"></video>
+        <div class="player-note"><span>297.67 s · 14.3 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 玄词不是概念</b><span>反例&quot;打造一处有温度的社区花园&quot;换任何地都对；概念是一个针对问题的主张；因为／所以／于是</span></div>
+        <div class="claim"><b>02 三段公式</b><span>三角地：80 ㎡ 雨水花园、一核一轴三片；三道关与不超 25 字</span></div>
+        <div class="claim"><b>03 三案比较</b><span>类比／几何／叙事；A 环线串珠／B 一条轴线到底／C 三片区分立；比较表四行</span></div>
+        <div class="claim"><b>04 错在哪·先定形状</b><span>先画弧线再编&quot;流水的曲线&quot;；形式是答案不是题目；换场地名判据；三件套</span></div>
+        <div class="claim"><b>05 江晓白的三天</b><span>划掉&quot;有温度&quot;；改五版；&quot;西北角留给水……&quot;；只有这块地能用</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>过不了三关就是装饰性口号；砍到 25 字＋补两案；下一段 ls-11-05</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">297.67 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">32,981</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">41,515</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv4/ls-11-04-frame-01.jpg" alt=""><figcaption>26.8 s · 玄词不是概念</figcaption></figure>
+      <figure><img src="/lsv4/ls-11-04-frame-02.jpg" alt=""><figcaption>80.9 s · 三段公式</figcaption></figure>
+      <figure><img src="/lsv4/ls-11-04-frame-03.jpg" alt=""><figcaption>200.4 s · 错在哪·先定形状</figcaption></figure>
+      <figure><img src="/lsv4/ls-11-04-frame-04.jpg" alt=""><figcaption>287.0 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-11-05 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>工期与分工：四十五天是按活儿的重量分的</h2>
+      <span class="code">ls-11-05 · 第 11 章 景观设计的方法与程序·11.5 工期与分工：45 天怎么排（《景观设计基础》13898，B4 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv4/ls-11-05-poster.jpg" src="/lsv4/final_ls-11-05.mp4"></video>
+        <div class="player-note"><span>300.92 s · 23.2 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 程野的工期表</b><span>反例：概念 25 天、深化 5 天；时间是按活儿的重量分的；工期是程序的时间版</span></div>
+        <div class="claim"><b>02 45 天怎么排</b><span>5／7／10／13／10；深化最长；三成好看七成能建；搭接与 2—3 天缓冲</span></div>
+        <div class="claim"><b>03 人日账</b><span>主创 20／设计 20／制图 15＝55 人日；33,000 元；31,200 元；返工 9,000 元</span></div>
+        <div class="claim"><b>04 三个评审节点</b><span>第 12／22／35 天；倒排工期；错在把工期压给最后阶段；三个卡点</span></div>
+        <div class="claim"><b>05 算给你看</b><span>算例一 33,000 vs 31,200；深化 13 天占 29%；三组返工 30 人日 18,000 元</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>考点：五阶段与成果／概念三关／工期与检查点；排五行表；下一段 ls-12-01</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">300.92 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">41,691</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">48,195</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv4/ls-11-05-frame-01.jpg" alt=""><figcaption>30.3 s · 程野的工期表</figcaption></figure>
+      <figure><img src="/lsv4/ls-11-05-frame-02.jpg" alt=""><figcaption>80.0 s · 45 天怎么排</figcaption></figure>
+      <figure><img src="/lsv4/ls-11-05-frame-03.jpg" alt=""><figcaption>199.8 s · 三个评审节点</figcaption></figure>
+      <figure><img src="/lsv4/ls-11-05-frame-04.jpg" alt=""><figcaption>290.2 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-12-01 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>六类场地：八公顷和八百平方米，回答的是同样三句话</h2>
+      <span class="code">ls-12-01 · 第 12 章 各类型的景观设计案例·12.1 六类场地，三句共同的话（《景观设计基础》13898，B4 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv4/ls-12-01-poster.jpg" src="/lsv4/final_ls-12-01.mp4"></video>
+        <div class="player-note"><span>300.33 s · 18.3 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 三张图，三句话</b><span>公园 8 公顷／广场 1.2 公顷／滨水 600 m；高老师三问；三组准备了风格概念天际线</span></div>
+        <div class="claim"><b>02 三问拆开</b><span>500 人站得下吗；水位涨两米；给谁用／他怎么走／水和土怎么走；八公顷和八百平方米是一回事</span></div>
+        <div class="claim"><b>03 六类主要矛盾</b><span>游线与人流容量／归属与日常；六问辨析；尺度与服务半径</span></div>
+        <div class="claim"><b>04 错在哪·类型当风格</b><span>大草坪＋亭子／同心圆＋喷泉；公园先算三笔账；闻笛六问问出滨水</span></div>
+        <div class="claim"><b>05 江晓白与第一笔账</b><span>120 ㎡ 小院跑公园套路，绕一圈 22 步；六类第一笔账速查</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>三问＋六问辨析；给身边场地各写一句；下一段 ls-12-02</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">300.33 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">46,383</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">83,859</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv4/ls-12-01-frame-01.jpg" alt=""><figcaption>26.2 s · 三张图，三句话</figcaption></figure>
+      <figure><img src="/lsv4/ls-12-01-frame-02.jpg" alt=""><figcaption>72.2 s · 三问拆开</figcaption></figure>
+      <figure><img src="/lsv4/ls-12-01-frame-03.jpg" alt=""><figcaption>197.1 s · 错在哪·类型当风格</figcaption></figure>
+      <figure><img src="/lsv4/ls-12-01-frame-04.jpg" alt=""><figcaption>289.0 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-12-02 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>公园与广场：一个可以绕，一个必须通</h2>
+      <span class="code">ls-12-02 · 第 12 章 各类型的景观设计案例·12.2 公园与广场：两类「公共」（《景观设计基础》13898，B4 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv4/ls-12-02-poster.jpg" src="/lsv4/final_ls-12-02.mp4"></video>
+        <div class="player-note"><span>300.75 s · 26.9 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 公园 · 游线与人流容量</b><span>分级与游线（环线 2.4/1.5/1.0/汀步）；容量与服务半径；植物群落；开口与围合</span></div>
+        <div class="claim"><b>02 广场 · 集散与硬质</b><span>0.5—1 ㎡/人；500 人 250—500 ㎡；硬质 60%—70%、绿化 25%—35%；边缘与夜间；三不要</span></div>
+        <div class="claim"><b>03 对照与错在哪</b><span>公园重游线植物养护，广场重集散硬质活动；反例 95% 硬质；正例 65%／30%</span></div>
+        <div class="claim"><b>04 程野漏了一位乘数</b><span>0.2 ㎡ 站军姿 vs 0.5—1 ㎡；500 人＝250—500 ㎡；改三遍留 380 ㎡ 硬地</span></div>
+        <div class="claim"><b>05 看不见的指标 · 养护</b><span>一年每平方米几元到十几元；8 公顷养护费够一个口袋公园；低养护乡土种</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>公园怕养不起、广场怕没人待；量硬地绿化比、数树荫下座位；下一段 ls-12-03</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">300.75 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">39,196</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">42,145</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv4/ls-12-02-frame-01.jpg" alt=""><figcaption>27.7 s · 公园：游线与人流容量</figcaption></figure>
+      <figure><img src="/lsv4/ls-12-02-frame-02.jpg" alt=""><figcaption>80.3 s · 广场：集散与硬质</figcaption></figure>
+      <figure><img src="/lsv4/ls-12-02-frame-03.jpg" alt=""><figcaption>203.5 s · 程野漏了一位乘数</figcaption></figure>
+      <figure><img src="/lsv4/ls-12-02-frame-04.jpg" alt=""><figcaption>288.7 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-12-03 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>两类身边的场地：住区靠机制，庭院靠细节</h2>
+      <span class="code">ls-12-03 · 第 12 章 各类型的景观设计案例·12.3 居住区与庭院：两类「身边」（《景观设计基础》13898，B4 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv4/ls-12-03-poster.jpg" src="/lsv4/final_ls-12-03.mp4"></video>
+        <div class="player-note"><span>300.96 s · 16.9 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 两类身边</b><span>住区与庭院是两类最近的场地；一个公共、一个私人；主要矛盾分别是归属与日常、尺度和细节</span></div>
+        <div class="claim"><b>02 住区五条</b><span>归属感、日照与风、人车分流、单元门对位、管得住；服务半径 200—300 m；夏荫冬阳</span></div>
+        <div class="claim"><b>03 三小与十分钟</b><span>小尺度、小半径、小预算；周慧兰的十分钟；五有；44 座对照；归属落到可认领、可见面、可参与</span></div>
+        <div class="claim"><b>04 庭院四条</b><span>尺度 3—8 m；围合与借景；材料细节；植物精而不多；庭院三问</span></div>
+        <div class="claim"><b>05 对照与错在哪</b><span>住区靠机制、庭院靠细节；30 ㎡ 反例；正例；井角 20 ㎡ 留 8 ㎡＝40% 留白</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>日照硬约束；先看朝向；从单元门量到最近坐处；下一段 ls-12-04</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">300.96 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">29,985</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">39,283</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv4/ls-12-03-frame-01.jpg" alt=""><figcaption>27.6 s · 两类身边</figcaption></figure>
+      <figure><img src="/lsv4/ls-12-03-frame-02.jpg" alt=""><figcaption>85.8 s · 住区五条</figcaption></figure>
+      <figure><img src="/lsv4/ls-12-03-frame-03.jpg" alt=""><figcaption>204.5 s · 庭院四条</figcaption></figure>
+      <figure><img src="/lsv4/ls-12-03-frame-04.jpg" alt=""><figcaption>290.2 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-12-04 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>两类线型：道路怕断，滨水怕低</h2>
+      <span class="code">ls-12-04 · 第 12 章 各类型的景观设计案例·12.4 道路与滨水：两类「线型」（《景观设计基础》13898，B4 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv4/ls-12-04-poster.jpg" src="/lsv4/final_ls-12-04.mp4"></video>
+        <div class="player-note"><span>303.21 s · 13.8 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 两类线型</b><span>道路连人与车、滨水连人与水；一个怕断、一个怕低；通与控</span></div>
+        <div class="claim"><b>02 道路五条</b><span>连续、安全、行道树、海绵、界面；1.5 m／1.2 m／树池；三不能</span></div>
+        <div class="claim"><b>03 滨水五条</b><span>水位与护栏；生态驳岸 1:2—1:3；亲水留退路；防洪水位；视廊</span></div>
+        <div class="claim"><b>04 错在哪</b><span>硬边加栏杆反例；缓坡与台阶正例；郑师傅两层平台；水位差第一笔</span></div>
+        <div class="claim"><b>05 两笔不同账</b><span>道路怕断、滨水怕低；设施不占净宽；三角地入口与主园路</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>常用数看现行规范；量一段人行道净宽；下一段 ls-12-05</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">303.21 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">45,476</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">45,443</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv4/ls-12-04-frame-01.jpg" alt=""><figcaption>30.7 s · 两类线型</figcaption></figure>
+      <figure><img src="/lsv4/ls-12-04-frame-02.jpg" alt=""><figcaption>87.3 s · 道路五条</figcaption></figure>
+      <figure><img src="/lsv4/ls-12-04-frame-03.jpg" alt=""><figcaption>210.1 s · 错在哪</figcaption></figure>
+      <figure><img src="/lsv4/ls-12-04-frame-04.jpg" alt=""><figcaption>293.3 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-12-05 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>52 万怎么花：每一分钱都追得到一章</h2>
+      <span class="code">ls-12-05 · 第 12 章 各类型的景观设计案例·12.5 三角地综合复盘：52 万怎么花（《景观设计基础》13898，B4 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv4/ls-12-05-poster.jpg" src="/lsv4/final_ls-12-05.mp4"></video>
+        <div class="player-note"><span>300.67 s · 18.1 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 总账先摆上桌</b><span>960 ㎡、批复 52 万、综合单价 541 元/㎡；分部分项 406,300＋其他 113,197＝519,497；余 503</span></div>
+        <div class="claim"><b>02 分项与五项费用</b><span>主园路、次园路、入口、儿童角、雨水花园、植物、座位、园灯；五项其他费用合计 113,197</span></div>
+        <div class="claim"><b>03 六笔占比与三条结论</b><span>铺装 32.6%／其他 21.8%／设施 15.6%／水与土 12.3%／植物 9.1%／小品 3.7%；省钱先省铺装；留两成看不见的钱</span></div>
+        <div class="claim"><b>04 三笔如果不改</b><span>喷泉不改 12.5 万＝24%，52 万变 64.5 万；踩线不改 12,540 元（2.4%）；花钵 6 个 7,200 元＝0 座 → 同价 6 座</span></div>
+        <div class="claim"><b>05 时间与追账</b><span>45 天、55 人日、33,000 元设计投入 vs 24,378 元设计费；返工 9,000 元；每一笔钱追到一章</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>概算留两成给看不见的钱；核对三项占比是否 100%；下一段 ls-12-06</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">300.67 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">30,487</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">37,442</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv4/ls-12-05-frame-01.jpg" alt=""><figcaption>25.4 s · 总账先摆上桌</figcaption></figure>
+      <figure><img src="/lsv4/ls-12-05-frame-02.jpg" alt=""><figcaption>83.7 s · 分项与五项费用</figcaption></figure>
+      <figure><img src="/lsv4/ls-12-05-frame-03.jpg" alt=""><figcaption>209.7 s · 三笔如果不改</figcaption></figure>
+      <figure><img src="/lsv4/ls-12-05-frame-04.jpg" alt=""><figcaption>289.9 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-12-06 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>全书收口：十二笔账，三张纸，先查后画</h2>
+      <span class="code">ls-12-06 · 第 12 章 各类型的景观设计案例·12.6 全书收口：十二笔账与考点（《景观设计基础》13898，B4 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv4/ls-12-06-poster.jpg" src="/lsv4/final_ls-12-06.mp4"></video>
+        <div class="player-note"><span>306.71 s · 15.8 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 从三角地开始</b><span>960 ㎡ 起收；十二笔账一页纸；不是背出来是算出来；先摆开</span></div>
+        <div class="claim"><b>02 前六笔账</b><span>观察、三代史、类型、四闸、竖向、植物；高差 1.2 m、遮荫 72%、种植土 109 m³</span></div>
+        <div class="claim"><b>03 后六笔账</b><span>水 24 m³、路 180 ㎡、44 座、1:300、45 天、52 万；十二笔全收</span></div>
+        <div class="claim"><b>04 六类场地一句话</b><span>六类场地要领；综合应用题模板：总起—三问分述—收束</span></div>
+        <div class="claim"><b>05 三张纸</b><span>四件工具箱、五要素账、六类第一笔账；卡住时先问类型</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>先查后画；换场地三问；压成一页十二笔账；全书收口</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">306.71 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">46,322</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">46,850</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv4/ls-12-06-frame-01.jpg" alt=""><figcaption>26.9 s · 从三角地开始</figcaption></figure>
+      <figure><img src="/lsv4/ls-12-06-frame-02.jpg" alt=""><figcaption>87.3 s · 前六笔账</figcaption></figure>
+      <figure><img src="/lsv4/ls-12-06-frame-03.jpg" alt=""><figcaption>207.5 s · 六类场地一句话</figcaption></figure>
+      <figure><img src="/lsv4/ls-12-06-frame-04.jpg" alt=""><figcaption>293.9 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+
+  <div class="section">
+    <h2>制作口径</h2>
+    <div class="notes">
+      <div class="note">
+        <h3>本批口径</h3>
+        <ul>
+          <li>模型：llmapi.pro gpt-6.2-sol 高推理（decide／codegen／含门禁重试）</li>
+          <li>旁白：人工定稿 topic 54 句（<b>1,460—1,520 字</b>，目标 1,470—1,500；B3 起抬一档），storyboard 确定性封装、0 token</li>
+          <li>配音：CosyVoice v2 龙小淳<b>默认语速</b>（rate_base=0；B2 起不再放慢）</li>
+          <li>画面：web_2d 浅青灰纸底（#F7F9F8／#FFFFFF／卡面 #EEF4F2），正文最浅 #7A948F，警示红仅“错在哪”侧</li>
+          <li>编码：Chrome 抓帧 → <b>h264_nvenc</b>（preset p4 / rc vbr / cq 20 / b:v 0 / yuv420p）；mux 单层烧入 54 条字幕</li>
+          <li>复核：<b>渲染前文字探针硬门禁</b>（fillText/strokeText 抓 undefined/NaN）＋bottom-ink y≥930／body-ink／qa blank_frames／qwen3-vl 联系表</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h3>收尾状态</h3>
+        <ul>
+          <li><b>全课 62/62＝100%</b>：B1 16（绪论＋ch1—3）＋B2 15（ch4—6）＋B3 15（ch7—9）＋B4 16（ch10—12）</li>
+          <li>本批 16 段实测 <b>297.21—306.72 s</b>（门禁 280—330），字数 1,476—1,499（门禁 1,460—1,520）</li>
+          <li>ch10 收 CP6 表达关：四类图／制图规范／草图图解／五张分析图／三图分工；ch11 收程序关：五阶段与五个数／调研四工具／概念句公式／45 天与 55 人日；ch12 收总账关：六类场地／52 万分项／十二笔账</li>
+          <li>ls-12-06 为全书最后一段：片尾为全书收口句、不点下一段（门禁按「末段」放行）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="docs">
+      <a class="doc" href="/lsv4/plan.md">分段方案 v1（62 段）</a>
+      <a class="doc" href="/lsv4/ref.md">参考库 v1</a>
+      <a class="doc" href="/lsv4/token.md">B4 token 台账</a>
+      <a class="doc" href="/lsv4/summary.md">B4 交付摘要</a>
+      <a class="doc" href="/lsv4/repairs.md">返工与修复记录</a>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>103 · 景观设计基础 · B4 十六段 · 2026-12-18 · 全课 62/62</span>
+    <span><a href="/">◀ 返回总入口</a> · <a href="/lsv.html">B1 十六段</a> · <a href="/lsv2.html">B2 十五段</a> · <a href="/lsv3.html">B3 十五段</a> · <a href="/inev.html">《室内环境设计初步》B1</a></span>
+  </div>
+
+</div>
+</body>
+</html>

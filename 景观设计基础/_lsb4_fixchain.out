@@ -1,0 +1,19 @@
+===  景观设计基础\_ls_b4_inkrefresh.py rc 0
+--- _ls_body_ink.py
+ls-12-01: n=54 min5=[(1, 3.0, 7.55), (2, 10.6, 7.81), (4, 21.3, 10.88), (5, 26.2, 11.19), (47, 253.5, 11.8)] empty=[]
+ls-12-03: n=54 min5=[(52, 285.3, 1.84), (16, 91.7, 1.85), (31, 165.2, 2.02), (49, 268.9, 2.49), (54, 296.8, 3.05)] empty=[]
+ls-12-06: n=54 min5=[(31, 172.2, 5.31), (43, 235.9, 6.85), (51, 284.8, 7.44), (32, 178.2, 8.08), (50, 280.8, 8.41)] empty=[]
+updated 3 lines in _lsb4_body_ink.txt
+--- _ls_bottom_ink.py
+ls-12-01: frames=18 max=0.00% mean=0.00% bad=[]
+ls-12-03: frames=18 max=0.00% mean=0.00% bad=[]
+ls-12-06: frames=18 max=0.00% mean=0.00% bad=[]
+updated 3 lines in _lsb4_bottom_ink.txt
+
+
+===  景观设计基础\_ls_b4_frames.py rc 0
+ls-12-01 sheets ok 16
+ls-12-03 sheets ok 16
+ls-12-06 sheets ok 16
+
+
