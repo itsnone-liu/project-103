@@ -1,0 +1,252 @@
+[
+  {
+    "sid": "ls-00",
+    "title": "三页\"有仪式感的入口\"，答不上\"这块地给谁用\"",
+    "dur": 297.25,
+    "mb": 16.78,
+    "bytes": 16776384,
+    "chars": 32252,
+    "tokens": {
+      "decide_stepA": 6921,
+      "decide_stepB": 3772,
+      "codegen": 26310,
+      "repair": 28553
+    },
+    "total": 65556,
+    "sections": 6
+  },
+  {
+    "sid": "ls-1-01",
+    "title": "景观这个词的三层意思：景象、土地、场所",
+    "dur": 299.708,
+    "mb": 19.67,
+    "bytes": 19672018,
+    "chars": 33212,
+    "tokens": {
+      "decide_stepA": 6873,
+      "decide_stepB": 3887,
+      "codegen": 25920
+    },
+    "total": 36680,
+    "sections": 6
+  },
+  {
+    "sid": "ls-1-02",
+    "title": "景观设计：安排人与土地的关系",
+    "dur": 302.375,
+    "mb": 22.66,
+    "bytes": 22664516,
+    "chars": 54088,
+    "tokens": {
+      "decide_stepA": 6585,
+      "decide_stepB": 3693,
+      "codegen": 37707
+    },
+    "total": 47985,
+    "sections": 6
+  },
+  {
+    "sid": "ls-1-03",
+    "title": "谁在旁边：八个学科与一个接口",
+    "dur": 299.75,
+    "mb": 15.52,
+    "bytes": 15516146,
+    "chars": 46318,
+    "tokens": {
+      "decide_stepA": 7016,
+      "decide_stepB": 3970,
+      "codegen": 34929
+    },
+    "total": 45915,
+    "sections": 6
+  },
+  {
+    "sid": "ls-1-04",
+    "title": "先看人，再画图：四类人群与一张记录单",
+    "dur": 295.292,
+    "mb": 28.81,
+    "bytes": 28806194,
+    "chars": 47765,
+    "tokens": {
+      "decide_stepA": 7422,
+      "decide_stepB": 3947,
+      "codegen": 34295,
+      "repair": 43073
+    },
+    "total": 88737,
+    "sections": 6
+  },
+  {
+    "sid": "ls-1-05",
+    "title": "从一块空地到一座公园：全书流程地图",
+    "dur": 299.125,
+    "mb": 18.28,
+    "bytes": 18277677,
+    "chars": 39972,
+    "tokens": {
+      "decide_stepA": 7229,
+      "decide_stepB": 3775,
+      "codegen": 30321
+    },
+    "total": 41325,
+    "sections": 6
+  },
+  {
+    "sid": "ls-2-01",
+    "title": "西方古典园林的三张面孔：山、原、牧场，三份答卷",
+    "dur": 300.625,
+    "mb": 23.4,
+    "bytes": 23400172,
+    "chars": 45858,
+    "tokens": {
+      "decide_stepA": 7103,
+      "decide_stepB": 3830,
+      "codegen": 27318,
+      "codegen_retry_subtitle_gate": 32673,
+      "repair": 40576
+    },
+    "total": 111500,
+    "sections": 6
+  },
+  {
+    "sid": "ls-2-02",
+    "title": "方寸里的山水骨架：虽由人作，宛自天开",
+    "dur": 309.208,
+    "mb": 24.03,
+    "bytes": 24029751,
+    "chars": 53195,
+    "tokens": {
+      "decide_stepA": 7447,
+      "decide_stepB": 3742,
+      "codegen": 24347,
+      "codegen_retry_subtitle_gate": 36622
+    },
+    "total": 72158,
+    "sections": 6
+  },
+  {
+    "sid": "ls-2-03",
+    "title": "工业城市的病，公园的药",
+    "dur": 295.917,
+    "mb": 16.75,
+    "bytes": 16747072,
+    "chars": 37841,
+    "tokens": {
+      "decide_stepA": 6923,
+      "decide_stepB": 3829,
+      "codegen": 28455
+    },
+    "total": 39207,
+    "sections": 6
+  },
+  {
+    "sid": "ls-2-04",
+    "title": "从造园到造城：三个转向",
+    "dur": 302.667,
+    "mb": 15.55,
+    "bytes": 15551003,
+    "chars": 37095,
+    "tokens": {
+      "decide_stepA": 6889,
+      "decide_stepB": 3786,
+      "codegen": 28428
+    },
+    "total": 39103,
+    "sections": 6
+  },
+  {
+    "sid": "ls-2-05",
+    "title": "一棵树和一口井：三角地的三代史",
+    "dur": 300.875,
+    "mb": 17.95,
+    "bytes": 17949484,
+    "chars": 36841,
+    "tokens": {
+      "decide_stepA": 7514,
+      "decide_stepB": 3753,
+      "codegen": 26496,
+      "codegen_retry_subtitle_gate": 30745
+    },
+    "total": 68508,
+    "sections": 6
+  },
+  {
+    "sid": "ls-3-01",
+    "title": "为什么需要分类：类型是任务书的第一句",
+    "dur": 299.667,
+    "mb": 17.02,
+    "bytes": 17015009,
+    "chars": 36249,
+    "tokens": {
+      "decide_stepA": 6852,
+      "decide_stepB": 3688,
+      "codegen": 27086
+    },
+    "total": 37626,
+    "sections": 6
+  },
+  {
+    "sid": "ls-3-02",
+    "title": "六类绿地：一张任务对照表",
+    "dur": 306.708,
+    "mb": 15.68,
+    "bytes": 15684139,
+    "chars": 25659,
+    "tokens": {
+      "decide_stepA": 7491,
+      "decide_stepB": 3761,
+      "codegen": 24652,
+      "repair": 27838
+    },
+    "total": 63742,
+    "sections": 6
+  },
+  {
+    "sid": "ls-3-03",
+    "title": "服务半径：走五分钟就能坐下来的绿",
+    "dur": 293.958,
+    "mb": 30.57,
+    "bytes": 30566565,
+    "chars": 37259,
+    "tokens": {
+      "decide_stepA": 7692,
+      "decide_stepB": 3767,
+      "codegen": 53230,
+      "repair": 34142
+    },
+    "total": 98831,
+    "sections": 6
+  },
+  {
+    "sid": "ls-3-04",
+    "title": "三角地归档：一次完整的归类演示",
+    "dur": 298.542,
+    "mb": 17.07,
+    "bytes": 17073841,
+    "chars": 34585,
+    "tokens": {
+      "decide_stepA": 6688,
+      "decide_stepB": 3774,
+      "codegen": 26289,
+      "codegen_retry_subtitle_gate": 30257
+    },
+    "total": 67008,
+    "sections": 6
+  },
+  {
+    "sid": "ls-3-05",
+    "title": "专类与特殊类型：别把特例当通例",
+    "dur": 301.333,
+    "mb": 17.08,
+    "bytes": 17084811,
+    "chars": 40451,
+    "tokens": {
+      "decide_stepA": 6985,
+      "decide_stepB": 3747,
+      "codegen": 32295,
+      "repair": 37427
+    },
+    "total": 80454,
+    "sections": 6
+  }
+]

@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《景观设计基础》视频课件 · B1 十六段（绪论＋第 1—3 章）</title>
+<style>
+:root{
+  --bg:#0c0d10; --panel:#14161b; --panel2:#191c22; --line:#2a2e37;
+  --ink:#f1eee7; --sub:#a7a399; --muted:#706d65;
+  --accent:#2e8f7c; --accent2:#6fc7b4; --ok:#7cc6a1; --warn:#e2b45f; --purple:#c9a7ff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 75% -10%,#10231e 0,var(--bg) 55%);color:var(--ink);font:16px/1.75 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:46px 22px 70px}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--accent2);text-transform:uppercase}
+h1{font-size:clamp(28px,4.2vw,48px);line-height:1.18;margin:14px 0 10px;font-weight:650;letter-spacing:-.02em}
+.lead{color:var(--sub);max-width:900px;margin:0 0 22px;font-size:17px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 30px}
+.badge{font-size:12px;color:var(--sub);border:1px solid var(--line);background:#111318;border-radius:999px;padding:4px 11px}
+.badge.ok{color:var(--ok);border-color:#2e5544}
+.badge.warm{color:var(--warn);border-color:#5a4522}
+.badge.purple{color:var(--purple);border-color:#4a3a66}
+.seg{margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+.seg-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px}
+.seg-head h2{font-size:24px;margin:0;font-weight:640}
+.seg-head .code{font-size:13px;color:var(--accent2);letter-spacing:.06em}
+.hero{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,.86fr);gap:22px;align-items:start}
+.player{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.player-note{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;color:var(--muted);font-size:12px;background:#0f1115;border-top:1px solid var(--line)}
+.side{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px}
+.side h3{font-size:13px;letter-spacing:.12em;color:var(--accent2);margin:0 0 12px;font-weight:600}
+.claim{padding:10px 0;border-top:1px solid var(--line)}
+.claim:first-of-type{border-top:0;padding-top:0}
+.claim b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:2px}
+.claim span{display:block;font-size:12.5px;color:var(--sub);line-height:1.65}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 12px}
+.stat .n{font-size:21px;font-weight:650;color:var(--ink);letter-spacing:-.02em}
+.stat .l{font-size:11px;color:var(--muted);margin-top:2px}
+.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.frames figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.frames img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.frames figcaption{padding:8px 10px;color:var(--muted);font-size:11.5px}
+.section{margin-top:46px}
+.section h2{font-size:20px;margin:0 0 6px;font-weight:620}
+.section .hint{color:var(--sub);font-size:13px;margin:0 0 16px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.note h3{font-size:14px;margin:0 0 8px;color:var(--accent2)}
+.note ul{margin:0;padding-left:18px;color:var(--sub);font-size:13px}
+.note li{margin:5px 0}
+.docs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.doc{font-size:12.5px;color:var(--accent2);border:1px solid var(--line);background:#101216;border-radius:999px;padding:7px 14px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.frames{grid-template-columns:repeat(2,1fr)}.notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">103 · 景观设计基础 · 视频线 · B1 批产交付</div>
+  <h1>十六段：走进景观、溯源与类型</h1>
+  <p class="lead">B1 十六段（绪论＋第 1—3 章：走进景观设计、景观的溯源与发展、景观设计的类型）走完全线：topic 人工定稿 → storyboard（确定性封装）→ TTS → decide → codegen → render → QA → mux。每段 54 句、单层烧入字幕，画布正文收在 y&lt;930 字幕安全区。16 段均由 llmapi.pro <b>gpt-6.2-sol 高推理</b>完成 decide/codegen，渲染走 <b>GPU 硬编码 h264_nvenc</b>。合计 4803.00 s、316.8 MB、1,004,335 tokens；全课 62 段中 B1 16 段（另种子 ls-7-03 在 B3 批内）。</p>
+
+  <div class="badges">
+    <span class="badge ok">B1 十六段 QA 全 PASS</span>
+    <span class="badge ok">各 54 条字幕 · 单层烧入</span>
+    <span class="badge purple">16 段 sol high</span>
+    <span class="badge">294.0—309.2 s（均在 290—330）</span>
+    <span class="badge ok">GPU NVENC 硬编码 16/16</span>
+    <span class="badge">2026-12-18</span>
+  </div>
+
+  <!-- ============ ls-00 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>三页&quot;有仪式感的入口&quot;，答不上&quot;这块地给谁用&quot;</h2>
+      <span class="code">ls-00 · 第 1 章 走进景观设计·绪论＋1.1 景观：一个词的三层意思（《景观设计基础》13898，B1 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv/ls-00-poster.jpg" src="/lsv/final_ls-00.mp4"></video>
+        <div class="player-note"><span>297.25 s · 16.8 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 三页汇报与安静</b><span>评图教室；江晓白三页（仪式感入口／欧式模纹／效果图）；讲十分钟，教室安静</span></div>
+        <div class="claim"><b>02 高老师三问</b><span>给谁用／他怎么走／水和土怎么走；三页图里没有人、没有路、没有一滴雨</span></div>
+        <div class="claim"><b>03 周慧兰三问与三角地</b><span>周慧兰三问（好不好用／好不好养／花多少钱）；三角地 960㎡、三株香樟、旧井；七点站一小时</span></div>
+        <div class="claim"><b>04 一句话主张</b><span>景观不是种树铺砖，是把人与土地的关系安排好；关系才是设计的产品</span></div>
+        <div class="claim"><b>05 全课地图与六次作业链</b><span>十二章三篇＋CP1—CP6 六次作业链预告</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>教学假设边界；本段动作（站十分钟记人与路）＋下一段路标 ls-1-01</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">297.25 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">32,252</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">65,556</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv/ls-00-frame-01.jpg" alt=""><figcaption>23.8 s · 三页汇报与安静</figcaption></figure>
+      <figure><img src="/lsv/ls-00-frame-02.jpg" alt=""><figcaption>76.3 s · 高老师三问</figcaption></figure>
+      <figure><img src="/lsv/ls-00-frame-03.jpg" alt=""><figcaption>193.2 s · 一句话主张</figcaption></figure>
+      <figure><img src="/lsv/ls-00-frame-04.jpg" alt=""><figcaption>283.1 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-1-01 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>景观这个词的三层意思：景象、土地、场所</h2>
+      <span class="code">ls-1-01 · 第 1 章 走进景观设计·1.1 景观：一个词的三层意思（《景观设计基础》13898，B1 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv/ls-1-01-poster.jpg" src="/lsv/final_ls-1-01.mp4"></video>
+        <div class="player-note"><span>299.71 s · 19.7 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 天桥上看三角地</b><span>天桥上第一眼：三棵大树、灰砖、旧住宅；景观要分三层读</span></div>
+        <div class="claim"><b>02 第一层 · 景象</b><span>眼睛看到的景象；只停第一层＝把景观当风光；纯草坪广场反例</span></div>
+        <div class="claim"><b>03 第二层 · 土地</b><span>高差／汇水／土层／根区／日照；对证位入画图 1-1；设计要动的是这层</span></div>
+        <div class="claim"><b>04 第三层 · 场所</b><span>马扎、晨练队、电动车踩出的土线；三层合起来才是景观</span></div>
+        <div class="claim"><b>05 三层检查工具与错在哪</b><span>十分钟三问；风景／景观／景观设计学；错在把景观等同于绿化；判据</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>教学假设边界；本段动作（十分钟写三句）＋下一段路标 ls-1-02</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">299.71 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">33,212</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">36,680</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv/ls-1-01-frame-01.jpg" alt=""><figcaption>27.7 s · 天桥上看三角地</figcaption></figure>
+      <figure><img src="/lsv/ls-1-01-frame-02.jpg" alt=""><figcaption>76.7 s · 第一层：景象</figcaption></figure>
+      <figure><img src="/lsv/ls-1-01-frame-03.jpg" alt=""><figcaption>199.4 s · 第三层：场所</figcaption></figure>
+      <figure><img src="/lsv/ls-1-01-frame-04.jpg" alt=""><figcaption>287.6 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-1-02 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>景观设计：安排人与土地的关系</h2>
+      <span class="code">ls-1-02 · 第 1 章 走进景观设计·1.2 景观设计：安排人与土地的关系（《景观设计基础》13898，B1 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv/ls-1-02-poster.jpg" src="/lsv/final_ls-1-02.mp4"></video>
+        <div class="player-note"><span>302.38 s · 22.7 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 一张很长的清单</b><span>从空地到公园的清单；压成一句：景观设计是安排人与土地的关系</span></div>
+        <div class="claim"><b>02 不是种树铺砖</b><span>设计不是种树铺砖；三件事：人的使用、生态的良性、形式的秩序；三种偏科反例</span></div>
+        <div class="claim"><b>03 先问五个问题</b><span>谁用／什么时候来／待多久／从哪进哪出／水往哪走；先问人再画图</span></div>
+        <div class="claim"><b>04 高老师三问怎么用</b><span>五问拆解高老师三问；空间、要素、关系；设计在前、施工在后、维护在后</span></div>
+        <div class="claim"><b>05 错在哪与判据</b><span>三种偏科错法；三件事同时成立；先看人再看地后画图</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>教学假设边界；本段动作（五问写纸上）＋下一段路标 ls-1-03</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">302.38 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">54,088</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">47,985</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv/ls-1-02-frame-01.jpg" alt=""><figcaption>29.0 s · 一张很长的清单</figcaption></figure>
+      <figure><img src="/lsv/ls-1-02-frame-02.jpg" alt=""><figcaption>79.5 s · 不是种树铺砖</figcaption></figure>
+      <figure><img src="/lsv/ls-1-02-frame-03.jpg" alt=""><figcaption>203.0 s · 高老师三问怎么用</figcaption></figure>
+      <figure><img src="/lsv/ls-1-02-frame-04.jpg" alt=""><figcaption>291.2 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-1-03 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>谁在旁边：八个学科与一个接口</h2>
+      <span class="code">ls-1-03 · 第 1 章 走进景观设计·1.3 景观设计学与相关学科的关系＋1.4 景观设计师在项目里做什么（《景观设计基础》13898，B1 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv/ls-1-03-poster.jpg" src="/lsv/final_ls-1-03.mp4"></video>
+        <div class="player-note"><span>299.75 s · 15.5 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 八个环与三角地</b><span>960㎡ 三角地牵扯多门学问；八个学科摆成一个圈，各接住三角地一头</span></div>
+        <div class="claim"><b>02 前四个环</b><span>规划定骨架／建筑管盖房／风景园林理土地／生态守底线</span></div>
+        <div class="claim"><b>03 后四个环</b><span>地理问土／制图给语法／人体给尺子／环艺两条线；对证位入画图 1-2</span></div>
+        <div class="claim"><b>04 设计师在项目里做什么</b><span>读地、算账、协调三方；三分之一场地、三分之一桌前、三分之一会上</span></div>
+        <div class="claim"><b>05 成果、顺序与错在哪</b><span>一套图、一块场地、一段维护；顺序不能跳；错在只画效果图</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>识记考点与教学假设；本段动作（画八格圆）＋下一段路标 ls-1-04</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">299.75 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">46,318</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">45,915</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv/ls-1-03-frame-01.jpg" alt=""><figcaption>25.2 s · 八个环与三角地</figcaption></figure>
+      <figure><img src="/lsv/ls-1-03-frame-02.jpg" alt=""><figcaption>69.5 s · 前四个环</figcaption></figure>
+      <figure><img src="/lsv/ls-1-03-frame-03.jpg" alt=""><figcaption>197.8 s · 设计师在项目里做什么</figcaption></figure>
+      <figure><img src="/lsv/ls-1-03-frame-04.jpg" alt=""><figcaption>287.3 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-1-04 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>先看人，再画图：四类人群与一张记录单</h2>
+      <span class="code">ls-1-04 · 第 1 章 走进景观设计·1.5 谁在用这块地：先看人，再画图（《景观设计基础》13898，B1 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv/ls-1-04-poster.jpg" src="/lsv/final_ls-1-04.mp4"></video>
+        <div class="player-note"><span>295.29 s · 28.8 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 先看人</b><span>高老师第一问“给谁用”；答案在脚底下；四类人群按“来干什么”分</span></div>
+        <div class="claim"><b>02 四类人群时间轴</b><span>晨练／休憩／带娃／穿行四条时间带与峰值；对证图 1-4</span></div>
+        <div class="claim"><b>03 定点观察记录单</b><span>固定点四十分钟；每五分钟快照行；痕迹图例；环境三栏；对证图 1-5</span></div>
+        <div class="claim"><b>04 痕迹是诚实的问卷</b><span>踩线／秃地／磨亮点；错在把“应该需要”当“需要”；判据</span></div>
+        <div class="claim"><b>05 问与算</b><span>需求三来源；问成动作尺寸；20×4＝80 ㎡（30 人→120 ㎡）；带娃两条硬约束</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>时间表是教学假设；观察自查四条；本段动作；下一段路标 ls-1-05</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">295.29 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">47,765</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">88,737</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv/ls-1-04-frame-01.jpg" alt=""><figcaption>25.4 s · 先看人</figcaption></figure>
+      <figure><img src="/lsv/ls-1-04-frame-02.jpg" alt=""><figcaption>67.1 s · 四类人群时间轴</figcaption></figure>
+      <figure><img src="/lsv/ls-1-04-frame-03.jpg" alt=""><figcaption>180.1 s · 痕迹是诚实的问卷</figcaption></figure>
+      <figure><img src="/lsv/ls-1-04-frame-04.jpg" alt=""><figcaption>279.9 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-1-05 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>从一块空地到一座公园：全书流程地图</h2>
+      <span class="code">ls-1-05 · 第 1 章 走进景观设计·1.6 从一块空地到一座公园：全书流程地图（《景观设计基础》13898，B1 批） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv/ls-1-05-poster.jpg" src="/lsv/final_ls-1-05.mp4"></video>
+        <div class="player-note"><span>299.12 s · 18.3 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 全书地图铺开</b><span>十二章十二步都在同一块三角地上；三篇结构先铺开</span></div>
+        <div class="claim"><b>02 认知篇与要素篇</b><span>第 1—4 章看明白；第 5—9 章五要素各一章；对证图 1-3</span></div>
+        <div class="claim"><b>03 方法篇与 CP1—CP6</b><span>第 10—12 章把方案做出来；六次作业链对应章节</span></div>
+        <div class="claim"><b>04 960㎡ 功能面积初账</b><span>七块功能 450＋80＋180＋70＋60＋100＋20＝960；对证图 1-6</span></div>
+        <div class="claim"><b>05 加总闭合是第一道关</b><span>闭合校验逐笔加；44 座人均 21.8；错在哪</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>三角地是教学假设；本段动作；下一段路标 ls-2-01</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">299.12 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">39,972</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">41,325</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv/ls-1-05-frame-01.jpg" alt=""><figcaption>20.1 s · 全书地图铺开</figcaption></figure>
+      <figure><img src="/lsv/ls-1-05-frame-02.jpg" alt=""><figcaption>72.1 s · 认知篇与要素篇</figcaption></figure>
+      <figure><img src="/lsv/ls-1-05-frame-03.jpg" alt=""><figcaption>195.4 s · 960㎡ 功能面积初账</figcaption></figure>
+      <figure><img src="/lsv/ls-1-05-frame-04.jpg" alt=""><figcaption>288.5 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-2-01 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>西方古典园林的三张面孔：山、原、牧场，三份答卷</h2>
+      <span class="code">ls-2-01 · 第 2 章 景观的溯源与发展 · 2.1 从围猎到游赏：西方古典园林的三张面孔 · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv/ls-2-01-poster.jpg" src="/lsv/final_ls-2-01.mp4"></video>
+        <div class="player-note"><span>300.62 s · 23.4 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 开场钩子</b><span>一棵树的老工作：遮荫与结果→罗马浅池收雨水→庞贝壁画→落回三角地三棵香樟</span></div>
+        <div class="claim"><b>02 意大利台地园</b><span>四分园以水定形；十六世纪台地园题面（山坡／夏热／高水）；竖向叠层＋轴线＋水法链；三件套登场</span></div>
+        <div class="claim"><b>03 法国规则式</b><span>十七世纪平原题面（平地／王权／人力）；几何模纹＋放射轴线＋大运河；凡尔赛水利机械</span></div>
+        <div class="claim"><b>04 英国风景式</b><span>十八世纪牧场题面（湿润气候／圈地／乡绅）；自然曲线＋草坡＋蛇形岸线；人工被藏起来</span></div>
+        <div class="claim"><b>05 三件套与错在哪</b><span>三件套反推三体系；程野在三角地套欧式模纹；老曹“一年能看几个月”；判据一句话</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>模纹边界（条件齐可小用）；本段动作（量坡度与朝向）；下一段 ls-2-02</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">300.62 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">45,858</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">111,500</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv/ls-2-01-frame-01.jpg" alt=""><figcaption>22.4 s · 开场钩子</figcaption></figure>
+      <figure><img src="/lsv/ls-2-01-frame-02.jpg" alt=""><figcaption>77.9 s · 意大利台地园</figcaption></figure>
+      <figure><img src="/lsv/ls-2-01-frame-03.jpg" alt=""><figcaption>204.7 s · 英国风景式</figcaption></figure>
+      <figure><img src="/lsv/ls-2-01-frame-04.jpg" alt=""><figcaption>287.7 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-2-02 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>方寸里的山水骨架：虽由人作，宛自天开</h2>
+      <span class="code">ls-2-02 · 第 2 章 景观的溯源与发展 · 2.2 虽由人作，宛自天开：中国古典园林 · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv/ls-2-02-poster.jpg" src="/lsv/final_ls-2-02.mp4"></video>
+        <div class="player-note"><span>309.21 s · 24.0 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 开场钩子</b><span>先秦囿苑围猎通神→秦汉上林苑太液池→一池三山母题→颐和园昆明湖三岛</span></div>
+        <div class="claim"><b>02 山水骨架</b><span>魏晋转折→唐宋文人园成熟→叠山／理水→三远入方寸→明清集大成→山水骨架是第一条特征</span></div>
+        <div class="claim"><b>03 分隔与渗透</b><span>廊／墙／漏窗／门洞→层层景深→拙政园波形长廊→留园入口先收后放→框景／漏景／障景</span></div>
+        <div class="claim"><b>04 意境与游居</b><span>诗书画一体（匾额／楹联／题名／与谁同坐）→可行可望可游可居→虽由人作，宛自天开</span></div>
+        <div class="claim"><b>05 借景与自然观</b><span>借景三步（通廊／景口／角度）→颐和园与拙政园实例→中西自然观对比→错在哪（加亭子不等于中式）</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>公共山水（西湖苏堤白堤／寺观）与新中式边界；本段动作（画两条视线和一处漏窗）；下一段 ls-2-03</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">309.21 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">53,195</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">72,158</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv/ls-2-02-frame-01.jpg" alt=""><figcaption>26.5 s · 开场钩子</figcaption></figure>
+      <figure><img src="/lsv/ls-2-02-frame-02.jpg" alt=""><figcaption>81.1 s · 山水骨架</figcaption></figure>
+      <figure><img src="/lsv/ls-2-02-frame-03.jpg" alt=""><figcaption>206.2 s · 意境与游居</figcaption></figure>
+      <figure><img src="/lsv/ls-2-02-frame-04.jpg" alt=""><figcaption>299.1 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-2-03 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>工业城市的病，公园的药</h2>
+      <span class="code">ls-2-03 · 第 2 章 景观的溯源与发展·2.3 工业城市的病，公园的药（《景观设计基础》13898，B1 批产） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv/ls-2-03-poster.jpg" src="/lsv/final_ls-2-03.mp4"></video>
+        <div class="player-note"><span>295.92 s · 16.7 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 开场钩子</b><span>十九世纪工业城市的病；公共卫生运动追问&quot;城市能不能给普通人留一块喘气的地&quot;</span></div>
+        <div class="claim"><b>02 伯肯海德与公园溢价</b><span>1840 年代利物浦附近；公共财政买地；车马道与步行道分开；宅地溢价收回造价＝公园溢价</span></div>
+        <div class="claim"><b>03 中央公园与职业定名</b><span>奥姆斯特德与沃克斯绿草方案；340 公顷；landscape architect 职业定名；图 2-4</span></div>
+        <div class="claim"><b>04 翡翠项链与公园系统</b><span>波士顿翡翠项链；单园→公园系统；绿道网络祖先；与三角地 960 ㎡ 同问</span></div>
+        <div class="claim"><b>05 中国线与错在哪</b><span>租界公园→市民公园→功能分区；人均账；错在把公园当装饰</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>数据四分标注；本段动作（量一块绿地、算服务人数与人均）；下一段 ls-2-04</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">295.92 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">37,841</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">39,207</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv/ls-2-03-frame-01.jpg" alt=""><figcaption>28.3 s · 开场钩子</figcaption></figure>
+      <figure><img src="/lsv/ls-2-03-frame-02.jpg" alt=""><figcaption>74.3 s · 伯肯海德与公园溢价</figcaption></figure>
+      <figure><img src="/lsv/ls-2-03-frame-03.jpg" alt=""><figcaption>191.9 s · 翡翠项链与公园系统</figcaption></figure>
+      <figure><img src="/lsv/ls-2-03-frame-04.jpg" alt=""><figcaption>280.7 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-2-04 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>从造园到造城：三个转向</h2>
+      <span class="code">ls-2-04 · 第 2 章 景观的溯源与发展·2.4 从造园到造城：现代景观的三个转向（《景观设计基础》13898，B1 批产） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv/ls-2-04-poster.jpg" src="/lsv/final_ls-2-04.mp4"></video>
+        <div class="player-note"><span>302.67 s · 15.6 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 开场钩子</b><span>造园→造城；三个转向索引条；第一个转向&quot;从园到城&quot;：战后更新与郊区化把设计师拉出园墙</span></div>
+        <div class="claim"><b>02 从园到城</b><span>加州学派&quot;户外生活&quot;；丘奇唐纳花园肾形泳池；街角绿地与商业外摆；图纸从庭院平面换成街道断面</span></div>
+        <div class="claim"><b>03 从形式到生态</b><span>麦克哈格《设计结合自然》；千层饼叠图（坡度／土壤／水文／植被）；公路选线；雨洪与海绵城市源头</span></div>
+        <div class="claim"><b>04 从少数人到所有人</b><span>公众参与（听证会／社区工作坊）；无障碍写入法律、1:12 坡道；三个转向合看</span></div>
+        <div class="claim"><b>05 场地再生</b><span>西雅图煤气厂公园→纽约高线公园→中山岐江公园；三角地拆违留绿是最小尺度的一次操作</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>数据四分标注；本段动作（三色叠图：坡度／水往哪走／人怎么走）；下一段 ls-2-05</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">302.67 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">37,095</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">39,103</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv/ls-2-04-frame-01.jpg" alt=""><figcaption>22.4 s · 开场钩子</figcaption></figure>
+      <figure><img src="/lsv/ls-2-04-frame-02.jpg" alt=""><figcaption>79.1 s · 从园到城</figcaption></figure>
+      <figure><img src="/lsv/ls-2-04-frame-03.jpg" alt=""><figcaption>197.5 s · 从少数人到所有人</figcaption></figure>
+      <figure><img src="/lsv/ls-2-04-frame-04.jpg" alt=""><figcaption>287.7 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-2-05 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>一棵树和一口井：三角地的三代史</h2>
+      <span class="code">ls-2-05 · 第 2 章 景观的溯源与发展·2.5 一棵树和一口井：三角地上的历史（《景观设计基础》13898，B1 批产） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv/ls-2-05-poster.jpg" src="/lsv/final_ls-2-05.mp4"></video>
+        <div class="player-note"><span>300.88 s · 17.9 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 开场钩子</b><span>镜头拉回青禾巷口；三角地 960 ㎡（40×24 m）；三棵香樟是上一代人的设计；隐性智慧</span></div>
+        <div class="claim"><b>02 读三代史</b><span>地质层／建设层／生活层叠在同一断面；总高差 1.2 m；老井是建设层断代石；周慧兰与高老师</span></div>
+        <div class="claim"><b>03 香樟活历史账</b><span>胸径 40 cm→年均 1.2 cm→约 33 年；冠幅 8 m→投影 50 ㎡×3＝150 ㎡＝15.6%；砍掉重种 30 年／速生 16 年；图 2-7</span></div>
+        <div class="claim"><b>04 老井记忆角</b><span>记忆角 20 ㎡ 分配：井台 4＋坐凳 6＋铺装解说 2＋留白 8＝40%；图 2-8</span></div>
+        <div class="claim"><b>05 错在哪与判据</b><span>错在把旧物当障碍一次清场；正例先建档、设计围着长；留／谈／换三档判据</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>数据四分标注（教学假设须实测）；本段动作（量胸径、估树龄、算投影）；下一段 ls-3-01</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">300.88 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">36,841</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">68,508</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv/ls-2-05-frame-01.jpg" alt=""><figcaption>23.6 s · 开场钩子</figcaption></figure>
+      <figure><img src="/lsv/ls-2-05-frame-02.jpg" alt=""><figcaption>79.5 s · 读三代史</figcaption></figure>
+      <figure><img src="/lsv/ls-2-05-frame-03.jpg" alt=""><figcaption>199.1 s · 老井记忆角</figcaption></figure>
+      <figure><img src="/lsv/ls-2-05-frame-04.jpg" alt=""><figcaption>289.0 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-3-01 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>为什么需要分类：类型是任务书的第一句</h2>
+      <span class="code">ls-3-01 · 第 3 章 景观设计的类型·3.1 为什么需要分类（《景观设计基础》13898，B1 批产） · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv/ls-3-01-poster.jpg" src="/lsv/final_ls-3-01.mp4"></video>
+        <div class="player-note"><span>299.67 s · 17.0 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 开场钩子</b><span>直接做设计不行吗；分类是三样正在干活的东西；第一样分类是交流的语言；&quot;口袋公园&quot;四方共享预期</span></div>
+        <div class="claim"><b>02 交流的语言</b><span>周慧兰原话打断汇报；交流的语言；第二样法定口径（三角地按公园绿地街旁绿地入账）；第三样预案库</span></div>
+        <div class="claim"><b>03 两条坐标轴</b><span>横轴服务半径与尺度（庭院→郊野绿道）；纵轴功能与属性（五族）；两轴交点定身份；分类是算账的地基</span></div>
+        <div class="claim"><b>04 分类是滞后的</b><span>先有实践后有类型表；类型表指导实践又被突破；口袋公园先跑后命名；敬意与警惕；闻笛&quot;待定义&quot;</span></div>
+        <div class="claim"><b>05 错在哪与 CP2</b><span>&quot;待定义&quot;可能是新类型；错在用风格分类代替任务分类；判据&quot;做题先于做像&quot;；CP2 类型辨析卡预告</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>分类口径须核验（教材／当地规划条件）；本段动作（一块绿地写三行）；下一段 ls-3-02</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">299.67 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">36,249</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">37,626</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv/ls-3-01-frame-01.jpg" alt=""><figcaption>19.2 s · 开场钩子</figcaption></figure>
+      <figure><img src="/lsv/ls-3-01-frame-02.jpg" alt=""><figcaption>69.2 s · 交流的语言</figcaption></figure>
+      <figure><img src="/lsv/ls-3-01-frame-03.jpg" alt=""><figcaption>197.0 s · 分类是滞后的</figcaption></figure>
+      <figure><img src="/lsv/ls-3-01-frame-04.jpg" alt=""><figcaption>287.8 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-3-02 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>六类绿地：一张任务对照表</h2>
+      <span class="code">ls-3-02 ·  · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv/ls-3-02-poster.jpg" src="/lsv/final_ls-3-02.mp4"></video>
+        <div class="player-note"><span>306.71 s · 15.7 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 开场钩子</b><span>闻笛把三角地按&quot;城市广场&quot;做，动静不分吵醒山墙住户；高老师一问&quot;给谁用&quot;</span></div>
+        <div class="claim"><b>02 六类逐个开盒</b><span>公园／广场／居住区／道路／滨水／庭院；每类记给谁用＋归谁管＋答什么题＋多大</span></div>
+        <div class="claim"><b>03 一张表与过渡带</b><span>图 3-2 六行×四列图标矩阵；竖背一行横背一列；过渡带与主任务／兼任务</span></div>
+        <div class="claim"><b>04 三角地的三层血统</b><span>公园为主、沿路带道路绿地性质、入口带 60 ㎡ 集散；主任务与兼任务不能倒置</span></div>
+        <div class="claim"><b>05 错在哪与判据</b><span>广场的词写进公园的句；公园铺装过多变广场；四问加主兼做判据</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>管理主体与规模须核验；本段动作（填一行四栏表）＋下一段 ls-3-03</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">306.71 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">25,659</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">63,742</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv/ls-3-02-frame-01.jpg" alt=""><figcaption>26.1 s · 开场钩子</figcaption></figure>
+      <figure><img src="/lsv/ls-3-02-frame-02.jpg" alt=""><figcaption>78.8 s · 六类逐个开盒</figcaption></figure>
+      <figure><img src="/lsv/ls-3-02-frame-03.jpg" alt=""><figcaption>212.7 s · 三角地的三层血统</figcaption></figure>
+      <figure><img src="/lsv/ls-3-02-frame-04.jpg" alt=""><figcaption>293.3 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-3-03 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>服务半径：走五分钟就能坐下来的绿</h2>
+      <span class="code">ls-3-03 ·  · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv/ls-3-03-poster.jpg" src="/lsv/final_ls-3-03.mp4"></video>
+        <div class="player-note"><span>293.96 s · 30.6 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 开场钩子</b><span>出门走五分钟有没有一块能坐下来的绿；从步速引出服务半径</span></div>
+        <div class="claim"><b>02 三档半径</b><span>口袋约 300 m／社区 300—500 m／综合 1—2 km；步速 60—80 m/min；300 m≈四五分钟；分级配建不重复</span></div>
+        <div class="claim"><b>03 150 m 服务圈账</b><span>图 3-7；12 幢×24 户×2.5 人＝720＋流动 80＝800 人；960÷70,650＝1.4%；峰值 80 人×5㎡＝400㎡ 可停留面</span></div>
+        <div class="claim"><b>04 直线圈与步行网</b><span>围墙、河、无过街主干道撕开圆；青禾巷直达、文昌路斑马线 120 m；闻笛重画后南侧成缺口</span></div>
+        <div class="claim"><b>05 大广场与十口袋</b><span>贪大规模轻分布；520 万同一笔预算；八千平大广场 vs 十个口袋；口袋解决近、公园解决全</span></div>
+        <div class="claim"><b>06 边界与动作</b><span>半径是常用口径须核验；本段动作（量走到最近绿地的分钟数）＋下一段 ls-3-04</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">293.96 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">37,259</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">98,831</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv/ls-3-03-frame-01.jpg" alt=""><figcaption>24.7 s · 开场钩子</figcaption></figure>
+      <figure><img src="/lsv/ls-3-03-frame-02.jpg" alt=""><figcaption>69.3 s · 三档半径</figcaption></figure>
+      <figure><img src="/lsv/ls-3-03-frame-03.jpg" alt=""><figcaption>193.6 s · 直线圈与步行网</figcaption></figure>
+      <figure><img src="/lsv/ls-3-03-frame-04.jpg" alt=""><figcaption>281.5 s · 边界与动作</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-3-04 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>三角地归档：一次完整的归类演示</h2>
+      <span class="code">ls-3-04 · 第 3 章 景观设计的类型·3.4 三角地归档：一次完整的归类演示 · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv/ls-3-04-poster.jpg" src="/lsv/final_ls-3-04.mp4"></video>
+        <div class="player-note"><span>298.54 s · 17.1 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 开场钩子</b><span>三角地归档现场；程野按广场画错；归档案定性质、对象与边界</span></div>
+        <div class="claim"><b>02 读性质与对象</b><span>读用地性质、使用对象、出资与维护方、规模量级；四问答完</span></div>
+        <div class="claim"><b>03 归档结论与六问</b><span>归入口袋公园；补齐六问；主任务停留与穿行、兼任务集散；毛细血管与最后一百米</span></div>
+        <div class="claim"><b>04 任务书与工序</b><span>广场与口袋公园两套任务书对照；先动土、再落物、后栽绿</span></div>
+        <div class="claim"><b>05 重审条件</b><span>归档时机与变更；重审条件；六问检查表</span></div>
+        <div class="claim"><b>06 动作与路标</b><span>本段动作：填一遍六问；下一段路标 ls-3-05</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">298.54 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">34,585</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">67,008</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv/ls-3-04-frame-01.jpg" alt=""><figcaption>23.2 s · 开场钩子</figcaption></figure>
+      <figure><img src="/lsv/ls-3-04-frame-02.jpg" alt=""><figcaption>76.2 s · 读性质与对象</figcaption></figure>
+      <figure><img src="/lsv/ls-3-04-frame-03.jpg" alt=""><figcaption>203.9 s · 任务书与工序</figcaption></figure>
+      <figure><img src="/lsv/ls-3-04-frame-04.jpg" alt=""><figcaption>287.0 s · 动作与路标</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ============ ls-3-05 ============ -->
+  <div class="seg">
+    <div class="seg-head">
+      <h2>专类与特殊类型：别把特例当通例</h2>
+      <span class="code">ls-3-05 · 第 3 章 景观设计的类型·3.5 专类与特殊类型＋3.6 考点与辨析法：把类型题做成送分题 · sol high</span>
+    </div>
+    <div class="hero">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="/lsv/ls-3-05-poster.jpg" src="/lsv/final_ls-3-05.mp4"></video>
+        <div class="player-note"><span>301.33 s · 17.1 MB</span><span>1920×1080 · 24 fps · 54 条单层字幕</span></div>
+      </div>
+      <div class="side">
+        <h3>本段骨架</h3>
+        <div class="claim"><b>01 开场钩子</b><span>一道滨河带状绿地题引出主任务之争；别把特例当通例</span></div>
+        <div class="claim"><b>02 专类园、带状绿地与工业遗产</b><span>专类园主题设施定总平面；带状绿地先看前提；工业遗产先读保留价值</span></div>
+        <div class="claim"><b>03 校园、单位庭院与特勤队</b><span>校园与单位庭院；屋顶、儿童、疗愈花园硬门槛；过渡带先分主次</span></div>
+        <div class="claim"><b>04 六类对照与三步辨析</b><span>辨析三步法；公园、广场、居住区、道路、滨水、庭院六类对照；高压走廊例</span></div>
+        <div class="claim"><b>05 过渡带与作答禁区</b><span>滨河题示范；主类加兼类；作答三禁区</span></div>
+        <div class="claim"><b>06 CP2 预告与路标</b><span>本段动作：做类型辨析卡；CP2 交卷预告；下一段 ls-4-01</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">301.33 s</div><div class="l">成片时长</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">字幕／旁白句</div></div>
+      <div class="stat"><div class="n">40,451</div><div class="l">codegen 字符（终版）</div></div>
+      <div class="stat"><div class="n">80,454</div><div class="l">tokens（decide＋codegen＋重试）</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">空白句／字幕重叠</div></div>
+      <div class="stat"><div class="n">sol high</div><div class="l">决策与代码模型</div></div>
+    </div>
+    <div class="frames">
+      <figure><img src="/lsv/ls-3-05-frame-01.jpg" alt=""><figcaption>21.6 s · 开场钩子</figcaption></figure>
+      <figure><img src="/lsv/ls-3-05-frame-02.jpg" alt=""><figcaption>77.7 s · 专类园、带状绿地与工业遗产</figcaption></figure>
+      <figure><img src="/lsv/ls-3-05-frame-03.jpg" alt=""><figcaption>195.6 s · 六类对照与三步辨析</figcaption></figure>
+      <figure><img src="/lsv/ls-3-05-frame-04.jpg" alt=""><figcaption>285.8 s · CP2 预告与路标</figcaption></figure>
+    </div>
+  </div>
+
+
+  <div class="section">
+    <h2>制作口径</h2>
+    <div class="notes">
+      <div class="note">
+        <h3>本批口径</h3>
+        <ul>
+          <li>模型：llmapi.pro gpt-6.2-sol 高推理（decide／codegen／含门禁重试）</li>
+          <li>旁白：人工定稿 topic 54 句（1,440—1,480 字），storyboard 确定性封装、0 token</li>
+          <li>配音：CosyVoice v2 龙小淳，默认语速（与种子 ls-7-03 同口径）</li>
+          <li>画面：web_2d 浅青灰纸底（#F7F9F8／#FFFFFF／卡面 #EEF4F2），正文最浅 #7A948F，警示红仅“错在哪”侧</li>
+          <li>编码：Chrome 抓帧 → <b>h264_nvenc</b>（preset p4 / rc vbr / cq 20 / b:v 0 / yuv420p）；mux 单层烧入 54 条字幕</li>
+          <li>复核：bottom-ink y≥930／body-ink／qa blank_frames／qwen3-vl 联系表</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h3>待办与已知项</h3>
+        <ul>
+          <li>全课 62 段：B1 已交付 16 段，余 46 段（B2 15／B3 15／B4 16）</li>
+          <li>种子 ls-7-03 290.50 s 接近 290 s 下限，批产统一压到 1,440—1,480 字（295—310 s）</li>
+          <li>教材图内文偏小、第 11 格拆两屏等种子待审问题仍待用户裁定</li>
+        </ul>
+      </div>
+    </div>
+    <div class="docs">
+      <a class="doc" href="/lsv/plan.md">分段方案 v1（62 段）</a>
+      <a class="doc" href="/lsv/ref.md">参考库 v1</a>
+      <a class="doc" href="/lsv/token.md">B1 token 台账</a>
+      <a class="doc" href="/lsv/summary.md">B1 交付摘要</a>
+      <a class="doc" href="/lsv/seed.md">种子 v1 记录（ls-7-03）</a>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>103 · 景观设计基础 · B1 十六段 · 2026-12-18</span>
+    <span><a href="/">◀ 返回总入口</a> · <a href="/inev.html">《室内环境设计初步》B1</a></span>
+  </div>
+
+</div>
+</body>
+</html>
