@@ -11,8 +11,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(r"D:\qjcNetDiskDownload\deepseek-harness\project\103")
-SPEC = json.loads((ROOT / "景观设计基础" / "_ls_b1_spec.json").read_text(encoding="utf-8"))
-SEGS = {s["seg"]: s for s in SPEC["segments"]}
+_segs = []
+for _p in sorted((ROOT / "景观设计基础").glob("_ls_b*_spec.json")):   # 2026-12-18 B2 起合并全部批次
+    _segs += json.loads(_p.read_text(encoding="utf-8"))["segments"]
+SPEC = {"segments": _segs}
+SEGS = {s["seg"]: s for s in _segs}
 
 
 def build(seg: str) -> str:

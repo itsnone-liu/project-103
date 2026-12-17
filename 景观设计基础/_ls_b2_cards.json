@@ -1,0 +1,239 @@
+[
+  {
+    "sid": "ls-4-01",
+    "title": "多摆三个雕塑之前，先问这块地原来什么样",
+    "dur": 300.5,
+    "mb": 15.68,
+    "bytes": 15682613,
+    "chars": 42954,
+    "tokens": {
+      "decide_stepA": 7301,
+      "decide_stepB": 4144,
+      "codegen": 30429,
+      "codegen_retry_subtitle_gate": 74174
+    },
+    "total": 116048,
+    "sections": 6
+  },
+  {
+    "sid": "ls-4-02",
+    "title": "给谁用、他怎么走：1.2 米高差的两个答案",
+    "dur": 288.333,
+    "mb": 13.97,
+    "bytes": 13969040,
+    "chars": 46263,
+    "tokens": {
+      "decide_stepA": 9750,
+      "decide_stepB": 5015,
+      "codegen": 36212,
+      "probe_repair_1": 42052
+    },
+    "total": 93029,
+    "sections": 6
+  },
+  {
+    "sid": "ls-4-03",
+    "title": "一场 30 毫米的雨，落进 960 平方米以后往哪去",
+    "dur": 291.125,
+    "mb": 19.21,
+    "bytes": 19214941,
+    "chars": 54198,
+    "tokens": {
+      "decide_stepA": 7632,
+      "decide_stepB": 3833,
+      "codegen": 30173,
+      "codegen_retry_subtitle_gate": 34815,
+      "probe_repair_1": 46880
+    },
+    "total": 123333,
+    "sections": 6
+  },
+  {
+    "sid": "ls-4-04",
+    "title": "老井周围要能站人：20 平方米里的四笔账",
+    "dur": 295.708,
+    "mb": 28.76,
+    "bytes": 28762570,
+    "chars": 52766,
+    "tokens": {
+      "decide_stepA": 7649,
+      "decide_stepB": 3989,
+      "codegen": 27414,
+      "codegen_retry_subtitle_gate": 38863
+    },
+    "total": 77915,
+    "sections": 6
+  },
+  {
+    "sid": "ls-4-05",
+    "title": "四闸合璧：安全过不了，就别谈好看",
+    "dur": 297.083,
+    "mb": 35.4,
+    "bytes": 35398300,
+    "chars": 45600,
+    "tokens": {
+      "decide_stepA": 8454,
+      "decide_stepB": 3730,
+      "codegen": 32292
+    },
+    "total": 44476,
+    "sections": 6
+  },
+  {
+    "sid": "ls-5-01",
+    "title": "东南 12.4、西北 11.2：先读高差，再画平面",
+    "dur": 302.375,
+    "mb": 20.06,
+    "bytes": 20055914,
+    "chars": 46058,
+    "tokens": {
+      "decide_stepA": 8669,
+      "decide_stepB": 3930,
+      "codegen": 36577
+    },
+    "total": 49176,
+    "sections": 6
+  },
+  {
+    "sid": "ls-5-02",
+    "title": "平均 3% 掩着局部 15%：坡度这笔账要逐段算",
+    "dur": 286.625,
+    "mb": 15.44,
+    "bytes": 15435735,
+    "chars": 32076,
+    "tokens": {
+      "decide_stepA": 8065,
+      "decide_stepB": 4102,
+      "codegen": 26797
+    },
+    "total": 38964,
+    "sections": 6
+  },
+  {
+    "sid": "ls-5-03",
+    "title": "平、坡、台：把水往低处走的路线先画出来",
+    "dur": 304.208,
+    "mb": 17.32,
+    "bytes": 17317980,
+    "chars": 32248,
+    "tokens": {
+      "decide_stepA": 8386,
+      "decide_stepB": 3922,
+      "codegen": 27271,
+      "probe_repair_1": 28996
+    },
+    "total": 68575,
+    "sections": 6
+  },
+  {
+    "sid": "ls-5-04",
+    "title": "台阶答快，坡道答能：同一处高差的两张账",
+    "dur": 296.292,
+    "mb": 18.7,
+    "bytes": 18704993,
+    "chars": 36604,
+    "tokens": {
+      "decide_stepA": 8674,
+      "decide_stepB": 4815,
+      "codegen": 30220,
+      "probe_repair_1": 30383
+    },
+    "total": 74092,
+    "sections": 6
+  },
+  {
+    "sid": "ls-5-05",
+    "title": "24 立方米土的两条路：外运 3,360 元，就地 300 元",
+    "dur": 303.417,
+    "mb": 15.2,
+    "bytes": 15198282,
+    "chars": 42322,
+    "tokens": {
+      "decide_stepA": 8484,
+      "decide_stepB": 4101,
+      "codegen": 29823,
+      "codegen_retry_subtitle_gate": 32370
+    },
+    "total": 74778,
+    "sections": 6
+  },
+  {
+    "sid": "ls-6-01",
+    "title": "树是唯一会长的设计：一棵树的五笔账",
+    "dur": 302.125,
+    "mb": 17.37,
+    "bytes": 17368303,
+    "chars": 35857,
+    "tokens": {
+      "decide_stepA": 7985,
+      "decide_stepB": 3901,
+      "codegen": 34976,
+      "codegen_retry_subtitle_gate": 29610
+    },
+    "total": 76472,
+    "sections": 6
+  },
+  {
+    "sid": "ls-6-02",
+    "title": "树要长在土上，不是长在图上：12 株银杏与地下旧管线",
+    "dur": 307.667,
+    "mb": 14.71,
+    "bytes": 14714544,
+    "chars": 28914,
+    "tokens": {
+      "decide_stepA": 7879,
+      "decide_stepB": 3810,
+      "codegen": 29103
+    },
+    "total": 40792,
+    "sections": 6
+  },
+  {
+    "sid": "ls-6-03",
+    "title": "一棵树的四季：春花、夏荫、秋色、冬枝要排成班表",
+    "dur": 298.708,
+    "mb": 16.65,
+    "bytes": 16647671,
+    "chars": 28364,
+    "tokens": {
+      "decide_stepA": 7408,
+      "decide_stepB": 3772,
+      "codegen": 31344,
+      "codegen_retry_subtitle_gate": 24584
+    },
+    "total": 67108,
+    "sections": 6
+  },
+  {
+    "sid": "ls-6-04",
+    "title": "乔木、灌木、地被：109 立方米种植土怎么分",
+    "dur": 303.042,
+    "mb": 13.85,
+    "bytes": 13845575,
+    "chars": 29427,
+    "tokens": {
+      "decide_stepA": 7626,
+      "decide_stepB": 4044,
+      "codegen": 26528
+    },
+    "total": 38198,
+    "sections": 6
+  },
+  {
+    "sid": "ls-6-05",
+    "title": "孤对列丛群：五种站队语法与 12 株银杏的十年账",
+    "dur": 303.875,
+    "mb": 16.18,
+    "bytes": 16184976,
+    "chars": 36242,
+    "tokens": {
+      "decide_stepA": 8366,
+      "decide_stepB": 3661,
+      "codegen": 28593,
+      "probe_repair_1": 32018,
+      "probe_repair_2": 31640
+    },
+    "total": 104278,
+    "sections": 6
+  }
+]

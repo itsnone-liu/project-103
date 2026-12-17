@@ -12,16 +12,16 @@ import sys
 from pathlib import Path
 
 ROOT = Path(r"D:\qjcNetDiskDownload\deepseek-harness\project\103")
-SPEC = json.loads((ROOT / "景观设计基础" / "_ls_b1_spec.json").read_text(encoding="utf-8"))
-SEGS = {s["seg"]: s for s in SPEC["segments"]}
+# 2026-12-18 B2 起：合并所有 _ls_b*_spec.json；图类从配图清单读，不再手抄
+_segs = []
+for _sp in sorted((ROOT / "景观设计基础").glob("_ls_b*_spec.json")):
+    _segs += json.loads(_sp.read_text(encoding="utf-8"))["segments"]
+SEGS = {s["seg"]: s for s in _segs}
+SPEC = {"segments": _segs}
 BANNED = ["综上", "由此可见", "所谓", "具有重要意义", "高级感", "氛围感", "氛围",
           "视觉冲击力", "考研", "入职", "毋庸置疑", "不言而喻", "赋能", "闭环", "抓手"]
-FIG_CLASS = {
-    "fig-01-01": "A", "fig-01-02": "A", "fig-01-03": "B", "fig-01-04": "F",
-    "fig-01-05": "C", "fig-01-06": "F", "fig-02-02": "A", "fig-02-03": "A",
-    "fig-02-04": "B", "fig-02-07": "B", "fig-02-08": "F", "fig-03-02": "F",
-    "fig-03-07": "F",
-}
+_mf = json.loads((ROOT / "景观设计基础" / "_figures" / "_manifest_figs_v1.0.json").read_text(encoding="utf-8"))
+FIG_CLASS = {it["fig"]: it["cls"] for it in _mf["files"]}
 
 
 def check(seg: str):
