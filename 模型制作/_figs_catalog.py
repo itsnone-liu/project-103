@@ -35,7 +35,7 @@ def main():
         '# 《模型制作》配图总目（figure_catalog）',
         '',
         '> 96 幅＝12 章×8；类配额（bible §8.3 冻结）：A 概念示意 24／B 流程与工序分解 38／C 图版模拟 19／F 数据图表 15。',
-        '> 产线：astra 6.3（gpt-6.3-astra，effort=high）生成 SVG→_figs_qa 结构配色禁语→_figs_layout_qa 版面几何→_figs_render PNG（1600×1200）。',
+        '> 产线：llmapi.pro 直连 astra 6.3（gpt-6.3-astra，effort=high）生成 SVG→_figs_qa 结构配色禁语→_figs_layout_qa 版面几何→_figs_render PNG（1600×1200）。',
         '> B 类图内只落极简短标签（2—5 字）；C 类图内标注"模拟图版，非实拍"。',
         '',
         f'实际配额：A {c["A"]}／B {c["B"]}／C {c["C"]}／F {c["F"]}（共 {sum(c.values())}）',
