@@ -1,0 +1,133 @@
+{
+  "batch": "模型制作 视频课件 B2（第4—6章）",
+  "date": "2026-12-18",
+  "remote_dir": "/apps/ss2archive/103/模型制作/视频/",
+  "count": 15,
+  "total_bytes": 247657649,
+  "spec": "1920x1080 @24fps / h264_nvenc + aac / 54 句字幕烧录 / 时长见 files（门禁 280—330）",
+  "pipeline": "topic 人工定稿 15 份（54 句×1,440—1,470 字）→ _mz_build_sb.py 确定性 storyboard（0 token）→ solapi gpt-6.2-sol 高推理 llmapi 直连（842,192 tok：decide 30 调＋codegen 15 调＋字幕门禁重试 5 调）→ CosyVoice v2 龙小淳 rate_base=0 → Chrome 抓帧→ NVENC 渲染 mux",
+  "fixes": "无人工代码补丁；mz-4-03/mz-6-02/mz-6-03/mz-6-05 走字幕带门禁就地重生成（已入 token 账）",
+  "token_ledger": "模型制作/视频课件_B2_token台账.md（repo）",
+  "files": [
+    {
+      "file": "final_mz-4-01.mp4",
+      "bytes": 14285630,
+      "sha256": "83c0ec081fae15daf8dc716242146699c4f27d8dc3ee632c1793fc4a665c317e",
+      "seg": "mz-4-01",
+      "title": "为什么直接开切会翻车",
+      "duration_s": 289.54
+    },
+    {
+      "file": "final_mz-4-02.mp4",
+      "bytes": 15198190,
+      "sha256": "e83ab3f25e1d9481ec991cd67de536ad9bf968cafe509231758bb3a821005eae",
+      "seg": "mz-4-02",
+      "title": "读图三问",
+      "duration_s": 289.88
+    },
+    {
+      "file": "final_mz-4-03.mp4",
+      "bytes": 16998197,
+      "sha256": "4a748412a8eb50c6ef2c6efd3172c35c9c29b01686db201eab2fe104b1ef3ef8",
+      "seg": "mz-4-03",
+      "title": "拆件：从整机到零件的两次翻译",
+      "duration_s": 296.75
+    },
+    {
+      "file": "final_mz-4-04.mp4",
+      "bytes": 25096705,
+      "sha256": "e54e49a80bcd8ab44668675fb62bfeb73af033a0b97a848c17b5432510acfc1a",
+      "seg": "mz-4-04",
+      "title": "开料单：四列表、套裁与损耗",
+      "duration_s": 294.79
+    },
+    {
+      "file": "final_mz-4-05.mp4",
+      "bytes": 13753293,
+      "sha256": "a01e76db775320ed921d74da21fb52c506909547db19c81b7badf3fe9c7ca664",
+      "seg": "mz-4-05",
+      "title": "排程与动手前十查",
+      "duration_s": 289.25
+    },
+    {
+      "file": "final_mz-5-01.mp4",
+      "bytes": 13961984,
+      "sha256": "4e59d79c7c04e51772cf455504ec8aacb412f30b0dd638888ee280bed1895a48",
+      "seg": "mz-5-01",
+      "title": "工位先立规矩",
+      "duration_s": 293.08
+    },
+    {
+      "file": "final_mz-5-02.mp4",
+      "bytes": 13456971,
+      "sha256": "3d20c6a9bcd0bca7bc17b88efb9a310236769c557413c83f48e5d14e56ca45fc",
+      "seg": "mz-5-02",
+      "title": "五类工具谱系",
+      "duration_s": 287.92
+    },
+    {
+      "file": "final_mz-5-03.mp4",
+      "bytes": 11647569,
+      "sha256": "50bcfdb18d8dd70c7756d7e18f7d102608f52cf1f02b5ae09d318ea99b6d4d32",
+      "seg": "mz-5-03",
+      "title": "工位四区与桌面秩序",
+      "duration_s": 292.71
+    },
+    {
+      "file": "final_mz-5-04.mp4",
+      "bytes": 13069822,
+      "sha256": "afa5783588600269939f31ea7d9051270bb14896d52e619a2f61ed21b139ad94",
+      "seg": "mz-5-04",
+      "title": "安全纪律三条：刀、化、姿",
+      "duration_s": 286.71
+    },
+    {
+      "file": "final_mz-5-05.mp4",
+      "bytes": 16680823,
+      "sha256": "ae688086c24ea4f9cdc2d079eb2542744fa34f5086efe9d4c2f226c38db379d9",
+      "seg": "mz-5-05",
+      "title": "裁一条合格的直线",
+      "duration_s": 291.62
+    },
+    {
+      "file": "final_mz-6-01.mp4",
+      "bytes": 29155194,
+      "sha256": "64094889f5f43167a3d9d611a3fc224a2dea04bd6d89355a5872749b33e4caf0",
+      "seg": "mz-6-01",
+      "title": "五十条直线：线歪的三种原因",
+      "duration_s": 282.88
+    },
+    {
+      "file": "final_mz-6-02.mp4",
+      "bytes": 16929905,
+      "sha256": "951ff3a5e1c322531b5992430c83084154c0c55ba2c7ce2276c465b3639cce88",
+      "seg": "mz-6-02",
+      "title": "纸材谱系",
+      "duration_s": 293.88
+    },
+    {
+      "file": "final_mz-6-03.mp4",
+      "bytes": 14032374,
+      "sha256": "25bc1223f60fd83c678637619c90fc3f57d4e13d34deb26bd68f2e7f77e1db3b",
+      "seg": "mz-6-03",
+      "title": "裁切参数",
+      "duration_s": 283.58
+    },
+    {
+      "file": "final_mz-6-04.mp4",
+      "bytes": 16219194,
+      "sha256": "ab62600a40c5847dc698cec94de86069355d1b88e5231c3a9aef4f8ce623f2e6",
+      "seg": "mz-6-04",
+      "title": "V 槽折弯",
+      "duration_s": 293.0
+    },
+    {
+      "file": "final_mz-6-05.mp4",
+      "bytes": 17171798,
+      "sha256": "f3fae3221d221b7001041353e118ef90172126b2cca121ee29684ad02238cf29",
+      "seg": "mz-6-05",
+      "title": "CP3 房间盒",
+      "duration_s": 298.17
+    }
+  ]
+}
