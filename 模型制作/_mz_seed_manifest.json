@@ -1,0 +1,10 @@
+{
+ "file": "final_mz-7-04.mp4",
+ "bytes": 13846066,
+ "seg": "mz-7-04",
+ "title": "山是叠出来的：等高线三层账",
+ "spec": "291.38 s / 1080p24 / 6993 帧 / h264_nvenc + aac / 54 条字幕 mux 烧入",
+ "pipeline": "astra 6.3 llmapi 直连高推理（5 调用 91,437 tok）＋CosyVoice v2＋web_2d＋NVENC",
+ "git": "033f0e8",
+ "date": "2026-12-18"
+}

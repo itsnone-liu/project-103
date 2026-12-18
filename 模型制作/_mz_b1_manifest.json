@@ -1,0 +1,141 @@
+{
+  "batch": "模型制作 视频课件 B1（绪论＋第1—3章）",
+  "date": "2026-12-18",
+  "remote_dir": "/apps/ss2archive/103/模型制作/视频/",
+  "count": 16,
+  "total_bytes": 272205121,
+  "spec": "1920x1080 @24fps / h264_nvenc (Lavc63.20.100) + aac / 54 句字幕烧录 / 时长 282.3—297.5 s（门禁 280—330）",
+  "pipeline": "topic 人工定稿 16 份（54 句×1,440—1,470 字）→ _mz_build_sb.py 确定性 storyboard（0 token）→ solapi gpt-6.2-sol 高推理 llmapi 直连（963,996 tok：decide 32 调＋codegen 16 调＋重试 8 调）→ CosyVoice v2 龙小淳 rate_base=0（mz-00 语速 -2%）→ Chrome 抓帧→ NVENC 渲染 mux",
+  "fixes": "mz-1-05 TTS 句首静音裁剪；mz-3-03 对证窗分支人工补丁 2 行＋重渲（0 token）",
+  "token_ledger": "模型制作/视频课件_B1_token台账.md（repo）",
+  "files": [
+    {
+      "file": "final_mz-00.mp4",
+      "bytes": 14423706,
+      "sha256": "3efb56c0c258a6c9f43aeeb6a9b33d207bedb4eaadea4117e133db880d2dafa0",
+      "seg": "mz-00",
+      "title": "图纸说不清的，模型替你说：一门手艺课的地图",
+      "duration_s": 282.33
+    },
+    {
+      "file": "final_mz-1-01.mp4",
+      "bytes": 17460082,
+      "sha256": "18cda522c479bdf42a8bbb7d2b2632aa6989f2a893e46f6380c9ba7afd6b4e80",
+      "seg": "mz-1-01",
+      "title": "图纸说不清的事，模型能说清吗",
+      "duration_s": 285.0
+    },
+    {
+      "file": "final_mz-1-02.mp4",
+      "bytes": 15520159,
+      "sha256": "1779b332c69a78612b9fd81d6346f299631f5fe95246bd96ab3d377b39dcff29",
+      "seg": "mz-1-02",
+      "title": "设计师在什么时候做模型",
+      "duration_s": 288.04
+    },
+    {
+      "file": "final_mz-1-03.mp4",
+      "bytes": 14238212,
+      "sha256": "d5aa7174404354906787e5841eb9513318ae76b3ecd86a31b60f9aaaaba2b11d",
+      "seg": "mz-1-03",
+      "title": "模型在设计与施工之间管什么",
+      "duration_s": 288.79
+    },
+    {
+      "file": "final_mz-1-04.mp4",
+      "bytes": 16833876,
+      "sha256": "003068eb9c5a87bdb7fc170a6c0a97a542b2ac6fcb2830d9baab2e8aab0c5cd3",
+      "seg": "mz-1-04",
+      "title": "一台模型值多少钱工多少时",
+      "duration_s": 292.79
+    },
+    {
+      "file": "final_mz-1-05.mp4",
+      "bytes": 13698777,
+      "sha256": "f22b8631f50eb1a7de4662ca6f0ac961fa89a1278c70e21f241eb387ea3de393",
+      "seg": "mz-1-05",
+      "title": "线上怎么学一门手艺课",
+      "duration_s": 287.58
+    },
+    {
+      "file": "final_mz-2-01.mp4",
+      "bytes": 14012200,
+      "sha256": "676c92a2c2a3c0a9d22d954be2695dacf4db79c09fc4657fdcb84028cab40aaa",
+      "seg": "mz-2-01",
+      "title": "先问给谁看、看完做什么",
+      "duration_s": 290.83
+    },
+    {
+      "file": "final_mz-2-02.mp4",
+      "bytes": 16484444,
+      "sha256": "6c603f5b5f6caa3ae417bbc097abce4f0e3ff00bedb7654376acdf0c8f94bc9e",
+      "seg": "mz-2-02",
+      "title": "三档深度：草模、研究、表现",
+      "duration_s": 289.29
+    },
+    {
+      "file": "final_mz-2-03.mp4",
+      "bytes": 15561932,
+      "sha256": "e61a0f080fb92c61b8c1a9887daab654a13d08ba36d6e965e4235c4513014b6f",
+      "seg": "mz-2-03",
+      "title": "四类对象：建筑、室内、景观、规划",
+      "duration_s": 293.04
+    },
+    {
+      "file": "final_mz-2-04.mp4",
+      "bytes": 49910012,
+      "sha256": "2d04e1bfb98872edcefe474391b4b1ae95a68dfdf94ed55cbf4321ac133a2960",
+      "seg": "mz-2-04",
+      "title": "深度四定：用途、比例、工时、预算",
+      "duration_s": 287.96
+    },
+    {
+      "file": "final_mz-2-05.mp4",
+      "bytes": 14766460,
+      "sha256": "bbf37d63b5b4034cb839423fef4c42357aed19f4b0e0acb2291a02e90f007597",
+      "seg": "mz-2-05",
+      "title": "一案三模与错配的代价",
+      "duration_s": 296.21
+    },
+    {
+      "file": "final_mz-3-01.mp4",
+      "bytes": 13523896,
+      "sha256": "e68cb3ff6ee0deb5b72e920bbdb495001cff8c35ae478a99949e5a8ec1a100f4",
+      "seg": "mz-3-01",
+      "title": "比例是一个除法，两种读法",
+      "duration_s": 286.71
+    },
+    {
+      "file": "final_mz-3-02.mp4",
+      "bytes": 13859832,
+      "sha256": "d3790b83d84afa5c8911daa2703368eebc8a15730595b17d90fd93b0396970d0",
+      "seg": "mz-3-02",
+      "title": "三档常用比例的手感",
+      "duration_s": 283.04
+    },
+    {
+      "file": "final_mz-3-03.mp4",
+      "bytes": 14337807,
+      "sha256": "aa6ac79dd70a7e71a5e00ac83320d59f5069329db9eb82ed2b0ffa23f37890c6",
+      "seg": "mz-3-03",
+      "title": "换算不出错的三道防线",
+      "duration_s": 288.46
+    },
+    {
+      "file": "final_mz-3-04.mp4",
+      "bytes": 12435015,
+      "sha256": "f5d377491cdea2723e4f6a2bfba397cda0db35aca8b8a65cd479c32aa5c7e66f",
+      "seg": "mz-3-04",
+      "title": "比例决定材料厚度",
+      "duration_s": 287.38
+    },
+    {
+      "file": "final_mz-3-05.mp4",
+      "bytes": 15138711,
+      "sha256": "aee43aef7d4b64675e23b34b7c3b747c97b48da39e247631b60bc0c0e7825f7f",
+      "seg": "mz-3-05",
+      "title": "尺度感与连坐事故",
+      "duration_s": 297.5
+    }
+  ]
+}
