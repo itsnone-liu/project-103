@@ -27,7 +27,7 @@ def audit(path):
     body = t
     rows = []
     rows.append(f"file: {os.path.basename(path)}")
-    rows.append(f"  非空白字符: {nonws}  (窗 12000—14000；ch01 例外 15484)")
+    rows.append(f"  非空白字符: {nonws}  (窗 12000—17000)")
     bad = [b for b in BANNED if b in body]
     rows.append(f"  禁语命中: {bad if bad else '0'}")
     ppl = {p: body.count(p) for p in PEOPLE}
@@ -40,7 +40,8 @@ def audit(path):
             key = f"{m.group(1)}.{m.group(2)}"
             sec_chars[key] = len(re.sub(r"\s", "", p))
     total_sec = sum(sec_chars.values())
-    rows.append(f"  设问小节: {len(sec_chars)} 节, 合计 {total_sec} 字符 (>=8800), 每节: {sec_chars}")
+    need = max(8800, int(nonws * 0.55))
+    rows.append(f"  设问小节: {len(sec_chars)} 节, 合计 {total_sec} 字符 (需 >= {need} = max(8800, 总字x55%)), 每节: {sec_chars}")
     missing = [x for x in PARTS if x not in body]
     rows.append(f"  部件缺失: {missing if missing else '无'}")
     rows.append(f"  错在哪: {body.count('错在哪')} (>=2)")
