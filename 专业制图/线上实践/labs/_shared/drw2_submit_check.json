@@ -11,9 +11,10 @@
    "targetOrigin 使用通配符 '*'": false,
    "使用 window.postMessage 到自身通配": false
   },
-  "ok": false,
-  "payload_var": null,
-  "same_string": false,
+  "ok": true,
+  "payload_key": "resultHtml",
+  "payload_var": "resultHtml",
+  "same_string": true,
   "target_from_param": true,
   "lab": "DRW2-L01"
  },
@@ -29,9 +30,10 @@
    "targetOrigin 使用通配符 '*'": false,
    "使用 window.postMessage 到自身通配": false
   },
-  "ok": false,
-  "payload_var": null,
-  "same_string": false,
+  "ok": true,
+  "payload_key": "resultHtml",
+  "payload_var": "resultHtml",
+  "same_string": true,
   "target_from_param": true,
   "lab": "DRW2-L02"
  },
@@ -47,9 +49,10 @@
    "targetOrigin 使用通配符 '*'": false,
    "使用 window.postMessage 到自身通配": false
   },
-  "ok": false,
-  "payload_var": null,
-  "same_string": false,
+  "ok": true,
+  "payload_key": "resultHtml",
+  "payload_var": "resultHtml",
+  "same_string": true,
   "target_from_param": true,
   "lab": "DRW2-L03"
  },

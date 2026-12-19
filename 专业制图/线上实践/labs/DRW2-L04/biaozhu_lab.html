@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DRW2-L04 标注四要素与三层尺寸链闭合</title>
+<style>
+:root{--paper:#E9F0EE;--card:#F3F7F5;--ink:#24312E;--blue:#2C6E8F;--err:#B03A2E}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.55}
+body{min-height:100vh}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+button,select,input,textarea{background:var(--card);border:1px solid var(--ink);border-radius:4px}
+button{padding:7px 12px;cursor:pointer;font-weight:650}
+button:hover:not(:disabled),select:focus,input:focus,textarea:focus{border-color:var(--blue);outline:2px solid var(--blue);outline-offset:1px}
+button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.48;cursor:not-allowed}
+button.primary{background:var(--blue);border-color:var(--blue);color:var(--card)}
+button.err{color:var(--err);border-color:var(--err)}
+button.quiet{background:var(--paper)}
+header{min-height:74px;border-top:3px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--card);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.course{font:700 12px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;color:var(--blue)}
+h1{font-size:18px;margin:0;line-height:1.3}
+.head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.progress-wrap{display:flex;align-items:center;gap:7px;font:700 12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--blue)}
+.progress-ring{width:48px;height:48px;transform:rotate(-90deg)}
+.progress-ring circle{fill:none;stroke:var(--paper);stroke-width:4}
+.progress-ring .progress{stroke:var(--blue);stroke-linecap:round;transition:stroke-dashoffset .2s}
+main{display:grid;grid-template-columns:256px minmax(0,1fr) 320px;gap:16px;padding:16px;align-items:start}
+aside,section{min-width:0}
+.panel{background:var(--card);border:1px solid var(--ink);box-shadow:none}
+.panel+.panel{margin-top:16px}
+.panel-title{margin:0;padding:9px 12px;border-bottom:2px solid var(--ink);font-size:14px;background:var(--paper)}
+.panel-body{padding:12px}
+#task{position:sticky;top:16px}
+#panel{position:sticky;top:16px}
+.context{border-left:3px solid var(--blue);padding-left:10px;margin:0 0 14px}
+.small{font-size:12px;color:var(--ink)}
+.muted{opacity:.72}
+.notice{border:1px dashed var(--blue);padding:9px;margin-top:10px}
+ul,ol{padding-left:20px}
+li{margin:6px 0}
+.field{display:block;margin:10px 0}
+.field>span{display:block;font-weight:700;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:7px 8px}
+.field textarea{min-height:86px;resize:vertical}
+.identity-grid{display:grid;gap:8px}
+#stage{padding:12px;background:var(--card);border:1px solid var(--ink);transition:border-color .12s}
+#stage.flash{border:3px solid var(--blue)}
+.stage-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.stage-top h2{margin:0 0 3px;font-size:20px}
+.stage-badge{white-space:nowrap;border:1px solid var(--blue);color:var(--blue);padding:4px 8px;font:700 12px ui-monospace,SFMono-Regular,Consolas,monospace}
+.feedback-line{min-height:42px;margin:10px 0;border:1px solid var(--blue);border-left-width:3px;padding:8px 10px;background:var(--paper);font-weight:650}
+.feedback-line.error{border-color:var(--err);color:var(--err)}
+.ring-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}
+.ring-nav button{text-align:left;line-height:1.35;background:var(--paper)}
+.ring-nav button.active{border:2px solid var(--blue);color:var(--blue)}
+.ring-nav button.passed{border-bottom:3px solid var(--blue)}
+.ring-nav button.locked{border-style:dashed;color:var(--ink);opacity:.68}
+.ring-section{border-top:2px solid var(--ink);padding-top:14px;margin-top:14px}
+.ring-section h3{margin:0 0 10px;font-size:17px}
+.ring-section h4{margin:0 0 7px;font-size:14px}
+.card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mini-card{border:1px solid var(--ink);padding:10px;background:var(--paper)}
+.mini-card.wide{grid-column:1/-1}
+.choice-card{position:relative}
+.choice-card .rule-no{font:700 12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--blue)}
+.explanation{border-left:2px solid var(--blue);padding:6px 9px;margin-top:8px;background:var(--paper)}
+.plan-wrap{overflow:auto;border:1px solid var(--ink);background:var(--paper)}
+.plan-wrap svg{display:block;width:100%;min-width:520px;height:auto}
+.ghost{border:1px dashed var(--blue)!important}
+.chain-grid{display:grid;gap:14px}
+.chain-block{border:1px solid var(--ink);background:var(--paper);padding:9px}
+.chain-block h4{display:flex;justify-content:space-between;align-items:center}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+th,td{text-align:left;padding:7px;border-bottom:1px solid var(--ink);vertical-align:middle}
+th{background:var(--paper);font-size:12px}
+.segment-table th:nth-child(1){width:38px}.segment-table th:nth-child(3){width:112px}.segment-table th:nth-child(4){width:100px}.segment-table th:nth-child(5){width:82px}
+.segment-table input{width:100%;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.closure{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:8px 2px 1px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.delta-zero{color:var(--blue);font-weight:800}.delta-error{color:var(--err);font-weight:800}
+.preview-chain{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}
+.preview-chain div{border:1px dashed var(--blue);min-height:68px;padding:8px;color:var(--blue)}
+.layer-table select{min-width:104px}
+.cross-grid{display:grid;gap:10px}
+.cross-item{border:1px solid var(--ink);padding:9px;background:var(--paper)}
+.cross-item select{width:100%;margin-top:6px}
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12px}
+.legend .blue{color:var(--blue)}.legend .err-text{color:var(--err)}
+.error-target{outline:3px solid var(--err)!important;outline-offset:2px;animation:errPulse .65s ease 1}
+@keyframes errPulse{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 5px var(--paper)}}
+.feedback-box{font-size:13px;min-height:56px}
+.feedback-box ul{margin:0;padding-left:18px}
+.feedback-box li{margin:5px 0}
+.locate-button{margin-top:8px;width:100%;border-color:var(--err);color:var(--err)}
+.teacher-box{min-height:70px}
+.record-list{list-style:none;margin:0;padding:0}
+.record-list li{border-bottom:1px solid var(--ink);padding:7px 0;margin:0;font-size:12px}
+.record-list .tick{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--blue);font-weight:800}
+.record-list .event-type{font-weight:700}
+.legend-note{border-top:1px solid var(--ink);margin-top:10px;padding-top:8px}
+#self-overlay[hidden]{display:none}
+#self-overlay{position:fixed;inset:0;background:var(--paper);z-index:50;padding:24px;overflow:auto}
+.self-panel{max-width:1100px;margin:0 auto;background:var(--card);border:3px solid var(--ink);padding:16px}
+.self-panel header{padding:0 0 10px;margin-bottom:10px;background:var(--card);border-bottom:2px solid var(--ink)}
+.self-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--paper);border:1px solid var(--ink);padding:10px;max-height:330px;overflow:auto;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+.test-table td:first-child{width:70px}.pass{color:var(--blue);font-weight:800}.fail{color:var(--err);font-weight:800}
+@media(max-width:1099px){main{grid-template-columns:1fr}#task,#panel{position:static}.card-grid{grid-template-columns:1fr}.preview-chain{grid-template-columns:1fr}.self-grid{grid-template-columns:1fr}}
+@media(max-width:680px){header{align-items:flex-start;flex-direction:column}.ring-nav{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}main{padding:8px}.stage-top{flex-direction:column}.segment-table{font-size:12px}.segment-table th:nth-child(2){min-width:150px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg class="progress-ring" viewBox="0 0 48 48" aria-label="实验进度">
+      <circle cx="24" cy="24" r="20"></circle>
+      <circle class="progress" id="progress-circle" cx="24" cy="24" r="20" stroke-dasharray="125.664" stroke-dashoffset="125.664"></circle>
+    </svg>
+    <div>
+      <div class="course">DRW2-L04 · 专业制图（14733）</div>
+      <h1>标注四要素与三层尺寸链闭合</h1>
+    </div>
+  </div>
+  <div class="head-actions">
+    <span class="progress-wrap" id="progress-text">进度 0/3</span>
+    <button type="button" id="export-json">导出 JSON</button>
+    <button type="button" class="primary" id="submit-report">提交报告</button>
+    <button type="button" id="f9-open">F9 自检</button>
+  </div>
+</header>
+
+<main>
+  <aside id="task">
+    <section class="panel">
+      <h2 class="panel-title">任务卡 · 本轮要做什么</h2>
+      <div class="panel-body">
+        <p class="context">郑师傅站在青禾巷工地的毛坯房里，量出墙长却没有说清“中间那根柱子离西墙多远”。本轮要把量法、起量口径、分段账与尺寸层级一次讲明白。</p>
+        <h3>本轮目标</h3>
+        <ol>
+          <li>判清尺寸界线、尺寸线、尺寸起止符号、尺寸数字，并排定画法顺序。</li>
+          <li>确定本图统一从哪一套尺寸体系起量。</li>
+          <li>录入南、北、东三条尺寸链的 10 个分段，跑出带符号闭合差。</li>
+          <li>把 6 个尺寸分到总尺寸、定位尺寸、细分尺寸三层。</li>
+          <li>核对三条交叉对数、A3 字高档位与两句尺寸口径。</li>
+        </ol>
+        <div class="notice small"><strong>操作提示：</strong>先算再标；分段和＝总长才算闭合；点右栏条目可定位；返回修改会重新核对后续环。</div>
+        <h3>身份</h3>
+        <div class="identity-grid">
+          <label class="field"><span>姓名</span><input id="identity-name" type="text" autocomplete="name" placeholder="请输入姓名"></label>
+          <label class="field"><span>学号</span><input id="identity-id" type="text" inputmode="numeric" autocomplete="off" placeholder="请输入学号"></label>
+        </div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 class="panel-title">口径声明</h2>
+      <div class="panel-body small">
+        <p>青禾巷 17 号二层文具工作室为教学假设。尺寸与字高档位为教学常用值，不对真实工程下合规结论。</p>
+        <p><strong>本图口径：</strong><span class="num">标注尺寸为净尺寸</span></p>
+        <p><strong>查核入口：</strong>真实工程的标注执行标准、字高执行口径和具体出图要求须核验；本卡只提示教材第 4 章与课程查核渠道，不替代现行标准原文。</p>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 class="panel-title">标注状态</h2>
+      <div class="panel-body small">
+        <p>已核实：课程 14733、教材第 4 章 §4.1–§4.6。</p>
+        <p>教学常用值：净尺寸 5600×4500、字高 2.5 mm、四要素与画法顺序。</p>
+        <p>教学假设：项目场景、构造尺寸及闭合容差 ±1 mm。</p>
+        <p>须核验：真实工程执行标准。</p>
+      </div>
+    </section>
+  </aside>
+
+  <section id="stage" aria-label="标注工作区">
+    <div class="stage-top">
+      <div>
+        <h2 id="ring-title">环 1 · 四要素与起量面</h2>
+        <div class="small muted" id="ring-subtitle">先确认标注语言，再进入尺寸账。</div>
+      </div>
+      <span class="stage-badge" id="stage-badge">等待开始</span>
+    </div>
+    <div class="feedback-line" id="feedback-line" aria-live="polite">点击“开始标注”进入任务；点空白也会得到回应。</div>
+    <nav class="ring-nav" aria-label="任务环导航">
+      <button type="button" id="ring-1" data-ring="1">① 四要素与起量面</button>
+      <button type="button" id="ring-2" data-ring="2" aria-disabled="true">② 分段与闭合账</button>
+      <button type="button" id="ring-3" data-ring="3" aria-disabled="true">③ 层级与交叉对数</button>
+    </nav>
+    <div style="margin-bottom:10px"><button type="button" class="primary" id="begin">开始标注</button></div>
+
+    <section class="ring-section" id="ring-section-1">
+      <h3 id="heading-1">环 1 · 四要素与起量面</h3>
+      <div class="card-grid">
+        <div class="mini-card choice-card">
+          <div class="rule-no">R01 · §4.2</div>
+          <label class="field" for="sel-elements"><span>一条完整尺寸由哪四样组成？</span><select id="sel-elements" data-ring-control="1"></select></label>
+        </div>
+        <div class="mini-card choice-card">
+          <div class="rule-no">R02 · §4.2</div>
+          <label class="field" for="sel-order"><span>徒手画尺寸的唯一正确顺序</span><select id="sel-order" data-ring-control="1"></select></label>
+        </div>
+        <div class="mini-card choice-card wide">
+          <div class="rule-no">R03 · §4.1 / §4.3</div>
+          <label class="field" for="sel-basis"><span>本张图统一按哪套尺寸体系标注？</span><select id="sel-basis" data-ring-control="1"></select></label>
+          <div class="explanation small">图签写“标注尺寸为净尺寸”。净长 5600、净宽 4500；轴线间距与外皮尺寸不在同一张图上混用。</div>
+        </div>
+        <div class="mini-card wide">
+          <div class="rule-no">图纸语义预览 · 墨线三阶</div>
+          <div class="plan-wrap">
+            <svg viewBox="0 0 760 250" role="img" aria-label="尺寸标注三阶墨线示意">
+              <rect x="90" y="58" width="510" height="125" fill="none" stroke="var(--ink)" stroke-width="3"></rect>
+              <rect x="590" y="58" width="42" height="125" fill="none" stroke="var(--ink)" stroke-width="2"></rect>
+              <line x1="90" y1="145" x2="132" y2="145" stroke="var(--ink)" stroke-width="3"></line>
+              <line x1="428" y1="145" x2="590" y2="145" stroke="var(--ink)" stroke-width="3"></line>
+              <line x1="132" y1="194" x2="428" y2="194" stroke="var(--blue)" stroke-width="1"></line>
+              <line x1="132" y1="184" x2="132" y2="203" stroke="var(--blue)" stroke-width="1"></line>
+              <line x1="428" y1="184" x2="428" y2="203" stroke="var(--blue)" stroke-width="1"></line>
+              <text x="280" y="215" text-anchor="middle" fill="var(--blue)" font-family="monospace" font-size="14">1800</text>
+              <line x1="90" y1="32" x2="600" y2="32" stroke="var(--ink)" stroke-width="2"></line>
+              <line x1="90" y1="25" x2="90" y2="40" stroke="var(--ink)" stroke-width="2"></line>
+              <line x1="600" y1="25" x2="600" y2="40" stroke="var(--ink)" stroke-width="2"></line>
+              <text x="345" y="25" text-anchor="middle" fill="var(--ink)" font-family="monospace" font-size="14">5600</text>
+              <text x="100" y="102" fill="var(--ink)" font-family="sans-serif" font-size="13">南窗洞</text>
+              <text x="252" y="96" fill="var(--blue)" font-family="sans-serif" font-size="13">细实线：尺寸线</text>
+              <text x="495" y="96" fill="var(--blue)" font-family="sans-serif" font-size="13">蓝注</text>
+            </svg>
+          </div>
+          <div class="legend"><span class="blue">蓝注：教学提示</span><span>3 px 主轮廓</span><span>2 px 中线</span><span>1 px 细实线</span><span class="err-text">ERR：核对未过的目标</span></div>
+        </div>
+        <div class="mini-card wide">
+          <h4>三条尺寸链首屏轮廓（GHOST）</h4>
+          <div class="preview-chain">
+            <div><strong>南墙链</strong><br>4 段 · 总长 5600 mm</div>
+            <div><strong>北墙链</strong><br>3 段 · 总长 5600 mm</div>
+            <div><strong>东墙链</strong><br>3 段 · 总长 4500 mm</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ring-section" id="ring-section-2" hidden>
+      <h3 id="heading-2">环 2 · 分段录入与闭合账</h3>
+      <p class="small">每条链从实体边起量，同一方向走；累计列由系统计算，闭合差＝已录分段和−总长。闭合容差 ±1 mm 属教学假设。</p>
+      <div class="chain-grid" id="chain-tables"></div>
+    </section>
+
+    <section class="ring-section" id="ring-section-3" hidden>
+      <h3 id="heading-3">环 3 · 层级归属与交叉对数</h3>
+      <div class="two-col">
+        <div class="mini-card">
+          <h4>R06 · 六个数各归其层</h4>
+          <table class="layer-table">
+            <thead><tr><th>题号</th><th>给出的数</th><th>层级归属</th></tr></thead>
+            <tbody id="layer-rows"></tbody>
+          </table>
+        </div>
+        <div class="mini-card">
+          <h4>R08 · A3 尺寸数字字高</h4>
+          <label class="field" for="sel-font_height"><span>选择字高档位</span><select id="sel-font_height" data-ring-control="3"></select></label>
+          <div class="explanation small">A3 取 2.5 mm（教学常用值）。3.5 mm 用于 A0/A1，2.0 mm 用于 A4。</div>
+        </div>
+      </div>
+      <div class="cross-grid" style="margin-top:12px">
+        <h4>R07 · 三条交叉对数</h4>
+        <div id="cross-items"></div>
+      </div>
+      <div class="mini-card" style="margin-top:12px">
+        <h4>R09 · 两句尺寸口径</h4>
+        <div class="two-col">
+          <label class="field" for="sel-rules-r1"><span>第一句</span><select id="sel-rules-r1" data-ring-control="3"></select></label>
+          <label class="field" for="sel-rules-r2"><span>第二句</span><select id="sel-rules-r2" data-ring-control="3"></select></label>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <aside id="panel">
+    <section class="panel">
+      <h2 class="panel-title">观察层 · 你做了什么</h2>
+      <div class="panel-body" id="observation"><div class="small">尚无操作记录。</div></div>
+    </section>
+    <section class="panel">
+      <h2 class="panel-title">规则建议层 · 确定性核对</h2>
+      <div class="panel-body feedback-box" id="rule-feedback"><div class="small">当前环尚未核对。</div></div>
+    </section>
+    <section class="panel">
+      <h2 class="panel-title">教师判断层 · 占位留白</h2>
+      <div class="panel-body teacher-box">
+        <label class="field"><span>评语</span><textarea id="teacher-comment" placeholder="由教师填写"></textarea></label>
+        <label class="field"><span>署名</span><input id="teacher-by" type="text" placeholder="由教师填写"></label>
+        <div class="small muted">score 恒为 null；程序不生成合格或不合格总分。</div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 class="panel-title">记录列表 · 最新 8 条</h2>
+      <div class="panel-body"><ul class="record-list" id="record-list"><li>暂无记录</li></ul></div>
+    </section>
+  </aside>
+</main>
+
+<div id="self-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="self-title">
+  <div class="self-panel">
+    <header><h2 id="self-title">F9 只读自检</h2><button type="button" id="f9-close">关闭</button></header>
+    <div class="self-grid">
+      <section><h3>自检结果</h3><table class="test-table"><thead><tr><th>结果</th><th>项目</th><th>详情</th></tr></thead><tbody id="self-tests"></tbody></table></section>
+      <section><h3>当前 state 快照</h3><pre id="self-state"></pre><h3>导出预览前 400 字符</h3><pre id="self-export"></pre></section>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const CORRECT = {
+    elements:'四要素齐全：尺寸界线、尺寸线、尺寸起止符号、尺寸数字',
+    order:'尺寸界线 → 尺寸线 → 尺寸起止符号 → 尺寸数字',
+    basis:'净尺寸 5600×4500',
+    layers:{L1:'总尺寸',L2:'总尺寸',L3:'定位尺寸',L4:'定位尺寸',L5:'定位尺寸',L6:'细分尺寸'},
+    cross:{X1:'2600＋900＝3500',X2:'900−450＝900',X3:'1400＋1200＝2600'},
+    font_height:'2.5',
+    rules:{r1:'尺寸不重复标',r2:'内外不混标'}
+  };
+
+  const ELEMENT_OPTIONS = [CORRECT.elements,'三缺起止符号','把尺寸界线当轮廓线','把箭头当数字'];
+  const ORDER_OPTIONS = [CORRECT.order,'尺寸界线 → 尺寸起止符号 → 尺寸线 → 尺寸数字','尺寸数字 → 尺寸界线 → 尺寸线 → 尺寸起止符号','尺寸界线 → 尺寸线 → 尺寸数字 → 尺寸起止符号'];
+  const BASIS_OPTIONS = [CORRECT.basis,'轴线间距 5840×4740','外皮尺寸 6080×4980'];
+
+  const SEGMENT_DEFS = [
+    {chain:'南墙',index:1,key:'seg-south-1',from_edge:'西墙内皮',to_edge:'南窗洞西边'},
+    {chain:'南墙',index:2,key:'seg-south-2',from_edge:'南窗洞西边',to_edge:'南窗洞东边'},
+    {chain:'南墙',index:3,key:'seg-south-3',from_edge:'南窗洞东边',to_edge:'东南角构造柱西面'},
+    {chain:'南墙',index:4,key:'seg-south-4',from_edge:'东南角构造柱西面',to_edge:'东南角构造柱东面'},
+    {chain:'北墙',index:1,key:'seg-north-1',from_edge:'西墙内皮',to_edge:'门洞西边'},
+    {chain:'北墙',index:2,key:'seg-north-2',from_edge:'门洞西边',to_edge:'门洞东边'},
+    {chain:'北墙',index:3,key:'seg-north-3',from_edge:'门洞东边',to_edge:'东墙内皮'},
+    {chain:'东墙',index:1,key:'seg-east-1',from_edge:'南墙内皮',to_edge:'构造柱东面'},
+    {chain:'东墙',index:2,key:'seg-east-2',from_edge:'构造柱东面',to_edge:'东窗洞东面'},
+    {chain:'东墙',index:3,key:'seg-east-3',from_edge:'东窗洞东面',to_edge:'东墙内皮'}
+  ];
+  const CORRECT_VALUES = [2600,1800,960,240,4250,900,450,240,1200,3060];
+  const CHAIN_DEFS = {
+    '南墙':{total:5600,keys:['seg-south-1','seg-south-2','seg-south-3','seg-south-4']},
+    '北墙':{total:5600,keys:['seg-north-1','seg-north-2','seg-north-3']},
+    '东墙':{total:4500,keys:['seg-east-1','seg-east-2','seg-east-3']}
+  };
+
+  const LAYER_ITEMS = [
+    {key:'L1',label:'净长 5600'},
+    {key:'L2',label:'净宽 4500'},
+    {key:'L3',label:'南窗洞中心距西墙 3500'},
+    {key:'L4',label:'门洞中心距东墙 900'},
+    {key:'L5',label:'构造柱中线距南墙内皮 120'},
+    {key:'L6',label:'南墙西段实墙长 2600'}
+  ];
+  const CROSS_ITEMS = [
+    {key:'X1',label:'南窗洞中心距西墙是多少',options:[CORRECT.cross.X1,'2600＋1200＝3800','1800＋1800＝3600']},
+    {key:'X2',label:'门洞中心距东墙是多少',options:[CORRECT.cross.X2,'900＋450＝1350','1200−450＝750']},
+    {key:'X3',label:'东窗窗顶在哪',options:[CORRECT.cross.X3,'1400＋600＝2000','1200＋900＝2100']}
+  ];
+  const FONT_OPTIONS = ['3.5','2.5','2.0'];
+  const RULE1_OPTIONS = [CORRECT.rules.r1,'先总后分','内外不混标'];
+  const RULE2_OPTIONS = [CORRECT.rules.r2,'先总后分','尺寸不重复标'];
+
+  const RING_RULES = [['R01','R02','R03'],['R04','R05'],['R06','R07','R08','R09']];
+  const RING_NAMES = ['四要素与起量面','分段与闭合账','层级与交叉对数'];
+
+  function makeSegments(){
+    return SEGMENT_DEFS.map(s=>({chain:s.chain,index:s.index,from_edge:s.from_edge,to_edge:s.to_edge,value:'',cumulative:null}));
+  }
+  function makeAnswers(){
+    return {elements:'',order:'',basis:'',layers:{L1:'',L2:'',L3:'',L4:'',L5:'',L6:''},cross:{X1:'',X2:'',X3:''},font_height:'',rules:{r1:'',r2:''}};
+  }
+
+  const state = {
+    started:false,
+    active_ring:1,
+    segments:makeSegments(),
+    answers:makeAnswers(),
+    confirmed:[false,false,false],
+    checked:[null,null,null],
+    identity:{name:'',student_id:''},
+    teacher_review:{comment:'',score:null,by:''},
+    metrics:{segments_filled:0,chains_closed:0,closure_ok:0,layers_correct:0,cross_correct:0,ring_pass_count:0},
+    events:[]
+  };
+
+  let packageCache = null;
+  let lastExportReceipt = null;
+  let lastReportReceipt = null;
+  let overlayOrigin = null;
+  const timers = new Set();
+
+  const $ = id=>document.getElementById(id);
+  const qsa = (s,root=document)=>Array.from(root.querySelectorAll(s));
+
+  function later(fn,ms){
+    const id=setTimeout(()=>{timers.delete(id);fn();},ms);
+    timers.add(id);
+    return id;
+  }
+  function clearTimers(){
+    timers.forEach(id=>clearTimeout(id));
+    timers.clear();
+  }
+  function parseNumeric(text){
+    if(typeof text!=='string' && typeof text!=='number') return null;
+    const s=String(text);
+    if(!/^\d{1,4}(?:\.\d)?$/.test(s)) return null;
+    const n=Number(s);
+    if(!Number.isFinite(n)||n<0||n>9999.9) return null;
+    return n;
+  }
+  function numericOk(key,text){
+    const ok=parseNumeric(text)!==null;
+    return {ok,value:ok?parseNumeric(text):null};
+  }
+  function segmentByKey(snapshot,key){
+    if(!snapshot||!Array.isArray(snapshot.segments)) return null;
+    return snapshot.segments.find(s=>s.key===key||`seg-${s.chain==='南墙'?'south':s.chain==='北墙'?'north':'east'}-${s.index}`===key)||null;
+  }
+  function chainSummary(snapshot,chain){
+    const def=CHAIN_DEFS[chain];
+    if(!def) return {sum:0,total:0,delta:0,complete:false};
+    let sum=0,filled=0;
+    def.keys.forEach(key=>{
+      const seg=segmentByKey(snapshot,key);
+      const n=parseNumeric(seg?seg.value:'');
+      if(n!==null){sum+=n;filled++;}
+    });
+    const complete=filled===def.keys.length;
+    return {sum,total:def.total,delta:filled?sum-def.total:null,complete};
+  }
+  function closureDelta(snapshot){
+    return {
+      south:chainSummary(snapshot,'南墙').delta,
+      north:chainSummary(snapshot,'北墙').delta,
+      east:chainSummary(snapshot,'东墙').delta
+    };
+  }
+  function signed(n){
+    if(n===null||n===undefined) return '待录';
+    if(n>0) return `+${Number(n.toFixed(1))}`;
+    if(n<0) return `−${Math.abs(Number(n.toFixed(1)))}`;
+    return '0';
+  }
+  function numberText(n){
+    if(n===null||n===undefined) return '—';
+    return Number.isInteger(n)?String(n):String(Number(n.toFixed(1)));
+  }
+  function findCheck(checks,id){return checks.find(c=>c.id===id)||null;}
+
+  function evaluate(snapshot){
+    const ans=(snapshot&&snapshot.answers)||{};
+    const layers=ans.layers||{};
+    const cross=ans.cross||{};
+    const rules=ans.rules||{};
+    const segments=(snapshot&&snapshot.segments)||[];
+    const missing=[];
+    let filled=0;
+    segments.forEach(s=>{
+      const n=parseNumeric(s.value);
+      if(n!==null) filled++;
+      else missing.push(s.key);
+    });
+    const elementsPass=ans.elements===CORRECT.elements;
+    const orderPass=ans.order===CORRECT.order;
+    const basisPass=ans.basis===CORRECT.basis;
+    const chainRows=['南墙','北墙','东墙'].map(chain=>chainSummary(snapshot,chain));
+    const chainPass=chainRows.map(r=>r.complete&&r.delta!==null&&Math.abs(r.delta)<=1);
+    let layerCorrect=0;
+    const layerTargets=[];
+    LAYER_ITEMS.forEach(item=>{
+      if(layers[item.key]===CORRECT.layers[item.key]) layerCorrect++;
+      else layerTargets.push('layer-'+item.key);
+    });
+    let crossCorrect=0;
+    const crossTargets=[];
+    CROSS_ITEMS.forEach(item=>{
+      if(cross[item.key]===CORRECT.cross[item.key]) crossCorrect++;
+      else crossTargets.push('cross-'+item.key);
+    });
+    const fontPass=ans.font_height===CORRECT.font_height;
+    let rulesCorrect=0;
+    const ruleTargets=[];
+    if(rules.r1===CORRECT.rules.r1) rulesCorrect++; else ruleTargets.push('rules-r1');
+    if(rules.r2===CORRECT.rules.r2) rulesCorrect++; else ruleTargets.push('rules-r2');
+    const closedCount=chainPass.filter(Boolean).length;
+    const closureTargets=[];
+    if(!chainRows[0].complete||!chainPass[0]) closureTargets.push('seg-south-1');
+    if(!chainRows[1].complete||!chainPass[1]) closureTargets.push('seg-north-1');
+    if(!chainRows[2].complete||!chainPass[2]) closureTargets.push('seg-east-1');
+
+    return [
+      {id:'R01',pass:elementsPass,actual:elementsPass?1:0,threshold:1,targets:elementsPass?[]:['elements'],basis:'第4章 §4.2'},
+      {id:'R02',pass:orderPass,actual:orderPass?1:0,threshold:1,targets:orderPass?[]:['order'],basis:'第4章 §4.2 画法顺序'},
+      {id:'R03',pass:basisPass,actual:basisPass?1:0,threshold:1,targets:basisPass?[]:['basis'],basis:'第4章 §4.1、§4.3 第三条行规'},
+      {id:'R04',pass:filled===10,actual:filled,threshold:10,targets:missing.slice(),basis:'第4章 §4.6 第一步'},
+      {id:'R05',pass:closedCount===3,actual:closedCount,threshold:3,targets:closureTargets,basis:'第4章 §4.4 第三条规矩、§4.6 第五步'},
+      {id:'R06',pass:layerCorrect===6,actual:layerCorrect,threshold:6,targets:layerTargets,basis:'第4章 §4.3、§4.3 判据'},
+      {id:'R07',pass:crossCorrect===3,actual:crossCorrect,threshold:3,targets:crossTargets,basis:'第4章 §4.6 第六步'},
+      {id:'R08',pass:fontPass,actual:fontPass?1:0,threshold:1,targets:fontPass?[]:['font_height'],basis:'第4章 §4.5'},
+      {id:'R09',pass:rulesCorrect===2,actual:rulesCorrect,threshold:2,targets:ruleTargets,basis:'第4章 §4.3 三条行规'}
+    ];
+  }
+
+  function progress(snapshot){
+    const checks=evaluate(snapshot);
+    const c=id=>findCheck(checks,id);
+    const confirmed=(snapshot&&snapshot.confirmed)||[false,false,false];
+    const started=Boolean(snapshot&&snapshot.started);
+    const p1=started&&Boolean(confirmed[0])&&c('R01').pass&&c('R02').pass&&c('R03').pass;
+    const p2=p1&&Boolean(confirmed[1])&&c('R04').pass&&c('R05').pass;
+    const p3=p2&&Boolean(confirmed[2])&&c('R06').pass&&c('R07').pass&&c('R08').pass&&c('R09').pass;
+    return {stage_pass:[p1,p2,p3],active_allowed:[started,p1,p2]};
+  }
+
+  function fillCumulative(snapshot){
+    ['南墙','北墙','东墙'].forEach(chain=>{
+      let running=0;
+      const def=CHAIN_DEFS[chain];
+      def.keys.forEach(key=>{
+        const seg=segmentByKey(snapshot,key);
+        const n=parseNumeric(seg?seg.value:'');
+        if(n===null){if(seg) seg.cumulative=null;}
+        else {running+=n;if(seg) seg.cumulative=running;}
+      });
+    });
+  }
+
+  function computeMetrics(snapshot){
+    const checks=evaluate(snapshot);
+    const chains=['南墙','北墙','东墙'].map(c=>chainSummary(snapshot,c));
+    const layers=(snapshot.answers&&snapshot.answers.layers)||{};
+    const cross=(snapshot.answers&&snapshot.answers.cross)||{};
+    return {
+      segments_filled:findCheck(checks,'R04').actual,
+      chains_closed:chains.filter(c=>c.complete).length,
+      closure_ok:chains.filter(c=>c.complete&&c.delta!==null&&Math.abs(c.delta)<=1).length,
+      layers_correct:findCheck(checks,'R06').actual,
+      cross_correct:findCheck(checks,'R07').actual,
+      ring_pass_count:progress(snapshot).stage_pass.filter(Boolean).length
+    };
+  }
+
+  function htmlEscape(value){
+    return String(value===null||value===undefined?'':value)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  function utf8Bytes(text){
+    const s=String(text),bytes=[];
+    for(let i=0;i<s.length;){
+      const cp=s.codePointAt(i);
+      if(cp<=0x7f){bytes.push(cp);i++;}
+      else if(cp<=0x7ff){bytes.push(0xc0|(cp>>6),0x80|(cp&63));i++;}
+      else if(cp<=0xffff){bytes.push(0xe0|(cp>>12),0x80|((cp>>6)&63),0x80|(cp&63));i++;}
+      else {bytes.push(0xf0|(cp>>18),0x80|((cp>>12)&63),0x80|((cp>>6)&63),0x80|(cp&63));i+=2;}
+    }
+    return bytes;
+  }
+  function rotateRight(value,amount){
+    return (value>>>amount)|(value<<(32-amount));
+  }
+  function sha256(text){
+    const bytes=utf8Bytes(text);
+    const bitLength=bytes.length*8;
+    bytes.push(0x80);
+    while(bytes.length%64!==56) bytes.push(0);
+    const high=Math.floor(bitLength/4294967296),low=bitLength>>>0;
+    bytes.push((high>>>24)&255,(high>>>16)&255,(high>>>8)&255,high&255,(low>>>24)&255,(low>>>16)&255,(low>>>8)&255,low&255);
+    const k=[
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    const h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    const words=new Array(64);
+    for(let offset=0;offset<bytes.length;offset+=64){
+      for(let i=0;i<16;i++){
+        const j=offset+i*4;
+        words[i]=((bytes[j]<<24)|(bytes[j+1]<<16)|(bytes[j+2]<<8)|bytes[j+3])>>>0;
+      }
+      for(let i=16;i<64;i++){
+        const s0=rotateRight(words[i-15],7)^rotateRight(words[i-15],18)^(words[i-15]>>>3);
+        const s1=rotateRight(words[i-2],17)^rotateRight(words[i-2],19)^(words[i-2]>>>10);
+        words[i]=(words[i-16]+s0+words[i-7]+s1)>>>0;
+      }
+      let [a,b,c,d,e,f,g,hh]=h;
+      for(let i=0;i<64;i++){
+        const S1=rotateRight(e,6)^rotateRight(e,11)^rotateRight(e,25);
+        const ch=(e&f)^((~e)&g);
+        const t1=(hh+S1+ch+k[i]+words[i])>>>0;
+        const S0=rotateRight(a,2)^rotateRight(a,13)^rotateRight(a,22);
+        const maj=(a&b)^(a&c)^(b&c);
+        const t2=(S0+maj)>>>0;
+        hh=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+      }
+      h[0]=(h[0]+a)>>>0;h[1]=(h[1]+b)>>>0;h[2]=(h[2]+c)>>>0;h[3]=(h[3]+d)>>>0;
+      h[4]=(h[4]+e)>>>0;h[5]=(h[5]+f)>>>0;h[6]=(h[6]+g)>>>0;h[7]=(h[7]+hh)>>>0;
+    }
+    return h.map(x=>x.toString(16).padStart(8,'0')).join('');
+  }
+
+  function buildReportModel(snapshot){
+    const checks=evaluate(snapshot);
+    const ans=snapshot.answers||{};
+    const chains=['南墙','北墙','东墙'].map(chain=>{
+      const summary=chainSummary(snapshot,chain);
+      const rows=(snapshot.segments||[]).filter(s=>s.chain===chain).map(s=>({
+        chain:s.chain,index:s.index,from_edge:s.from_edge,to_edge:s.to_edge,value:parseNumeric(s.value),cumulative:parseNumeric(s.value)===null?null:s.cumulative
+      }));
+      return {chain,total:summary.total,sum:summary.sum,delta:summary.delta,partial:!summary.complete,rows};
+    });
+    return {
+      identity:{name:snapshot.identity.name||'',student_id:snapshot.identity.student_id||''},
+      four_elements:ans.elements||'',
+      order:ans.order||'',
+      basis:ans.basis||'',
+      segments:chains,
+      layers:LAYER_ITEMS.map(item=>({key:item.key,label:item.label,value:(ans.layers&&ans.layers[item.key])||''})),
+      cross:CROSS_ITEMS.map(item=>({key:item.key,label:item.label,value:(ans.cross&&ans.cross[item.key])||''})),
+      font_height:ans.font_height||'',
+      rules:{r1:(ans.rules&&ans.rules.r1)||'',r2:(ans.rules&&ans.rules.r2)||''},
+      checks,
+      stage_pass:progress(snapshot).stage_pass,
+      teacher_review:{comment:snapshot.teacher_review.comment||'',score:null,by:snapshot.teacher_review.by||''}
+    };
+  }
+
+  function buildReportHtml(model){
+    const name=model.identity.name||'该卡未提供';
+    const sid=model.identity.student_id||'该卡未提供';
+    const segmentRows=model.segments.map(chain=>`<tr><td colspan="5"><strong>${htmlEscape(chain.chain)}链</strong> · 分段和 ${numberText(chain.sum)} mm · 总长 ${chain.total} mm · 带符号闭合差 ${signed(chain.delta)} mm ${chain.partial?'（未录完）':'（完整）'}</td></tr>`+
+      chain.rows.map(row=>`<tr><td class="num">${row.index}</td><td>${htmlEscape(row.from_edge)} → ${htmlEscape(row.to_edge)}</td><td class="num">${row.value===null?'未填':numberText(row.value)} mm</td><td class="num">${row.cumulative===null?'未填':numberText(row.cumulative)} mm</td><td class="num">${row.value===null?'—':numberText(row.value)} mm</td></tr>`).join('')).join('');
+    const layerRows=model.layers.map(item=>`<tr><td class="num">${item.key}</td><td>${htmlEscape(item.label)}</td><td>${htmlEscape(item.value||'未填')}</td></tr>`).join('');
+    const crossRows=model.cross.map(item=>`<tr><td class="num">${item.key}</td><td>${htmlEscape(item.label)}</td><td>${htmlEscape(item.value||'未填')}</td></tr>`).join('');
+    const checkRows=model.checks.map(check=>`<tr><td class="num">${check.id}</td><td>${check.pass?'通过':'未通过'}</td><td class="num">${check.actual}/${check.threshold}</td><td>${htmlEscape(check.basis)}</td></tr>`).join('');
+    const passText=model.stage_pass.map((v,i)=>`环 ${i+1}：${v?'已通过':'未通过'}`).join('　');
+    return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>DRW2-L04 标注实验报告</title><style>body{margin:0;background:#E9F0EE;color:#24312E;font-family:system-ui,sans-serif;line-height:1.6}.wrap{max-width:1100px;margin:24px auto;background:#F3F7F5;border:3px solid #24312E;padding:22px}h1{margin:0 0 8px}h2{margin-top:22px;border-bottom:2px solid #24312E;padding-bottom:5px}.meta,.notice{border-left:3px solid #2C6E8F;padding:8px 12px;background:#E9F0EE}table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border-bottom:1px solid #24312E;padding:7px;text-align:left;vertical-align:top}.num{font-family:monospace;white-space:nowrap}.teacher{min-height:80px;white-space:pre-wrap;border:1px solid #24312E;padding:10px}.foot{margin-top:24px;border-top:1px solid #24312E;padding-top:10px;font-size:13px}</style></head><body><main class="wrap"><h1>DRW2-L04《标注四要素与三层尺寸链闭合》实验报告</h1><p class="meta"><strong>姓名：</strong>${htmlEscape(name)}　<strong>学号：</strong>${htmlEscape(sid)}</p><p class="notice">青禾巷 17 号二层文具工作室为教学假设。尺寸与字高档位为教学常用值，不对真实工程下合规结论。真实工程执行标准须核验。</p><h2>一、四要素与画法顺序判据</h2><p><strong>四要素：</strong>${htmlEscape(model.four_elements||'未填')}</p><p><strong>画法顺序：</strong>${htmlEscape(model.order||'未填')}</p><p><strong>起量面口径：</strong>${htmlEscape(model.basis||'未填')}；图签写“标注尺寸为净尺寸”。</p><h2>二、三条尺寸链三列账与闭合差</h2><table><thead><tr><th>序</th><th>起量边 → 止量边</th><th>分段</th><th>累计</th><th>总长</th></tr></thead><tbody>${segmentRows}</tbody></table><p>闭合差口径：分段和−总长；容差 ±1 mm 为教学假设。</p><h2>三、层级归属表</h2><table><thead><tr><th>键</th><th>给出的数</th><th>学生归属</th></tr></thead><tbody>${layerRows}</tbody></table><h2>四、交叉对数</h2><table><thead><tr><th>键</th><th>题面</th><th>等式</th></tr></thead><tbody>${crossRows}</tbody></table><h2>五、字高与两句口径</h2><p><strong>A3 字高：</strong>${htmlEscape(model.font_height||'未填')} mm（教学常用值）</p><p><strong>第一句：</strong>${htmlEscape(model.rules.r1||'未填')}</p><p><strong>第二句：</strong>${htmlEscape(model.rules.r2||'未填')}</p><h2>六、规则核对与依据</h2><table><thead><tr><th>规则</th><th>结果</th><th>实际/阈值</th><th>依据</th></tr></thead><tbody>${checkRows}</tbody></table><p>${htmlEscape(passText)}</p><h2>七、教师判断层</h2><p><strong>评语：</strong></p><div class="teacher">${htmlEscape(model.teacher_review.comment||'教师留白')}</div><p><strong>署名：</strong>${htmlEscape(model.teacher_review.by||'教师留白')}　<strong>score：</strong>null</p><div class="foot">观察层、规则建议层与教师判断层分列，不合成总分。规则依据为教材第 4 章；确定性规则不替代真实工程合规审查。</div></main></body></html>`;
+  }
+
+  function buildReportPackage(snapshot){
+    const model=buildReportModel(snapshot);
+    const key=JSON.stringify(model);
+    if(packageCache&&packageCache.key===key) return packageCache;
+    const resultHtml=buildReportHtml(model);
+    const digest=sha256(resultHtml);
+    packageCache={key,model,resultHtml,sha256:digest};
+    return packageCache;
+  }
+
+  function exportSegments(snapshot){
+    return (snapshot.segments||[]).map(s=>({
+      chain:s.chain,index:s.index,from_edge:s.from_edge,to_edge:s.to_edge,
+      value:parseNumeric(s.value),cumulative:parseNumeric(s.value)===null?null:s.cumulative
+    }));
+  }
+  function userString(identity){
+    const name=identity&&identity.name||'',sid=identity&&identity.student_id||'';
+    if(!name&&!sid) return '匿名';
+    return `姓名：${name||'该卡未提供'}；学号：${sid||'该卡未提供'}`;
+  }
+  function buildExport(snapshot,ts){
+    const pkg=buildReportPackage(snapshot);
+    const metrics=computeMetrics(snapshot);
+    metrics.report_sha256=pkg.sha256;
+    const deltas=closureDelta(snapshot);
+    return {
+      lab:'DRW2-L04',ver:'1.0',user:userString(snapshot.identity),ts:ts||new Date().toISOString(),
+      stage_pass:progress(snapshot).stage_pass,metrics,
+      teacher_review:{comment:snapshot.teacher_review.comment||'',score:null,by:snapshot.teacher_review.by||''},
+      events:(snapshot.events||[]).map(e=>({t:e.t,type:e.type,payload:Object.assign({},e.payload)})),
+      segments:exportSegments(snapshot),
+      closure_delta:{south:deltas.south,north:deltas.north,east:deltas.east},
+      checks:evaluate(snapshot)
+    };
+  }
+
+  function qaSilent(){
+    return Boolean(window.__LAB_QA__||window.__DRW2_QA__||window.__DSB_QA__);
+  }
+  function validParentOrigin(raw){
+    if(typeof raw!=='string'||!raw||raw===String.fromCharCode(42)) return null;
+    try{
+      const u=new URL(raw);
+      if(!/^https?:$/.test(u.protocol)) return null;
+      if(u.username||u.password) return null;
+      if(u.pathname!=='/'||u.search||u.hash) return null;
+      if(u.origin!==raw) return null;
+      return u.origin;
+    }catch(err){return null;}
+  }
+  function parentTargetOrigin(){
+    try{
+      const u=new URL(window.location.href);
+      return validParentOrigin(u.searchParams.get('parentOrigin'));
+    }catch(err){return null;}
+  }
+  function downloadText(text,name,type){
+    const blob=new Blob([text],{type});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    later(()=>URL.revokeObjectURL(url),1000);
+  }
+
+  function record(type,payload){
+    state.events.push({t:state.events.length,type,payload:payload||{}});
+  }
+  function pulse(message,tone){
+    const stage=$('stage');
+    stage.classList.remove('flash');
+    void stage.offsetWidth;
+    stage.classList.add('flash');
+    later(()=>stage.classList.remove('flash'),650);
+    const line=$('feedback-line');
+    line.textContent=message;
+    line.classList.toggle('error',tone==='error');
+    $('stage-badge').textContent=message.length>22?message.slice(0,22)+'…':message;
+  }
+  function invalidateFrom(ring){
+    for(let i=ring-1;i<3;i++){
+      state.confirmed[i]=false;
+      state.checked[i]=null;
+    }
+    if(state.active_ring>ring) state.active_ring=ring;
+    qsa('.error-target').forEach(el=>el.classList.remove('error-target'));
+  }
+  function updateOption(select,options){
+    select.innerHTML='<option value="">待填写</option>'+options.map(v=>`<option value="${htmlEscape(v)}">${htmlEscape(v)}</option>`).join('');
+  }
+  function buildTables(){
+    const chainContainer=$('chain-tables');
+    chainContainer.innerHTML=['南墙','北墙','东墙'].map(chain=>{
+      const def=CHAIN_DEFS[chain];
+      const rows=def.keys.map(key=>{
+        const s=SEGMENT_DEFS.find(x=>x.key===key);
+        return `<tr><td class="num">${s.index}</td><td>${htmlEscape(s.from_edge)} → ${htmlEscape(s.to_edge)}</td><td><input id="inp-${key}" type="text" inputmode="decimal" autocomplete="off" aria-label="${htmlEscape(chain+'第'+s.index+'段')} mm" data-segment="${key}" data-ring-control="2"></td><td class="num cumulative" id="cum-${key}">—</td><td class="num">${def.total} mm</td></tr>`;
+      }).join('');
+      return `<section class="chain-block" id="chain-${chain}"><h4><span>${chain}链</span><span class="small">总长 ${def.total} mm</span></h4><table class="segment-table"><thead><tr><th>序</th><th>起量边 → 止量边</th><th>分段值 mm</th><th>累计 mm</th><th>本链总长</th></tr></thead><tbody>${rows}</tbody></table><div class="closure" id="closure-${chain}"><span>分段和 <b class="sum">—</b></span><span>总长 ${def.total} mm</span><span>闭合差 <b class="delta">待录</b></span><span class="partial small"></span></div></section>`;
+    }).join('');
+    $('layer-rows').innerHTML=LAYER_ITEMS.map(item=>`<tr><td class="num">${item.key}</td><td>${htmlEscape(item.label)}</td><td><select id="sel-layer-${item.key}" data-layer="${item.key}" data-ring-control="3"><option value="">待填写</option><option value="总尺寸">总尺寸</option><option value="定位尺寸">定位尺寸</option><option value="细分尺寸">细分尺寸</option></select></td></tr>`).join('');
+    $('cross-items').innerHTML=CROSS_ITEMS.map(item=>`<div class="cross-item"><label class="small" for="sel-cross-${item.key}"><strong>${item.key}</strong> · ${htmlEscape(item.label)}</label><select id="sel-cross-${item.key}" data-cross="${item.key}" data-ring-control="3"><option value="">待填写</option>${item.options.map(v=>`<option value="${htmlEscape(v)}">${htmlEscape(v)}</option>`).join('')}</select></div>`).join('');
+  }
+
+  function render(){
+    fillCumulative(state);
+    const checks=evaluate(state);
+    const prog=progress(state);
+    state.metrics=computeMetrics(state);
+    const ring=state.active_ring;
+    for(let i=1;i<=3;i++){
+      const section=$('ring-section-'+i);
+      section.hidden=i!==ring;
+      const nav=$('ring-'+i);
+      nav.classList.toggle('active',i===ring);
+      nav.classList.toggle('passed',prog.stage_pass[i-1]);
+      nav.classList.toggle('locked',!prog.active_allowed[i-1]);
+      nav.setAttribute('aria-disabled',String(!prog.active_allowed[i-1]));
+    }
+    qsa('[data-ring-control="1"]').forEach(el=>el.disabled=!state.started||ring!==1);
+    qsa('[data-ring-control="2"]').forEach(el=>el.disabled=!prog.stage_pass[0]||ring!==2);
+    qsa('[data-ring-control="3"]').forEach(el=>el.disabled=!prog.stage_pass[1]||ring!==3);
+    $('begin').hidden=state.started;
+    $('begin').textContent=state.started?'标注已开始':'开始标注';
+    $('ring-title').textContent=`环 ${ring} · ${RING_NAMES[ring-1]}`;
+    $('heading-'+ring).textContent=`环 ${ring} · ${RING_NAMES[ring-1]}`;
+    $('ring-subtitle').textContent=ring===1?'先确认标注语言，再进入尺寸账。':ring===2?'分段按实体边起量，累计与闭合差由系统算。':'先分层，再对数，最后定字高与口径。';
+    $('stage-badge').textContent=state.started?(prog.stage_pass[ring-1]?'本环已确认':'本环待核对'):'等待开始';
+    $('progress-text').textContent=`进度 ${prog.stage_pass.filter(Boolean).length}/3`;
+    const offset=125.664*(1-prog.stage_pass.filter(Boolean).length/3);
+    $('progress-circle').setAttribute('stroke-dashoffset',String(offset));
+    state.segments.forEach(seg=>{
+      const input=$('inp-'+seg.key);
+      if(input&&input.value!==String(seg.value)) input.value=seg.value;
+      const cum=$('cum-'+seg.key);
+      if(cum) cum.textContent=seg.cumulative===null?'—':numberText(seg.cumulative);
+    });
+    ['南墙','北墙','东墙'].forEach(chain=>{
+      const summary=chainSummary(state,chain);
+      const box=$('closure-'+chain);
+      if(!box) return;
+      box.querySelector('.sum').textContent=summary.sum+' mm';
+      const delta=box.querySelector('.delta');
+      delta.textContent=signed(summary.delta)+' mm';
+      delta.className='delta '+(summary.complete?(Math.abs(summary.delta)<=1?'delta-zero':'delta-error'):'delta-error');
+      box.querySelector('.partial').textContent=summary.complete?'完整':'未录满：当前差仅作过程记录';
+    });
+    renderObservation();
+    renderRuleFeedback();
+    renderRecords();
+  }
+
+  function renderObservation(){
+    const checks=evaluate(state);
+    const chains=['南墙','北墙','东墙'].map(c=>chainSummary(state,c));
+    const last=state.events.length?state.events[state.events.length-1]:null;
+    $('observation').innerHTML=`<div class="small"><p><strong>已录分段：</strong><span class="num">${findCheck(checks,'R04').actual}/10</span>（合法数值计）</p><p><strong>当前闭合差：</strong></p><ul><li>南墙：<span class="num ${chains[0].complete?(Math.abs(chains[0].delta)<=1?'delta-zero':'delta-error'):''}">${signed(chains[0].delta)} mm</span>，${chains[0].complete?'完整':'未录满'}</li><li>北墙：<span class="num ${chains[1].complete?(Math.abs(chains[1].delta)<=1?'delta-zero':'delta-error'):''}">${signed(chains[1].delta)} mm</span>，${chains[1].complete?'完整':'未录满'}</li><li>东墙：<span class="num ${chains[2].complete?(Math.abs(chains[2].delta)<=1?'delta-zero':'delta-error'):''}">${signed(chains[2].delta)} mm</span>，${chains[2].complete?'完整':'未录满'}</li></ul><p><strong>已判层级：</strong><span class="num">${findCheck(checks,'R06').actual}/6</span>　<strong>已核等式：</strong><span class="num">${findCheck(checks,'R07').actual}/3</span></p><p><strong>最后动作：</strong>${last?htmlEscape(eventName(last.type)):'尚无'}</p></div>`;
+  }
+  function eventName(type){
+    const names={start:'开始标注',view:'查看选项',answer:'修改答案',segment:'录入分段',identity:'更新身份',teacher:'教师留白更新',navigate:'切换任务环',check:'核对任务环',blank:'点击空白',export:'导出 JSON',submit:'提交报告',blocked:'提交被拦截',view_self:'打开自检',close_self:'关闭自检'};
+    return names[type]||type;
+  }
+  function renderRuleFeedback(){
+    const ring=state.active_ring;
+    const checked=state.checked[ring-1];
+    if(!checked){
+      $('rule-feedback').innerHTML='<div class="small">当前环尚未核对。所有结论均来自确定性规则，并标注教材依据。</div>';
+      return;
+    }
+    const messages=checked.messages.map(m=>`<li>${htmlEscape(m)}</li>`).join('');
+    const target=checked.targets&&checked.targets[0];
+    $('rule-feedback').innerHTML=`<ul>${messages}</ul>${target?`<button type="button" class="locate-button" data-locate="${htmlEscape(target)}">定位首个待核槽：${htmlEscape(target)}</button>`:''}<div class="legend-note small">依据：${htmlEscape(checked.basis||'见各条规则标注')}</div>`;
+  }
+  function renderRecords(){
+    const list=$('record-list');
+    if(!state.events.length){list.innerHTML='<li>暂无记录</li>';return;}
+    list.innerHTML=state.events.slice(-8).reverse().map(e=>`<li><span class="tick">T${String(e.t).padStart(2,'0')}</span>　<span class="event-type">${htmlEscape(eventName(e.type))}</span></li>`).join('');
+  }
+
+  function locateTarget(target){
+    const map={
+      elements:'sel-elements',order:'sel-order',basis:'sel-basis',font_height:'sel-font_height',
+      'rules-r1':'sel-rules-r1','rules-r2':'sel-rules-r2'
+    };
+    let id=map[target];
+    if(!id&&target.startsWith('seg-')) id='inp-'+target;
+    if(!id&&target.startsWith('layer-')) id='sel-layer-'+target.slice(6);
+    if(!id&&target.startsWith('cross-')) id='sel-cross-'+target.slice(6);
+    const el=id?$(id):null;
+    if(!el){pulse('这里不是可操作对象。','error');return;}
+    const ring=target.startsWith('seg-')?2:target.startsWith('layer-')||target.startsWith('cross-')||target==='font_height'||target.startsWith('rules-')?3:1;
+    const prog=progress(state);
+    if(ring>1&&!prog.active_allowed[ring-1]){
+      const prerequisite=ring===3?(prog.active_allowed[1]?2:1):1;
+      state.active_ring=prerequisite;
+      render();
+      pulse(`该槽尚未解锁，先核对环 ${prerequisite}。`,'error');
+      const nav=$('ring-'+prerequisite);if(nav)nav.focus();
+      return;
+    }
+    if(state.active_ring!==ring){state.active_ring=ring;render();}
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+    if(!el.disabled)el.focus();
+    el.classList.add('error-target');
+    later(()=>el.classList.remove('error-target'),900);
+    pulse(`已定位 ${target}。`,'error');
+  }
+
+  function handleBegin(){
+    if(!state.started){state.started=true;record('start',{});}
+    pulse('已进入〈四要素与起量面〉。');
+    render();
+  }
+  function handleNavigate(ring){
+    const prog=progress(state);
+    if(prog.active_allowed[ring-1]){
+      state.active_ring=ring;
+      record('navigate',{ring});
+      pulse(`已进入〈${RING_NAMES[ring-1]}〉。`);
+      render();
+      return;
+    }
+    const prerequisite=ring===3?(prog.active_allowed[1]?2:1):1;
+    state.active_ring=prerequisite;
+    record('navigate',{ring,locked:true});
+    pulse(`先核对通过〈${RING_NAMES[prerequisite-1]}〉。`,'error');
+    render();
+  }
+  function handleCheck(){
+    if(!state.started){pulse('请先点击“开始标注”。','error');record('check',{ring:state.active_ring,blocked:true});render();return;}
+    const ring=state.active_ring;
+    const checks=evaluate(state);
+    const ids=RING_RULES[ring-1];
+    const selected=ids.map(id=>findCheck(checks,id));
+    const pass=selected.every(c=>c.pass);
+    const messages=selected.map(c=>c.pass?c.id+'通过':ruleMessage(c,checks));
+    const targets=selected.flatMap(c=>c.targets);
+    state.confirmed[ring-1]=pass;
+    state.checked[ring-1]={pass,messages,targets,basis:selected.map(c=>c.basis).join('；')};
+    record('check',{ring,pass,rule_ids:ids});
+    if(pass){
+      pulse(`本环已核对：${messages.join(' ')}`);
+      render();
+      return;
+    }
+    pulse(`本环未通过：${messages.join(' ')}`,'error');
+    render();
+    if(targets.length) locateTarget(targets[0]);
+  }
+  function ruleMessage(check,checks){
+    if(check.id==='R01') return '四要素没点全；一条完整的尺寸就是这四样东西，缺一样就量不准。';
+    if(check.id==='R02') return '顺序不对；界线决定量程两端，尺寸线决定数字坐哪儿，数字最后写。';
+    if(check.id==='R03') return '起量面还没定；同一张图里出现两种答案，就是错了。';
+    if(check.id==='R04') return `已录 ${check.actual}/10；先把清单写全，再一条链一条条地加。`;
+    if(check.id==='R05'){
+      const d=closureDelta(state);
+      return `闭合差对不上：南墙 ${signed(d.south)}、北墙 ${signed(d.north)}、东墙 ${signed(d.east)}；分段和必须等于总长，对不上回清单改，不要在图上硬凑。`;
+    }
+    if(check.id==='R06') return `层级归属判对 ${check.actual}/6；问一句“这个数是在说大小，还是在说位置”。`;
+    if(check.id==='R07') return `交叉对数判对 ${check.actual}/3；定位尺寸和细分尺寸要互相对得上。`;
+    if(check.id==='R08') return '字高档位不对；同一类内容的字高要统一，A3 取 2.5 毫米。';
+    return `口径判对 ${check.actual}/2；两套体系不挤在同一张图上，同一段墙不标两个数。`;
+  }
+
+  function answerChanged(ring,key,value,label){
+    record('answer',{key,value});
+    invalidateFrom(ring);
+    pulse(`〈${label}〉已记录为〈${value||'清空'}〉。本环及后续确认已撤销，原选择保留。`);
+    render();
+  }
+  function handleChange(event){
+    const el=event.target;
+    if(!(el instanceof HTMLSelectElement)) return;
+    const value=el.value;
+    if(el.id==='sel-elements'){
+      if(state.answers.elements!==value) answerChanged(1,'elements',value,'四要素');
+    }else if(el.id==='sel-order'){
+      if(state.answers.order!==value) answerChanged(1,'order',value,'画法顺序');
+    }else if(el.id==='sel-basis'){
+      if(state.answers.basis!==value) answerChanged(1,'basis',value,'起量面口径');
+    }else if(el.dataset.layer){
+      const key=el.dataset.layer;
+      if(state.answers.layers[key]!==value) answerChanged(3,'layers.'+key,value,key+' 层级');
+    }else if(el.dataset.cross){
+      const key=el.dataset.cross;
+      if(state.answers.cross[key]!==value) answerChanged(3,'cross.'+key,value,key+' 等式');
+    }else if(el.id==='sel-font_height'){
+      if(state.answers.font_height!==value) answerChanged(3,'font_height',value,'A3 字高');
+    }else if(el.id==='sel-rules-r1'){
+      if(state.answers.rules.r1!==value) answerChanged(3,'rules.r1',value,'第一句口径');
+    }else if(el.id==='sel-rules-r2'){
+      if(state.answers.rules.r2!==value) answerChanged(3,'rules.r2',value,'第二句口径');
+    }
+  }
+
+  function handleInput(event){
+    const el=event.target;
+    if(el.id==='identity-name'){
+      state.identity.name=el.value;record('identity',{field:'name'});
+      pulse('姓名已更新。');render();return;
+    }
+    if(el.id==='identity-id'){
+      state.identity.student_id=el.value;record('identity',{field:'student_id'});
+      pulse('学号已更新。');render();return;
+    }
+    if(el.id==='teacher-comment'){
+      state.teacher_review.comment=el.value;state.teacher_review.score=null;record('teacher',{field:'comment'});
+      pulse('教师留白已更新；不影响环判定。');render();return;
+    }
+    if(el.id==='teacher-by'){
+      state.teacher_review.by=el.value;state.teacher_review.score=null;record('teacher',{field:'by'});
+      pulse('教师留白已更新；不影响环判定。');render();return;
+    }
+    if(el.dataset.segment){
+      const key=el.dataset.segment;
+      const seg=state.segments.find(s=>s.key===key);
+      if(!seg)return;
+      const changed=seg.value!==el.value;
+      seg.value=el.value;
+      const ok=parseNumeric(el.value)!==null;
+      record('segment',{key,ok});
+      if(changed) invalidateFrom(2);
+      fillCumulative(state);
+      const summary=chainSummary(state,seg.chain);
+      const message=ok?`${seg.chain}第 ${seg.index} 段已记 ${el.value}，当前累计 ${numberText(seg.cumulative)}，闭合差 ${signed(summary.delta)}。`:`${seg.chain}第 ${seg.index} 段输入无效；只接受 0–9999.9 的纯数值，可带一位小数。`;
+      pulse(message,ok?'info':'error');
+      render();
+    }
+  }
+
+  function handleClick(event){
+    const target=event.target;
+    if($('self-overlay').contains(target)) return;
+    const button=target.closest('button');
+    if(button){
+      if(button.id==='begin'){handleBegin();return;}
+      if(button.dataset.ring){handleNavigate(Number(button.dataset.ring));return;}
+      if(button.id==='check-ring'){handleCheck();return;}
+      if(button.id==='export-json'){handleExport();return;}
+      if(button.id==='submit-report'){handleSubmit();return;}
+      if(button.id==='f9-open'){openSelf();return;}
+      if(button.id==='f9-close'){closeSelf();return;}
+    }
+    const locate=target.closest('[data-locate]');
+    if(locate){locateTarget(locate.dataset.locate);return;}
+    const select=target.closest('select');
+    if(select){
+      record('view',{id:select.id});
+      pulse(`正在查看〈${select.id}〉选项。`);
+      renderRecords();
+      return;
+    }
+    const textInput=target.closest('input[type="text"],textarea');
+    if(textInput){
+      record('view',{id:textInput.id});
+      pulse(`正在编辑〈${textInput.id}〉。`);
+      renderRecords();
+      return;
+    }
+    record('blank',{});
+    pulse('这里不是可操作对象。','error');
+    renderRecords();
+  }
+
+  function handleExport(){
+    const data=buildExport(state,new Date().toISOString());
+    record('export',{sha256:data.metrics.report_sha256});
+    lastExportReceipt={data,sha256:data.metrics.report_sha256,qaSuppressed:qaSilent()};
+    if(qaSilent()){
+      pulse('已生成 JSON（静默模式未下载或回传）。');
+    }else{
+      downloadText(JSON.stringify(data,null,2),'DRW2-L04-record.json','application/json;charset=utf-8');
+      pulse('已生成 JSON。');
+    }
+    render();
+  }
+  function handleSubmit(){
+    const prog=progress(state);
+    const failed=prog.stage_pass.findIndex(v=>!v);
+    if(failed!==-1){
+      record('blocked',{ring:failed+1});
+      pulse(`还需核对〈${RING_NAMES[failed]}〉。`,'error');
+      render();
+      return;
+    }
+    const pkg=buildReportPackage(state);
+    record('submit',{sha256:pkg.sha256});
+    lastReportReceipt={package:pkg,sha256:pkg.sha256,qaSuppressed:qaSilent()};
+    if(qaSilent()){
+      pulse('报告已生成（静默模式未下载或回传）。');
+      render();
+      return;
+    }
+    downloadText(pkg.resultHtml,'DRW2-L04-report.html','text/html;charset=utf-8');
+    const targetOrigin=parentTargetOrigin();
+    let attempted=false;
+    if(window.parent!==window&&targetOrigin){
+      try{
+        window.parent.postMessage({type:'COURSE_PRACTICE_SUBMIT',resultHtml:pkg.resultHtml},targetOrigin);
+        attempted=true;
+      }catch(err){attempted=false;}
+    }
+    pulse(attempted?'报告已生成，并已尝试向平台回传。':'报告已生成并已下载。');
+    render();
+  }
+
+  function openSelf(){
+    overlayOrigin=document.activeElement;
+    const result=selftest();
+    $('self-tests').innerHTML=result.tests.map(t=>`<tr><td class="${t.pass?'pass':'fail'}">${t.pass?'通过':'失败'}</td><td>${htmlEscape(t.name)}</td><td>${htmlEscape(t.detail)}</td></tr>`).join('');
+    $('self-state').textContent=JSON.stringify(state,null,2);
+    $('self-export').textContent=JSON.stringify(buildExport(state,new Date().toISOString())).slice(0,400);
+    $('self-overlay').hidden=false;
+    $('f9-close').focus();
+    record('view_self',{});
+    pulse('已打开只读自检。');
+    renderRecords();
+  }
+  function closeSelf(){
+    $('self-overlay').hidden=true;
+    record('close_self',{});
+    pulse('已关闭自检。');
+    renderRecords();
+    if(overlayOrigin&&typeof overlayOrigin.focus==='function')overlayOrigin.focus();
+    overlayOrigin=null;
+  }
+
+  function makeCorrectSnapshot(){
+    const s={
+      started:true,active_ring:3,segments:makeSegments(),answers:makeAnswers(),
+      confirmed:[true,true,true],checked:[null,null,null],identity:{name:'测试同学',student_id:'001'},
+      teacher_review:{comment:'',score:null,by:''},metrics:{segments_filled:0,chains_closed:0,closure_ok:0,layers_correct:0,cross_correct:0,ring_pass_count:0},events:[]
+    };
+    s.segments.forEach((seg,i)=>seg.value=String(CORRECT_VALUES[i]));
+    s.answers.elements=CORRECT.elements;s.answers.order=CORRECT.order;s.answers.basis=CORRECT.basis;
+    s.answers.layers=Object.assign({},CORRECT.layers);s.answers.cross=Object.assign({},CORRECT.cross);
+    s.answers.font_height=CORRECT.font_height;s.answers.rules=Object.assign({},CORRECT.rules);
+    fillCumulative(s);
+    return s;
+  }
+  function cloneSnapshot(s){return JSON.parse(JSON.stringify(s));}
+  function withSegment(snapshot,key,value){
+    const s=cloneSnapshot(snapshot),seg=segmentByKey(s,key);
+    if(seg)seg.value=String(value);
+    fillCumulative(s);return s;
+  }
+
+  function selftest(){
+    const tests=[];
+    const add=(name,condition,detail)=>tests.push({name,pass:Boolean(condition),detail:String(detail)});
+    const correct=makeCorrectSnapshot();
+    const checks=evaluate(correct);
+    const hasAllChains=correct.segments.length===10&&correct.segments.filter(s=>s.chain==='南墙').length===4&&correct.segments.filter(s=>s.chain==='北墙').length===3&&correct.segments.filter(s=>s.chain==='东墙').length===3;
+    const unique=new Set(correct.segments.map(s=>s.chain+'-'+s.index)).size===10;
+    const dataOk=hasAllChains&&unique&&correct.segments.every(s=>s.from_edge&&s.to_edge)&&CHAIN_DEFS['南墙'].total===5600&&CHAIN_DEFS['北墙'].total===5600&&CHAIN_DEFS['东墙'].total===4500&&ELEMENT_OPTIONS.includes(CORRECT.elements)&&ORDER_OPTIONS.includes(CORRECT.order)&&LAYER_ITEMS.length===6&&CROSS_ITEMS.length===3&&CROSS_ITEMS.every(x=>x.options.length===3&&x.options.includes(CORRECT.cross[x.key]));
+    add('数据完整',dataOk,'10 行；南4/北3/东3；边名、候选、层级与等式题完整。');
+
+    add('R01 四要素',findCheck(checks,'R01').pass&&!findCheck(evaluate(Object.assign(cloneSnapshot(correct),{answers:Object.assign(cloneSnapshot(correct.answers),{elements:'三缺起止符号'})})),'R01').pass,'正例真，三缺起止符号反例假。');
+    add('R02 顺序',findCheck(checks,'R02').pass&&!findCheck(evaluate(Object.assign(cloneSnapshot(correct),{answers:Object.assign(cloneSnapshot(correct.answers),{order:'尺寸界线 → 尺寸起止符号 → 尺寸线 → 尺寸数字'})})),'R02').pass,'唯一正确序真，箭头提前反例假。');
+    const basisBad1=cloneSnapshot(correct);basisBad1.answers.basis='外皮尺寸 6080×4980';
+    const basisBad2=cloneSnapshot(correct);basisBad2.answers.basis='轴线间距 5840×4740';
+    add('R03 口径',findCheck(checks,'R03').pass&&!findCheck(evaluate(basisBad1),'R03').pass&&!findCheck(evaluate(basisBad2),'R03').pass,'净尺寸真；外皮、轴线反例均假。');
+
+    const empty=cloneSnapshot(correct);empty.segments[4].value='';
+    add('R04 录齐',findCheck(checks,'R04').pass&&!findCheck(evaluate(empty),'R04').pass,'10/10 真，空一格假。');
+
+    const r05BadSouth=withSegment(correct,'seg-south-4',200);
+    const r05BadNorth=withSegment(correct,'seg-north-3',500);
+    const r05BadEast=withSegment(correct,'seg-east-3',3000);
+    const plus1=withSegment(correct,'seg-south-3',961);
+    const plus2=withSegment(correct,'seg-south-3',962);
+    const minus2=withSegment(correct,'seg-south-3',959);
+    const r05ok=findCheck(checks,'R05').pass&&!findCheck(evaluate(r05BadSouth),'R05').pass&&!findCheck(evaluate(r05BadNorth),'R05').pass&&!findCheck(evaluate(r05BadEast),'R05').pass&&findCheck(evaluate(plus1),'R05').pass&&!findCheck(evaluate(plus2),'R05').pass&&!findCheck(evaluate(minus2),'R05').pass;
+    add('R05 闭合',r05ok,'三链正例真；三个错误反例假；+1 真、+2 与 −2 假。');
+
+    const layerBad1=cloneSnapshot(correct);layerBad1.answers.layers.L3='细分尺寸';
+    const layerBad2=cloneSnapshot(correct);layerBad2.answers.layers.L6='定位尺寸';
+    add('R06 层级',findCheck(checks,'R06').pass&&!findCheck(evaluate(layerBad1),'R06').pass&&!findCheck(evaluate(layerBad2),'R06').pass,'6/6 真；L3、L6 错分反例假。');
+
+    const crossBad1=cloneSnapshot(correct);crossBad1.answers.cross.X1='2600＋1200＝3800';
+    const crossBad3=cloneSnapshot(correct);crossBad3.answers.cross.X3='1400＋600＝2000';
+    add('R07 等式',findCheck(checks,'R07').pass&&!findCheck(evaluate(crossBad1),'R07').pass&&!findCheck(evaluate(crossBad3),'R07').pass,'3/3 真；X1、X3 干扰反例假。');
+
+    const font35=cloneSnapshot(correct);font35.answers.font_height='3.5';
+    const font20=cloneSnapshot(correct);font20.answers.font_height='2.0';
+    add('R08 字高',findCheck(checks,'R08').pass&&!findCheck(evaluate(font35),'R08').pass&&!findCheck(evaluate(font20),'R08').pass,'2.5 真；3.5、2.0 假。');
+
+    const rulesBad=cloneSnapshot(correct);rulesBad.answers.rules.r2='先总后分';
+    add('R09 口径',findCheck(checks,'R09').pass&&!findCheck(evaluate(rulesBad),'R09').pass,'两句正确真，混入先总后分假。');
+
+    const unlock=cloneSnapshot(correct);unlock.confirmed=[false,false,false];
+    const unlock2=cloneSnapshot(correct);unlock2.confirmed=[true,false,false];
+    const pu=progress(unlock),pu2=progress(unlock2);
+    add('解锁链',!pu.stage_pass[0]&&!pu.active_allowed[1]&&pu2.stage_pass[0]&&pu2.active_allowed[1]&&!pu2.active_allowed[2],'正确但未确认未过；确认首环后仅开放次环。');
+
+    const exp=buildExport(correct,'2026-11-05T00:00:00.000Z');
+    const expectedKeys=['lab','ver','user','ts','stage_pass','metrics','teacher_review','events','segments','closure_delta','checks'];
+    const keyOk=JSON.stringify(Object.keys(exp))===JSON.stringify(expectedKeys);
+    const segOk=exp.segments.length===10&&exp.segments.map(s=>s.chain).join(',')==='南墙,南墙,南墙,南墙,北墙,北墙,北墙,东墙,东墙,东墙'&&exp.segments.every(s=>s.value===null||typeof s.value==='number')&&exp.segments.every(s=>s.cumulative===null||typeof s.cumulative==='number');
+    const closureOk=JSON.stringify(Object.keys(exp.closure_delta))===JSON.stringify(['south','north','east']);
+    add('导出结构',keyOk&&segOk&&closureOk&&exp.teacher_review.score===null&&exp.user.includes('001'),'顶层键、10 段顺序、数值/null、三闭合键、前导零和教师 score 均正确。');
+
+    const expA=buildExport(correct,'2026-11-05T00:00:00.000Z'),expB=buildExport(correct,'2026-12-05T00:00:00.000Z');
+    const a=Object.assign({},expA),b=Object.assign({},expB);delete a.ts;delete b.ts;
+    add('导出确定性',JSON.stringify(a)===JSON.stringify(b),'同快照不同 ts，剔除 ts 后逐字节一致。');
+
+    const abcHash=sha256('abc'),cnHash=sha256('你好'),utf=hexUtf8('你好');
+    add('SHA-256',abcHash==='ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'&&cnHash==='a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3'&&utf==='e4bda0e5a29d','abc 固定向量与非 ASCII“你好”摘要、UTF-8 对照均正确。');
+
+    const reportSnap=cloneSnapshot(correct);reportSnap.identity.name='<&>';
+    const reportPkg=buildReportPackage(reportSnap);
+    const reportOk=reportPkg.resultHtml.includes('&lt;&amp;&gt;')&&!reportPkg.resultHtml.includes('<&>')&&!reportPkg.resultHtml.includes('report_sha256')&&reportPkg.resultHtml.includes('该卡未提供')===false;
+    add('报告口径',reportOk,'缺身份有占位，用户文本完成 HTML 转义，报告不含哈希键。');
+
+    const wildcard=String.fromCharCode(42);
+    const originOk=validParentOrigin('https://example.test')==='https://example.test'&&validParentOrigin('http://localhost:8861')==='http://localhost:8861'&&validParentOrigin('')===null&&validParentOrigin(wildcard)===null&&validParentOrigin('ftp://example.test')===null&&validParentOrigin('https://example.test/path')===null;
+    add('回传参数',originOk,'规范 HTTP(S) origin 接受；空、通配、非 HTTP(S)、带路径拒绝。');
+
+    const passed=tests.filter(t=>t.pass).length,failed=tests.length-passed;
+    return {ok:failed===0,passed,failed,total:tests.length,tests};
+  }
+
+  function extra(){
+    const correct=makeCorrectSnapshot();
+    const bad=withSegment(correct,'seg-south-4',300);
+    const plus1=withSegment(correct,'seg-south-3',961);
+    const plus2=withSegment(correct,'seg-south-3',962);
+    const layerBad=cloneSnapshot(correct);layerBad.answers.layers.L3='细分尺寸';
+    const crossBad=cloneSnapshot(correct);crossBad.answers.cross.X1='2600＋1200＝3800';
+    const locked=cloneSnapshot(correct);locked.confirmed=[false,false,false];
+    const unlocked=cloneSnapshot(correct);unlocked.confirmed=[true,false,false];
+    const south=chainSummary(correct,'南墙'),east=chainSummary(correct,'东墙');
+    return {
+      closureExact:findCheck(evaluate(correct),'R05').pass&&!findCheck(evaluate(bad),'R05').pass,
+      closureTolerance:findCheck(evaluate(plus1),'R05').pass&&!findCheck(evaluate(plus2),'R05').pass,
+      chainSums:south.sum===5600&&south.delta===0&&south.complete&&east.sum===4500&&east.delta===0&&east.complete,
+      layerMapping:findCheck(evaluate(correct),'R06').pass&&!findCheck(evaluate(layerBad),'R06').pass,
+      crossArithmetic:findCheck(evaluate(correct),'R07').pass&&!findCheck(evaluate(crossBad),'R07').pass,
+      chainLocked:!progress(locked).active_allowed[1]&&progress(unlocked).active_allowed[1]&&!progress(unlocked).active_allowed[2]
+    };
+  }
+
+  function resetState(){
+    state.started=false;state.active_ring=1;state.segments=makeSegments();state.answers=makeAnswers();
+    state.confirmed=[false,false,false];state.checked=[null,null,null];
+    state.identity={name:'',student_id:''};state.teacher_review={comment:'',score:null,by:''};
+    state.metrics={segments_filled:0,chains_closed:0,closure_ok:0,layers_correct:0,cross_correct:0,ring_pass_count:0};
+    state.events=[];
+    $('identity-name').value='';$('identity-id').value='';$('teacher-comment').value='';$('teacher-by').value='';
+  }
+  function debugReset(){
+    clearTimers();
+    resetState();
+    packageCache=null;lastExportReceipt=null;lastReportReceipt=null;
+    $('self-overlay').hidden=true;overlayOrigin=null;
+    qsa('.error-target').forEach(el=>el.classList.remove('error-target'));
+    $('feedback-line').textContent='已复位。点击“开始标注”进入任务。';
+    $('feedback-line').classList.remove('error');
+    $('stage-badge').textContent='等待开始';
+    render();
+  }
+
+  function setSelectValue(id,value){
+    const el=$(id);el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  function setInputValue(id,value){
+    const el=$(id);el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  function smoke(){
+    const flags=['__LAB_QA__','__DRW2_QA__','__DSB_QA__'];
+    const saved=flags.map(k=>({k,exists:k in window,value:window[k]}));
+    const steps={entered:false,rejectsBlank:false,elements:false,segments:false,layers:false,exported:false,submitted:false};
+    let ok=false;
+    try{
+      flags.forEach(k=>{window[k]=true;});
+      debugReset();
+      $('begin').click();
+      const initialChecks=evaluate(state);
+      steps.entered=state.started&&state.events.length>0&&!initialChecks[0].pass;
+      $('check-ring').click();
+      steps.rejectsBlank=!state.confirmed[0]&&!findCheck(evaluate(state),'R01').pass&&!findCheck(evaluate(state),'R02').pass&&!findCheck(evaluate(state),'R03').pass&&$('feedback-line').textContent.length>0;
+
+      setSelectValue('sel-elements','三缺起止符号');
+      setSelectValue('sel-elements',CORRECT.elements);
+      setSelectValue('sel-order',CORRECT.order);
+      setSelectValue('sel-basis',CORRECT.basis);
+      $('check-ring').click();
+      steps.elements=findCheck(evaluate(state),'R01').pass&&findCheck(evaluate(state),'R02').pass&&findCheck(evaluate(state),'R03').pass&&state.confirmed[0];
+
+      $('ring-2').click();
+      const correctValues=Object.assign({},CORRECT_VALUES);correctValues[3]=200;
+      SEGMENT_DEFS.forEach((s,i)=>setInputValue('inp-'+s.key,String(correctValues[i])));
+      $('check-ring').click();
+      const wrongClosed=!state.confirmed[1]&&closureDelta(state).south===-40;
+      setInputValue('inp-seg-south-4','240');
+      $('check-ring').click();
+      steps.segments=wrongClosed&&findCheck(evaluate(state),'R04').pass&&findCheck(evaluate(state),'R05').pass&&state.confirmed[1];
+
+      $('ring-3').click();
+      LAYER_ITEMS.forEach(item=>setSelectValue('sel-layer-'+item.key,CORRECT.layers[item.key]));
+      CROSS_ITEMS.forEach(item=>setSelectValue('sel-cross-'+item.key,CORRECT.cross[item.key]));
+      setSelectValue('sel-font_height',CORRECT.font_height);
+      setSelectValue('sel-rules-r1',CORRECT.rules.r1);
+      setSelectValue('sel-rules-r2',CORRECT.rules.r2);
+      $('check-ring').click();
+      steps.layers=findCheck(evaluate(state),'R06').pass&&findCheck(evaluate(state),'R07').pass&&findCheck(evaluate(state),'R08').pass&&findCheck(evaluate(state),'R09').pass&&state.confirmed[2];
+
+      setInputValue('identity-name','测试同学');
+      setInputValue('identity-id','001');
+      $('export-json').click();
+      const receipt=lastExportReceipt;
+      steps.exported=Boolean(receipt&&receipt.data.user.includes('测试同学')&&receipt.data.user.includes('001')&&receipt.data.stage_pass.every(Boolean)&&receipt.data.segments.length===10&&receipt.data.closure_delta&&receipt.data.checks.length===9&&/^[0-9a-f]{64}$/.test(receipt.sha256));
+
+      $('submit-report').click();
+      const reportReceipt=lastReportReceipt;
+      steps.submitted=Boolean(reportReceipt&&reportReceipt.package&&reportReceipt.package.resultHtml&&reportReceipt.sha256===receipt.sha256&&reportReceipt.qaSuppressed===true&&progress(state).stage_pass.every(Boolean));
+      ok=Object.keys(steps).every(k=>steps[k]);
+    }catch(err){
+      ok=false;
+    }finally{
+      saved.forEach(item=>{
+        if(item.exists)window[item.k]=item.value;
+        else delete window[item.k];
+      });
+    }
+    return {ok,steps};
+  }
+
+  function initialize(){
+    updateOption($('sel-elements'),ELEMENT_OPTIONS);
+    updateOption($('sel-order'),ORDER_OPTIONS);
+    updateOption($('sel-basis'),BASIS_OPTIONS);
+    updateOption($('sel-font_height'),FONT_OPTIONS);
+    updateOption($('sel-rules-r1'),RULE1_OPTIONS);
+    updateOption($('sel-rules-r2'),RULE2_OPTIONS);
+    buildTables();
+    document.addEventListener('click',handleClick);
+    document.addEventListener('change',handleChange);
+    document.addEventListener('input',handleInput);
+    document.addEventListener('keydown',event=>{
+      if(event.key==='F9'){event.preventDefault();$('self-overlay').hidden?openSelf():closeSelf();return;}
+      if(event.key==='Escape'&&!$('self-overlay').hidden){event.preventDefault();closeSelf();return;}
+      if(event.key==='Enter'&&event.target instanceof HTMLInputElement&&event.target.dataset.segment){event.preventDefault();handleCheck();}
+    });
+    render();
+  }
+
+  window.__LAB={
+    id:'DRW2-L04',
+    ver:'1.0',
+    state,
+    selftest,
+    export:function(){return buildExport(state,new Date().toISOString());},
+    debug:{
+      reset:debugReset,
+      smoke,
+      extra,
+      evaluate,
+      progress,
+      chainSum:function(chain){return chainSummary(state,chain);},
+      closureDelta,
+      numericOk,
+      sha256
+    }
+  };
+
+  initialize();
+})();
+</script>
+</body>
+</html>
