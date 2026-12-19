@@ -1,0 +1,149 @@
+{
+ "batch": "B1",
+ "ok": 16,
+ "n": 16,
+ "fail": [],
+ "durs": [
+  289.12,
+  291.88,
+  283.54,
+  286.0,
+  286.17,
+  293.46,
+  288.42,
+  289.38,
+  285.21,
+  290.62,
+  287.58,
+  297.0,
+  289.38,
+  295.96,
+  290.5,
+  298.62
+ ],
+ "dur_min": 283.54,
+ "dur_max": 298.62,
+ "dur_total": 4642.84,
+ "total_mb": 265.0,
+ "token_by_stage": {
+  "decide_stepA": {
+   "prompt": 92108,
+   "completion": 6923,
+   "total": 99031
+  },
+  "decide_stepB": {
+   "prompt": 22664,
+   "completion": 10832,
+   "total": 33496
+  },
+  "codegen": {
+   "prompt": 142820,
+   "completion": 279279,
+   "total": 422099
+  },
+  "repair": {
+   "prompt": 33144,
+   "completion": 33426,
+   "total": 66570
+  }
+ },
+ "token_total": 621196,
+ "segments": [
+  {
+   "seg": "zt-00",
+   "pass": true,
+   "dur": 289.12,
+   "bytes": 20777433
+  },
+  {
+   "seg": "zt-1-01",
+   "pass": true,
+   "dur": 291.88,
+   "bytes": 15409890
+  },
+  {
+   "seg": "zt-1-02",
+   "pass": true,
+   "dur": 283.54,
+   "bytes": 16322217
+  },
+  {
+   "seg": "zt-1-03",
+   "pass": true,
+   "dur": 286.0,
+   "bytes": 25582943
+  },
+  {
+   "seg": "zt-1-04",
+   "pass": true,
+   "dur": 286.17,
+   "bytes": 14956170
+  },
+  {
+   "seg": "zt-1-05",
+   "pass": true,
+   "dur": 293.46,
+   "bytes": 15412999
+  },
+  {
+   "seg": "zt-2-01",
+   "pass": true,
+   "dur": 288.42,
+   "bytes": 15265083
+  },
+  {
+   "seg": "zt-2-02",
+   "pass": true,
+   "dur": 289.38,
+   "bytes": 13719606
+  },
+  {
+   "seg": "zt-2-03",
+   "pass": true,
+   "dur": 285.21,
+   "bytes": 15362453
+  },
+  {
+   "seg": "zt-2-04",
+   "pass": true,
+   "dur": 290.62,
+   "bytes": 15752559
+  },
+  {
+   "seg": "zt-2-05",
+   "pass": true,
+   "dur": 287.58,
+   "bytes": 13959064
+  },
+  {
+   "seg": "zt-3-01",
+   "pass": true,
+   "dur": 297.0,
+   "bytes": 14461932
+  },
+  {
+   "seg": "zt-3-02",
+   "pass": true,
+   "dur": 289.38,
+   "bytes": 14057608
+  },
+  {
+   "seg": "zt-3-03",
+   "pass": true,
+   "dur": 295.96,
+   "bytes": 15197888
+  },
+  {
+   "seg": "zt-3-04",
+   "pass": true,
+   "dur": 290.5,
+   "bytes": 19789936
+  },
+  {
+   "seg": "zt-3-05",
+   "pass": true,
+   "dur": 298.62,
+   "bytes": 18930377
+  }
+ ]
+}
