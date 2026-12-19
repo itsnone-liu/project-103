@@ -79,3 +79,9 @@ tools/ffmpeg/bin/ffmpeg.exe
 tools/ffmpeg/bin/ffprobe.exe
 _drw_batch4_watchdog.py
 _send_seeds_feishu.py
+
+# 103 课程产线中间日志与本地产物（结果文件已在上面排除）
+**/_figures/_gen_log.jsonl
+**/_figures/_raw_*.txt
+**/_qbank/_gen_log.jsonl
+**/*.tmp
