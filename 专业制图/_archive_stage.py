@@ -40,13 +40,8 @@ def collect():
     # 1) 装配 DOCX
     for p in sorted((ROOT / "装配").glob("*.docx")):
         items.append(("装配", p))
-    # 2) 配图 PNG（成品）
-    for p in sorted((ROOT / "_figures" / "png").glob("fig-*.png")):
-        items.append((f"配图96幅/PNG/{p.stem[:2]}", p))
-    # 3) 配图 SVG 源
-    for p in sorted((ROOT / "_figures" / "svg").glob("fig-*.svg")):
-        items.append((f"配图96幅/SVG/{p.stem[:2]}", p))
-    # 4) 读本与手册源文
+    # 2) 配图：**本次范围外**（用户口径 2026-12-19：完成教材和考务件即可），已产成果留存不入归档
+    # 3) 读本与手册源文
     for p in sorted((ROOT / "_chapters").glob("ch*.md")):
         items.append(("读本源文", p))
     for p in sorted((ROOT / "_manual").glob("ch*.md")):
@@ -64,12 +59,7 @@ def collect():
         items.append(("考务件", p))
     for p in sorted(ROOT.glob("专业制图_*.csv")):
         items.append(("考务件", p))
-    # 7) 交互卡（若已产出）
-    labs = ROOT / "线上实践" / "labs"
-    if labs.exists():
-        for p in sorted(labs.rglob("*")):
-            if p.is_file() and p.suffix in (".html", ".md", ".json", ".js"):
-                items.append(("线上实践", p))
+    # 7) 交互卡：**本次范围外**（用户口径 2026-12-19：视频和线上实践都不做），已产成果留存不入归档
     return items
 
 
