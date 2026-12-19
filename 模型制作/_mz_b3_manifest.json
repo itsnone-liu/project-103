@@ -1,0 +1,125 @@
+{
+  "batch": "模型制作 视频课件 B3（第7—9章，14段）",
+  "date": "2026-12-19",
+  "remote_dir": "/apps/ss2archive/103/模型制作/视频/",
+  "count": 14,
+  "total_bytes": 230667150,
+  "spec": "1920x1080 @24fps / h264_nvenc + aac / 54 句字幕烧录 / 时长门禁 280—330 s",
+  "pipeline": "topic 人工定稿 14 件（54 句，1,440—1,470 字）→ _mz_build_sb.py 确定性 storyboard（0 token）→ solapi gpt-6.2-sol 高推理 llmapi 直连（decide 28 调＋codegen 14 调＋字幕门禁重试＋repair，全入 token 台账）→ CosyVoice v2 龙小淳 rate_base=0 → Chrome 抓帧 → NVENC 渲染 mux",
+  "fixes": "mz-7-04 种子段不重制（B3 排除，成品已在网盘）；其余段无人工代码补丁",
+  "token_ledger": "模型制作/视频课件_B3_token台账.md（repo）",
+  "files": [
+    {
+      "file": "final_mz-7-01.mp4",
+      "bytes": 13842702,
+      "sha256": "73788de76a4a56859dcc7437c33804b2c3e6a0f31c2a47aea006b8f6f42f4ae8",
+      "seg": "mz-7-01",
+      "title": "削山记：雕刻法为什么输",
+      "duration_s": 284.71
+    },
+    {
+      "file": "final_mz-7-02.mp4",
+      "bytes": 24340833,
+      "sha256": "2854fbf30813856bf6a8ae7dbc7ca3fb5ddfc06014144bc269d508ba49730116",
+      "seg": "mz-7-02",
+      "title": "塑形材料谱系",
+      "duration_s": 283.96
+    },
+    {
+      "file": "final_mz-7-03.mp4",
+      "bytes": 20532951,
+      "sha256": "315222a2be290c53084a3f41564dc62b97e36b6450b4e270b5092e136e49907a",
+      "seg": "mz-7-03",
+      "title": "热丝切割三参数",
+      "duration_s": 295.38
+    },
+    {
+      "file": "final_mz-7-05.mp4",
+      "bytes": 14290929,
+      "sha256": "af2797af5c1e176fd0ddc0c76d285b10513b29eaba79b8183b8ab1c36191c2c8",
+      "seg": "mz-7-05",
+      "title": "雕刻、打磨与翻模",
+      "duration_s": 293.38
+    },
+    {
+      "file": "final_mz-8-01.mp4",
+      "bytes": 15218885,
+      "sha256": "3bfbd6d4b131a655c7d550ceb6e01a56b39d7ecdccb1c36d32c280ea8c2e1799",
+      "seg": "mz-8-01",
+      "title": "那 0.2 毫米：公差从哪来",
+      "duration_s": 285.46
+    },
+    {
+      "file": "final_mz-8-02.mp4",
+      "bytes": 13268959,
+      "sha256": "1b4b637e3d3a735b8e84b7ea0dd077541c3c66e1ac1c2bde3909efc2565576a6",
+      "seg": "mz-8-02",
+      "title": "硬质与透明谱系",
+      "duration_s": 286.0
+    },
+    {
+      "file": "final_mz-8-03.mp4",
+      "bytes": 13307318,
+      "sha256": "a8452952609b7481d6cd9e4c8e6642ae43228f0efd7f70f7a3fd821a71797b0c",
+      "seg": "mz-8-03",
+      "title": "激光文件四规范",
+      "duration_s": 287.67
+    },
+    {
+      "file": "final_mz-8-04.mp4",
+      "bytes": 22144168,
+      "sha256": "aefe7c783f4922734dcaebbbbfacf59f32ebe44d6d00dc02e2e1c372e050aa88",
+      "seg": "mz-8-04",
+      "title": "CNC 与 3D 打印",
+      "duration_s": 299.71
+    },
+    {
+      "file": "final_mz-8-05.mp4",
+      "bytes": 13268409,
+      "sha256": "0ad4f258559cceb851c4f73a2dbd03b1a1f2e68b3fbf9a330bd91d57f77b7083",
+      "seg": "mz-8-05",
+      "title": "外协三步与决策账",
+      "duration_s": 290.62
+    },
+    {
+      "file": "final_mz-9-01.mp4",
+      "bytes": 14036679,
+      "sha256": "3a29552e4bf77a3f83d9ff9abfab44126aa3391091002efc68a12b36ff27f6d7",
+      "seg": "mz-9-01",
+      "title": "白墙事故：选胶就是选工艺路线",
+      "duration_s": 285.88
+    },
+    {
+      "file": "final_mz-9-02.mp4",
+      "bytes": 16228919,
+      "sha256": "70d78a9e62e8310860a010ecc98605f61f80eea7207b215b65a7eab5220ffb85",
+      "seg": "mz-9-02",
+      "title": "胶粘剂矩阵：四胶对四料",
+      "duration_s": 293.17
+    },
+    {
+      "file": "final_mz-9-03.mp4",
+      "bytes": 17980927,
+      "sha256": "b1f1dfa3539c4e2674f20f42c263dab0fbd236ddbf2199e1f9f398767abd6878",
+      "seg": "mz-9-03",
+      "title": "胶量与夹持：会等的工艺",
+      "duration_s": 285.71
+    },
+    {
+      "file": "final_mz-9-04.mp4",
+      "bytes": 17528958,
+      "sha256": "8904ca8a13a438acd5d2534fb4219479d1b7cb4af2573df72e276586b578f645",
+      "seg": "mz-9-04",
+      "title": "打磨序列与喷漆三要素",
+      "duration_s": 292.12
+    },
+    {
+      "file": "final_mz-9-05.mp4",
+      "bytes": 14676513,
+      "sha256": "69ce4455af7af788496a59f8a85537b4a549908da399d4b6706f15cd76742474",
+      "seg": "mz-9-05",
+      "title": "配景件：一比一百的世界",
+      "duration_s": 280.71
+    }
+  ]
+}
