@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""题库总表：题号完整性 / 四行标注 / 依据节号 / 分布 / 禁语 / 口径 / 软件名 —— 汇总打印。"""
+"""练习题库总表：题号完整性 / 四行标注 / 依据节号 / 分布 / 禁语 / 口径 / 软件名 —— 汇总打印。"""
 import re, sys, glob
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))

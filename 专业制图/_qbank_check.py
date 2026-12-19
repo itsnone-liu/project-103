@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""《专业制图》题库验收脚本
+"""《专业制图》练习练习题库验收脚本
 用法: python _qbank_check.py [章号...]
 逐项核：
  1. 每章 20 题，题号 N-1…N-20 连续无缺
@@ -30,7 +30,7 @@ SOFTWARE = ['CAD', 'AutoCAD', 'SketchUp', 'Photoshop', 'Illustrator', 'InDesign'
             'Enscape', 'Twinmotion', 'Unity', 'Unreal', 'Blender', 'Cinema 4D', 'Keynote',
             'Numbers', 'Pages', 'OneNote', 'Visio', 'WPS', 'Excel', 'PowerPoint', 'Word']
 
-BRANDS = ['齐心', '得力', '晨光', '白雪', '中华', '英雄', '上海英雄', ' drafting',
+BRANDS = ['齐心', '得力', '晨光', '白雪', '中华', '英雄', ' drafting',
           '马利', '樱花', '斑马', '派通', '三菱', 'uni', '无印良品', '宜家', 'NITORI',
           'Dyson', '戴森', '西门子', '松下', '东芝', '佳能', '爱普生', '惠普', '理光']
 

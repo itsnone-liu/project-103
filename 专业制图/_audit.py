@@ -10,6 +10,8 @@ import sys, re, os
 
 BANNED = ["综上", "由此可见", "所谓", "具有重要意义", "高级感", "氛围感", "氛围",
           "视觉冲击力", "考研", "入职", "毋庸置疑", "不言而喻", "赋能", "闭环", "抓手"]
+EXTERNAL = ["浙江", "上海", "甘肃", "考试", "考场", "真题", "考纲", "大纲", "评分点",
+            "卷面", "试卷", "样卷", "自考", "统考", "主考", "考试院", "四开", "444", "597"]
 PEOPLE = ["江晓白", "程野", "闻笛", "高老师", "周慧兰", "郑师傅", "老曹"]
 PARTS = ["开篇故事", "本章要解决什么", "线上演示走查", "算给你看", "先例卡",
          "想一想", "实践任务卡", "线下尺规手绘版", "线上交互版", "本章小结", "尾注",
@@ -30,6 +32,8 @@ def audit(path):
     rows.append(f"  非空白字符: {nonws}  (窗 12000—17000)")
     bad = [b for b in BANNED if b in body]
     rows.append(f"  禁语命中: {bad if bad else '0'}")
+    ext = [w for w in EXTERNAL if w in body]
+    rows.append(f"  外部口径命中: {ext if ext else '0'}")
     ppl = {p: body.count(p) for p in PEOPLE}
     rows.append(f"  七人: {ppl}  在场={sum(1 for v in ppl.values() if v > 0)}/7")
     parts_txt = re.split(r"^## ", body, flags=re.M)
