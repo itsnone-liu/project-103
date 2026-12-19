@@ -12,7 +12,8 @@
 
 说明：
   - 旧口径材料（_retired_old/）与进度文件（交接记录/_batch_state）不进入归档。
-  - 配图（_figures/）与交互卡（线上实践/）暂停，已产成果留存但不进入本轮归档。
+  - 配图（_figures/）与交互卡（线上实践/）不进入本包：配图版 DOCX v1.1 随配图包另卷归档。
+  - 本脚本冻结为 v1.0 教材工程，只收 `*_v1.0.docx`；配图补产后的 v1.1 不得混入 v1.0 归档。
 """
 import argparse
 import hashlib
@@ -40,8 +41,8 @@ def collect():
     """收集本轮活跃交付文件（相对 ROOT 的路径）。"""
     items = []
 
-    # 1) 装配 DOCX
-    for p in sorted((ROOT / "装配").glob("*.docx")):
+    # 1) 装配 DOCX（v1.0 冻结口径；v1.1 配图版另行随配图包归档）
+    for p in sorted((ROOT / "装配").glob("*_v1.0.docx")):
         items.append(("装配", p))
 
     # 2) 读本与教师手册源文
