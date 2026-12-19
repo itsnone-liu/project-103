@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """《专业制图》配图 QA: python _figs_qa.py —— 结构/配色/禁语/尺寸/非空白/角标 检查"""
 import re, sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from PIL import Image
 
@@ -27,6 +28,10 @@ def check_svg(p):
         problems.append('宽高缺')
     if '<script' in t or '<image' in t or 'http' in re.sub(r'xmlns="[^"]+"', '', t):
         problems.append('含外链/图片/脚本')
+    try:
+        ET.fromstring(t)
+    except ET.ParseError as e:
+        problems.append('XML 不合法 ' + str(e))
     cols = {c.lower() for c in COLOR_RE.findall(t)}
     bad = sorted(c for c in cols if c not in ALLOWED)
     for v in COLOR_ATTR.findall(t):
@@ -56,7 +61,7 @@ def check_png(p):
     im = Image.open(p).convert('L')
     if im.size != (1600, 1200):
         return [f'尺寸 {im.size}']
-    px = im.resize((200, 150)).getdata()
+    px = im.resize((200, 150)).tobytes()
     nonwhite = sum(1 for v in px if v < 246)
     if nonwhite < 1200:
         return [f'近乎空白（非白像素 {nonwhite}）']

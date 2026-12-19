@@ -23,7 +23,7 @@ def main():
             if m:
                 rows.append((m.group(1), m.group(4).strip(), m.group(5).strip(), m.group(6).strip()))
     assert len(rows) == 96, len(rows)
-    c = Counter(r[1] for r in rows)
+    c = Counter(r[1].strip()[:1] for r in rows)
     log = {}
     lp = BASE / '_figures' / '_gen_log.jsonl'
     if lp.exists():

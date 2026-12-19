@@ -84,7 +84,7 @@ def embed_figs(doc, figs):
             p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p.add_run().add_picture(png, width=Cm(15.2))
             cap = doc.add_paragraph(); cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            r = cap.add_run(f'{fid} · {cls}类　{content}')
+            r = cap.add_run(f'{fid} · {cls[:1]}类　{content}')
             r.font.size = Pt(9); r.font.color.rgb = RGBColor(0x59, 0x59, 0x59)
             r.font.name = 'Microsoft YaHei'
             r._element.rPr.rFonts.set(qn('w:eastAsia'), '思源黑体')
