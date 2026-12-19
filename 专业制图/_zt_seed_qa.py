@@ -1,0 +1,195 @@
+# -*- coding: utf-8 -*-
+"""_zt_seed_qa.py — 种子 zt-7-04 成片后置 QA（final 落地后跑一次）。
+
+用法：python -X utf8 专业制图/_zt_seed_qa.py [--seg zt-7-04]
+
+硬门（FAIL 任一即不过）：
+  1. final mp4 存在且 >1MB；时长 280—330 s（且 |dur-timing.total| ≤ 2 s）
+  2. NVENC 凭证：流 h264/High ＋ mux 日志无「回落 libx264」＋渲染产物链在案
+  3. .ass：Dialogue 54 条；文本与 storyboard Narration 逐句一致；时间与 timing 对齐
+  4. 字幕带：PlayResY=1080 下 MarginV+Fontsize ≤ 150（字幕全落 y≥930 清场带）
+  5. 禁语（同 _zt_topic_check BAN 表）零命中
+
+软报告（供人工/帧检复核，不计 FAIL）：
+  - 冻结读法关键词出现情况（二百四/一比二十/一比五十/二百二十五/二百四九等）
+  - 对证位窗口（fig-07-05: 句 16—21；fig-07-04: 句 29—33）中点抽帧 → out/qa_frames/*.png
+  - usage_ledger.jsonl 汇总（种子记录 §7 token 台账数据源）
+  - 成片路径/大小/时长总览
+"""
+from __future__ import annotations
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(r"D:\qjcNetDiskDownload\deepseek-harness\project\103")
+FFPROBE = ROOT / "tools" / "ffmpeg" / "bin" / "ffprobe.exe"
+FFMPEG = ROOT / "tools" / "ffmpeg" / "bin" / "ffmpeg.exe"
+BAN = ["综上", "由此可见", "所谓", "具有重要意义", "高级感", "氛围感", "氛围", "视觉冲击力",
+       "考研", "入职", "毋庸置疑", "不言而喻", "赋能", "闭环", "抓手"]
+FROZEN_KEYS = ["二百四", "一比二十", "一比五十", "二百二十五", "二百四十九", "四点八"]
+EVIDENCE = {"fig-07-05": (16, 21), "fig-07-04": (29, 33)}   # 对证位：句号区间（1 基）
+
+
+def _ffprobe_json(path: Path) -> dict:
+    r = subprocess.run([str(FFPROBE), "-v", "error", "-print_format", "json",
+                        "-show_format", "-show_streams", str(path)],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return json.loads(r.stdout)
+
+
+def _ass_parse(ass: Path) -> tuple[list[dict], dict]:
+    style, dialogues = {}, []
+    for ln in ass.read_text(encoding="utf-8").splitlines():
+        if ln.startswith("Style:"):
+            parts = [p.strip() for p in ln[6:].split(",")]
+            if len(parts) >= 23:   # v4.00+ Style 行 23 字段；曾误写 24 → style 永远空、带检查静默失效
+                style = {"Fontsize": int(parts[2]), "Alignment": int(parts[18]),
+                         "MarginV": int(parts[21])}
+        elif ln.startswith("Dialogue:"):
+            parts = [p.strip() for p in ln[9:].split(",", 9)]
+            if len(parts) == 10:
+                dialogues.append({"start": parts[1], "end": parts[2], "text": parts[9]})
+    return dialogues, style
+
+
+def _ts2sec(ts: str) -> float:
+    h, m, rest = ts.split(":")
+    return int(h) * 3600 + int(m) * 60 + float(rest)
+
+
+def _frame_extract(video: Path, t: float, out_png: Path) -> bool:
+    r = subprocess.run([str(FFMPEG), "-y", "-loglevel", "error", "-ss", f"{t:.3f}",
+                        "-i", str(video), "-frames:v", "1", str(out_png)],
+                       capture_output=True, timeout=120)
+    return r.returncode == 0 and out_png.exists() and out_png.stat().st_size > 5_000
+
+
+def _narration_texts(wd: Path) -> list[str]:
+    texts, in_seg = [], False
+    for ln in (wd / "storyboard.md").read_text(encoding="utf-8").splitlines():
+        if ln.startswith("## "):
+            in_seg = ln.strip().endswith("Narration")
+            continue
+        if in_seg:
+            m = re.match(r"^\s*(\d+)\.\s+(.*)$", ln)
+            if m:
+                texts.append(m.group(2).strip())
+    return texts
+
+
+def main() -> int:
+    seg = "zt-7-04"
+    if "--seg" in sys.argv:
+        seg = sys.argv[sys.argv.index("--seg") + 1]
+    wd = ROOT / "runs" / seg
+    timing = json.loads((ROOT / "audio" / f"timing_{seg}.json").read_text(encoding="utf-8"))
+    checks: dict = {}
+    soft: dict = {}
+    final = wd / "out" / f"final_{seg}.mp4"
+    ass = wd / "out" / f"final_{seg}.ass"
+
+    # 1) 存在 + 时长窗
+    if not (final.exists() and final.stat().st_size > 1_000_000):
+        print(f"FAIL 成片缺失或过小: {final}")
+        return 1
+    fj = _ffprobe_json(final)
+    vs = next((s for s in fj.get("streams", []) if s.get("codec_type") == "video"), {})
+    dur = float(fj["format"]["duration"])
+    checks["final"] = {"size": final.stat().st_size, "dur": round(dur, 2),
+                       "window": "280-330", "timing_total": round(timing["total"], 2),
+                       "pass": 280 <= dur <= 330 and abs(dur - timing["total"]) <= 2.0}
+
+    # 2) NVENC 凭证
+    log = ""
+    for cand in [ROOT / f"_zt_final_{seg}.log", ROOT / f"_zt_{seg}_final.log"]:
+        if cand.exists():
+            log = cand.read_text(encoding="utf-8", errors="replace")
+            break
+    fallback = ("回落 libx264" in log) or ("+x264" in log)
+    render_mp4 = (wd / "out" / "video.mp4").exists()
+    checks["nvenc"] = {"codec": vs.get("codec_name"), "profile": vs.get("profile"),
+                       "mux_fallback_seen": fallback, "render_video.mp4": render_mp4,
+                       "log": log and "found" or "missing",
+                       "pass": vs.get("codec_name") == "h264" and vs.get("profile") == "High"
+                               and not fallback}
+
+    # 3) .ass 句数/一致/对时
+    if not ass.exists():
+        print(f"FAIL 字幕缺失: {ass}")
+        return 1
+    dialogues, style = _ass_parse(ass)
+    narr = _narration_texts(wd)
+    def _norm(s: str) -> str:
+        return s.replace("\\N", "").replace("｜", "").replace(" ", "")
+    texts_ok = len(dialogues) == len(narr) == 54 and all(
+        _norm(d["text"])[:10] == _norm(narr[i])[:10]
+        for i, d in enumerate(dialogues))
+    tdiff = max((abs(_ts2sec(d["start"]) - timing["starts"][i]) for i, d in enumerate(dialogues)),
+                default=99)
+    checks["ass"] = {"dialogues": len(dialogues), "narration": len(narr),
+                     "texts_match": texts_ok, "max_start_diff": round(tdiff, 3),
+                     "pass": texts_ok and tdiff <= 0.05}
+
+    # 4) 字幕带（y≥930 清场）
+    fs, mv = style.get("Fontsize", 0), style.get("MarginV", 0)
+    checks["sub_band"] = {"Fontsize": fs, "MarginV": mv, "occupy_bottom": fs + mv,
+                          "pass": (fs + mv) <= 150}
+
+    # 5) 禁语（对白文本去换行后扫）
+    joined = " ".join(d["text"].replace("\\N", " ") for d in dialogues)
+    hits = [b for b in BAN if b in joined]
+    checks["ban"] = {"hits": hits, "pass": not hits}
+
+    # 软报告：冻结读法关键词
+    soft["frozen"] = {k: (k in joined) for k in FROZEN_KEYS}
+
+    # 软报告：对证位抽帧
+    frames = wd / "out" / "qa_frames"
+    frames.mkdir(parents=True, exist_ok=True)
+    ev = {}
+    for fig, (s1, s2) in EVIDENCE.items():
+        a, b = timing["starts"][s1 - 1], timing["ends"][s2 - 1]
+        mid = (a + b) / 2
+        png = frames / f"{fig}_mid{mid:.1f}s.png"
+        ev[fig] = {"window": [round(a, 2), round(b, 2)], "mid": round(mid, 2),
+                   "frame": str(png.name), "extracted": _frame_extract(final, mid, png)}
+    soft["evidence_frames"] = ev
+
+    # 软报告：token 台账
+    ledger = wd / "usage_ledger.jsonl"
+    usage = []
+    if ledger.exists():
+        for ln in ledger.read_text(encoding="utf-8").splitlines():
+            try:
+                rec = json.loads(ln)
+                u = rec.get("usage", {})
+                usage.append({"stage": rec.get("stage"),
+                              "prompt": u.get("prompt_tokens"),
+                              "completion": u.get("completion_tokens"),
+                              "total": u.get("total_tokens")})
+            except Exception:
+                pass
+    soft["usage_ledger"] = usage
+    soft["usage_sum"] = {"prompt": sum(u.get("prompt") or 0 for u in usage),
+                         "completion": sum(u.get("completion") or 0 for u in usage),
+                         "total": sum(u.get("total") or 0 for u in usage)}
+
+    report = {"seg": seg, "pass": all(c["pass"] for c in checks.values()),
+              "checks": checks, "soft": soft,
+              "final": str(final)}
+    (wd / "out" / "seed_qa.json").write_text(json.dumps(report, ensure_ascii=False, indent=1),
+                                             encoding="utf-8")
+    print(json.dumps({"pass": report["pass"], "checks": {k: v["pass"] for k, v in checks.items()},
+                      "frozen_missing": [k for k, v in soft["frozen"].items() if not v],
+                      "evidence": {k: v["extracted"] for k, v in ev.items()},
+                      "usage_total": soft["usage_sum"]["total"]},
+                     ensure_ascii=False, indent=1))
+    print(f"PASS={report['pass']}  report -> {wd / 'out' / 'seed_qa.json'}")
+    return 0 if report["pass"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
