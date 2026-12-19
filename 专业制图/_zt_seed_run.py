@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""_zt_seed_run.py — 专业制图视频线种子分阶段跑（astra 6.3 gptw 直连 + GPU NVENC）。
+"""_zt_seed_run.py — 专业制图视频线种子分阶段跑（gpt 直连 astra 6.3 + GPU NVENC）。
 
 用法（g1 cwd 或 103 根均可，内部固定 103 根）：
   python -X utf8 专业制图/_zt_seed_run.py --stage tts    [--seg zt-7-04]
@@ -12,8 +12,9 @@
 断点：tts 看 audio/timing_<seg>.json；codegen 看 code/.done＋decision.json；final 看 out/final_<seg>.mp4>1MB。
 
 与 mz B1 差异：
-  - 模型＝astra_gptw（api.pro365.top 网关直连，gpt-6.3-astra；GPTW_API_KEY 须先入注册表/环境，
-    并先 GET /v1/models 验清单含 gpt-6.3-astra）
+  - 模型＝astra（gpt 直连：codex 代理 127.0.0.1:8080，gpt-6.3-astra，CODEX_PROXY_API_KEY；
+    2026-12-20 用户澄清"gptw 是打错字、不存在"——此前 astra_gptw/pro365 线作废。
+    代理口 2026-12-20 实测在线：/v1/models 14 模型含 gpt-6.3-astra）
   - profile = profiles/zt.profile.yaml（zt 口播纪律/色板/角标）
   - 长任务建议 Start-Process cmd /c 启动器后台跑＋log 轮询（mz 教训④：不用 pwsh Start-Job）
 """
@@ -28,7 +29,7 @@ from pathlib import Path
 ROOT = Path(r"D:\qjcNetDiskDownload\deepseek-harness\project\103")
 PY = r"D:\ComfyUI_windows_portable\python_embeded\python.exe"
 WRAP = str(ROOT / "_run_produce.py")
-MODEL = "astra_gptw"
+MODEL = "astra"
 PROFILE = "profiles/zt.profile.yaml"
 DEFAULT_SEGS = ["zt-7-04"]
 
