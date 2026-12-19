@@ -1,0 +1,225 @@
+# -*- coding: utf-8 -*-
+"""《专业制图》（14733）装配 v1.1（配图 96 幅·图随文走）
+输入: _chapters/chNN_*.md（12 章）+ _figures/png/fig-NN-MM.png（96 幅）
+输出: 装配/专业制图_教材读本_v1.1_配图96幅.docx
+规则: 配图按"内容关键词 × 小节正文"最大重合落位，插在该小节末尾；《配图位规划》表不入正文。
+"""
+import re, os, sys, glob
+from docx import Document
+from docx.shared import Pt, Cm, RGBColor
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml.ns import qn
+
+BASE = r'D:\qjcNetDiskDownload\deepseek-harness\project\103\专业制图'
+CH_DIR = r'D:\qjcNetDiskDownload\deepseek-harness\project\103\专业制图\_chapters'
+PNG_DIR = os.path.join(BASE, '_figures', 'png')
+OUT = os.path.join(BASE, '装配', '专业制图_教材读本_v1.1_配图96幅.docx')
+SUB = '教材读本 v1.1（配图 96 幅·图随文走）'
+INFO = ('课程代码 14733 · 环境艺术设计（专科 550106）· 专业核心课 · 6 学分 · 必考\n'
+        '主考院校：中国美术学院 · 自编教材（对齐 14733 大纲知识域）')
+
+INTRO = [
+    '本读本为《专业制图》（课程代码 14733，环境艺术设计专科 550106，专业核心课，6 学分，必考）自编教材，'
+    '按一条"出图工作链"组织 12 章：认知篇（第 1—4 章，认图·铺纸·立规矩·量到底）、'
+    '表达篇（第 5—8 章，压成二维·摊平看·切开看·读懂房子）、'
+    '施工篇（第 9—12 章，画平面·画立面与详图·画室内·编成一套交出去）。',
+    '全书以青禾巷 17 号二层文具工作室为主线贯穿（净 5600×4500＝25.20 ㎡、净高 2600、外墙 240、'
+    '南窗 1800×1400），以一层沿街小开间（净 6000×4000＝24.00 ㎡）为投影与轴测练习对象；'
+    '七位人物（江晓白、程野、闻笛、高老师、周慧兰、郑师傅、老曹）在 12 章中反复出现；'
+    '六次作业（CP1—CP6）与 12 张线上交互练习卡（DRW2-L01—L12）构成作业链，每份作业含一张"错例对照"。',
+    '每章含十二部件，配图位规划 8 幅、全书 96 幅（B 类流程操作约 40%、A 类概念示意约 30%、'
+    'C 类图版模拟约 15%、F 类数据图表约 15%），本版按各幅主题插到对应小节末尾（图随文走）；'
+    'B 类图内只落极简短标签，参数由图注与正文承载；C 类图版均为模拟图版，非实拍。',
+    '本课考核落点是手绘作图，浙江口径笔试含作图题，上海口径为全手绘实践考试（三小时、四开大度整幅排版，'
+    '交平面布置图、顶面布置图、主要立面布置图、主要节点详图四件套）。教材以尺规手绘为正典，不考软件操作。',
+    '人物、场地与情节均为教学虚构；尺寸、比例与价格为教学常用值；规范数值以现行标准与现场实测为准；'
+    '课程身份信息已核实，考试口径以浙江省教育考试院公布为准。',
+]
+
+ROW_RE = re.compile(r'^\| (fig-(\d+)-(\d+)) \| ([^|]+?) \| (.+?) \| (.+?) \|$')
+
+
+def bigrams(s):
+    s = re.sub(r'[\s，。、；：""''（）()·—…\-|/]', '', s)
+    return {s[i:i + 2] for i in range(len(s) - 1)}
+
+
+def add_runs(par, text, size=10.5):
+    for p in re.split(r'(\*\*.+?\*\*)', text):
+        if not p:
+            continue
+        if p.startswith('**') and p.endswith('**'):
+            r = par.add_run(p[2:-2]); r.bold = True
+        else:
+            r = par.add_run(p)
+        r.font.name = 'Microsoft YaHei'
+        r._element.rPr.rFonts.set(qn('w:eastAsia'), '思源黑体')
+        r.font.size = Pt(size)
+
+
+def flush_table(doc, rows):
+    if not rows:
+        return
+    header = [c.strip() for c in rows[0].strip().strip('|').split('|')]
+    body = [[c.strip() for c in row.strip().strip('|').split('|')] for row in rows[2:]] if len(rows) > 2 else []
+    t = doc.add_table(rows=1, cols=len(header))
+    t.style = 'Table Grid'
+    for i, h in enumerate(header):
+        c = t.rows[0].cells[i]; c.text = ''
+        p = c.paragraphs[0]
+        r = p.add_run(h); r.bold = True; r.font.size = Pt(9)
+        r.font.name = 'Microsoft YaHei'
+        r._element.rPr.rFonts.set(qn('w:eastAsia'), '思源黑体')
+    for brow in body:
+        cells = t.add_row().cells
+        for i, v in enumerate(brow[:len(header)]):
+            cells[i].text = ''
+            add_runs(cells[i].paragraphs[0], v, 9)
+
+
+def embed_figs(doc, figs):
+    for fid, cls, content in figs:
+        png = os.path.join(PNG_DIR, fid + '.png')
+        if os.path.exists(png):
+            p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p.add_run().add_picture(png, width=Cm(15.2))
+            cap = doc.add_paragraph(); cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            r = cap.add_run(f'{fid} · {cls}类　{content}')
+            r.font.size = Pt(9); r.font.color.rgb = RGBColor(0x59, 0x59, 0x59)
+            r.font.name = 'Microsoft YaHei'
+            r._element.rPr.rFonts.set(qn('w:eastAsia'), '思源黑体')
+        else:
+            miss = doc.add_paragraph(f'[缺图 {fid}]')
+            miss.runs[0].font.color.rgb = RGBColor(0xC0, 0x39, 0x2B)
+
+
+def plan_sections(lines):
+    idx = [(i, l[3:].strip()) for i, l in enumerate(lines) if l.startswith('## ')]
+    idx = [x for x in idx if not x[1].startswith('配图位规划')]
+    figplan = next((i for i, l in enumerate(lines) if l.startswith('## 配图位规划')), len(lines))
+    idx.append((figplan, '__END__'))
+    secs = []
+    for k in range(len(idx) - 1):
+        a, title = idx[k]
+        b = idx[k + 1][0]
+        secs.append((a, title, lines[a:b]))
+    return secs
+
+
+def load_chapter(n):
+    cand = sorted(glob.glob(os.path.join(CH_DIR, 'ch%02d_*.md' % n)))
+    path = cand[0]
+    lines = open(path, encoding='utf-8').read().splitlines()
+    figs = []
+    in_plan = False
+    for l in lines:
+        if l.startswith('## 配图位规划'):
+            in_plan = True
+        elif l.startswith('## ') or l.startswith('# '):
+            in_plan = False
+        if in_plan:
+            m = ROW_RE.match(l)
+            if m:
+                figs.append((m.group(1), m.group(4).strip(), m.group(5), m.group(6)))
+    return path, lines, figs
+
+
+def render_chapter(doc, n):
+    path, lines, figs = load_chapter(n)
+    if len(figs) != 8:
+        print('!! 配图位异常', path, len(figs)); sys.exit(1)
+    inserts = {}
+    secs = plan_sections(lines)
+    for fid, cls, content, intent in figs:
+        key = bigrams(content + ' ' + intent)
+        best, bestscore = None, -1
+        for a, title, body in secs:
+            if title.startswith('尾注'):
+                continue
+            score = len(key & bigrams(' '.join(body))) + 2 * len(bigrams(title) & key)
+            if score > bestscore:
+                best, bestscore = a + len(body), score  # 落在该小节末尾
+        inserts.setdefault(best, []).append((fid, cls, content))
+    end_of_body = next((i for i, l in enumerate(lines) if l.startswith('## 配图位规划')), len(lines))
+    table_buf, in_table = [], False
+    for i, line in enumerate(lines):
+        if i in inserts:
+            if in_table:
+                flush_table(doc, table_buf); table_buf, in_table = [], False
+            embed_figs(doc, inserts[i])
+        if i >= end_of_body:
+            break
+        s = line.rstrip()
+        if s.startswith('|'):
+            in_table = True; table_buf.append(s); continue
+        if in_table:
+            flush_table(doc, table_buf); table_buf, in_table = [], False
+        if not s.strip():
+            continue
+        if s.startswith('# '):
+            doc.add_heading(s[2:].strip(), level=1)
+        elif s.startswith('## '):
+            doc.add_heading(s[3:].strip(), level=2)
+        elif s.startswith('### '):
+            doc.add_heading(s[4:].strip(), level=3)
+        elif s.startswith('> '):
+            p = doc.add_paragraph(); p.paragraph_format.left_indent = Cm(0.6)
+            add_runs(p, s[2:].strip())
+        elif re.match(r'^\d+\. ', s):
+            add_runs(doc.add_paragraph(style='List Number'), re.sub(r'^\d+\. ', '', s))
+        elif s.startswith('- ') or s.startswith('* '):
+            add_runs(doc.add_paragraph(style='List Bullet'), s[2:])
+        elif s.strip() == '---':
+            continue
+        else:
+            add_runs(doc.add_paragraph(), s)
+    if in_table:
+        flush_table(doc, table_buf)
+    if end_of_body in inserts:
+        embed_figs(doc, inserts[end_of_body])
+    return path
+
+
+def main():
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    doc = Document()
+    st = doc.styles['Normal']; st.font.name = 'Microsoft YaHei'; st.font.size = Pt(10.5)
+    st._element.rPr.rFonts.set(qn('w:eastAsia'), '思源黑体')
+    for lvl, sz in (('Heading 1', 20), ('Heading 2', 15), ('Heading 3', 12.5)):
+        s2 = doc.styles[lvl]; s2.font.size = Pt(sz); s2.font.name = 'Microsoft YaHei'
+        s2._element.rPr.rFonts.set(qn('w:eastAsia'), '思源黑体')
+        s2.font.color.rgb = RGBColor(0x1A, 0x1A, 0x1A)
+    for text, sz, bold in ((re.sub(r'^《|》$', '', TITLE := '《专业制图》'), 26, True), (SUB, 16, False), (INFO, 11, False)):
+        p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        r = p.add_run(text); r.bold = bold; r.font.size = Pt(sz)
+        r.font.name = 'Microsoft YaHei'
+        r._element.rPr.rFonts.set(qn('w:eastAsia'), '思源黑体')
+    doc.add_page_break()
+    doc.add_heading('编写说明', level=1)
+    for para in INTRO:
+        add_runs(doc.add_paragraph(), para)
+    doc.add_page_break()
+    doc.add_heading('目录', level=1)
+    for n in range(1, 13):
+        cand = sorted(glob.glob(os.path.join(CH_DIR, 'ch%02d_*.md' % n)))
+        title = open(cand[0], encoding='utf-8').readline().lstrip('# ').strip()
+        add_runs(doc.add_paragraph(), title)
+    doc.add_page_break()
+    for n in range(1, 13):
+        p = render_chapter(doc, n)
+        print('渲染', os.path.basename(p))
+        if n < 12:
+            doc.add_page_break()
+    n_pic = len(doc.inline_shapes)
+    n_cap = sum(1 for para in doc.paragraphs for r in para.runs
+                if re.match(r'^fig-\d+-\d+ · [ABCF]类', r.text or ''))
+    print('核验: 内嵌图 %d / 图注 %d' % (n_pic, n_cap))
+    if n_pic != 96 or n_cap != 96:
+        print('!! 数量异常，中止保存'); sys.exit(1)
+    doc.save(OUT)
+    print('已保存:', OUT, os.path.getsize(OUT), 'bytes')
+
+
+if __name__ == '__main__':
+    main()
+

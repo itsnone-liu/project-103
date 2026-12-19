@@ -1,0 +1,69 @@
+lab_id: DRW2-L04
+version: 1.0.0
+name: 标注四要素与三层尺寸链闭合（含分段和＝总长）
+page: biaozhu_lab.html
+course: 专业制图（14733）
+textbook_anchor: 《专业制图》读本 v1.0 第4章（§4.1 尺寸从哪条线量起／§4.2 标注四要素／§4.3 三层尺寸各管什么／§4.4 分段怎么分／§4.5 字体与字高／§4.6 交图前自检表）
+delivery_level: A（独立单文件网页，本地可开，零依赖零网络零AI）
+
+no_ai: 页面运行时禁止任何模型调用与网络请求；全部判定确定性（四要素／顺序／口径逐项精确比对 ＋ 分段和数值闭合判定 ＋ 层级归属比对 ＋ 交叉对数比对 ＋ 字高档位比对）。
+
+scene:
+  object: 青禾巷 17 号二层文具工作室（教学假设）
+  frozen_dims: 净长 5600／净宽 4500／净面积 25.20㎡／净高 2600（梁下）／吊顶跌级后 2400／外墙 240／内隔 120／门 900×2100（洞口中心距东墙 900）／南窗 1800×1400（窗台高 900、窗顶 2300）／东窗 1200×1200（窗台高 1400）／构造柱 240×240／地面结构面 ±0.000、完成面 +20／顶面周边 +2600、中部 +2400／工作台 1600×700／书柜 2000×300／圆桌 φ900／文件柜 900×400×1800
+  sheet: 一张 1:100 平面图（三层尺寸链）
+  dim_systems: 净尺寸 5600×4500／轴线间距 5840×4740／外皮 6080×4980（本卡采用净尺寸，图签写「标注尺寸为净尺寸」）
+  chains:
+    南墙: 2600, 1800, 960, 240（总长 5600）
+    北墙: 4250, 900, 450（总长 5600）
+    东墙: 240, 1200, 3060（总长 4500）
+  segments_total: 10（南 4 ＋ 北 3 ＋ 东 3，与教材 §4.6「细分尺寸 10 个」对上）
+  elements: 尺寸界线／尺寸线／尺寸起止符号／尺寸数字（四要素）
+  draw_order: 尺寸界线 → 尺寸线 → 尺寸起止符号 → 尺寸数字（唯一正确序）
+  layer_split: 总尺寸 2 个（5600、4500）／定位尺寸 3 个（3500、900、120）／细分尺寸 10 个
+  cross_equations: 2600＋900＝3500／900−450＝900／1400＋1200＝2600
+  area_check: 5600×4500＝25.20㎡
+  font_heights: 3.5（A0／A1）／2.5（A2／A3，本图取 2.5）／2.0（A4）（教学常用值）
+
+rings:
+  0_四要素与起量面: 四要素构成四选一 ＋ 画法顺序四选一 ＋ 起量面口径三选一；R01／R02／R03 全真才过
+  1_分段录入与闭合账: 三条链共 10 个分段数值框 ＋ 实时三列账（分段／累计／总长）＋ 闭合差条；R04（10/10 录齐）与 R05（三链 abs(分段和−总长) ≤ 1）全真才过
+  2_层级与交叉对数: 6 个层级归属下拉 ＋ 3 条交叉等式三选一 ＋ A3 字高档位三选一 ＋ 两句口径二选一；R06／R07／R08／R09 全真才过
+
+auto_checks:                # 确定性
+  - ring0_elements_complete            # 四要素齐全（干扰项：三缺起止符号等）
+  - ring0_draw_order                   # 唯一正确序：界线→尺寸线→箭头→数字
+  - ring0_datum_basis                 # 本图统一净尺寸；选外皮 6080×4980 或轴线间距 5840×4740 皆假
+  - ring1_segments_filled              # 10/10
+  - ring1_closure_sums                 # 三链分段和＝总长；容差 ±1mm（5599 与 5601 判真，5602 与 5598 判假）
+  - ring2_layer_assignment             # L1–L6 六题全对（L3＝3500 归定位、L6＝2600 归细分）
+  - ring2_cross_equations              # 三条等式全对
+  - ring2_font_height                  # A3 取 2.5
+  - ring2_two_rules                    # 「尺寸不重复标」「内外不混标」各对
+heuristic_feedback:
+  - 四要素判错只给方向类提示（「从哪儿量到哪儿」「数字坐哪儿」「箭头指哪边」），不直接给答案
+  - 闭合差不为 0 时只报三条链各自的差值与「分段和必须等于总长」这条式子，不代算
+  - 层级判错只提示「这个数是在说大小，还是在说位置」，不直接给层名
+  - 全部口径标注（已核实／教学常用值／教学假设／须核验）
+human_review:
+  - 依据句式的表达（从哪条线量起／量的是哪一段）是否用得准
+  - 判错重答记录里的「当时为什么犹豫」
+  - 纸面尺寸账表与线上判定是否一致
+
+exports: [drw2-lab-v1-json, printable_report]
+data_contract:
+  drw2-lab-v1: {lab, ver, user:"姓名：<值>；学号：<值>", ts, stage_pass[], metrics{segments_filled,chains_closed,closure_ok,layers_correct,cross_correct,ring_pass_count,report_sha256}, teacher_review{comment,score:null,by}, events[]}
+  专属键: segments[10]{chain,index,from_edge,to_edge,value,cumulative} / closure_delta{south,north,east}（每项＝该链分段和−该链总长，全 0 才闭合） / checks[9]{id,pass,actual,threshold,targets,basis}
+
+assets_style: drawing_desk_light——浅青灰阶纸底：底 #E9F0EE／卡底 #F3F7F5／墨 #24312E／点缀与蓝注 #2C6E8F／ERR #B03A2E；不用契约深底 #10151c；等宽数值与三阶墨线（3／2／1 CSS px）用墨色阶；闭合差为 0 用蓝注，非 0 用 ERR
+
+engineering:
+  single_file: ≤160KB（按 160,000 字节验收），inline CSS + inline JS，恰好一个 IIFE，node --check 必须通过
+  determinism: 无 Math.random；evaluate(snapshot) 为纯函数；events 用从 0 递增的逻辑 tick；export() 除 ts 外完全确定
+  runtime_api: window.__LAB{id,ver,state,selftest(),export(),debug{reset(),smoke(),extra(),evaluate(),progress(),chainSum(),closureDelta(),numericOk(),sha256()}}
+  selftest: ≥12 项（本卡 ≥14），覆盖数据表完整、每条规则正反例、边界值（分段和 5599／5601 真，5598／5602 假）、导出字段与确定性
+  submit: COURSE_PRACTICE_SUBMIT；targetOrigin 取 URL 的 parentOrigin 参数，禁止 '*'；resultHtml 与下载字节一致；__LAB_QA__／__DRW2_QA__／__DSB_QA__ 早退
+  layout: ≥1100px 三栏；<1100px 纵向堆叠；最小 960×620 CSS px 可用
+  dev_panel: F9 只读自检面板（selftest 表 ＋ state 快照 ＋ 导出预览前 400 字符）
+
+production: sol(gpt-6.1-sol, effort high) 依《设计任务书.md》生成 → 程序化 QA 门禁（qa_harness_tpl.html）→ 三场景验收

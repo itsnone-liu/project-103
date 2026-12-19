@@ -85,3 +85,11 @@ _send_seeds_feishu.py
 **/_figures/_raw_*.txt
 **/_qbank/_gen_log.jsonl
 **/*.tmp
+
+# 103 专业制图：归档包与结果文件（网盘归档，不进 Git）
+**/_archive/
+**/装配/
+**/线上实践/labs/**/sol_gen*.txt
+**/线上实践/labs/**/sol_regen*.txt
+**/线上实践/labs/**/qa_initial.png
+**/线上实践/labs/**/labgen_result.json

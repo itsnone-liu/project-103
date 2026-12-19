@@ -1,0 +1,1456 @@
+<!doctype html>
+<html lang="zh-CN" data-contract="drw2-lab-v1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRW2-L01 · 图纸职能判读</title>
+<style>
+:root{color-scheme:light;--paper:#E9F0EE;--card:#F3F7F5;--ink:#24312E;--blue:#2C6E8F;--err:#B03A2E;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+h1,h2,h3,p,ul,ol{margin:0}
+h1{font-size:clamp(19px,2vw,27px);line-height:1.22}
+h2{font-size:18px;line-height:1.3}
+h3{font-size:15px}
+small,.small{font-size:12px}
+strong{font-weight:690}
+code,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{color:var(--blue)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--card);border:1px solid var(--ink);border-radius:5px;padding:6px 10px;font-weight:650;min-height:34px}
+button:hover{border-color:var(--blue);color:var(--blue)}
+button[aria-disabled=true]{border-style:dashed}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+input,select,textarea{width:100%;min-width:0;border:1px solid var(--ink);border-radius:4px;background:var(--card);padding:6px 7px}
+select:disabled,textarea:disabled{opacity:.72;pointer-events:none}
+textarea{resize:vertical;min-height:48px;display:block}
+label{display:block;font-size:13px;font-weight:650;margin-bottom:3px}
+header,main,body>footer{margin-inline:16px}
+header{display:flex;gap:12px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:16px;padding:12px 14px;border:3px solid var(--ink);background:var(--card)}
+.head-title{min-width:0;flex:1 1 475px}
+.head-tools,.checkbar,.dialog-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kicker{color:var(--blue);font-size:12px;font-weight:720;letter-spacing:.055em}
+.progress{display:flex;align-items:center;gap:7px;margin-right:4px}
+.dial{--turn:0%;width:36px;height:36px;border:1px solid var(--ink);border-radius:50%;background:conic-gradient(var(--blue) var(--turn),var(--paper) 0);display:grid;place-items:center}
+.dial span{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--card);font:11px var(--mono)}
+main{display:grid;grid-template-columns:256px minmax(0,1fr) 320px;gap:16px;align-items:start;margin-block:16px}
+main>aside,#stage{min-width:0;border:2px solid var(--ink);background:var(--card);padding:12px;overflow-wrap:anywhere}
+aside>section+section{margin-top:12px;padding-top:9px;border-top:1px solid var(--ink)}
+.task-intro,.layer-intro{margin-top:5px}
+.task-list{padding-left:1.35em;margin-top:5px}
+.task-list li+li{margin-top:4px}
+.field+.field{margin-top:7px}
+.marks{display:grid;gap:4px;margin-top:5px}
+.marks b,.tag{color:var(--blue)}
+#stage{container:work / inline-size;border-width:3px;position:relative}
+.stage-head{display:flex;justify-content:space-between;align-items:flex-start;gap:7px;flex-wrap:wrap}
+.stage-badges{display:flex;gap:5px;flex-wrap:wrap}
+.tag{border:1px solid var(--blue);padding:1px 5px;border-radius:3px;font-size:11px;font-weight:690}
+.coverage{margin:7px 0;padding:5px 7px;border-block:1px solid var(--blue);color:var(--blue);font-size:12px}
+.coverage span+span{margin-left:.55em}
+.rings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:7px 0}
+.rings button{text-align:left;min-width:0;padding:4px 6px;overflow-wrap:anywhere}
+.rings button[aria-current=step]{border:2px solid var(--blue);padding:3px 5px;color:var(--blue)}
+.ring-flag{display:block;font-size:11px;font-weight:500;line-height:1.35}
+.ghost,.rings .ghost{border-style:dashed}
+.ghost-text{color:var(--blue)}
+.stage-title{display:flex;justify-content:space-between;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-block:8px}
+.stage-title h2{padding-inline:2px}
+.primary{color:var(--blue);border:2px solid var(--blue);padding:5px 9px}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.card{min-width:0;border:2px solid var(--ink);border-radius:5px;padding:7px 9px;background:var(--paper);scroll-margin-block:14px;display:flex;flex-direction:column}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.card-head h3{font:700 15px var(--mono)}
+.spot{margin:4px 0 5px;flex:1;font-size:13px}
+.slot{min-width:0;border:1px solid var(--ink);border-radius:4px;padding:3px 5px;scroll-margin-block:14px}
+.slot.ghost{border-style:dashed}
+.slot-info{display:flex;justify-content:space-between;align-items:baseline;gap:3px 8px;flex-wrap:wrap}
+.slot-info label{margin:0}
+.slot-status{font-size:11px}
+.slot select{padding-block:3px}
+.slot textarea{min-height:50px}
+.err{border-color:var(--err);box-shadow:inset 0 0 0 1px var(--err)}
+.err-text{color:var(--err);font-weight:700}
+.card-alert{color:var(--err);font-size:12px;font-weight:700}
+.flash{outline:2px solid var(--blue);outline-offset:2px}
+.flash.flash-err{outline-color:var(--err)}
+#stage.flash{outline-offset:-5px}
+.stage-footer{margin-top:8px;border-top:1px solid var(--ink);padding-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.obs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px;margin-top:5px;font-size:12px}
+.obs b{display:block;font-size:15px}
+#latest{margin-top:6px;padding:5px 7px;border-left:2px solid var(--blue);background:var(--paper);min-height:34px}
+#rules{display:grid;gap:5px;margin-top:5px}
+.rule{border-left:2px solid var(--blue);padding-left:6px}
+.rule.miss{border-color:var(--err)}
+.rule b,.rule small{display:block}
+.rule-links{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+.rule-links button{font-size:11px;min-height:24px;padding:1px 4px}
+#records{list-style:none;padding:0;margin-top:4px}
+#records li{font-size:12px;border-bottom:1px solid var(--ink);padding:3px 0;display:grid;grid-template-columns:3em minmax(0,1fr);gap:4px}
+body>footer{border-top:1px solid var(--ink);padding:6px 0 12px;font-size:12px}
+dialog{width:min(820px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;color:var(--ink);background:var(--card);border:3px solid var(--ink);padding:13px}
+dialog::backdrop{background:var(--paper);opacity:.86}
+.dialog-head{justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:6px}
+dialog table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:13px}
+dialog th,dialog td{text-align:left;border-bottom:1px solid var(--ink);padding:4px;overflow-wrap:anywhere}
+pre{font:12px/1.45 var(--mono);background:var(--paper);border:1px solid var(--ink);padding:7px;max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 9px}
+@media(max-width:1099.99px){main{grid-template-columns:minmax(0,1fr)}}
+@container work (width < 560px){#cards{grid-template-columns:minmax(0,1fr)}}
+@container work (width < 380px){.rings{grid-template-columns:repeat(2,minmax(0,1fr))}.coverage span{display:block;margin-left:0!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-title">
+    <p class="kicker">《专业制图》 <span class="mono">14733</span> · <span class="mono">DRW2-L01</span> · 第一章</p>
+    <h1>图纸职能判读：谁在读、读什么、缺了会怎样</h1>
+  </div>
+  <div class="head-tools">
+    <div class="progress" id="progress-ui" role="progressbar" aria-label="已确认任务环" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
+      <div class="dial" id="dial" aria-hidden="true"><span id="progress-number">0/4</span></div><span class="small" aria-hidden="true">已确认</span>
+    </div>
+    <button type="button" id="export-json">导出 JSON</button>
+    <button type="button" id="submit-report" class="primary" aria-disabled="true">提交报告</button>
+    <button type="button" id="open-test"><span class="mono">F9</span> 自检</button>
+  </div>
+</header>
+<main>
+  <aside id="task" aria-labelledby="task-title">
+    <section>
+      <p class="kicker">任务卡 · 交图前走查</p>
+      <h2 id="task-title">一张图替谁说话</h2>
+      <p class="task-intro">你替青禾巷项目组走查八处图纸局部。江晓白曾把渲染图当成图纸交；这次不评画得好不好，每条信息都要说得出读者和用途。</p>
+    </section>
+    <section>
+      <h3>本轮目标</h3>
+      <ol class="task-list">
+        <li>辨认八处局部分别让人读什么。</li>
+        <li>判断每处局部主要服务谁。</li>
+        <li>说清少了它，读者会失去什么。</li>
+        <li>为每处写一句含事实与理由的依据。</li>
+      </ol>
+    </section>
+    <section>
+      <h3>操作提示</h3>
+      <p>先选再核对；点右栏条目可定位；返回修改会重新核对后续环。</p>
+    </section>
+    <section>
+      <h3>口径声明</h3>
+      <p id="scope-text">青禾巷 17 号二层文具工作室为教学假设。本卡只判本章职能分工，不认定施工文件可用。</p>
+      <div class="marks small">
+        <p><b>已核实</b>　课程与教材节号</p>
+        <p><b>教学常用值</b>　读者关注面、局部比例</p>
+        <p><b>教学假设</b>　局部尺寸、场景与核对阈值</p>
+      </div>
+    </section>
+    <section>
+      <h3>学生身份</h3>
+      <div class="field"><label for="student-name">姓名</label><input id="student-name" data-identity="name" maxlength="40" autocomplete="off" placeholder="可留空"></div>
+      <div class="field"><label for="student-id">学号</label><input id="student-id" data-identity="student_id" maxlength="40" autocomplete="off" placeholder="保留前导零，可留空"></div>
+    </section>
+  </aside>
+  <section id="stage" aria-labelledby="work-title">
+    <div class="stage-head">
+      <p class="kicker" id="work-title">工作区 · 八处图纸局部</p>
+      <div class="stage-badges">
+        <span class="tag" id="record-mark">记录</span>
+        <span class="tag" id="report-mark">报告</span>
+        <span class="tag" id="test-mark" hidden>自检打开</span>
+      </div>
+    </div>
+    <p class="coverage">
+      <strong>八职能覆盖</strong> <b class="mono" id="cov-count">0/8</b>
+      <span>已选：<span id="cov-picked">无</span></span>
+      <span>缺失：<span id="cov-missing"></span></span>
+    </p>
+    <nav id="rings" class="rings" aria-label="任务环"></nav>
+    <div class="stage-title">
+      <h2 id="ring-title" tabindex="-1">环 1 · 谁在读</h2>
+      <div class="checkbar">
+        <button type="button" id="begin" class="primary">开始判读</button>
+        <button type="button" id="check-ring" aria-disabled="true">核对本环</button>
+      </div>
+      <p class="small" id="ring-hint">预览八处局部。点「开始判读」启用选项。</p>
+    </div>
+    <div id="cards"></div>
+    <div class="stage-footer small">
+      <p><b class="ghost-text">GHOST</b> 空槽或待复核 · <b class="err-text">ERR</b> 本次核对定位</p>
+      <button type="button" id="next-ring" hidden>进入下一环</button>
+    </div>
+  </section>
+  <aside id="panel" aria-labelledby="panel-title">
+    <p class="kicker" id="panel-title">记录与反馈 · 不合成总分</p>
+    <section aria-labelledby="obs-title">
+      <h2 id="obs-title">观察层</h2>
+      <ul class="obs">
+        <li>读者已选 <b class="mono" id="m-reader">0/8</b></li>
+        <li>职能已选 <b class="mono" id="m-function">0/8</b></li>
+        <li>后果已选 <b class="mono" id="m-effect">0/8</b></li>
+        <li>依据已写 <b class="mono" id="m-basis">0/8</b></li>
+        <li>依据站住 <b class="mono" id="m-basis-ok">0/8</b></li>
+      </ul>
+      <p id="latest" aria-live="polite" aria-atomic="true">尚无操作。可先预览局部。</p>
+    </section>
+    <section aria-labelledby="rules-title">
+      <h2 id="rules-title">规则建议层</h2>
+      <p class="small layer-intro">正确或站住至少 6/8 且 8 项全填（教学假设）。依据节号为已核实的教材锚点。</p>
+      <div id="rules"></div>
+    </section>
+    <section aria-labelledby="teacher-title">
+      <h2 id="teacher-title">教师判断层</h2>
+      <p class="small layer-intro">留白，仅手填，不参与环判定。</p>
+      <div class="field"><label for="teacher-comment">评语</label><textarea id="teacher-comment" data-teacher="comment" maxlength="1000" rows="2" placeholder="由学生或教师手填"></textarea></div>
+      <div class="field"><label for="teacher-by">署名</label><input id="teacher-by" data-teacher="by" maxlength="40" autocomplete="off"></div>
+      <p class="small layer-intro"><b>须核验 · 查核入口：</b>真实工程合规性、国标现行版次与具体审图结论，请查国家标准全文公开系统及属地审查机构；本卡不作认定。</p>
+    </section>
+    <section aria-labelledby="records-title">
+      <h2 id="records-title">记录列表</h2>
+      <p class="small">最新 <span class="mono">8</span> 条；JSON 保留全量记录。</p>
+      <ol id="records"></ol>
+    </section>
+  </aside>
+</main>
+<footer>已核实 · 《专业制图》（<span class="mono">14733</span>）第 1 章《走进专业制图：一张图替谁说话》 · <span class="mono">DRW2-L01 / drw2-lab-v1 / 1.0</span></footer>
+<dialog id="diagnostics" aria-labelledby="diag-title">
+  <div class="dialog-head">
+    <h2 id="diag-title">F9 · 只读自检</h2>
+    <button type="button" id="close-test" autofocus>关闭自检</button>
+  </div>
+  <p id="diag-summary"></p>
+  <table><thead><tr><th scope="col">检查</th><th scope="col">结果</th><th scope="col">细节</th></tr></thead><tbody id="diag-tests"></tbody></table>
+  <h3>状态快照</h3><pre id="diag-state" tabindex="0"></pre>
+  <h3>导出预览（前 400 字符）</h3><pre id="diag-export" tabindex="0"></pre>
+</dialog>
+<script>
+(() => {
+  'use strict';
+
+  const LAB = 'DRW2-L01', VER = '1.0', CONTRACT = 'drw2-lab-v1';
+  const $ = id => document.getElementById(id);
+  const KEYS = Object.freeze(['reader','function','effect','basis']);
+  const TITLES = Object.freeze(['谁在读','读什么','缺了会怎样','写依据']);
+  const SLOT_TITLES = Object.freeze(['谁在读','读什么','缺了会怎样','依据句']);
+  const OPTIONS = Object.freeze({reader:'readers',function:'functions',effect:'effects'});
+  const COVER = Object.freeze(['位置','布局','外表','高度','使用','头顶','做法','量']);
+  const SCOPE = '青禾巷 17 号二层文具工作室为教学假设。本卡只判本章职能分工，不认定施工文件可用。';
+  const LOOKUP = '须核验：真实工程合规性、国标现行版次与具体审图结论，请查国家标准全文公开系统及属地审查机构。';
+  const EMPTY_IDENTITY = '该卡未提供';
+  const RULE_BASIS = Object.freeze([
+    '第 1 章 §1.6 说得清',
+    '第 1 章 §1.2 四方各读哪一面',
+    '第 1 章 §1.1 七种图的分工',
+    '第 1 章 §1.2、§1.5',
+    '第 1 章 §1.6 第四层',
+    '第 1 章 §1.1、§1.2'
+  ]);
+  const RING_RULES = Object.freeze([[1],[2],[3],[4,5]].map(Object.freeze));
+  const ITEMS = Object.freeze([
+    {
+      id:'P1', spot:'平面图上一条标注「5600」，数字写在尺寸线中间，两侧是尺寸界线，斜上方还有一条「4500」',
+      readers:['工人（施工方）','业主','造价员'], reader_ok:0,
+      functions:['布局','高度','使用'], function_ok:0,
+      effects:['工人无法放线，墙厚与洞口位置只能靠猜','梁下净高定不下来，吊顶做多高没人知道','家具怎么摆没人能定，挡门挡插座也看不出来'], effect_ok:0,
+      core:['净尺寸','5600','尺寸','净长'], reason:['放线','施工','工人','量'], basis:'第 1 章 §1.2 工人读的是规格'
+    },
+    {
+      id:'P2', spot:'总平面图上一个长方形房子轮廓落在道路、绿化和用地边线之间，标着朝向箭头与道路红线',
+      readers:['审图者','工人','业主'], reader_ok:0,
+      functions:['位置','布局','外表'], function_ok:0,
+      effects:['说不清这栋房子放在场地里合不合适，选址与退线无法核对','房间有多大、门在哪说不清','这面墙什么材料、多高说不清'], effect_ok:0,
+      core:['总图','总平面','位置','场地','红线'], reason:['选址','审图','合不合适','边界'], basis:'第 1 章 §1.1 总平面图'
+    },
+    {
+      id:'P3', spot:'立面图外墙上贴着材料标注，写着面砖、涂料分色和做法范围线',
+      readers:['业主','工人','造价员'], reader_ok:0,
+      functions:['外表','高度','做法'], function_ok:0,
+      effects:['业主看不到这面墙长什么样，立面效果定不下来','梁板标高定不下来','房间怎么用说不清'], effect_ok:0,
+      core:['立面','外表','材料','分色','面砖'], reason:['业主','看','效果','备料'], basis:'第 1 章 §1.1 建筑立面图'
+    },
+    {
+      id:'P4', spot:'剖面图上标着「梁下 2600」「吊顶 2400」「±0.000」，还有一道被剖到的楼板',
+      readers:['工人（施工方）','业主','设计师'], reader_ok:0,
+      functions:['高度','位置','使用'], function_ok:0,
+      effects:['梁下净高与吊顶标高定不下来，设备与吊顶无从施工','墙体位置放不了线','家具摆位定不下来'], effect_ok:0,
+      core:['剖面','标高','梁下','净高','2600','2400'], reason:['吊顶','施工','设备','工人'], basis:'第 1 章 §1.1 建筑剖面图'
+    },
+    {
+      id:'P5', spot:'顶面布置图上天棚轮廓、吊顶跌级线、四个灯位和两个风口排布在一起',
+      readers:['工人（施工方）','造价员','审图者'], reader_ok:0,
+      functions:['头顶','布局','做法'], function_ok:0,
+      effects:['灯装在哪里、吊顶做多高都定不下来','房间开间进深定不下来','墙体做法定不下来'], effect_ok:0,
+      core:['顶面','顶棚','灯位','吊顶','跌级','风口'], reason:['装灯','施工','顶棚','天花'], basis:'第 1 章 §1.1 顶面布置图'
+    },
+    {
+      id:'P6', spot:'一张 1:20 的节点详图上墙身被剖开成三层，层间有界线，标着层名与做法',
+      readers:['工人（施工方）','业主','造价员'], reader_ok:0,
+      functions:['做法','外表','高度'], function_ok:0,
+      effects:['现场各做各的，墙皮层次不统一','立面材料定不下来','梁下净高定不下来'], effect_ok:0,
+      core:['节点','详图','做法','构造','墙皮','层'], reason:['现场','工人','师傅','统一','照做'], basis:'第 1 章 §1.1 节点详图'
+    },
+    {
+      id:'P7', spot:'装修平面布置图上工作台、书柜、圆桌和四把椅子按平面摆开，门洞与插座位置也画在上面',
+      readers:['业主','工人','审图者'], reader_ok:0,
+      functions:['使用','布局','头顶'], function_ok:0,
+      effects:['家具挡门挡插座、怎么用没人说得清','房子在场地上的位置定不下来','头顶的吊顶做法定不下来'], effect_ok:0,
+      core:['布置','家具','动线','使用','平面布置图'], reason:['业主','使用','挡门','插座','怎么用'], basis:'第 1 章 §1.1 装修平面布置图、§1.2 业主读意图'
+    },
+    {
+      id:'P8', spot:'一张平面图上只有墙线和门窗，没有比例尺条，墙厚也没有标注，图边只写了「1:100」',
+      readers:['造价员','业主','审图者'], reader_ok:0,
+      functions:['量','布局','做法'], function_ok:0,
+      effects:['造价员没法量、没法报价','业主看不懂这张图怎么用','现场做法定不下来'], effect_ok:0,
+      core:['比例尺','墙厚','量','标注','1:100'], reason:['造价','报价','算量','算不出'], basis:'第 1 章 §1.2 造价员读的是量、§1.5 比例尺条'
+    }
+  ].map(item => {
+    for (const key of ['readers','functions','effects','core','reason']) Object.freeze(item[key]);
+    return Object.freeze(item);
+  }));
+
+  const sceneLabels = Object.freeze({
+    P1:'尺寸 mm（教学假设）',
+    P4:'高度 mm／标高 m（教学假设）',
+    P6:'比例（教学常用值）',
+    P8:'比例（教学常用值）'
+  });
+  const catalog = new Map(ITEMS.map(item => [item.id,item]));
+  const copy = value => JSON.parse(JSON.stringify(value));
+  const clip = (text,n) => typeof text === 'string' ? text.slice(0,n) : '';
+  const normalized = text => text.normalize('NFKC').replace(/\s/gu,'');
+  const indices = Object.freeze([0,1,2,3]);
+  const validValue = (item,key,value) => item[OPTIONS[key]].includes(value) ? value : '';
+  const answerKey = (id,key) => `${id}#${key}`;
+
+  function initial() {
+    return {
+      started:false, active_ring:1,
+      answers:ITEMS.map(({id}) => ({id,reader:'',function:'',effect:'',basis:''})),
+      confirmed:[false,false,false,false], checked:[null,null,null,null],
+      identity:{name:'',student_id:''}, teacher_review:{comment:'',score:null,by:''},
+      metrics:{reader_filled:0,function_filled:0,effect_filled:0,basis_filled:0,basis_ok_count:0,ring_pass_count:0,function_coverage:0},
+      events:[]
+    };
+  }
+  const state = initial();
+
+  /* 冻结词表照录；同词可作事实或理由，但不能用同一次命中证明两者。 */
+  function wordSpans(text,words) {
+    const spans = [];
+    for (const word of words) {
+      const needle = normalized(word);
+      for (let at = text.indexOf(needle); at !== -1; at = text.indexOf(needle,at+1)) {
+        spans.push({from:at,to:at+needle.length,word});
+      }
+    }
+    return spans;
+  }
+  function basisCheck(id,text) {
+    const item = catalog.get(id);
+    if (!item || typeof text !== 'string') return {core_hit:false,reason_hit:false,len_ok:false,ok:false};
+    const line = normalized(text);
+    const facts = wordSpans(line,item.core);
+    const reasons = wordSpans(line,item.reason);
+    const independent = (a,b) => (a.to <= b.from || b.to <= a.from) && a.word !== b.word;
+    const core_hit = facts.some(a => !reasons.some(b => b.from <= a.from && b.to >= a.to && b.word !== a.word));
+    const reason_hit = reasons.length > 0;
+    const len_ok = line.length >= 10 && text.length <= 200;
+    const paired = core_hit && reason_hit && facts.some(a =>
+      !reasons.some(b => b.from <= a.from && b.to >= a.to && b.word !== a.word) &&
+      reasons.some(b => independent(a,b))
+    );
+    return {core_hit,reason_hit,len_ok,ok:len_ok && paired};
+  }
+
+  function readAnswers(snapshot) {
+    const rows = new Map();
+    if (Array.isArray(snapshot?.answers)) {
+      for (const row of snapshot.answers) {
+        if (row && catalog.has(row.id) && !rows.has(row.id)) rows.set(row.id,row);
+      }
+    }
+    return ITEMS.map(item => {
+      const given = rows.get(item.id);
+      const reader = validValue(item,'reader',given?.reader);
+      const func = validValue(item,'function',given?.function);
+      const effect = validValue(item,'effect',given?.effect);
+      const basis = typeof given?.basis === 'string' && normalized(given.basis) ? given.basis : '';
+      return {
+        id:item.id,reader,function:func,effect,basis,
+        reader_ok:reader !== '' && reader === item.readers[item.reader_ok],
+        function_ok:func !== '' && func === item.functions[item.function_ok],
+        effect_ok:effect !== '' && effect === item.effects[item.effect_ok],
+        basis_ok:basisCheck(item.id,basis).ok
+      };
+    });
+  }
+  function coverageFrom(answers) {
+    const selected = new Set(answers.map(row => row.function).filter(Boolean));
+    const items = COVER.filter(key => selected.has(key));
+    const missing = COVER.filter(key => !selected.has(key));
+    return {count:items.length,missing,items};
+  }
+  function functionCoverage(snapshot) {
+    return coverageFrom(readAnswers(snapshot));
+  }
+  function checksFrom(answers,coverage) {
+    const result = (n,pass,actual,threshold,targets) => ({
+      id:`R0${n+1}`,pass,actual,threshold,targets,basis:RULE_BASIS[n]
+    });
+    const blanks = answers.flatMap(row => KEYS.filter(key => row[key] === '').map(key => answerKey(row.id,key)));
+    const checks = [result(0,blanks.length === 0,32-blanks.length,32,blanks)];
+    KEYS.forEach((key,i) => {
+      const targets = answers.filter(row => !row[`${key}_ok`]).map(row => answerKey(row.id,key));
+      const actual = 8-targets.length;
+      checks.push(result(i+1,actual >= 6 && answers.every(row => row[key] !== ''),actual,6,targets));
+    });
+    const full = coverage.count === COVER.length;
+    const targets = full ? [] : answers.filter(row => !row.function_ok).map(row => answerKey(row.id,'function'));
+    checks.push(result(5,full,coverage.count,8,targets));
+    return checks;
+  }
+  function evaluate(snapshot) {
+    const answers = readAnswers(snapshot);
+    return checksFrom(answers,coverageFrom(answers));
+  }
+  function progressFrom(snapshot,checks) {
+    const started = snapshot?.started === true;
+    const stage_pass = [], active_allowed = [];
+    let qualified = started;
+    for (const i of indices) {
+      active_allowed.push(i === 0 || qualified);
+      qualified = qualified && snapshot?.confirmed?.[i] === true && RING_RULES[i].every(rule => checks[rule].pass);
+      stage_pass.push(qualified);
+    }
+    return {stage_pass,active_allowed};
+  }
+  function progress(snapshot) {
+    return progressFrom(snapshot,evaluate(snapshot));
+  }
+  function derive(snapshot) {
+    const answers = readAnswers(snapshot);
+    const coverage = coverageFrom(answers);
+    const checks = checksFrom(answers,coverage);
+    const flow = progressFrom(snapshot,checks);
+    const count = key => answers.filter(row => row[key] !== '').length;
+    const metrics = {
+      reader_filled:count('reader'),function_filled:count('function'),
+      effect_filled:count('effect'),basis_filled:count('basis'),
+      basis_ok_count:checks[4].actual,ring_pass_count:flow.stage_pass.filter(Boolean).length,
+      function_coverage:coverage.count
+    };
+    return {answers,coverage,checks,flow,metrics};
+  }
+
+  const K = Object.freeze([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ]);
+  const IV = Object.freeze([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+  const rotr = (x,n) => (x >>> n) | (x << (32-n));
+  const encoder = new TextEncoder();
+
+  function sha256(text) {
+    const bytes = encoder.encode(String(text));
+    const padded = new Uint8Array(Math.ceil((bytes.length + 9)/64)*64);
+    padded.set(bytes);
+    padded[bytes.length] = 0x80;
+    const view = new DataView(padded.buffer);
+    const bitLength = bytes.length*8;
+    view.setUint32(padded.length-8,Math.floor(bitLength/0x100000000),false);
+    view.setUint32(padded.length-4,bitLength>>>0,false);
+    const h = IV.slice(), w = new Uint32Array(64);
+    for (let offset=0; offset<padded.length; offset+=64) {
+      for (let i=0; i<16; i++) w[i] = view.getUint32(offset+4*i,false);
+      for (let i=16; i<64; i++) {
+        const x = w[i-15], y = w[i-2];
+        const s0 = rotr(x,7)^rotr(x,18)^(x>>>3);
+        const s1 = rotr(y,17)^rotr(y,19)^(y>>>10);
+        w[i] = (w[i-16]+s0+w[i-7]+s1)>>>0;
+      }
+      let [a,b,c,d,e,f,g,j] = h;
+      for (let i=0; i<64; i++) {
+        const s1 = rotr(e,6)^rotr(e,11)^rotr(e,25);
+        const ch = (e&f)^(~e&g);
+        const t1 = (j+s1+ch+K[i]+w[i])>>>0;
+        const s0 = rotr(a,2)^rotr(a,13)^rotr(a,22);
+        const maj = (a&b)^(a&c)^(b&c);
+        const t2 = (s0+maj)>>>0;
+        j=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=b; b=a; a=(t1+t2)>>>0;
+      }
+      [a,b,c,d,e,f,g,j].forEach((value,i) => { h[i] = (h[i]+value)>>>0; });
+    }
+    return h.map(word => word.toString(16).padStart(8,'0')).join('');
+  }
+
+  /* 独立的单块参考路径：固定 UTF-8 字节、显式填充、BigInt 字运算。 */
+  const UTF8_FRAGMENT = '<p>你好</p>';
+  const UTF8_BLOCK_PREFIX = Object.freeze([0x3c,0x70,0x3e,0xe4,0xbd,0xa0,0xe5,0xa5,0xbd,0x3c,0x2f,0x70,0x3e,0x80]);
+  function fixtureDigest() {
+    const max = 0xffffffffn;
+    const roll = (x,n) => ((x >> n) | (x << (32n-n))) & max;
+    const w = [
+      0x3c703ee4n,0xbda0e5a5n,0xbd3c2f70n,0x3e800000n,0n,0n,0n,0n,
+      0n,0n,0n,0n,0n,0n,0n,0x68n
+    ];
+    for (let i=16; i<64; i++) {
+      const u=w[i-15], v=w[i-2];
+      w.push((w[i-16]+(roll(u,7n)^roll(u,18n)^(u>>3n))+w[i-7]+(roll(v,17n)^roll(v,19n)^(v>>10n)))&max);
+    }
+    const start = IV.map(x => BigInt(x));
+    let work = start.slice();
+    for (let i=0; i<64; i++) {
+      const [a,b,c,d,e,f,g,h] = work;
+      const which = g ^ (e & (f ^ g));
+      const majority = (a & b) | (c & (a | b));
+      const add = h+which+(roll(e,6n)^roll(e,11n)^roll(e,25n))+BigInt(K[i])+w[i];
+      work = [(add+majority+(roll(a,2n)^roll(a,13n)^roll(a,22n)))&max,a,b,c,(d+add)&max,e,f,g];
+    }
+    return work.map((x,i) => ((x+start[i])&max).toString(16).padStart(8,'0')).join('');
+  }
+  const UTF8_EXPECTED = fixtureDigest();
+
+  function ruleText(check) {
+    const n = check.actual;
+    switch (check.id) {
+      case 'R01': return check.pass ? '八处局部的 32 个填写位已填满。' : `已填 ${n}/32；空槽不算对，先把该说的说完。`;
+      case 'R02': return check.pass ? `八处局部的读者已判对 ${n}/8。` : `读者判对 ${n}/8；先问这块内容替谁服务，别看谁画了这张图。`;
+      case 'R03': return check.pass ? `八处局部的职能已判对 ${n}/8。` : `职能判对 ${n}/8；七种图各讲一句，先归位再谈细节。`;
+      case 'R04': return check.pass ? `后果判对 ${n}/8。` : `后果判对 ${n}/8；把读者失去的东西说具体，别写『不好用』。`;
+      case 'R05': return check.pass ? `八条依据句已立住 ${n}/8。` : `依据句站住 ${n}/8；每句要既说清事实又说出理由，两样都要有。`;
+      case 'R06': return check.pass ? '八个职能恰好覆盖教材的八个说法。' : `职能覆盖不全：当前去重 ${n} 项；有一处被归错类，整张表就缺一角。`;
+      default: return '';
+    }
+  }
+  const basisLabel = check => `依据：${check.basis}（已核实）`;
+
+  const escapes = Object.freeze({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'});
+  const esc = value => String(value).replace(/[&<>"']/g,c => escapes[c]);
+  const identityFrom = snapshot => ({
+    name:clip(snapshot?.identity?.name,40).trim(),student_id:clip(snapshot?.identity?.student_id,40).trim()
+  });
+  const teacherFrom = snapshot => ({
+    comment:clip(snapshot?.teacher_review?.comment,1000),score:null,by:clip(snapshot?.teacher_review?.by,40)
+  });
+  function reportModel(snapshot,data) {
+    return {
+      identity:identityFrom(snapshot),answers:data.answers,checks:data.checks,
+      stage_pass:data.flow.stage_pass,teacher_review:teacherFrom(snapshot),scope:SCOPE
+    };
+  }
+  function answerResult(row,key) {
+    return row[key] === '' ? '待填写' : row[`${key}_ok`] ? (key === 'basis' ? '依据站住' : '命中') : '待核对';
+  }
+  function renderReport(model) {
+    const identity = model.identity, teacher = model.teacher_review;
+    const rows = model.answers.map(row => {
+      const item = catalog.get(row.id);
+      return `<tr><th scope="row"><code>${esc(row.id)}</code><p>${esc(item.spot)}</p><small>${esc(sceneLabels[row.id] || '（教学假设）')}</small></th>${KEYS.map(key =>
+        `<td><div class="typed">${esc(row[key] || '未填写')}</div><small>${esc(answerResult(row,key))}</small>${key === 'basis' ? `<br><small>依据：${esc(item.basis)}（已核实）</small>` : ''}</td>`
+      ).join('')}</tr>`;
+    }).join('');
+    const rules = model.checks.map(check =>
+      `<li><code>${esc(check.id)}</code> · ${check.pass ? '本条已满足' : '本条待核对'} · ${esc(ruleText(check))}<br><small>${esc(basisLabel(check))}${['R02','R03','R04','R05'].includes(check.id) ? '；正确或站住至少 6/8 且 8 项全填（教学假设）' : ''}${check.targets.length ? `；定位：${esc(check.targets.join('、'))}` : ''}</small></li>`
+    ).join('');
+    const stages = model.stage_pass.map((pass,i) => `<li>${esc(TITLES[i])}：${pass ? '已确认' : '尚未确认通过'}</li>`).join('');
+    return `<!doctype html>
+<html lang="zh-CN" data-contract="${CONTRACT}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${LAB} 图纸职能判读报告</title>
+<style>body{margin:20px;color:#24312E;background:#E9F0EE;font:15px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}main{max-width:1120px;margin:auto}section,header{border:2px solid #24312E;background:#F3F7F5;padding:12px;margin:0 0 12px}h1,h2,p{margin:0 0 7px}table{width:100%;table-layout:fixed;border-collapse:collapse}td,th{border:1px solid #24312E;padding:6px;vertical-align:top;text-align:left}small{color:#2C6E8F}.typed{white-space:pre-wrap}li+li{margin-top:5px}code{font-family:ui-monospace,monospace}</style></head>
+<body><main><header><p>《专业制图》（14733） · <code>${LAB} / ${VER} / ${CONTRACT}</code></p><h1>图纸职能判读报告</h1><p>姓名：${esc(identity.name || EMPTY_IDENTITY)}；学号：${esc(identity.student_id || EMPTY_IDENTITY)}</p><p>${esc(model.scope)}</p><p>已核实：课程及教材锚点。教学常用值：读者关注面与比例。教学假设：局部场景、尺寸与阈值。</p></header>
+<section><h2>观察层 · 八处判读与依据句</h2><table><thead><tr><th scope="col">局部</th><th scope="col">谁在读</th><th scope="col">读什么</th><th scope="col">缺了会怎样</th><th scope="col">依据句</th></tr></thead><tbody>${rows}</tbody></table></section>
+<section><h2>规则建议层 · 规则与依据</h2><ol>${rules}</ol><h3>任务环确认情况</h3><ol>${stages}</ol></section>
+<section><h2>教师判断层 · 手填留白</h2><p class="typed">评语：${esc(teacher.comment)}</p><p class="typed">署名：${esc(teacher.by)}</p><p>${esc(LOOKUP)}</p></section></main></body></html>`;
+  }
+  const reportCache = {key:null,pack:null};
+  function reportPack(model,cache) {
+    const key = JSON.stringify(model);
+    if (cache.key === key && cache.pack) return cache.pack;
+    const resultHtml = renderReport(model);
+    const pack = {resultHtml,digest:sha256(resultHtml)};
+    cache.key = key;
+    cache.pack = pack;
+    return pack;
+  }
+  function exportSnapshot(snapshot,ts,cache) {
+    const data = derive(snapshot);
+    const model = reportModel(snapshot,data);
+    const pack = reportPack(model,cache);
+    const {name,student_id} = model.identity;
+    return {
+      lab:LAB,ver:VER,user:name || student_id ? `姓名：${name || EMPTY_IDENTITY}；学号：${student_id || EMPTY_IDENTITY}` : '匿名',
+      ts,stage_pass:data.flow.stage_pass,
+      metrics:{...data.metrics,report_sha256:pack.digest},
+      teacher_review:model.teacher_review,events:Array.isArray(snapshot?.events) ? copy(snapshot.events) : [],
+      answers:data.answers,checks:data.checks
+    };
+  }
+  function exportRecord() {
+    return exportSnapshot(state,new Date().toISOString(),reportCache);
+  }
+  function allowedOrigin(value) {
+    if (typeof value !== 'string' || value === '' || value === '*') return null;
+    try {
+      const url = new URL(value);
+      if ((url.protocol !== 'http:' && url.protocol !== 'https:') || url.origin !== value ||
+          url.username || url.password || url.pathname !== '/' || url.search || url.hash) return null;
+      return url.origin;
+    } catch {
+      return null;
+    }
+  }
+
+  const GOOD_LINES = Object.freeze([
+    '这里的净尺寸是工人放线的依据。',
+    '总平面的位置关系用于审图和选址。',
+    '立面材料分色让业主看到外表效果。',
+    '剖面梁下净高给吊顶和设备施工定位。',
+    '顶面灯位给工人指出在哪里装灯。',
+    '节点详图定出墙皮层次，现场才能统一照做。',
+    '家具布置让业主判断会不会挡门。',
+    '比例尺条和墙厚标注用于造价员算量报价。'
+  ]);
+  const ONLY_CORE = '净尺寸这里有一道标注。';
+  const ONLY_REASON = '工人需要在适当时候放线。';
+  function fixture() {
+    const sample = initial();
+    sample.started = true;
+    sample.confirmed.fill(true);
+    sample.answers.forEach((row,i) => {
+      for (const key of KEYS.slice(0,3)) row[key] = ITEMS[i][OPTIONS[key]][ITEMS[i][`${key}_ok`]];
+      row.basis = GOOD_LINES[i];
+    });
+    return sample;
+  }
+  function withWrong(key,count) {
+    const sample = fixture();
+    for (let i=0; i<count; i++) {
+      sample.answers[i][key] = key === 'basis' ? '这是一段没有指向的文字。' :
+        ITEMS[i][OPTIONS[key]][(ITEMS[i][`${key}_ok`]+1)%3];
+    }
+    return sample;
+  }
+  function withBlank(key) {
+    const sample = fixture();
+    sample.answers[0][key] = '';
+    return sample;
+  }
+  function checkAt(snapshot,i,pass,actual) {
+    const check = evaluate(snapshot)[i];
+    return check.pass === pass && check.actual === actual;
+  }
+  function testChoice(key,i) {
+    const junk = fixture();
+    junk.answers[0][key] = '非法选择';
+    return checkAt(fixture(),i,true,8) && checkAt(withWrong(key,1),i,true,7) &&
+      checkAt(withWrong(key,2),i,true,6) && checkAt(withWrong(key,3),i,false,5) &&
+      checkAt(withBlank(key),i,false,7) && checkAt(junk,i,false,7) &&
+      evaluate(junk)[i].targets.join() === `P1#${key}`;
+  }
+
+  const TOP_KEYS = 'lab,ver,user,ts,stage_pass,metrics,teacher_review,events,answers,checks';
+  const ANSWER_KEYS = 'id,reader,function,effect,basis,reader_ok,function_ok,effect_ok,basis_ok';
+  const CHECK_KEYS = 'id,pass,actual,threshold,targets,basis';
+  const HEX = /^[0-9a-f]{64}$/;
+  const TEST_TS = '2026-11-05T00:00:00.000Z';
+  function selftest() {
+    const tests = [];
+    function test(name,detail,run) {
+      let pass = false, note = detail;
+      try { pass = run() === true; } catch (err) { note += `；检查异常：${String(err.message || err)}`; }
+      tests.push({name,pass,detail:note});
+    }
+
+    test('数据完整','八处局部、冻结的三候选与八职能；同词和嵌套词不得一词两计。',() => {
+      const exact = ITEMS.map(item => item.functions[item.function_ok]);
+      const duplicateIds = new Set(ITEMS.map(item => item.id));
+      const words = ITEMS.every((item,i) =>
+        item.id === `P${i+1}` && item.spot && item.basis && item.core.length > 0 && item.reason.length > 0 &&
+        KEYS.slice(0,3).every(key => {
+          const values = item[OPTIONS[key]], ix = item[`${key}_ok`];
+          return values.length === 3 && new Set(values).size === 3 && Number.isInteger(ix) && ix >= 0 && ix < 3;
+        }) &&
+        !item.core.some(word => item.reason.includes(word) && basisCheck(item.id,word.repeat(12)).ok)
+      );
+      return ITEMS.length === 8 && duplicateIds.size === 8 && words &&
+        new Set(exact).size === 8 && COVER.every(word => exact.includes(word)) &&
+        !basisCheck('P8','这里反复写了算量算量算量。').ok;
+    });
+    test('R01 完整','32 位全填；空、全角空格、无效候选、未知行均不计。',() => {
+      const spaces = fixture(), junk = fixture(), missing = fixture();
+      spaces.answers[0].basis = '  　 ';
+      junk.answers[0].reader = '未知';
+      missing.answers[0].id = 'P9';
+      return checkAt(fixture(),0,true,32) &&
+        KEYS.every(key => checkAt(withBlank(key),0,false,31)) &&
+        checkAt(spaces,0,false,31) && checkAt(junk,0,false,31) &&
+        checkAt(missing,0,false,28) && checkAt({},0,false,0);
+    });
+    test('R02 读者','8／7／6 对通过，5 对不通过；空值与未知值不通过。',() => testChoice('reader',1));
+    test('R03 职能','6 对为边界，5 对或漏填不通过。',() => testChoice('function',2));
+    test('R04 后果','6 对为边界，5 对或漏填不通过。',() => testChoice('effect',3));
+    test('R05 依据','核对 6／5 条、独立事实与理由、9／10 字、200／201 字、全半角与空格。',() => {
+      const nine = '净尺寸方便施工安排', ten = `${nine}。`;
+      const core = basisCheck('P1',ONLY_CORE), reason = basisCheck('P1',ONLY_REASON);
+      const longest = ten.padEnd(200,'。');
+      const unknown = basisCheck('P9',ten);
+      return checkAt(fixture(),4,true,8) && checkAt(withWrong('basis',2),4,true,6) &&
+        checkAt(withWrong('basis',3),4,false,5) && checkAt(withBlank('basis'),4,false,7) &&
+        core.core_hit && !core.reason_hit && !core.ok && !reason.core_hit && reason.reason_hit && !reason.ok &&
+        nine.length === 9 && !basisCheck('P1',nine).len_ok && ten.length === 10 && basisCheck('P1',ten).ok &&
+        basisCheck('P1',longest).ok && !basisCheck('P1',longest+'。').len_ok &&
+        basisCheck('P1','５６００　用于工人 放线').ok &&
+        !basisCheck('P5','顶棚信息只写成了顶棚。').ok &&
+        !basisCheck('P7','使用信息只写成了使用。').ok &&
+        basisCheck('P8','请依据比例尺为项目算量。').ok &&
+        Object.values(unknown).every(value => value === false);
+    });
+    test('R06 覆盖','覆盖集合全等；高度重复或布局重复均少一项。',() => {
+      const duplicate = fixture(), duplicateAgain = fixture();
+      duplicate.answers[0].function = '高度';
+      duplicateAgain.answers[1].function = '布局';
+      const partial = functionCoverage(duplicate);
+      return checkAt(fixture(),5,true,8) && checkAt(duplicate,5,false,7) &&
+        checkAt(duplicateAgain,5,false,7) && partial.missing.join() === '布局' &&
+        functionCoverage(fixture()).items.join() === COVER.join();
+    });
+    test('解锁链','正确但未确认不解锁；撤去先修确认后，不能凭原答案跳过。',() => {
+      const sample = fixture();
+      const ready = progress(sample);
+      sample.confirmed[0] = false;
+      sample.active_ring = 4;
+      const blocked = progress(sample);
+      sample.started = false;
+      const idle = progress(sample);
+      return ready.stage_pass.every(Boolean) && ready.active_allowed.every(Boolean) &&
+        blocked.stage_pass.every(v => !v) && blocked.active_allowed.join() === 'true,false,false,false' &&
+        idle.stage_pass.every(v => !v) && idle.active_allowed.join() === 'true,false,false,false';
+    });
+    test('导出结构','固定顶层与专属键；八行顺序、布尔值、前导零、教师分数留空。',() => {
+      const sample = fixture();
+      sample.identity = {name:' 示例同学 ',student_id:' 0017 '};
+      sample.teacher_review.score = 9;
+      const rec = exportSnapshot(sample,TEST_TS,{});
+      return Object.keys(rec).join() === TOP_KEYS && rec.lab === LAB && rec.ver === VER &&
+        rec.answers.length === 8 &&
+        rec.answers.every((row,i) => Object.keys(row).join() === ANSWER_KEYS && row.id === `P${i+1}` && KEYS.every(key => typeof row[`${key}_ok`] === 'boolean')) &&
+        rec.checks.length === 6 && rec.checks.every((row,i) => Object.keys(row).join() === CHECK_KEYS && row.id === `R0${i+1}` &&
+          typeof row.pass === 'boolean' && Number.isInteger(row.actual) && Number.isInteger(row.threshold)) &&
+        rec.user === '姓名：示例同学；学号：0017' && rec.teacher_review.score === null && HEX.test(rec.metrics.report_sha256);
+    });
+    test('导出确定性','同快照只允许 ts 变化；导出不写事件或修改快照。',() => {
+      const sample = fixture(), cache = {};
+      const before = JSON.stringify(sample);
+      const a = exportSnapshot(sample,TEST_TS,cache), b = exportSnapshot(sample,'2026-11-05T00:00:01.000Z',cache);
+      const distinct = a.ts !== b.ts;
+      delete a.ts; delete b.ts;
+      sample.events.push({t:0,type:'export',payload:{}});
+      const c = exportSnapshot(sample,TEST_TS,cache);
+      sample.events.pop();
+      return distinct && JSON.stringify(a) === JSON.stringify(b) && before === JSON.stringify(sample) &&
+        c.events.length === 1 && a.events.length === 0 && c.metrics.report_sha256 === a.metrics.report_sha256;
+    });
+    test('SHA-256','已知 abc 与跨块向量；中文报告片段对照固定 UTF-8 字节的独立预置摘要。',() => {
+      const bytes = [...encoder.encode(UTF8_FRAGMENT),0x80];
+      return sha256('abc') === 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad' &&
+        sha256('abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq') === '248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1' &&
+        bytes.join() === UTF8_BLOCK_PREFIX.join() && HEX.test(UTF8_EXPECTED) && sha256(UTF8_FRAGMENT) === UTF8_EXPECTED;
+    });
+    test('报告口径','缺身份占位；危险标点转义；同模型复用；无时钟、事件、哈希、自检。',() => {
+      const sample = fixture(), cache = {};
+      const raw = '"<&>';
+      sample.teacher_review.comment = raw;
+      const model = reportModel(sample,derive(sample));
+      const a = reportPack(model,cache), b = reportPack(copy(model),cache);
+      const none = exportSnapshot(sample,TEST_TS,cache);
+      sample.identity.name = '某同学';
+      const one = exportSnapshot(sample,TEST_TS,cache);
+      return a === b && none.user === '匿名' && one.user === '姓名：某同学；学号：该卡未提供' &&
+        a.resultHtml.includes('姓名：该卡未提供；学号：该卡未提供') &&
+        a.resultHtml.includes('&quot;&lt;&amp;&gt;') && !a.resultHtml.includes(raw) &&
+        !a.resultHtml.includes('report_sha256') && !a.resultHtml.includes(TEST_TS) && !a.resultHtml.includes('只读自检') &&
+        a.resultHtml.includes(SCOPE) && a.digest === none.metrics.report_sha256;
+    });
+    test('回传参数','只接受规范化 HTTP(S) origin；拒绝通配符、凭据、路径及非规范参数。',() =>
+      ['https://example.test','http://example.test:8861','http://[::1]:8861'].every(value => allowedOrigin(value) === value) &&
+      ['', '*','null','file://example.test','ftp://example.test','https://example.test/','https://example.test/path',
+        'https://a@b.test','https://example.test?q=1','https://example.test#hash',' HTTPS://example.test',
+        'https://EXAMPLE.test','https://example.test:443'].every(value => allowedOrigin(value) === null)
+    );
+    const passed = tests.filter(test => test.pass).length;
+    const total = tests.length, failed = total-passed;
+    return {ok:failed === 0,passed,failed,total,tests};
+  }
+
+  function extra() {
+    const sample = fixture(), good = evaluate(sample);
+    const readers = copy(sample), funcs = copy(sample), effects = copy(sample), lines = copy(sample), coverage = copy(sample), locked = copy(sample);
+    readers.answers[0].reader = '业主';
+    funcs.answers[4].function = '做法';
+    effects.answers[5].effect = '立面材料定不下来';
+    lines.answers[0].basis = '净尺寸';
+    coverage.answers[1].function = '布局';
+    locked.confirmed[0] = false;
+    const exact = (bad,key,i,slot) => good[i].pass && readAnswers(sample)[slot][`${key}_ok`] &&
+      !readAnswers(bad)[slot][`${key}_ok`] && evaluate(bad)[i].actual === 7 &&
+      evaluate(bad)[i].targets.includes(answerKey(ITEMS[slot].id,key));
+    const open = progress(sample), closed = progress(locked);
+    return {
+      readersExact:exact(readers,'reader',1,0),
+      functionsExact:exact(funcs,'function',2,4),
+      effectsExact:exact(effects,'effect',3,5),
+      basisStrict:exact(lines,'basis',4,0) && !basisCheck('P1',lines.answers[0].basis).len_ok &&
+        !basisCheck('P1',lines.answers[0].basis).reason_hit,
+      coverageFull:good[5].pass && checkAt(coverage,5,false,7),
+      chainLocked:open.active_allowed[1] && !closed.active_allowed[1] && !closed.stage_pass.some(Boolean)
+    };
+  }
+
+  const UI = {
+    stage:$('stage'), panel:$('panel'), cards:$('cards'), nav:$('rings'), title:$('ring-title'),
+    dialog:$('diagnostics'), latest:$('latest'), rules:$('rules'), records:$('records'),
+    card:new Map(), slot:new Map(), ring:[],
+    identity:{name:$('student-name'),student_id:$('student-id')},
+    teacher:{comment:$('teacher-comment'),by:$('teacher-by')}
+  };
+  const META = new WeakMap();
+  let flashTimer = 0, glowing = [], priorFocus = null, exportReceipt = null, submitReceipt = null;
+  const downloads = new Map();
+  function node(tag,className,text) {
+    const n = document.createElement(tag);
+    if (className) n.className = className;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function addSpot(n,text) {
+    for (const part of text.split(/([±]?\d+(?:[.:]\d+)?)/u)) {
+      if (/^[±]?\d/u.test(part)) n.append(node('code','',part));
+      else n.append(document.createTextNode(part));
+    }
+  }
+  function mount() {
+    for (const i of indices) {
+      const button = node('button');
+      button.type = 'button';
+      button.id = `ring-${i+1}`;
+      button.dataset.ring = String(i+1);
+      const line = node('span','',`环 ${i+1} · ${TITLES[i]}`);
+      const flag = node('span','ring-flag');
+      button.append(line,flag);
+      UI.nav.append(button);
+      UI.ring.push({button,flag});
+    }
+    for (const item of ITEMS) {
+      const article = node('article','card');
+      article.id = `card-${item.id}`;
+      article.setAttribute('aria-labelledby',`title-${item.id}`);
+      const heading = node('div','card-head');
+      const title = node('h3','',item.id);
+      title.id = `title-${item.id}`;
+      heading.append(title,node('span','small',sceneLabels[item.id] || '局部（教学假设）'));
+      const desc = node('p','spot');
+      desc.id = `spot-${item.id}`;
+      addSpot(desc,item.spot);
+      const alert = node('p','card-alert');
+      alert.hidden = true;
+      article.append(heading,desc,alert);
+      for (const [i,key] of KEYS.entries()) {
+        const wrapper = node('div','slot ghost');
+        const bar = node('div','slot-info');
+        const control = node(key === 'basis' ? 'textarea' : 'select');
+        control.id = `${key}-${item.id}`;
+        control.disabled = true;
+        control.setAttribute('aria-describedby',`${desc.id} status-${control.id}`);
+        control.setAttribute('aria-label',`${item.id} ${SLOT_TITLES[i]}`);
+        if (key === 'basis') {
+          control.maxLength = 200;
+          control.rows = 2;
+          control.placeholder = '写出局部事实，以及读者为何需要它';
+        } else {
+          control.append(new Option(`待选择 · ${SLOT_TITLES[i]}`,''));
+          for (const value of item[OPTIONS[key]]) control.append(new Option(value,value));
+        }
+        const label = node('label','',SLOT_TITLES[i]);
+        label.htmlFor = control.id;
+        const status = node('span','slot-status ghost-text','GHOST 空槽');
+        status.id = `status-${control.id}`;
+        bar.append(label,status);
+        wrapper.append(bar,control);
+        article.append(wrapper);
+        const meta = {id:item.id,key,ring:i+1,wrapper,control,status};
+        META.set(control,meta);
+        UI.slot.set(answerKey(item.id,key),meta);
+      }
+      UI.card.set(item.id,{article,alert});
+      UI.cards.append(article);
+    }
+  }
+
+  function staleFlags() {
+    const flags = [false,false,false,false], resolved = new Set();
+    for (let i=state.events.length-1; i>=0 && resolved.size<4; i--) {
+      const event = state.events[i];
+      if (event.type === 'check') resolved.add(event.payload.ring);
+      if (event.type === 'answer') {
+        for (const ring of event.payload.invalidate) {
+          if (!resolved.has(ring)) {
+            flags[ring-1] = true;
+            resolved.add(ring);
+          }
+        }
+      }
+    }
+    return flags;
+  }
+  function activeRules() {
+    return state.checked[state.active_ring-1] || [];
+  }
+  function renderWork(data) {
+    const active = state.active_ring-1, stale = staleFlags();
+    const nearbyErrors = new Set(activeRules().flatMap(check => check.targets));
+    const passed = data.metrics.ring_pass_count;
+    $('dial').style.setProperty('--turn',`${passed*25}%`);
+    $('progress-ui').setAttribute('aria-valuenow',String(passed));
+    $('progress-number').textContent = `${passed}/4`;
+    $('submit-report').setAttribute('aria-disabled',String(passed !== 4));
+    $('begin').hidden = state.started;
+    $('check-ring').setAttribute('aria-disabled',String(!state.started));
+    UI.title.textContent = `环 ${active+1} · ${TITLES[active]}`;
+    $('ring-hint').textContent = !state.started ? '预览八处局部。点「开始判读」启用选项。' :
+      active === 3 ? '每句 10–200 字：说明一个局部事实和一个理由；同一次词语命中不兼作两项依据。' :
+      '每处选一项；填满八处再核对。查看「待核对」链接可定位，不会自动填答。';
+    $('cov-count').textContent = `${data.coverage.count}/8`;
+    $('cov-picked').textContent = data.coverage.items.join('、') || '无';
+    $('cov-missing').textContent = data.coverage.missing.join('、') || '无';
+    UI.ring.forEach(({button,flag},i) => {
+      const allowed = data.flow.active_allowed[i];
+      button.classList.toggle('ghost',!allowed || stale[i]);
+      button.setAttribute('aria-disabled',String(!allowed));
+      if (i === active) button.setAttribute('aria-current','step');
+      else button.removeAttribute('aria-current');
+      flag.textContent = data.flow.stage_pass[i] ? '已确认' :
+        stale[i] ? `GHOST 待复核${allowed ? '' : ' · 锁定'}` :
+        !allowed ? 'GHOST 锁定' : !state.started ? '可预览' : active === i ? '进行中' : '可进入';
+    });
+    const next = $('next-ring');
+    next.hidden = active >= 3 || !data.flow.stage_pass[active];
+    next.textContent = active >= 3 ? '进入下一环' : `进入环 ${active+2} · ${TITLES[active+1]}`;
+    for (const row of data.answers) {
+      const {article,alert} = UI.card.get(row.id);
+      const cross = KEYS.filter((key,i) => i !== active && nearbyErrors.has(answerKey(row.id,key)));
+      article.classList.toggle('err',cross.length > 0);
+      alert.hidden = cross.length === 0;
+      alert.textContent = cross.length ? `ERR 待定位：${cross.map(key => SLOT_TITLES[KEYS.indexOf(key)]).join('、')}` : '';
+      KEYS.forEach((key,i) => {
+        const compound = answerKey(row.id,key);
+        const {wrapper,control,status} = UI.slot.get(compound);
+        const empty = row[key] === '', err = nearbyErrors.has(compound);
+        wrapper.hidden = i !== active;
+        wrapper.classList.toggle('ghost',empty);
+        wrapper.classList.toggle('err',err);
+        control.disabled = !state.started;
+        if (err) control.setAttribute('aria-invalid','true');
+        else control.removeAttribute('aria-invalid');
+        status.classList.toggle('err-text',err);
+        status.classList.toggle('ghost-text',!err && empty);
+        status.textContent = err ? `ERR ${empty ? '待填写' : '待核对'}` : empty ? 'GHOST 空槽' :
+          activeRules().length && row[`${key}_ok`] ? '已核对' : '已记录';
+      });
+    }
+  }
+  function renderObservations(data) {
+    const m = data.metrics;
+    const values = {
+      'm-reader':m.reader_filled,'m-function':m.function_filled,'m-effect':m.effect_filled,
+      'm-basis':m.basis_filled,'m-basis-ok':m.basis_ok_count
+    };
+    for (const [id,n] of Object.entries(values)) $(id).textContent = `${n}/8`;
+  }
+  function renderRules(data) {
+    const active = state.active_ring-1, rules = activeRules();
+    const content = document.createDocumentFragment();
+    if (rules.length === 0) {
+      const dirty = staleFlags()[active];
+      const message = dirty ? '选择已变更，请重新核对。' :
+        !state.started ? '待填写。先开始判读，再核对本环。' : '待核对。填写后点「核对本环」。';
+      content.append(node('p','',message));
+    } else {
+      for (const check of rules) {
+        const block = node('div',check.pass ? 'rule' : 'rule miss');
+        const label = !check.pass && check.targets.some(key => {
+          const meta = UI.slot.get(key);
+          return data.answers.find(row => row.id === meta.id)[meta.key] === '';
+        }) ? '待填写' : '待核对';
+        block.append(node('b',check.pass ? '' : 'err-text',`${check.id} · ${check.pass ? '本条已满足' : label}`),
+          node('p','',ruleText(check)),node('small','',basisLabel(check)));
+        if (check.targets.length) {
+          const links = node('div','rule-links');
+          for (const key of check.targets) {
+            const meta = UI.slot.get(key);
+            const button = node('button','',`${meta.id} · ${SLOT_TITLES[meta.ring-1]}`);
+            button.type = 'button';
+            button.dataset.locate = key;
+            button.setAttribute('aria-label',`定位 ${meta.id} ${SLOT_TITLES[meta.ring-1]}`);
+            links.append(button);
+          }
+          block.append(links);
+        }
+        content.append(block);
+      }
+    }
+    UI.rules.replaceChildren(content);
+  }
+  function sync() {
+    const data = derive(state);
+    Object.assign(state.metrics,data.metrics);
+    renderWork(data);
+    renderObservations(data);
+    renderRules(data);
+    return data;
+  }
+  function renderRecords() {
+    const list = document.createDocumentFragment();
+    const recent = state.events.slice(-8).reverse();
+    if (!recent.length) list.append(node('li','', '暂无记录'));
+    for (const entry of recent) {
+      const li = node('li');
+      li.append(node('span','mono',`#${entry.t}`),node('span','',entry.payload.message));
+      list.append(li);
+    }
+    UI.records.replaceChildren(list);
+  }
+  function clearFlash() {
+    if (flashTimer) window.clearTimeout(flashTimer);
+    glowing.forEach(el => el.classList.remove('flash','flash-err'));
+    flashTimer = 0;
+    glowing = [];
+  }
+  function flash(targets,tone) {
+    clearFlash();
+    glowing = [...new Set(targets.filter(Boolean))];
+    for (const el of glowing) {
+      el.classList.add('flash');
+      el.classList.toggle('flash-err',tone === 'err');
+    }
+    flashTimer = window.setTimeout(clearFlash,650);
+  }
+  function respond(type,payload,message,targets,tone) {
+    state.events.push({t:state.events.length,type,payload:{...payload,message}});
+    UI.latest.textContent = message;
+    renderRecords();
+    flash(targets,tone);
+  }
+
+  function focusAt(el,scroll) {
+    if (!el) return;
+    el.focus({preventScroll:true});
+    if (scroll) el.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+  function ringMarks(ring) {
+    return ring === state.active_ring ? [UI.ring[ring-1].button,UI.title] : [UI.ring[ring-1].button];
+  }
+  function firstPending(stages) {
+    const index = stages.indexOf(false);
+    return index < 0 ? 4 : index+1;
+  }
+  function enter() {
+    if (!state.started) {
+      state.started = true;
+      state.active_ring = 1;
+      sync();
+    }
+    respond('begin',{ring:1},'已进入〈谁在读〉。',ringMarks(1));
+    focusAt(UI.title,false);
+  }
+  function navigate(ring) {
+    const p = progress(state);
+    if (!p.active_allowed[ring-1]) {
+      const needed = firstPending(p.stage_pass);
+      respond('locked',{ring,needed},`先核对通过〈${TITLES[needed-1]}〉。`,ringMarks(needed),'err');
+      return;
+    }
+    state.active_ring = ring;
+    sync();
+    respond('navigate',{ring},`已进入〈${TITLES[ring-1]}〉。`,ringMarks(ring));
+    focusAt(UI.title,true);
+  }
+  function locate(key) {
+    const meta = UI.slot.get(key);
+    if (!meta) return;
+    const p = progress(state), title = SLOT_TITLES[meta.ring-1];
+    if (!state.started || !p.active_allowed[meta.ring-1]) {
+      const needed = firstPending(p.stage_pass);
+      respond('locate_locked',{key,needed},`该槽尚未解锁，先核对〈${TITLES[needed-1]}〉。`,ringMarks(needed),'err');
+      focusAt(state.started ? UI.ring[needed-1].button : $('begin'),true);
+      return;
+    }
+    if (state.active_ring !== meta.ring) {
+      state.active_ring = meta.ring;
+      sync();
+    }
+    respond('locate',{key},`已定位〈${meta.id} ${title}〉。`,[meta.wrapper]);
+    focusAt(meta.control,true);
+  }
+  function checkRing() {
+    if (!state.started) {
+      respond('check_wait',{ring:1},'请先点「开始判读」，再核对本环。',[$('begin'),UI.title],'err');
+      focusAt($('begin'),true);
+      return;
+    }
+    const ring = state.active_ring, i = ring-1, current = evaluate(state);
+    const selected = ring === 4 ? [current[0],current[4],current[5]] : RING_RULES[i].map(n => current[n]);
+    const pass = RING_RULES[i].every(n => current[n].pass);
+    state.confirmed[i] = pass;
+    state.checked[i] = selected;
+    const targets = new Set(selected.flatMap(check => check.targets));
+    const ordered = ITEMS.flatMap(item => KEYS.map(key => answerKey(item.id,key)));
+    const first = ordered.find(key => targets.has(key));
+    const meta = first ? UI.slot.get(first) : null;
+    sync();
+    const card = meta && UI.card.get(meta.id).article;
+    const target = meta ? (meta.ring === ring ? meta.wrapper : card) : UI.title;
+    respond('check',{ring,pass,checks:selected.map(({id,pass:met}) => ({id,pass:met}))},
+      `本环已核对：${selected.map(check => `${check.id} ${check.actual}/${check.id === 'R01' ? 32 : 8} ${check.pass ? '已满足' : '待核对'}`).join('；')}。`,
+      meta ? [target] : ringMarks(ring),meta ? 'err' : undefined);
+    if (!meta) focusAt(UI.title,true);
+    else if (meta.ring === ring) focusAt(meta.control,true);
+    else card.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+  function answerChanged(meta) {
+    if (!state.started || state.active_ring !== meta.ring) return;
+    const {id,key,ring,control} = meta;
+    const row = state.answers.find(answer => answer.id === id);
+    const title = `${id} ${SLOT_TITLES[ring-1]}`;
+    let value;
+    if (key === 'basis') {
+      const limited = clip(control.value,200);
+      if (limited !== control.value) control.value = limited;
+      value = normalized(limited) ? limited : '';
+    } else {
+      value = validValue(catalog.get(id),key,control.value);
+      if (control.value !== value) control.value = value;
+    }
+    const changed = row[key] !== value;
+    let withdrawn = false;
+    const invalidate = [];
+    if (changed) {
+      row[key] = value;
+      withdrawn = state.confirmed.slice(ring-1).some(Boolean);
+      for (let i=ring-1; i<4; i++) {
+        if (state.checked[i] !== null || withdrawn) invalidate.push(i+1);
+        state.confirmed[i] = false;
+        state.checked[i] = null;
+      }
+    }
+    let message;
+    if (!changed && value) message = `〈${title}〉未变更，保留原确认。`;
+    else if (!value) message = `〈${title}〉已清空。`;
+    else if (key === 'basis') message = `〈${title}〉已记录（${normalized(value).length} 字）。`;
+    else message = `〈${title}〉已记录为〈${value}〉。`;
+    if (withdrawn) message += '本环及后续确认已撤销，原选择保留。';
+    respond('answer',{id,key,ring,changed,invalidate,...(key === 'basis' ? {length:normalized(value).length} : {value})},
+      message,[meta.wrapper,...(withdrawn ? UI.ring.slice(ring).map(entry => entry.button) : [])]);
+    if (changed) sync();
+  }
+  function editField(input,group,field) {
+    const isTeacher = group === 'teacher_review';
+    const limit = field === 'comment' ? 1000 : 40;
+    const value = clip(input.value,limit);
+    if (input.value !== value) input.value = value;
+    state[group][field] = value;
+    $('record-mark').textContent = '记录已更新';
+    respond(isTeacher ? 'teacher_edit' : 'identity_edit',{field},
+      isTeacher ? '教师留白已更新；不影响环判定。' : `${field === 'name' ? '姓名' : '学号'}已更新。`,
+      [$('record-mark')]);
+  }
+  function quietMode() {
+    return window.__LAB_QA__ === true || window.__DRW2_QA__ === true || window.__DSB_QA__ === true;
+  }
+  function releaseDownload(url) {
+    const timer = downloads.get(url);
+    if (timer !== undefined) window.clearTimeout(timer);
+    downloads.delete(url);
+    URL.revokeObjectURL(url);
+  }
+  function download(content,type,name) {
+    let url, a;
+    try {
+      url = URL.createObjectURL(new Blob([content],{type}));
+      a = node('a');
+      a.href = url;
+      a.download = name;
+      a.dataset.localDownload = '1';
+      a.hidden = true;
+      document.body.append(a);
+      a.click();
+      downloads.set(url,window.setTimeout(() => releaseDownload(url),1200));
+      return true;
+    } catch {
+      if (url) releaseDownload(url);
+      return false;
+    } finally {
+      if (a) a.remove();
+    }
+  }
+  function exportClicked() {
+    const quiet = quietMode();
+    $('report-mark').textContent = 'JSON 已生成';
+    respond('export',{format:'json'},'已生成 JSON。',[$('report-mark')]);
+    const record = exportRecord();
+    exportReceipt = {record,quiet,downloaded:false};
+    if (quiet) return;
+    exportReceipt.downloaded = download(JSON.stringify(record,null,2),'application/json;charset=utf-8',`${LAB}-record.json`);
+    if (!exportReceipt.downloaded) respond('download_unavailable',{format:'json'},'JSON 已生成，但浏览器未能启动本地下载。',[$('report-mark')],'err');
+  }
+  function submitClicked() {
+    const data = derive(state);
+    const quiet = quietMode();
+    if (!data.flow.stage_pass.every(Boolean)) {
+      const needed = firstPending(data.flow.stage_pass);
+      submitReceipt = {ready:false,quiet,downloaded:false,sent:false};
+      $('report-mark').textContent = '报告待核对';
+      respond('submit_wait',{needed},`还需核对〈${TITLES[needed-1]}〉。`,[$('report-mark'),...ringMarks(needed)],'err');
+      focusAt(state.started ? UI.ring[needed-1].button : $('begin'),true);
+      return;
+    }
+    const {resultHtml,digest} = reportPack(reportModel(state,data),reportCache);
+    submitReceipt = {ready:true,digest,resultHtml,quiet,downloaded:false,sent:false};
+    $('report-mark').textContent = '报告已生成';
+    respond('submit',{qa:quiet},'报告已生成。',[$('report-mark')]);
+    if (quiet) return;
+
+    submitReceipt.downloaded = download(resultHtml,'text/html;charset=utf-8',`${LAB}-report.html`);
+    try {
+      if (window.parent !== window) {
+        const params = new URL(window.location.href).searchParams;
+        const origins = params.getAll('parentOrigin');
+        const targetOrigin = origins.length === 1 ? allowedOrigin(origins[0]) : null;
+        if (targetOrigin) {
+          window.parent.postMessage({type:'COURSE_PRACTICE_SUBMIT',resultHtml},targetOrigin);
+          submitReceipt.sent = true;
+        }
+      }
+    } catch {
+      submitReceipt.sent = false;
+    }
+    if (!submitReceipt.downloaded) {
+      respond('download_unavailable',{format:'html'},'报告已生成，但浏览器未能启动本地下载。',[$('report-mark')],'err');
+    }
+  }
+
+  function toggleTest() {
+    const mark = $('test-mark');
+    if (UI.dialog.open) {
+      UI.dialog.close();
+      mark.hidden = true;
+      respond('selftest_close',{},'已关闭自检。',[UI.title]);
+      focusAt(priorFocus && priorFocus.isConnected && !priorFocus.hidden && !priorFocus.disabled ? priorFocus : $('open-test'),false);
+      priorFocus = null;
+      return;
+    }
+    priorFocus = document.activeElement;
+    mark.hidden = false;
+    UI.dialog.showModal();
+    respond('selftest_open',{},'已打开只读自检。',[mark]);
+    const result = selftest();
+    $('diag-summary').textContent = `通过 ${result.passed}/${result.total} 项；失败 ${result.failed} 项。`;
+    const rows = result.tests.map(test => {
+      const tr = node('tr');
+      tr.append(node('td','',test.name),node('td',test.pass ? 'ghost-text' : 'err-text',test.pass ? '通过' : '失败'),node('td','',test.detail));
+      return tr;
+    });
+    $('diag-tests').replaceChildren(...rows);
+    $('diag-state').textContent = JSON.stringify(state,null,2);
+    $('diag-export').textContent = JSON.stringify(exportRecord(),null,2).slice(0,400);
+  }
+
+  function blankClick() {
+    respond('empty',{},'这里不是可操作对象。',[UI.stage]);
+  }
+  function inspectSlot(meta) {
+    const label = `${meta.id} ${SLOT_TITLES[meta.ring-1]}`;
+    respond('view_slot',{id:meta.id,key:meta.key},meta.key === 'basis' ? `正在编辑〈${label}〉。` : `正在查看〈${label}〉选项。`,[meta.wrapper]);
+  }
+  function routeClick(event) {
+    const origin = event.target;
+    if (!(origin instanceof Element) || origin.closest('[data-local-download]')) return;
+    const control = origin.closest('button,select,textarea,input');
+    if (!control) {
+      if (origin.closest('label')) return;
+      blankClick();
+      return;
+    }
+    if (control.dataset.ring) { navigate(Number(control.dataset.ring)); return; }
+    if (control.dataset.locate) { locate(control.dataset.locate); return; }
+    switch (control.id) {
+      case 'begin': enter(); return;
+      case 'check-ring': checkRing(); return;
+      case 'next-ring': if (state.active_ring < 4) navigate(state.active_ring+1); else blankClick(); return;
+      case 'export-json': exportClicked(); return;
+      case 'submit-report': submitClicked(); return;
+      case 'open-test':
+      case 'close-test': toggleTest(); return;
+      default: break;
+    }
+    const meta = META.get(control);
+    if (meta && !control.disabled && meta.ring === state.active_ring) { inspectSlot(meta); return; }
+    const field = control.dataset.identity || control.dataset.teacher;
+    if (field) {
+      const label = {name:'姓名',student_id:'学号',by:'署名',comment:'评语'}[field];
+      respond('view_field',{field},`正在编辑〈${label}〉。`,[$('record-mark')]);
+      return;
+    }
+    blankClick();
+  }
+  function routeChange(event) {
+    const control = event.target;
+    const meta = META.get(control);
+    if (meta && meta.key !== 'basis') answerChanged(meta);
+  }
+  function routeInput(event) {
+    const control = event.target;
+    if (!(control instanceof HTMLElement)) return;
+    const meta = META.get(control);
+    if (meta && meta.key === 'basis') answerChanged(meta);
+    else if (control.dataset.identity) editField(control,'identity',control.dataset.identity);
+    else if (control.dataset.teacher) editField(control,'teacher_review',control.dataset.teacher);
+  }
+  function routeKey(event) {
+    if (event.key === 'F9') {
+      event.preventDefault();
+      if (!event.repeat) toggleTest();
+      return;
+    }
+    if (UI.dialog.open) return;
+    const meta = META.get(event.target);
+    if (!event.repeat && meta && meta.key !== 'basis' && state.started && meta.ring === state.active_ring &&
+        (event.key === 'Enter' || event.key === ' ' || event.key === 'F4')) inspectSlot(meta);
+  }
+  function preserveFocus(event) {
+    if (event.button !== 0 || !(event.target instanceof Element)) return;
+    if (event.target.closest('button,select,input,textarea,label,pre')) return;
+    if (document.activeElement && document.activeElement.matches('button,select,input,textarea,h2,pre')) event.preventDefault();
+  }
+
+  function reset() {
+    clearFlash();
+    for (const url of downloads.keys()) releaseDownload(url);
+    if (UI.dialog.open) UI.dialog.close();
+    priorFocus = null; exportReceipt = null; submitReceipt = null;
+    reportCache.key = null;
+    reportCache.pack = null;
+    for (const key of Object.keys(state)) delete state[key];
+    Object.assign(state,initial());
+    for (const meta of UI.slot.values()) meta.control.value = '';
+    for (const input of Object.values(UI.identity)) input.value = '';
+    for (const input of Object.values(UI.teacher)) input.value = '';
+    $('test-mark').hidden = true;
+    $('record-mark').textContent = '记录';
+    $('report-mark').textContent = '报告';
+    $('diag-summary').textContent = '';
+    $('diag-tests').replaceChildren();
+    $('diag-state').textContent = '';
+    $('diag-export').textContent = '';
+    UI.latest.textContent = '尚无操作。可先预览局部。';
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    sync();
+    renderRecords();
+    window.scrollTo(0,0);
+  }
+
+  function smoke() {
+    const steps = {entered:false,rejectsBlank:false,readers:false,functions:false,effects:false,bases:false,exported:false,submitted:false};
+    const flag = '__LAB_QA__';
+    const had = Object.prototype.hasOwnProperty.call(window,flag), previous = window[flag];
+    const name = '示例同学', studentId = '0017';
+    const choose = (item,key,value) => {
+      const field = $(`${key}-${item.id}`);
+      field.value = value;
+      field.dispatchEvent(new Event('change',{bubbles:true}));
+    };
+    const write = (field,value) => {
+      field.value = value;
+      field.dispatchEvent(new Event('input',{bubbles:true}));
+    };
+    const did = (ring,rule) => state.active_ring === ring && !!state.checked[ring-1]?.some(check => check.id === rule && check.pass) &&
+      state.confirmed[ring-1] && progress(state).stage_pass[ring-1];
+
+    try {
+      window[flag] = true;
+      reset();
+      $('begin').click();
+      steps.entered = state.started && state.active_ring === 1 && state.events[0]?.type === 'begin' &&
+        !$('reader-P1').disabled && state.events[0].t === 0;
+      $('check-ring').click();
+      steps.rejectsBlank = state.checked[0]?.[0]?.id === 'R02' && state.checked[0][0].pass === false &&
+        !progress(state).active_allowed[1] && UI.slot.get('P1#reader').wrapper.classList.contains('err') &&
+        UI.latest.textContent.includes('本环已核对');
+      ITEMS.forEach((item,i) => choose(item,'reader',item.readers[i < 3 ? (item.reader_ok+1)%3 : item.reader_ok]));
+      $('check-ring').click();
+      const rejected = state.checked[0]?.[0]?.actual === 5 && !state.confirmed[0] && !progress(state).active_allowed[1];
+      ITEMS.slice(0,3).forEach(item => choose(item,'reader',item.readers[item.reader_ok]));
+      $('check-ring').click();
+      steps.readers = rejected && did(1,'R02') && progress(state).active_allowed[1];
+
+      $('ring-2').click();
+      ITEMS.forEach(item => choose(item,'function',item.functions[item.function_ok]));
+      $('check-ring').click();
+      steps.functions = did(2,'R03') && functionCoverage(state).count === 8;
+      $('ring-3').click();
+      ITEMS.forEach(item => choose(item,'effect',item.effects[item.effect_ok]));
+      $('check-ring').click();
+      steps.effects = did(3,'R04');
+      $('ring-4').click();
+      ITEMS.forEach((item,i) => write($(`basis-${item.id}`),i === 0 ? ONLY_CORE : GOOD_LINES[i]));
+      const rejectedSentence = !basisCheck('P1',state.answers[0].basis).ok && !basisCheck('P1',state.answers[0].basis).reason_hit;
+      $('check-ring').click();
+      const atSeven = state.checked[3]?.some(check => check.id === 'R05' && check.actual === 7) === true;
+      write($('basis-P1'),GOOD_LINES[0]);
+      const revoked = !state.confirmed[3] && state.checked[3] === null;
+      $('check-ring').click();
+      steps.bases = rejectedSentence && atSeven && revoked && did(4,'R05') && did(4,'R06');
+
+      write(UI.identity.name,name);
+      write(UI.identity.student_id,studentId);
+      $('export-json').click();
+      const record = exportReceipt?.record;
+      steps.exported = !!record && exportReceipt.quiet && !exportReceipt.downloaded &&
+        record.user === `姓名：${name}；学号：${studentId}` && Object.keys(record).join() === TOP_KEYS &&
+        record.answers.length === 8 && record.checks.length === 6 && record.stage_pass.every(v => v === true) &&
+        HEX.test(record.metrics.report_sha256) && record.events.at(-1)?.type === 'export';
+
+      $('submit-report').click();
+      steps.submitted = steps.exported && !!submitReceipt && submitReceipt.ready && submitReceipt.quiet &&
+        !submitReceipt.downloaded && !submitReceipt.sent && submitReceipt.digest === record.metrics.report_sha256 &&
+        sha256(submitReceipt.resultHtml) === record.metrics.report_sha256 &&
+        state.events.at(-1)?.type === 'submit' && $('submit-report').getAttribute('aria-disabled') === 'false';
+    } finally {
+      if (had) window[flag] = previous;
+      else delete window[flag];
+    }
+    for (const key of Object.keys(steps)) steps[key] = steps[key] === true;
+    return {ok:Object.values(steps).every(Boolean),steps};
+  }
+
+  mount();
+  document.addEventListener('click',routeClick);
+  document.addEventListener('change',routeChange);
+  document.addEventListener('input',routeInput);
+  document.addEventListener('keydown',routeKey);
+  document.addEventListener('mousedown',preserveFocus);
+  UI.dialog.addEventListener('cancel',event => { event.preventDefault(); toggleTest(); });
+  sync();
+  renderRecords();
+
+  window.__LAB = {
+    id:LAB,ver:VER,state,selftest,export:exportRecord,
+    debug:{reset,smoke,extra,evaluate,progress,basisCheck,functionCoverage,sha256}
+  };
+})();
+</script>
+</body>
+</html>

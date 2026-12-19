@@ -1,0 +1,71 @@
+[
+ {
+  "file": "pandu_lab.html",
+  "must": {
+   "回传消息类型": true,
+   "读 parentOrigin 参数": true,
+   "postMessage 带第二参": true,
+   "QA 静默早退": true
+  },
+  "forbid": {
+   "targetOrigin 使用通配符 '*'": false,
+   "使用 window.postMessage 到自身通配": false
+  },
+  "ok": false,
+  "payload_var": null,
+  "same_string": false,
+  "target_from_param": true,
+  "lab": "DRW2-L01"
+ },
+ {
+  "file": "tukuang_lab.html",
+  "must": {
+   "回传消息类型": true,
+   "读 parentOrigin 参数": true,
+   "postMessage 带第二参": true,
+   "QA 静默早退": true
+  },
+  "forbid": {
+   "targetOrigin 使用通配符 '*'": false,
+   "使用 window.postMessage 到自身通配": false
+  },
+  "ok": false,
+  "payload_var": null,
+  "same_string": false,
+  "target_from_param": true,
+  "lab": "DRW2-L02"
+ },
+ {
+  "file": "xianxing_lab.html",
+  "must": {
+   "回传消息类型": true,
+   "读 parentOrigin 参数": true,
+   "postMessage 带第二参": true,
+   "QA 静默早退": true
+  },
+  "forbid": {
+   "targetOrigin 使用通配符 '*'": false,
+   "使用 window.postMessage 到自身通配": false
+  },
+  "ok": false,
+  "payload_var": null,
+  "same_string": false,
+  "target_from_param": true,
+  "lab": "DRW2-L03"
+ },
+ {
+  "lab": "DRW2-L04",
+  "ok": false,
+  "reason": "no html"
+ },
+ {
+  "lab": "DRW2-L05",
+  "ok": false,
+  "reason": "no html"
+ },
+ {
+  "lab": "DRW2-L06",
+  "ok": false,
+  "reason": "no html"
+ }
+]
