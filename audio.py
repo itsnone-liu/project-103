@@ -70,19 +70,28 @@ COSY_URL = "https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynth
 # 返回 24kHz wav 的 OSS URL（24h 有效）→ 下载后走与 cosy 相同的剪头静音/wav 链。
 QWEN_TTS_URL = "https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation"
 
-def _qwen_tts(text, out, voice_id, rate_pct=0):
-    import urllib.request, urllib.error
-    model = os.environ.get("QWEN_TTS_MODEL", "qwen3-tts-flash")
-    key = os.environ.get("DASHSCOPE_API_KEY", "")
-    if not key:  # 注册表兜底（同 _cosy_tts：老进程环境快照看不到新 User 变量）
+def _tts_key() -> str:
+    """2026-12-20 用户令：云百炼新 key（sk-ws-…）**只用于语音**——TTS 通道优先读
+    DASHSCOPE_TTS_API_KEY（env → HKCU\\Environment 注册表兜底），缺失才回退
+    DASHSCOPE_API_KEY（那把是 qwen 识图口径，别再让 TTS 烧它）。"""
+    for env_name in ("DASHSCOPE_TTS_API_KEY", "DASHSCOPE_API_KEY"):
+        k = os.environ.get(env_name, "")
+        if k:
+            return k
         try:
             import winreg
             with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as rk:
-                key, _ = winreg.QueryValueEx(rk, "DASHSCOPE_API_KEY")
+                k, _ = winreg.QueryValueEx(rk, env_name)
+            if k:
+                return k
         except OSError:
-            key = ""
-    if not key:
-        raise RuntimeError("DASHSCOPE_API_KEY 未设置（User 级环境变量）")
+            pass
+    raise RuntimeError("DASHSCOPE_TTS_API_KEY / DASHSCOPE_API_KEY 均未设置（User 级环境变量）")
+
+def _qwen_tts(text, out, voice_id, rate_pct=0):
+    import urllib.request, urllib.error
+    model = os.environ.get("QWEN_TTS_MODEL", "qwen3-tts-flash")
+    key = _tts_key()
     body = json.dumps({"model": model,
                        "input": {"text": text, "voice": voice_id,
                                  "language_type": "Chinese"}}).encode("utf-8")
@@ -199,16 +208,7 @@ def _cosy_tts(text, out, voice_spec, rate_pct):
         model, voice_id = voice_spec.split("/", 1)
     else:
         model, voice_id = os.environ.get("COSY_MODEL", "cosyvoice-v3-plus"), voice_spec
-    key = os.environ.get("DASHSCOPE_API_KEY", "")
-    if not key:  # 注册表兜底（同 llm.py 2026-10-06 教训：老进程环境快照看不到新 User 变量）
-        try:
-            import winreg
-            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as rk:
-                key, _ = winreg.QueryValueEx(rk, "DASHSCOPE_API_KEY")
-        except OSError:
-            key = ""
-    if not key:
-        raise RuntimeError("DASHSCOPE_API_KEY 未设置（User 级环境变量）")
+    key = _tts_key()  # 2026-12-20 起语音专用 key（sk-ws-…），见 _tts_key 注释
     body = json.dumps({"model": model,
                        "input": {"text": text, "voice": voice_id, "format": "mp3",
                                  "sample_rate": 24000,

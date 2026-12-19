@@ -40,6 +40,11 @@ ENDPOINTS = {
     "astra": ("http://127.0.0.1:8080/v1/chat/completions", "CODEX_PROXY_API_KEY", "gpt-6.3-astra"),
     # 2026-12-17 接入：llmapi.pro 直连 gpt-6.3-astra（用户令"astra6.3 要用 llmapi 的"——模型制作配图产线走此口，不走 codex 代理）。
     "astra_llmapi": ("https://llmapi.pro/v1/chat/completions", "LMAPI_RELAY_KEY", "gpt-6.3-astra"),
+    # 2026-12-20 接入：GPTW（gptw.top）聚合网关 api.pro365.top 直连 gpt-6.3-astra（用户令
+    # "专业制图视频种子用 gptw 直连的 astra6.3"——不走 codex 代理、不走 llmapi 中继）。
+    # 网关 401 无 key 实测（2026-12-20），服务在线；OpenAI 兼容 /v1/chat/completions；
+    # 模型名以 /v1/models 实测为准（key 到位后须先验清单含 gpt-6.3-astra 再跑批）。
+    "astra_gptw": ("https://api.pro365.top/v1/chat/completions", "GPTW_API_KEY", "gpt-6.3-astra"),
 }
 
 
@@ -74,9 +79,13 @@ def _quota_event(model: str, body: str):
 
 def _post(url: str, key: str, payload: dict, timeout: int = 2700):
     # 2026-10-12：sol 高峰期 codegen 实测逼近 1800s（41 课两次压线超时），提到 45min。
-    req = urllib.request.Request(url, data=json.dumps(payload).encode(),
-                                 headers={"Authorization": "Bearer " + key,
-                                          "Content-Type": "application/json"})
+    headers = {"Authorization": "Bearer " + key, "Content-Type": "application/json"}
+    if "api.pro365.top" in url:
+        # 2026-12-20 实测：pro365（闭环网关）前置 Cloudflare 会拦 python 默认 UA（403 code 1010），
+        # 换浏览器 UA 即过；其余端点不受影响，保持原样。
+        headers["User-Agent"] = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                                 "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+    req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         raw = r.read()
     if payload.get("stream"):
@@ -146,7 +155,8 @@ def call(model: str, messages: list, *, max_tokens: int | None = None,
             payload["thinking"] = {"type": "disabled"}
     if model == "grok":
         payload["stream"] = True   # 网关流式透传；长 codegen 保活 + 聚合器兼容 reasoning_content
-    if effort and model in ("luna", "sol", "solapi", "m4", "opus", "astra", "astra_llmapi"):
+    if effort and model in ("luna", "sol", "solapi", "m4", "opus", "astra", "astra_llmapi", "astra_gptw"):
+        # 2026-12-20 修：astra_gptw 漏在白名单外，effort 会被静默丢掉（种子要求 astra6.3 高推理）
         payload["reasoning_effort"] = effort
     for attempt in range(6):
         try:
