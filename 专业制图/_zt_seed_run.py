@@ -50,7 +50,9 @@ def run_one(seg: str, stage: str, attempts: int = 2) -> tuple[str, str]:
     if not (wd / "storyboard.md").exists():
         return seg, "SKIP-NO-STORYBOARD"
     env = os.environ.copy()
-    env.update(PYTHONIOENCODING="utf-8", P103_MAX_TOKENS="131072")
+    # PYTHONUNBUFFERED：llm.py 的重试/错误 print 不落盘会被块缓冲吞掉（2026-12-20 种子实测：
+    # 8080 连接已 TIME_WAIT 却四分钟无日志，无法判断是慢还是 429/1308 静默重试）
+    env.update(PYTHONIOENCODING="utf-8", P103_MAX_TOKENS="131072", PYTHONUNBUFFERED="1")
     if stage == "tts":
         # zt：默认语速（rate_base=0）。1,440—1,470 字 ≈ 299—305 s，直接过门禁，勿加 P103_RATE_BASE
         env["P103_TTS_WORKERS"] = "3"

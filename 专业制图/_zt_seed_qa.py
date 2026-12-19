@@ -31,6 +31,18 @@ BAN = ["综上", "由此可见", "所谓", "具有重要意义", "高级感", "�
        "考研", "入职", "毋庸置疑", "不言而喻", "赋能", "闭环", "抓手"]
 FROZEN_KEYS = ["二百四", "一比二十", "一比五十", "二百二十五", "二百四十九", "四点八"]
 EVIDENCE = {"fig-07-05": (16, 21), "fig-07-04": (29, 33)}   # 对证位：句号区间（1 基）
+FIG_SPAN_RE = re.compile(r'figure\s*:\s*"(fig-\d\d-\d\d)"\s*,\s*start\s*:\s*([\d.]+)\s*,\s*end\s*:\s*([\d.]+)')
+
+
+def _figure_spans(code_dir: Path) -> dict:
+    """从 code/index.html 读对证图实际出场窗口（2026-12-20 修：按句子中点抽帧抽在图消失后）。"""
+    html = code_dir / "index.html"
+    if not html.exists():
+        return {}
+    out = {}
+    for m in FIG_SPAN_RE.finditer(html.read_text(encoding="utf-8", errors="replace")):
+        out[m.group(1)] = (float(m.group(2)), float(m.group(3)))
+    return out
 
 
 def _ffprobe_json(path: Path) -> dict:
@@ -146,16 +158,24 @@ def main() -> int:
     # 软报告：冻结读法关键词
     soft["frozen"] = {k: (k in joined) for k in FROZEN_KEYS}
 
-    # 软报告：对证位抽帧
+    # 软报告：对证位抽帧（按 index.html 里图的真实出场窗口抽头/中/尾三帧）
     frames = wd / "out" / "qa_frames"
     frames.mkdir(parents=True, exist_ok=True)
+    spans = _figure_spans(wd / "code")
     ev = {}
     for fig, (s1, s2) in EVIDENCE.items():
         a, b = timing["starts"][s1 - 1], timing["ends"][s2 - 1]
-        mid = (a + b) / 2
-        png = frames / f"{fig}_mid{mid:.1f}s.png"
-        ev[fig] = {"window": [round(a, 2), round(b, 2)], "mid": round(mid, 2),
-                   "frame": str(png.name), "extracted": _frame_extract(final, mid, png)}
+        span = spans.get(fig)
+        got = []
+        if span:
+            fa, fb = span
+            for tag, t in (("head", fa + 1.2), ("mid", (fa + fb) / 2), ("tail", fb - 1.2)):
+                png = frames / f"{fig}_{tag}{t:.1f}s.png"
+                if _frame_extract(final, t, png):
+                    got.append(png.name)
+        ev[fig] = {"sentence_window": [round(a, 2), round(b, 2)],
+                   "figure_span": [round(span[0], 2), round(span[1], 2)] if span else None,
+                   "frames": got, "extracted": len(got) == 3}
     soft["evidence_frames"] = ev
 
     # 软报告：token 台账
