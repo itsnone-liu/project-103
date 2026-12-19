@@ -1,0 +1,141 @@
+{
+  "batch": "模型制作 视频课件 B4（第10—12章，16段；全课收官批）",
+  "date": "2026-12-19",
+  "remote_dir": "/apps/ss2archive/103/模型制作/视频/",
+  "count": 16,
+  "total_bytes": 240342853,
+  "spec": "1920x1080 @24fps / h264_nvenc + aac / 54 句字幕烧录 / 时长门禁 280—330 s",
+  "pipeline": "topic 人工定稿 16 件（54 句，1,440—1,470 字）→ _mz_build_sb.py 确定性 storyboard（0 token）→ solapi gpt-6.2-sol 高推理 llmapi 直连（decide 32 调＋codegen 17 调含 12-06 时序失配重生成＋字幕门禁＋repair，全入 token 台账）→ CosyVoice v2 龙小淳（12-06 因 277.9s 差 2.1s 以 rate_base=-3 微调至 284.6s，其余 rate_base=0）→ Chrome 抓帧 → NVENC 渲染 mux",
+  "fixes": "mz-12-01 两处人工一行补丁（0 token）：①currentSentence 循环缺 break 致全片钉在片尾路标卡（mz-3-03 同类缺陷，路由暴露后）；②line() 第 7 参 dash 误传数字 14 致 setLineDash TypeError——补丁后自修复轮耗 1 轮；mz-12-06 时长门禁微调重制（TTS atempo -3%）",
+  "token_ledger": "模型制作/视频课件_B4_token台账.md（repo）",
+  "files": [
+    {
+      "file": "final_mz-10-01.mp4",
+      "bytes": 16615611,
+      "sha256": "a491a1cdb6dcdc6bc015e132c8e50fbd76fcedb93fa33692011eea1f44987fad",
+      "seg": "mz-10-01",
+      "title": "底盘与基准：零点只有一个",
+      "duration_s": 295.46
+    },
+    {
+      "file": "final_mz-10-02.mp4",
+      "bytes": 15533985,
+      "sha256": "312166ba8fdd3f9ba9c44365cbef858ec03056d05f3715bff0dfb544bb4a79e6",
+      "seg": "mz-10-02",
+      "title": "组装次序：从重到轻、从里到外",
+      "duration_s": 290.46
+    },
+    {
+      "file": "final_mz-10-03.mp4",
+      "bytes": 13060449,
+      "sha256": "1dbe8bbc36f3652193112964cf461c6ab23381b4129f231293db10730ec75315",
+      "seg": "mz-10-03",
+      "title": "主体组装",
+      "duration_s": 297.54
+    },
+    {
+      "file": "final_mz-10-04.mp4",
+      "bytes": 20093058,
+      "sha256": "2d39bc386ad78f0b1081c3bdabe9b3ade9b038e40ce74f7e7026d4b69b2afaa0",
+      "seg": "mz-10-04",
+      "title": "外环境与绿化件",
+      "duration_s": 296.33
+    },
+    {
+      "file": "final_mz-10-05.mp4",
+      "bytes": 12928427,
+      "sha256": "67f0ed83fdcd13d7b1f65dc79490db3e1aec5174b7c2ab9d869f151f07d7c2a5",
+      "seg": "mz-10-05",
+      "title": "古建要点与验收",
+      "duration_s": 298.88
+    },
+    {
+      "file": "final_mz-11-01.mp4",
+      "bytes": 14186700,
+      "sha256": "f9573b5c62293e9dbbb81668da68bf7f8c114fc19cfed494ece38cda1af92d13",
+      "seg": "mz-11-01",
+      "title": "剖切是镜头",
+      "duration_s": 289.38
+    },
+    {
+      "file": "final_mz-11-02.mp4",
+      "bytes": 14310895,
+      "sha256": "36de1cd0ac6a724999dd96a48cbdd79c14457e0a401a6db1b91c76dee119e904",
+      "seg": "mz-11-02",
+      "title": "剖切位置账",
+      "duration_s": 297.79
+    },
+    {
+      "file": "final_mz-11-03.mp4",
+      "bytes": 14986796,
+      "sha256": "4bbf77e64d300d09cf5af7c74330832c92ad10eee3b19766cf7457714625d260",
+      "seg": "mz-11-03",
+      "title": "房间盒：围合与打开",
+      "duration_s": 292.33
+    },
+    {
+      "file": "final_mz-11-04.mp4",
+      "bytes": 12516850,
+      "sha256": "8b923add964354c8ccdc24e708669e430f83f8a475e041177d3e0fae0369f252",
+      "seg": "mz-11-04",
+      "title": "家具微缩 1:25 参数表",
+      "duration_s": 291.83
+    },
+    {
+      "file": "final_mz-11-05.mp4",
+      "bytes": 16486794,
+      "sha256": "48e5285f27695eb1c1f8422b526ceb6b81330037cb83b4c4834006c63679b77a",
+      "seg": "mz-11-05",
+      "title": "灯光与动感",
+      "duration_s": 290.88
+    },
+    {
+      "file": "final_mz-12-01.mp4",
+      "bytes": 13289558,
+      "sha256": "179bfb573b6552f8b9aa10b363dc4112dd25e02265875689913eca9fff79592b",
+      "seg": "mz-12-01",
+      "title": "拍摄是翻译",
+      "duration_s": 288.5
+    },
+    {
+      "file": "final_mz-12-02.mp4",
+      "bytes": 12458942,
+      "sha256": "65d77daa84cd178a387ba363e78573e5ca858c9d90edaac43749a11e347354b6",
+      "seg": "mz-12-02",
+      "title": "三灯位布光",
+      "duration_s": 292.62
+    },
+    {
+      "file": "final_mz-12-03.mp4",
+      "bytes": 22176649,
+      "sha256": "58105e623cd17c8dd718e16a45e8bb493186eb01f84544dc5e66d1b2bfb6efe5",
+      "seg": "mz-12-03",
+      "title": "背景与比例参照物",
+      "duration_s": 286.54
+    },
+    {
+      "file": "final_mz-12-04.mp4",
+      "bytes": 12605033,
+      "sha256": "d8587a4abda312321ab6197b6c56172a22e0dc298c214570d7e65fdf3415297a",
+      "seg": "mz-12-04",
+      "title": "手机四锁",
+      "duration_s": 292.88
+    },
+    {
+      "file": "final_mz-12-05.mp4",
+      "bytes": 14147135,
+      "sha256": "53458aca682a92435a21ad2abc1ac446b5427d971a8a80c35f70cba23e84a443",
+      "seg": "mz-12-05",
+      "title": "制作档案三件套",
+      "duration_s": 291.08
+    },
+    {
+      "file": "final_mz-12-06.mp4",
+      "bytes": 14945971,
+      "sha256": "e9f2b255b492235ec7e5a5d3abd014f11c055dbece1f50ba005a1a02f6e66bdc",
+      "seg": "mz-12-06",
+      "title": "提交与收官",
+      "duration_s": 284.62
+    }
+  ]
+}
