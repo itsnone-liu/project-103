@@ -1,0 +1,23 @@
+{
+ "calls": [
+  {
+   "purpose": "codegen gen",
+   "model": "gpt-6.1-sol",
+   "effort": "high",
+   "secs": 606.8,
+   "usage": {
+    "prompt_tokens": 16649,
+    "completion_tokens": 30112,
+    "total_tokens": 46761,
+    "prompt_tokens_details": {
+     "cached_tokens": 16376
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3149
+    }
+   },
+   "finish": "stop",
+   "chars": 79182
+  }
+ ]
+}

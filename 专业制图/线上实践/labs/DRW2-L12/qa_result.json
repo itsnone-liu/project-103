@@ -1,0 +1,63 @@
+{
+ "pass": true,
+ "checks": {
+  "static": true,
+  "ready": true,
+  "lab_id": true,
+  "consoleErrors": true,
+  "selftest": true,
+  "export_fields": true,
+  "determinism": true,
+  "smoke": true,
+  "smoke_state": true,
+  "extra": true,
+  "screenshot": true,
+  "visual": true
+ },
+ "errs": [],
+ "diag": {
+  "id": "DRW2-L12",
+  "selftest": {
+   "ok": true,
+   "passed": 23,
+   "total": 23,
+   "failed": []
+  },
+  "exportKeys": [
+   "lab",
+   "ver",
+   "user",
+   "ts",
+   "stage_pass",
+   "metrics",
+   "teacher_review",
+   "events",
+   "quantity_account",
+   "index_pairs",
+   "checklist12"
+  ],
+  "stage_pass": [
+   false,
+   false,
+   false
+  ],
+  "extra": {
+   "n": 9,
+   "failed": []
+  },
+  "smoke": {
+   "ok": true,
+   "steps": 7,
+   "bad": []
+  },
+  "smoke_export": {
+   "events": 110,
+   "stage_pass": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "fatal": null
+}

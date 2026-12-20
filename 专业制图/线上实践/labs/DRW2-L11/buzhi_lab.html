@@ -1,0 +1,1598 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRW2-L11 · 平面布置工作台</title>
+<style>
+:root{--bg:#E9F0EE;--paper:#F3F7F5;--ink:#24312E;--blue:#2C6E8F;--err:#B03A2E;--edge:rgba(36,49,46,.23);--wash:rgba(44,110,143,.08);--trace:rgba(36,49,46,.065);font:15px/1.52 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg)}[hidden]{display:none!important}button,input,select,textarea{font:inherit;color:inherit;min-width:0}button,input:not([type=range]),select,textarea{border:1px solid var(--edge);border-radius:5px;background:var(--paper);padding:.38rem .55rem}button{cursor:pointer}button:hover,[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:var(--wash)}button:disabled{cursor:not-allowed;opacity:.56}a,button,input,textarea,select,canvas,summary{outline-offset:3px} :focus-visible{outline:2px solid var(--blue)}input[type=range],progress{accent-color:var(--blue)}textarea{resize:vertical;width:100%;display:block}h1,h2,h3,p,ol,ul,dl,figure{margin:0}ul,ol{padding-left:1.3em}p+ p,li+li{margin-top:.33em}h1{font-size:1.48rem;line-height:1.24}h2{font-size:1rem}h3{font-size:.93rem}small,.small{font-size:.84rem}code,.mono,.value,output,input[inputmode=numeric]{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}a{color:var(--blue)}.blue{color:var(--blue)}.err{color:var(--err)}.muted{opacity:.82}.eyebrow{font-size:.78rem;letter-spacing:.09em;font-weight:700;color:var(--blue)}.line{border-top:1px solid var(--edge);padding-top:.65rem}.break,pre,td,dd{overflow-wrap:anywhere}.wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.38rem .6rem}.grow{flex:1}.stack{display:grid;gap:.62rem;min-width:0}.pair,.triple{display:grid;gap:.55rem;grid-template-columns:repeat(2,minmax(0,1fr))}.triple{grid-template-columns:repeat(3,minmax(0,1fr))}.field{display:grid;gap:.16rem;min-width:0;font-size:.87rem}.field>input,.field>select{width:100%}.unit{position:relative}.unit input{width:100%;padding-right:2.25rem}.unit span{position:absolute;right:.5rem;top:.42rem;pointer-events:none}.box{border:1px solid var(--edge);padding:.65rem;border-radius:6px;background:var(--paper);min-width:0}.action{font-weight:700;border-color:var(--blue);color:var(--blue)}.chip{border:1px solid var(--edge);border-radius:4px;padding:.1rem .34rem;font-size:.76rem;white-space:nowrap}.flag{border-color:var(--err)}.route{border-bottom:1px solid var(--edge);padding-bottom:.55rem}.locked{border-style:dashed}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem 1.25rem;padding:14px 20px;background:var(--paper);border-bottom:1px solid var(--edge)}header .field{width:9em}.progressRing{display:grid;place-items:center;width:43px;height:43px;position:relative;color:var(--blue);flex:none}.progressRing svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--blue);stroke-width:3}.progressRing .track{opacity:.23}.progressRing output{font-size:.78rem;font-weight:700}
+main{display:grid;grid-template-columns:258px minmax(0,1fr) 332px;gap:16px;padding:16px;align-items:start}#task,#stage,#panel{min-width:0;background:var(--paper);border:1px solid var(--edge);border-radius:8px}#task,#panel{padding:12px}#stage{padding:10px}#task section,#panel section{min-width:0}#panel li{overflow-wrap:anywhere}.feedback{padding:.55rem;background:var(--wash);border-left:3px solid var(--blue);overflow-wrap:anywhere}.page-tag{display:inline-block;color:var(--blue);border-bottom:2px solid var(--blue);padding-bottom:.14rem}.sheet-key{width:100%;text-align:left}.canvas-frame{border:1px solid var(--edge);border-radius:5px;overflow:hidden;background:var(--paper)}canvas{width:100%;height:auto;aspect-ratio:800/610;display:block;touch-action:none;outline-offset:-4px}.status{border-left:3px solid var(--blue);padding:.32rem .55rem;background:var(--wash);min-height:2.2em;overflow-wrap:anywhere}.flash{outline:2px solid var(--blue);outline-offset:-2px}.flash.errflash{outline-color:var(--err)}.previewWrong{color:var(--err)}.previewWrong svg{display:block;width:100%;max-height:90px;stroke:var(--err);stroke-width:2;fill:none}.tip{font-size:.85rem;color:var(--blue)}.records{font-size:.82rem}.records details{border-bottom:1px solid var(--edge);padding:.24rem 0}.records pre{margin:.24rem 0;font-size:.74rem}.rulelist{font-size:.86rem;padding-left:1.05em}.rulelist small{display:block;color:var(--ink);opacity:.83}.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.18rem .5rem;font-size:.85rem}.kv dd{margin:0}.ledger th,.ledger td{padding:.32rem .4rem;border-bottom:1px solid var(--edge);text-align:left}.ledger{width:100%;border-collapse:collapse;font-size:.84rem}.sheetchoice{min-width:8rem}.self{border:1px solid var(--blue);border-radius:8px;background:var(--paper);color:var(--ink);width:min(850px,calc(100% - 26px));max-height:88vh;padding:16px}.self::backdrop{background:rgba(233,240,238,.84)}pre{white-space:pre-wrap;overflow-wrap:anywhere}.self pre{border:1px solid var(--edge);background:var(--bg);padding:.5rem;max-height:14rem;overflow:auto}.screenReader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1099px){main{grid-template-columns:minmax(0,1fr)}#task,#stage,#panel{width:100%}header{padding:12px 16px}#stage>div{max-width:900px;margin-inline:auto}}
+@media(max-width:610px){main{padding:8px;gap:9px}.pair,.triple{grid-template-columns:minmax(0,1fr)}header .field{width:8em}}
+</style>
+</head>
+<body>
+<header>
+  <div><p class="eyebrow">专业制图 · DRW2-L11 · CP5</p><h1>平面布置工作台</h1></div>
+  <div class="wrap" aria-label="任务环进度">
+    <div class="progressRing"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="track" cx="22" cy="22" r="18"/><circle id="progressArc" cx="22" cy="22" r="18" pathLength="3" stroke-dasharray="0 3" transform="rotate(-90 22 22)"/></svg><output id="progressText">0/3</output></div><small>已完成任务环</small>
+  </div>
+  <div class="wrap">
+    <label class="field">姓名<input id="studentName" maxlength="40" autocomplete="off"></label>
+    <label class="field">学号<input id="studentId" maxlength="32" autocomplete="off"></label>
+    <button id="exportJSON" type="button">导出 JSON</button><button id="submitReport" class="action" type="button">提交</button><button id="openSelf" type="button" aria-keyshortcuts="F9">F9 自检</button>
+  </div>
+</header>
+<main>
+  <aside id="task" class="stack" aria-labelledby="taskTitle">
+    <div><p class="eyebrow">任务卡 / 11</p><h2 id="taskTitle">给青禾巷文具工作室出图</h2></div>
+    <p>第一次给工作室出图：周总看家具怎么摆，郑师傅看从哪条墙内皮起量、门扇能否扫过；放线、泥工和电气班组各读自己的图。先用模拟底图做判断，再回到 CP5 尺规手绘稿。</p>
+    <section class="line stack">
+      <h3>本轮目标</h3>
+      <ol class="small">
+        <li>判读北门、南窗与墙内皮。<small class="blue">§11.2、§11.3</small></li>
+        <li>逐件落位，填两向起量面、定位数和一句依据。<small class="blue">§11.3</small></li>
+        <li>分开复算净宽、闭合与门扇避让。<small class="blue">§11.3、动线净宽算例</small></li>
+        <li>逐题归图，保留原答、重答和犹豫原因。<small class="blue">§11.1、§11.2、§11.4、§11.5</small></li>
+      </ol>
+    </section>
+    <section class="line stack">
+      <h3>操作</h3>
+      <p class="small">按 A→B→C 完成。A 环用家具盘选件，点图落锚；实摆可拖动，也可用坐标控件。拖动只预览，抬手才落位；Esc 取消。在画布上按 Enter 转向键盘操作区。蓝注标基准，ERR 圈病灶，GHOST 表示残影。</p>
+      <button id="enterTask" class="action" type="button">进入任务</button>
+      <p class="small">交定位账、净宽账、归属账与错例修订记录。抄入纸面六图分工账，不上传照片、地址或门牌。</p>
+    </section>
+    <section class="line stack">
+      <h3>口径声明</h3>
+      <dl class="kv">
+        <dt>已核实</dt><dd>课内身份、章节与图号。</dd>
+        <dt>教学常用值</dt><dd>读本尺寸、比例、纸面线宽。</dd>
+        <dt>教学假设</dt><dd>本图坐标、模拟行为及精确过门阈值，仅用于练习。</dd>
+        <dt>须核验</dt><dd>真实工程实测、门五金、人体通行、隔断位置与现行标准。</dd>
+      </dl>
+      <p class="small">GB/T 50001、GB/T 50104 仅为查核入口；不裁定真实工程合规，不给总分或综合等级。</p>
+    </section>
+  </aside>
+  <section id="stage" class="stack" aria-labelledby="stageTitle">
+    <div class="stack">
+      <div class="wrap"><div class="grow"><p class="eyebrow">工作区 / 青禾巷文具工作室</p><h2 id="stageTitle">底图判读 · 北向上</h2></div><span class="chip mono">mm · N ↑</span></div>
+      <nav class="wrap route" aria-label="任务环">
+        <button id="ringA" type="button" aria-pressed="false">A 家具落位</button><button id="ringB" type="button" aria-pressed="false">B 动线净宽账</button><button id="ringC" type="button" aria-pressed="false">C 六图归属</button>
+      </nav>
+      <div class="wrap small" aria-label="视图控制">
+        <label>缩放 <input id="zoom" type="range" min="0" max="3" step="1" value="1"><output id="zoomValue" class="mono">100%</output></label>
+        <label>模式 <select id="viewMode"><option value="work">工作</option><option value="pan">移动视图</option></select></label>
+        <div class="wrap" aria-label="平移方向">
+          <button type="button" data-pan="-40,0" aria-label="视图左移">←</button><button type="button" data-pan="40,0" aria-label="视图右移">→</button><button type="button" data-pan="0,-40" aria-label="视图上移">↑</button><button type="button" data-pan="0,40" aria-label="视图下移">↓</button>
+        </div>
+        <button id="resetView" type="button">恢复全图</button>
+      </div>
+      <figure class="canvas-frame">
+        <canvas id="plan" width="800" height="610" tabindex="0" aria-label="北向上平面底图。按 Enter 可前往键盘操作区，方向键可平移，Esc 取消拖动。" aria-describedby="planAlt">请使用下方坐标控件操作。</canvas>
+        <figcaption id="planAlt" class="screenReader">西北墙内皮交点为原点，X 向东，Y 向南。北门靠东，南窗居中；东墙有高窗，东南角有柱。</figcaption>
+      </figure>
+      <div class="status small" id="stageStatus" role="status">蓝注｜先辨认北门、南窗和墙内皮，再进入任务。</div>
+      <section id="welcome" class="box stack">
+        <h3>图纸底线索</h3>
+        <p class="small">西北墙内皮交点为原点；内皮 <span class="mono">5600 × 4500 mm</span>，面积 <span class="mono">25.20 m²</span>，外墙 <span class="mono">240 mm</span>，外包 <span class="mono">6080 × 4980 mm</span>（教学常用值）。</p>
+        <p class="small">北门净口 <span class="mono">900 mm</span>；中心距东墙 <span class="mono">900 mm</span>，东墙垛 <span class="mono">450 mm</span>；南窗 <span class="mono">1800 × 1400 mm</span>、窗台 <span class="mono">900 mm</span>；东高窗 <span class="mono">1200 × 1200 mm</span>、窗台 <span class="mono">1400 mm</span>；柱 <span class="mono">240 × 240 mm</span>（教学常用值）。南侧玻璃隔断厚 <span class="mono">120 mm</span>（教学常用值），端点须核验，不在此图推画。</p>
+      </section>
+      <p id="lockNotice" class="box locked small" hidden></p>
+      <section id="placeBox" class="box stack" hidden>
+        <div class="wrap"><h3 class="grow">家具盘 · 双向定位单</h3><span class="chip" id="placeMark">未作答</span></div>
+        <div id="furnitureTray" class="wrap"></div>
+        <p id="placeInfo" class="small tip"></p>
+        <div class="wrap"><button id="rotateCab" type="button">转柜 90°</button><output id="positionRead" class="small"></output></div>
+        <div class="pair">
+          <label class="field">锚点 X<span class="unit"><input id="coordX" inputmode="numeric"><span>mm</span></span></label>
+          <label class="field">锚点 Y<span class="unit"><input id="coordY" inputmode="numeric"><span>mm</span></span></label>
+        </div>
+        <div class="wrap"><button id="applyCoord" type="button">应用坐标</button><small>就近吸附 50 mm，半格向正（教学假设）。</small></div>
+        <div id="axesControls" class="pair"></div>
+        <label class="field">我的定位依据（必填）<textarea id="placeReason" rows="2" maxlength="160"></textarea></label>
+        <label class="field" id="placeRetryLabel" hidden>上次犹豫原因（重答必填）<textarea id="placeRetry" rows="2" maxlength="160"></textarea></label>
+        <div><button class="action" id="confirmPlace" type="button">核对并确认本件</button></div>
+      </section>
+      <section id="clearBox" class="box stack" hidden>
+        <div class="wrap"><h3 class="grow">净宽单 · 算账与检门分开</h3><span class="chip" id="clearMark">未作答</span></div>
+        <p class="small">四笔读数中，西段与东段从实摆各自取边，是横向投影，不是不受约束的行走模拟。椅子拉出量、真实五金、人体通行均须核验。</p>
+        <h3>南北向占用</h3><div id="nsControls" class="pair"></div>
+        <h3>东西向占用</h3><div id="ewControls" class="triple"></div>
+        <table class="ledger"><caption class="screenReader">当前账面读数</caption><tbody id="liveClear"></tbody></table>
+        <label class="field">净宽与闭合依据（必填）<textarea id="clearReason" rows="2" maxlength="160"></textarea></label>
+        <div class="wrap">
+          <span class="small">图上对照</span><button id="doorReal" type="button" aria-pressed="true">实摆门扇</button><button id="doorExample" type="button" aria-pressed="false">错例：贴东北角转向柜</button>
+        </div>
+        <p class="tip" id="doorNote"></p>
+        <label class="field">判读实摆文件柜是否与北门扫掠冲突
+          <select id="doorChoice"><option value="">请选择</option><option value="conflict">冲突</option><option value="clear">不冲突</option></select>
+        </label>
+        <label class="field">门扇判读依据（必填）<textarea id="doorReason" rows="2" maxlength="160"></textarea></label>
+        <label class="field" id="clearRetryLabel" hidden>上次犹豫原因（重答必填）<textarea id="clearRetry" rows="2" maxlength="160"></textarea></label>
+        <div><button class="action" id="confirmClear" type="button">核对净宽与门扇</button></div>
+      </section>
+      <section id="sheetBox" class="box stack" hidden>
+        <div class="wrap"><h3 class="grow">六图归属 · 按读者选图</h3><span class="chip" id="sheetMark">未作答</span></div>
+        <div id="questionTray" class="wrap" aria-label="题签"></div>
+        <p id="questionPrompt"></p>
+        <label class="field">归到哪张图？<select id="sheetChoice" class="sheetchoice"></select></label>
+        <label class="field">我这样选的依据（必填）<textarea id="sheetReason" rows="2" maxlength="160"></textarea></label>
+        <label class="field" id="sheetRetryLabel" hidden>上次犹豫原因（重答必填）<textarea id="sheetRetry" rows="2" maxlength="160"></textarea></label>
+        <div class="wrap"><button class="action" id="confirmSheet" type="button">确认本题</button><button id="nextQuestion" type="button">下一题</button></div>
+        <div class="line stack">
+          <h3>分图预览 · 不改变作答</h3>
+          <div class="wrap"><button type="button" data-sheet-preview="base">底图</button><button type="button" data-sheet-preview="floor">地坪预览</button><button type="button" data-sheet-preview="ceiling">顶面预览</button><button type="button" data-sheet-preview="errors">并排看错例</button></div>
+          <div id="previewErrors" class="pair" hidden>
+            <article class="box previewWrong"><strong>ERR · 分格被放到顶面</strong><svg viewBox="0 0 160 82" aria-hidden="true"><path d="M8 8H152V74H8ZM56 8V74M104 8V74M8 41H152"/><ellipse cx="82" cy="40" rx="66" ry="29" stroke-dasharray="4 4"/></svg><small>顶面应读顶面构造，不在此表达地面材料分格。</small></article>
+            <article class="box previewWrong"><strong>ERR · 跌级被放到地坪</strong><svg viewBox="0 0 160 82" aria-hidden="true"><path d="M8 8H152V74H8ZM31 23H129V59H31Z"/><ellipse cx="82" cy="40" rx="62" ry="28" stroke-dasharray="4 4"/></svg><small>地坪应读材料交接，不在此表达顶面跌级。</small></article>
+          </div>
+          <p id="sheetPreviewNote" class="small tip"></p>
+          <details id="chartReference"><summary>查六图分工与纸面比例（不含题目答案）</summary><div id="diagramList" class="stack small"></div></details>
+          <p class="small">第11章 §11.4、§11.5：纸面上从顶面索引找构造节点；本卡不增过门题。竖向读数不替代北侧梁底场景，不推定全室梁底。</p>
+        </div>
+      </section>
+      <details id="reading"><summary class="small">底图说明与三阶墨线</summary>
+        <p class="small">北门洞口 <span class="mono">X=4250…5150 mm</span>，铰点 <span class="mono">(5150,0) mm</span>，向室内开 <span class="mono">90°</span>；南窗 <span class="mono">X=1900…3700 mm</span>，东高窗 <span class="mono">Y=2700…3900 mm</span>，柱 <span class="mono">X=5360…5600 mm、Y=4260…4500 mm</span>（图上位置、扫掠为教学假设）。南隔断不补画。平面 <span class="mono">1:100</span>、立面 <span class="mono">1:50</span>、节点 <span class="mono">1:20</span>；粗 <span class="mono">0.7 mm</span> 墙体或跌级，中 <span class="mono">0.5 mm</span> 固定家具，细 <span class="mono">0.25 mm</span> 活动家具、尺寸和细部（教学常用值）。屏幕不按纸面比例出图。</p>
+      </details>
+    </div>
+  </section>
+  <aside id="panel" class="stack" aria-label="记录与反馈">
+    <section class="stack" aria-labelledby="obsTitle">
+      <div><p class="eyebrow">01 / 观察层</p><h2 class="page-tag" id="obsTitle">你做了什么</h2></div>
+      <p id="immediate" class="feedback small" aria-live="polite">底图已就绪；尚未进入任务。</p>
+      <p id="obsSummary" class="small mono"></p>
+      <div><h3>最近记录（最多 8 条）</h3><div class="records" id="recordList"></div></div>
+    </section>
+    <section class="line stack" aria-labelledby="ruleTitle">
+      <div><p class="eyebrow">02 / 规则建议层</p><h2 class="page-tag" id="ruleTitle">按题设检查</h2></div>
+      <div id="rulePanel"></div>
+    </section>
+    <section class="line stack" aria-labelledby="teacherTitle">
+      <div><p class="eyebrow">03 / 教师判断层</p><h2 class="page-tag" id="teacherTitle">人工留白</h2></div>
+      <label class="field">评语<textarea id="teacherComment" rows="3" maxlength="400"></textarea></label>
+      <label class="field">署名<input id="teacherBy" maxlength="40"></label>
+      <p class="small">程序不填评语或分数。</p>
+    </section>
+  </aside>
+</main>
+<dialog id="selfDialog" class="self" aria-labelledby="selfTitle">
+  <div class="stack">
+    <div class="wrap"><h2 class="grow" id="selfTitle">F9 · 只读自检</h2><button id="closeSelf" type="button">关闭</button></div>
+    <p id="selfSummary" class="small"></p>
+    <table class="ledger"><thead><tr><th>自检项</th><th>结果</th><th>检查内容</th></tr></thead><tbody id="selfTests"></tbody></table>
+    <div class="pair"><section><h3>当前状态</h3><pre id="selfState"></pre></section><section><h3>导出预览 · 前 400 字符</h3><pre id="selfExport"></pre></section></div>
+  </div>
+</dialog>
+<script>
+(() => {
+'use strict';
+const ID='DRW2-L11', VER='1.0', CONTRACT='drw-lab-v1';
+const W=5600,H=4500,LW=800,LH=610,ZOOMS=[.75,1,1.25,1.5];
+const INK='#24312E', PAPER='#F3F7F5', BLUE='#2C6E8F', ERR='#B03A2E', BG='#E9F0EE';
+const $=id=>document.getElementById(id);
+const list=(s,root=document)=>Array.from(root.querySelectorAll(s));
+const copy=x=>JSON.parse(JSON.stringify(x));
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const axisNames=['X','Y'];
+const faceNames={west:'西内皮',east:'东内皮',north:'北内皮',south:'南内皮',westOut:'西外皮',eastOut:'东外皮',northOut:'北外皮',southOut:'南外皮',axis:'轴线'};
+const faceOptions=[['west','east','westOut','eastOut','axis'],['north','south','northOut','southOut','axis']];
+const F=[
+ {id:'desk',name:'工作台',size:'1600 × 700 mm',wh:[1600,700],anchor:[2000,3800],bases:['west','south'],values:[2000,700],targets:['台西缘','台北缘'],edges:['minX','minY'],fixed:true,note:'工作台矩形锚点在西北角。尺寸及南向读数为教学常用值，补点与端点为教学假设。'},
+ {id:'book',name:'书柜',size:'300 × 2000 mm',wh:[300,2000],anchor:[0,900],bases:['west','north'],values:[300,900],targets:['柜东缘','柜北缘'],edges:['maxX','minY'],fixed:true,note:'书柜矩形锚点在西北角。尺寸及读数为教学常用值，端点为教学假设。'},
+ {id:'table',name:'圆桌',size:'φ900 mm',anchor:[2800,1900],bases:['east','north'],values:[2800,1900],targets:['圆心','圆心'],edges:['cx','cy'],note:'圆桌锚点是圆心。直径、东西向读数为教学常用值，南北向补点为教学假设。'},
+ {id:'cab',name:'文件柜',size:'400 × 900 mm；转向 900 × 400 mm；高 1800 mm',wh:[400,900],anchor:[5200,0],bases:['east','north'],values:[400,900],targets:['柜西缘','柜南缘'],edges:['minX','maxY'],fixed:true,note:'文件柜矩形锚点在西北角。目标短边沿北墙。尺寸及读数为教学常用值，锚点与旋转模型为教学假设。'},
+ {id:'chairs',name:'椅组',size:'4 把；每把示意 300 × 300 mm',anchor:[2800,1900],bases:['east','north'],values:[2800,1900],targets:['椅组心','椅组心'],edges:['cx','cy'],note:'四把为教学常用值，椅块包络、组心和读数为教学假设；组心不命中。'}
+];
+const FM=Object.fromEntries(F.map(f=>[f.id,f]));
+const FID=F.map(f=>f.id);
+const DIAGRAMS=[
+ ['01','原始平面图','设计方、业主','1:100'],
+ ['02','墙体定位图','放线班组','1:100'],
+ ['03','平面布置图','业主、家具方','1:100'],
+ ['04','地坪布置图','泥工、主材方','1:100'],
+ ['05','顶面布置图','木工、电气','1:100'],
+ ['06','灯具定位图','电气、厂家','1:50'],
+ ['07','南立面图','施工方、业主','1:50'],
+ ['08','窗台节点','施工方','1:20']
+];
+const DM=Object.fromEntries(DIAGRAMS.map(d=>[d[0],d]));
+const OUT='不该单独出现在平面布置图';
+const QS=[
+ ['Q01','灯位坐标','指 X/Y 定位账，不是顶面上的编号灯位符号。','06'],
+ ['Q02','地面材料分格','把地面铺装的材料分格交给对应读者。','04'],
+ ['Q03','轴网放线尺寸','找出放线班组用于定位的图。','02'],
+ ['Q04','家具轮廓','表达家具如何摆放。','03'],
+ ['Q05','跌级界线','表达天花高差变化的界线。','05','§11.4'],
+ ['Q06','插座点位','只问平面位置，不含高度。','03'],
+ ['Q07','标高符号 +2400 mm','这条标高在本题指中部顶面（教学常用值）。','05','§11.4'],
+ ['Q08','材料交界与踢脚做法','本题指地坪交接表达，不问立面高度。','04'],
+ ['Q09','检修口','寻找检修口在顶面构造中的表达。','05','§11.4'],
+ ['Q10','现状墙照抄','按原状记录墙体，不表示拟建墙。','01'],
+ ['Q11','立面材质高度','找出表达立面材质及其高度的图；右侧讲评会回指实际图号。','07','§11.5'],
+ ['Q12','节点分层做法','找出读构造层次的图；右侧讲评会回指实际图号。','08','§11.5']
+];
+const QM=Object.fromEntries(QS.map(q=>[q[0],q]));
+const CHOICES=DIAGRAMS.slice(0,6).map(d=>d[0]).concat('OUT');
+const AREA_Q=QS.filter(q=>q[3]==='04'||q[3]==='05');
+const OCC=[
+ ['nsDesk','南北 · 工作台',700],['nsTable','南北 · 圆桌',900],
+ ['ewBook','东西 · 书柜',300],['ewTable','东西 · 圆桌',900],['ewCab','东西 · 文件柜',400]
+];
+const OCC_KEYS=OCC.map(o=>o[0]), STD_INPUT=Object.fromEntries(OCC.map(o=>[o[0],String(o[2])]));
+const BASIS={
+ P1:'第11章 §11.3 家具落位；精确锚点与贴边判据（教学假设）',
+ P2:'第11章 §11.3 定位尺寸；题设内皮与指定端点（教学假设）',
+ P3:'第11章 §11.3 双向尺寸；精确等值检查（教学假设）',
+ C1:'第11章 §11.3、动线净宽算例；冻结占用与主通道（教学常用值）',
+ C2:'第11章 §11.3、动线净宽算例；三笔标准账（教学常用值）',
+ C3:'第11章 动线净宽算例；精确相等（教学假设）',
+ C4:'第11章 §11.3、动线净宽算例；闭扇区与接触判据（教学假设）',
+ S1:'第11章 §11.1、§11.2 六图分工',
+ S2:'第11章 §11.2 六图分工、§11.4 顶面表达',
+ E1:'第11章 CP5 线上任务卡；文本完整性（教学假设）'
+};
+const RING_NAMES={A:'A 家具落位',B:'B 动线净宽账',C:'C 六图归属'};
+const EXAMPLE={minX:4700,maxX:5600,minY:0,maxY:400};
+const CONTACT={minX:5150,maxX:5250,minY:900,maxY:1000};
+const CHAIR_OFFSETS=[[-700,0],[700,0],[0,-700],[0,700]];
+const areaGroupChoices=Object.fromEntries(QS.map(q=>[q[0],q[3]<='06'?q[3]:'OUT']));
+function num(raw) {
+ if(typeof raw!=='string')return null;
+ const s=raw.trim();
+ if(!/^[0-9]+$/.test(s))return null;
+ const n=Number(s);
+ return Number.isSafeInteger(n)&&n>=0&&n<=5600?n:null;
+}
+const nonblank=x=>typeof x==='string'&&x.trim()!=='';
+const text=(x,n)=>String(x??'').slice(0,n);
+const pointOK=a=>Array.isArray(a)&&a.length===2&&a.every(Number.isFinite);
+const xy=p=>Array.isArray(p)?p:[p.x,p.y];
+const snap=x=>Math.floor(x/50+.5)*50;
+const mm=x=>x==null?'—':`${x} mm`;
+const signed=x=>x==null?'—':`${x>=0?'+':''}${x} mm`;
+const coords=a=>a?`(${a[0]}, ${a[1]}) mm`:'未摆';
+function rect(x,y,w,h){return{minX:x,maxX:x+w,minY:y,maxY:y+h};}
+function rectOK(b){
+ return !!b&&[b.minX,b.maxX,b.minY,b.maxY].every(Number.isFinite)&&b.minX<=b.maxX&&b.minY<=b.maxY;
+}
+function within(b){return rectOK(b)&&b.minX>=0&&b.minY>=0&&b.maxX<=W&&b.maxY<=H;}
+function geometryOf(id,anchor,orientation){
+ const f=FM[id];
+ if(!f||!pointOK(anchor)||!(orientation==='normal'||(id==='cab'&&orientation==='rotated')))return null;
+ const [x,y]=anchor;
+ let parts,box;
+ if(id==='table'){
+  box=rect(x-450,y-450,900,900);
+  parts=[box];
+ }else if(id==='chairs'){
+  parts=CHAIR_OFFSETS.map(([dx,dy])=>rect(x+dx-150,y+dy-150,300,300));
+  box=rect(x-850,y-850,1700,1700);
+ }else{
+  const [w,h]=orientation==='rotated'?[900,400]:f.wh;
+  box=rect(x,y,w,h);parts=[box];
+ }
+ return {box,parts,inside:parts.every(within)};
+}
+function measure(id,anchor,orientation,bases){
+ const f=FM[id],g=geometryOf(id,anchor,orientation);
+ const axes=axisNames.map((axis,i)=>{
+  const base=bases?.[i]??'',target=f?.targets[i]??null,k=f?.edges[i];
+  let endpoint=null,measured=null;
+  if(g?.inside){
+   endpoint=k==='cx'?anchor[0]:k==='cy'?anchor[1]:g.box[k];
+   if(base===(i?'north':'west'))measured=endpoint;
+   if(base===(i?'south':'east'))measured=(i?H:W)-endpoint;
+  }
+  return{axis,base,target,endpoint,measured};
+ });
+ return {axes,box:g?g.box:null,inside:!!g?.inside};
+}
+function placementRule(d){
+ const f=FM[d?.id],m=measure(d?.id,d?.anchor,d?.orientation,d?.bases);
+ const anchorMatch=!!f&&pointOK(d.anchor)&&d.anchor.every((x,i)=>x===f.anchor[i]);
+ const orientationMatch=!!f&&d.orientation==='normal';
+ const P1=m.inside&&anchorMatch&&orientationMatch;
+ const side=m.axes.map((a,i)=>!!f&&a.base===f.bases[i]);
+ const P2=side.every(Boolean);
+ const axes=m.axes.map((a,i)=>{
+  const entered=num(d?.values?.[i]), expected=f?.values[i]??null;
+  return{axis:a.axis,base:a.base,target:a.target,entered,measured:a.measured,expected,pass:side[i]&&entered!==null&&entered===expected&&entered===a.measured};
+ });
+ return{P1,P2,P3:P2&&axes.every(a=>a.pass),axes,inside:m.inside,box:m.box,anchorMatch,orientationMatch,base_pass:side};
+}
+function doorConflict(b){
+ if(!rectOK(b))return null;
+ const maxX=Math.min(b.maxX,5150),minY=Math.max(b.minY,0);
+ if(maxX<b.minX||minY>b.maxY)return false;
+ const x=clamp(5150,b.minX,maxX),y=clamp(0,minY,b.maxY);
+ return (x-5150)**2+y*y<=900**2;
+}
+function clearanceRule(inputs,geometry,choice){
+ const parsed=Object.fromEntries(OCC.map(([k])=>[k,num(inputs?.[k])]));
+ const n=OCC_KEYS.map(k=>parsed[k]);
+ const ns=n.slice(0,2),ew=n.slice(2);
+ const main_mm=ns.some(v=>v===null)?null:H-ns[0]-ns[1];
+ const ew_mm=ew.some(v=>v===null)?null:W-ew.reduce((a,b)=>a+b,0);
+ const box=k=>{
+  const v=geometry?.[k];
+  if(rectOK(v))return v;
+  if(rectOK(v?.box))return v.box;
+  return geometryOf(k,v?.anchor,v?.orientation)?.box??null;
+ };
+ const book=box('book'),table=box('table'),cab=box('cab');
+ const west_mm=book&&table?table.minX-book.maxX:null;
+ const east_mm=cab&&table?cab.minX-table.maxX:null;
+ const closureDiff=west_mm!==null&&east_mm!==null&&ew_mm!==null?west_mm+east_mm-ew_mm:null;
+ const conflict=doorConflict(cab);
+ const choiceOK=(choice==='clear'&&conflict===false)||(choice==='conflict'&&conflict===true);
+ const C4=conflict===false&&choiceOK;
+ const item_pass=n.map((v,i)=>v===OCC[i][2]);
+ return{inputs:parsed,main_mm,ew_mm,west_mm,east_mm,closed:closureDiff===0,
+  door:{choice:choice??'',conflict,pass:C4},choiceOK,item_pass,closureDiff,
+  C1:item_pass.every(Boolean)&&main_mm===2900,
+  C2:ew_mm===4000&&west_mm===2050&&east_mm===1950,
+  C3:closureDiff===0,C4};
+}
+function sheetRule(id,choice){
+ const q=QM[id],detail_sheet=q?.[3]??null;
+ const expected=q?(detail_sheet<='06'?detail_sheet:'OUT'):null;
+ return{S1:!!q&&CHOICES.includes(choice)&&choice===expected,expected,detail_sheet};
+}
+function separationRule(choices){
+ const get=id=>Array.isArray(choices)?(typeof choices[0]==='string'?choices[QS.findIndex(q=>q[0]===id)]:choices.find(q=>q.id===id)?.choice):choices?.[id];
+ return AREA_Q.every(q=>get(q[0])===q[3]);
+}
+function project(point,view){
+ const [x,y]=xy(point),z=view?.zoom??1,p=view?.pan??[0,0];
+ return[400+z*(120+.1*x-400)+p[0],300+z*(75+.1*y-300)+p[1]];
+}
+function unproject(point,view){
+ const [x,y]=xy(point),z=view?.zoom??1,p=view?.pan??[0,0];
+ return[((x-400-p[0])/z+400-120)/.1,((y-300-p[1])/z+300-75)/.1];
+}
+function evidence(d,keys){
+ const missing=keys.filter(k=>!nonblank(d[k]));
+ if(d.hadWrong&&!nonblank(d.hesitation))missing.push('hesitation');
+ return{E1:missing.length===0,missing};
+}
+const all=x=>Object.values(x).every(Boolean);
+const checksP=(r,e)=>({P1:r.P1,P2:r.P2,P3:r.P3,E1:e.E1});
+const checksC=(r,e)=>({C1:r.C1,C2:r.C2,C3:r.C3,C4:r.C4,E1:e.E1});
+const checksS=(r,e)=>({S1:r.S1,E1:e.E1});
+const initial=()=>({
+ entered:false,activeRing:null,identity:{name:'',studentId:''},
+ placementDrafts:F.map(f=>({id:f.id,anchor:null,orientation:'normal',bases:['',''],values:['',''],reason:'',hesitation:'',rev:0,confirmation:null,hadWrong:false})),
+ placementRev:0,
+ clearanceDraft:{inputs:Object.fromEntries(OCC_KEYS.map(k=>[k,''])),choice:'',reason:'',doorReason:'',hesitation:'',rev:0,confirmation:null,hadWrong:false},
+ sheetDrafts:QS.map(q=>({id:q[0],choice:'',reason:'',hesitation:'',rev:0,confirmation:null,hadWrong:false})),
+ teacher_review:{comment:'',score:null,by:''},
+ view:{zoom:1,pan:[0,0],mode:'work',selected:'desk',question:'Q01',doorMode:'real',sheetPreview:'base'},
+ stage_pass:[false,false,false],events:[]
+});
+const state=initial();
+const pd=(s,id)=>s.placementDrafts.find(d=>d.id===id);
+const sd=(s,id)=>s.sheetDrafts.find(d=>d.id===id);
+const current=d=>!!d.confirmation&&d.confirmation.rev===d.rev;
+function geometryFrom(s){
+ return Object.fromEntries(s.placementDrafts.map(d=>[d.id,geometryOf(d.id,d.anchor,d.orientation)?.box??null]));
+}
+const cRule=s=>clearanceRule(s.clearanceDraft.inputs,geometryFrom(s),s.clearanceDraft.choice);
+const separator=s=>separationRule(s.sheetDrafts);
+function evaluate(s){
+ const aIn=s.placementDrafts.map(d=>{
+  const r=placementRule(d),e=evidence(d,['reason']),confirmed=current(d);
+  const checks=checksP(r,e);
+  return{r,e,checks,confirmed,pass:confirmed&&all(checks)};
+ });
+ const d=s.clearanceDraft,cr=cRule(s),ce=evidence(d,['reason','doorReason']);
+ const cc=current(d)&&d.confirmation.placementRev===s.placementRev;
+ const cChecks=checksC(cr,ce);
+ const sIn=s.sheetDrafts.map(u=>{
+  const r=sheetRule(u.id,u.choice),e=evidence(u,['reason']),confirmed=current(u);
+  const checks=checksS(r,e);
+  return{r,e,checks,confirmed,pass:confirmed&&all(checks)};
+ });
+ const split=separator(s);
+ const A=s.entered&&aIn.every(x=>x.pass);
+ const B=A&&cc&&all(cChecks);
+ const C=B&&sIn.every(x=>x.pass)&&split;
+ return{aIn,clear:{r:cr,e:ce,checks:cChecks,confirmed:cc,pass:B},sIn,split,stage_pass:[A,B,C]};
+}
+function log(s,type,payload){s.events.push({t:s.events.length,type,payload:copy(payload)});}
+function touch(s,d,furniture=false){
+ d.rev++;d.confirmation=null;
+ if(furniture){s.placementRev++;s.clearanceDraft.confirmation=null;}
+}
+function putGeometry(s,d,anchor,orientation,source){
+ if(same(d.anchor,anchor)&&d.orientation===orientation)return false;
+ d.anchor=anchor?anchor.slice():null;d.orientation=orientation;touch(s,d,true);
+ log(s,source==='rotate'?'rotate':'place',{id:d.id,anchor:d.anchor,orientation,source,inside:geometryOf(d.id,d.anchor,d.orientation)?.inside??null});
+ return true;
+}
+function recordAnswer(s,kind,d){
+ let e,r,checks,raw,observed,id;
+ if(kind==='A'){
+  e=evidence(d,['reason']);r=placementRule(d);checks=checksP(r,e);id=d.id;
+  raw={anchor:d.anchor,orientation:d.orientation,bases:d.bases,values:d.values};
+  observed={axes:r.axes,box:r.box,inside:r.inside};
+ }else if(kind==='B'){
+  e=evidence(d,['reason','doorReason']);r=cRule(s);checks=checksC(r,e);id='B';
+  raw={inputs:d.inputs,choice:d.choice};
+  observed={main_mm:r.main_mm,ew_mm:r.ew_mm,west_mm:r.west_mm,east_mm:r.east_mm,closed:r.closed,door_conflict:r.door.conflict};
+ }else{
+  e=evidence(d,['reason']);r=sheetRule(d.id,d.choice);checks=checksS(r,e);id=d.id;
+  raw={choice:d.choice};observed={detail_sheet:r.detail_sheet};
+ }
+ if(!e.E1)return{recorded:false,missing:e.missing};
+ const older=s.events.filter(v=>v.type==='confirm'&&v.payload.id===id);
+ const payload={ring:kind,id,attempt:older.length+1,rev:d.rev,raw,reason:d.reason,hesitation:d.hesitation,observed,checks,retry:older.length>0,pass:all(checks)};
+ if(kind==='B'){payload.doorReason=d.doorReason;payload.placementRev=s.placementRev;}
+ log(s,'confirm',payload);
+ d.confirmation={rev:d.rev,t:s.events.length-1,pass:payload.pass};
+ if(kind==='B')d.confirmation.placementRev=s.placementRev;
+ if(!payload.pass)d.hadWrong=true;
+ return{recorded:true,attempt:payload.attempt,pass:payload.pass};
+}
+function reportUser(identity,forReport=false){
+ const a=identity.name.trim(),b=identity.studentId.trim();
+ return !forReport&&!a&&!b?'匿名':`姓名：${a||'该卡未提供'}｜学号：${b||'该卡未提供'}`;
+}
+function snapshot(s){
+ const e=evaluate(s);
+ const entries=s.events.filter(a=>a.type==='confirm');
+ const placements=s.placementDrafts.map((d,i)=>{
+  const x=e.aIn[i];return{id:d.id,anchor:d.anchor,orientation:d.orientation,axes:x.r.axes,checks:x.checks,confirmed:x.confirmed,pass:x.pass};
+ });
+ const x=e.clear,y=x.r;
+ const clearances={inputs:y.inputs,main_mm:y.main_mm,ew_mm:y.ew_mm,west_mm:y.west_mm,east_mm:y.east_mm,closed:y.closed,door:y.door,checks:x.checks,confirmed:x.confirmed,pass:x.pass};
+ const sheet_map=s.sheetDrafts.map((d,i)=>{
+  const q=e.sIn[i];return{id:d.id,choice:d.choice,expected:q.r.expected,detail_sheet:q.r.detail_sheet,confirmed:q.confirmed,pass:q.pass};
+ });
+ return copy({
+  lab:ID,ver:VER,user:reportUser(s.identity),stage_pass:e.stage_pass,
+  metrics:{contract:CONTRACT,started:s.entered,confirmed_count:entries.length,wrong_attempt_count:entries.filter(a=>!a.payload.pass).length,retry_count:entries.filter(a=>a.payload.retry).length},
+  teacher_review:{comment:s.teacher_review.comment,score:null,by:s.teacher_review.by},events:s.events,
+  placements,clearances,sheet_map,
+  report_identity:reportUser(s.identity,true),
+  notes:{
+   placements:s.placementDrafts.map(d=>({reason:d.reason,hesitation:d.hesitation,typed:d.values})),
+   clearances:{reason:s.clearanceDraft.reason,doorReason:s.clearanceDraft.doorReason,hesitation:s.clearanceDraft.hesitation,typed:s.clearanceDraft.inputs},
+   sheets:s.sheetDrafts.map(d=>({reason:d.reason,hesitation:d.hesitation}))
+  }
+ });
+}
+const SHA_K=[
+ 0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+ 0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+ 0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+ 0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+ 0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+ 0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+ 0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+ 0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+];
+const ror=(x,n)=>(x>>>n)|(x<<(32-n));
+function sha256(str){
+ const input=new TextEncoder().encode(str);
+ const len=input.length;
+ const bytes=new Uint8Array(Math.ceil((len+9)/64)*64);
+ bytes.set(input);bytes[len]=128;
+ const dv=new DataView(bytes.buffer);
+ dv.setUint32(bytes.length-8,Math.floor(len/0x20000000),false);
+ dv.setUint32(bytes.length-4,(len*8)>>>0,false);
+ const hs=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+ const w=new Uint32Array(64);
+ for(let i=0;i<bytes.length;i+=64){
+  for(let j=0;j<16;j++)w[j]=dv.getUint32(i+4*j,false);
+  for(let j=16;j<64;j++){
+   const x=w[j-15],y=w[j-2];
+   const s0=ror(x,7)^ror(x,18)^(x>>>3),s1=ror(y,17)^ror(y,19)^(y>>>10);
+   w[j]=(w[j-16]+s0+w[j-7]+s1)>>>0;
+  }
+  let [a,b,c,d,e,f,g,h]=hs;
+  for(let j=0;j<64;j++){
+   const upperE=ror(e,6)^ror(e,11)^ror(e,25);
+   const ch=(e&f)^(~e&g);
+   const t1=(h+upperE+ch+SHA_K[j]+w[j])>>>0;
+   const upperA=ror(a,2)^ror(a,13)^ror(a,22);
+   const maj=(a&b)^(a&c)^(b&c);
+   const t2=(upperA+maj)>>>0;
+   h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+  }
+  const next=[a,b,c,d,e,f,g,h];
+  for(let j=0;j<8;j++)hs[j]=(hs[j]+next[j])>>>0;
+ }
+ return hs.map(v=>v.toString(16).padStart(8,'0')).join('');
+}
+function targetFor(pageURL){
+ try{
+  const origins=new URL(pageURL).searchParams.getAll('parentOrigin');
+  if(origins.length!==1)return null;
+  const raw=origins[0];
+  if(!/^https?:\/\/[^\/\\?#@\s*]+\/?$/i.test(raw))return null;
+  if(/[\u0000-\u0020\u007f]/.test(raw))return null;
+  const u=new URL(raw);
+  return (u.protocol==='http:'||u.protocol==='https:')&&!u.username&&!u.password&&u.pathname==='/'&&!u.search&&!u.hash&&u.origin!=='null'?u.origin:null;
+ }catch(_err){return null;}
+}
+const orientLabel=o=>o==='rotated'?'转向（900 × 400 mm）':'正向';
+const choiceText=c=>c==='OUT'?OUT:DM[c]?`${DM[c][0]} ${DM[c][1]}`:'未选';
+const doorWord=c=>c===null?'未判':c?'冲突':'不冲突';
+const doorAnswer=c=>c==='conflict'?'冲突':c==='clear'?'不冲突':'未选';
+const definition=(tag,pass,body,extra='')=>({tag,pass,body,basis:BASIS[tag]+extra});
+function pLines(d,r,e){
+ const f=FM[d.id];
+ const act=d.anchor?coords(d.anchor):'未摆';
+ const more=!d.anchor?'先落位。':!r.inside?'轮廓越出内皮。':!r.orientationMatch?'调整文件柜朝向。':'调整锚点到题设位置。';
+ return[
+  definition('P1',r.P1,`${f.name}：${r.P1?'锚点与朝向符合题设。':more} 当前 ${act} / ${orientLabel(d.orientation)}；目标 ${coords(f.anchor)} / 正向。`),
+  definition('P2',r.P2,r.P2?'两向均从题设墙内皮起量。':r.axes.filter((_,i)=>!r.base_pass[i]).map(a=>`${a.axis} 起量面${a.base?'不对':'缺项'}；请区分内皮、外皮与轴线。`).join(' ')),
+  definition('P3',r.P3,r.P3?'两向尺寸与落位一致。':r.axes.filter(a=>!a.pass).map((a)=>{
+   const i=axisNames.indexOf(a.axis),raw=d.values[i];
+   return a.entered===null?`${a.axis} ${nonblank(raw)?'输入非法':'缺向'}；请填 0…5600 mm 的十进制整数。`:
+    `${a.axis} 填 ${mm(a.entered)}、图上量得 ${a.measured===null?'未取得读数':mm(a.measured)}；核对起量面与量到「${a.target}」的线。题设为 ${mm(a.expected)}。`;
+  }).join(' ')),
+  eLine(e,d)
+ ];
+}
+const E_LABELS={reason:'依据',doorReason:'门扇依据',hesitation:'上次犹豫原因'};
+const evidenceLabel=(r,k)=>r==='B'&&k==='reason'?'净宽依据':E_LABELS[k]||k;
+function eLine(e,d,ring){
+ return definition('E1',e.E1,e.E1?`已记录你的依据${nonblank(d.hesitation)?'及重答原因':''}。`:`先写下${e.missing.map(k=>evidenceLabel(ring,k)).join('、')}，再确认。`);
+}
+function cLines(d,r,e){
+ const items=OCC.flatMap(([k,label,expected],i)=>r.item_pass[i]?[]:[r.inputs[k]===null?`${label}${nonblank(d.inputs[k])?'输入非法':'缺项'}`:`${label}占用 ${mm(r.inputs[k])}，题设 ${mm(expected)}`]);
+ const sides=[['东西余量',r.ew_mm,4000],['西段',r.west_mm,2050],['东段',r.east_mm,1950]];
+ const sideText=sides.filter(v=>v[1]!==v[2]).map(([a,b,c])=>b===null?`${a}缺少读数。`:`${a}为 ${mm(b)}，不同于题设 ${mm(c)}。`).join(' ');
+ const doorText=r.C4?'实摆未进扫掠区，你的判读一致。':r.door.conflict===null?'缺少实摆。':`${r.door.conflict?'实摆进入扫掠区。':'实摆未进扫掠区。'}${!d.choice?'未选择判读答案。':!r.choiceOK?'所选与扫掠结果不同。':''}`;
+ return [
+  definition('C1',r.C1,r.C1?`两向占用项正确；主通道账为 ${mm(r.main_mm)}。`:`${items.join('；')}${items.length?'。':''}${r.main_mm===null?'主通道账缺少合法输入。':r.main_mm!==2900?`主通道账差 ${signed(r.main_mm-2900)}。`:`主通道账为 ${mm(r.main_mm)}，仍须逐项复核。`}`),
+  definition('C2',r.C2,r.C2?'余量与两段净宽均符合题设。':sideText),
+  definition('C3',r.C3,r.C3?'两段相加等于东西余量。':r.closureDiff===null?'缺少读数，不能比较闭合。':`两段和与录入余量相差 ${signed(r.closureDiff)}（两段和减余量）。`),
+  definition('C4',r.C4,doorText),
+  eLine(e,d,'B')
+ ];
+}
+function sLines(d,r,e){
+ const q=QM[d.id],g=DM[r.detail_sheet];
+ return [definition('S1',r.S1,r.S1?`${q[1]}由 ${g[0]} ${g[1]}表达，给${g[2]}看。`:`所选图不负责这项表达；应看 ${g[0]} ${g[1]}，给${g[2]}看。${r.expected==='OUT'?' 平面选择器中选 OUT。':''}`,q[4]?`；补 ${q[4]}`:''),eLine(e,d,'C')];
+}
+function s2Line(choices,showIds=true){
+ const off=AREA_Q.filter(q=>choices[q[0]]!==q[3]);
+ return definition('S2',off.length===0,!off.length?'地坪做法与顶面构造分图表达。':`${showIds?off.map(q=>q[0]).join('、')+' 未归到自己的图；':''}地坪分格和顶面界线不要叠画。`);
+}
+function makeHTML(s){
+ const e=escapeHTML,T=(s2)=>s2||'（空白）';
+ const table=(heads,rows)=>`<table><thead><tr>${heads.map(h=>`<th>${e(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(c=>`<td>${e(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ const ul=items=>`<ul>${items.map(m=>`<li><b>${e(m.tag)} ${m.pass?'符合题设':'待核对'}</b> · ${e(m.body)}<br><small>依据：${e(m.basis)}</small></li>`).join('')}</ul>`;
+ const status=(conf,pass)=>conf?(pass?'本题已确认':'已作答但需改正'):'未作答／修订待确认';
+ const attempts=s.events.map(v=>{
+  const p=v.payload;
+  if(v.type==='confirm'){
+   const unit=p.ring==='A'?FM[p.id].name:p.ring==='B'?'净宽与门扇':`${p.id} ${QM[p.id][1]}`;
+   const raw=p.ring==='A'?`${coords(p.raw.anchor)}；${orientLabel(p.raw.orientation)}；${p.raw.bases.map((b,i)=>`${axisNames[i]} 从${faceNames[b]||'未选'}起量，原填「${p.raw.values[i]}」`).join('；')}`:
+    p.ring==='B'?`${OCC.map(([k,label])=>`${label}「${p.raw.inputs[k]}」`).join('；')}；实摆门扇答「${doorAnswer(p.raw.choice)}」`:`原选「${choiceText(p.raw.choice)}」`;
+   const obs=p.ring==='A'?p.observed.axes.map(a=>`${a.axis} 实测${mm(a.measured)}`).join('；'):p.ring==='B'?`主通道 ${mm(p.observed.main_mm)}；东西余量 ${mm(p.observed.ew_mm)}；西 ${mm(p.observed.west_mm)}；东 ${mm(p.observed.east_mm)}；闭合${p.observed.closed?'是':'否'}；门扇${doorWord(p.observed.door_conflict)}`:`实际图号 ${p.observed.detail_sheet}`;
+   return `<details><summary>#${v.t} · ${e(unit)} · 第 ${p.attempt} 次${p.retry?'（重答）':''}</summary><p>原答：${e(raw)}</p><p>依据：${e(T(p.reason))}${p.ring==='B'?`<br>门扇依据：${e(T(p.doorReason))}`:''}<br>犹豫原因：${e(T(p.hesitation))}</p><p>当次读数：${e(obs)}</p><p>当次规则：${e(Object.entries(p.checks).map(([k,b])=>`${k} ${b?'是':'否'}`).join('；'))}</p></details>`;
+  }
+  return `<p>#${v.t} · ${e(eventLabel(v))}</p>`;
+ }).join('');
+ const placementRows=s.placements.map((p,i)=>{
+  const n=s.notes.placements[i];
+  return [FM[p.id].name,`${coords(p.anchor)}；${orientLabel(p.orientation)}`,
+   p.axes.map((a,j)=>`${a.axis} ${faceNames[a.base]||'未选'}→${a.target}；原填「${n.typed[j]}」，实测 ${mm(a.measured)}`).join('\n'),
+   `${T(n.reason)}${n.hesitation?'\n犹豫：'+n.hesitation:''}`, status(p.confirmed,p.pass)];
+ });
+ const c=s.clearances,n=s.notes.clearances;
+ const sheetRows=s.sheet_map.map((q,i)=>{
+  const real=DM[q.detail_sheet],sn=s.notes.sheets[i];
+  return[`${q.id} ${QS[i][1]}`,choiceText(q.choice),`${real[0]} ${real[1]} · ${real[2]}`,`${T(sn.reason)}${sn.hesitation?'\n犹豫：'+sn.hesitation:''}`,status(q.confirmed,q.pass)];
+ });
+ const row=(label,value)=>[label,value];
+ const pRules=s.placements.map((p,i)=>{
+  if(!p.confirmed)return `<section><h4>${e(FM[p.id].name)}</h4><p>当前版本尚未确认。</p></section>`;
+  const fn=FM[p.id],note=s.notes.placements[i];
+  const d={id:p.id,anchor:p.anchor,orientation:p.orientation,bases:p.axes.map(a=>a.base),values:note.typed,reason:note.reason,hesitation:note.hesitation};
+  const help=placementRule(d);
+  const ev={E1:p.checks.E1,missing:!nonblank(note.reason)?['reason']:['hesitation']};
+  return `<section><h4>${e(fn.name)}</h4>${ul(pLines(d,help,ev))}</section>`;
+ }).join('');
+ const cRules=c.confirmed?ul(cLines({inputs:n.typed,choice:c.door.choice,reason:n.reason,doorReason:n.doorReason,hesitation:n.hesitation},
+  {...c,...c.checks,item_pass:OCC.map(([k,,v])=>c.inputs[k]===v),closureDiff:[c.ew_mm,c.west_mm,c.east_mm].includes(null)?null:c.west_mm+c.east_mm-c.ew_mm,choiceOK:(c.door.choice==='clear'&&c.door.conflict===false)||(c.door.choice==='conflict'&&c.door.conflict===true)},
+  {E1:c.checks.E1,missing:['hesitation']})):'<p>当前账尚未确认。</p>';
+ const choices=Object.fromEntries(s.sheet_map.filter(q=>q.confirmed).map(q=>[q.id,q.choice]));
+ const sRules=s.sheet_map.map((q,i)=>q.confirmed?`<section><h4>${e(q.id)} · ${e(QS[i][1])}</h4>${ul(sLines({id:q.id,...s.notes.sheets[i]},sheetRule(q.id,q.choice),{E1:true,missing:[]}))}</section>`:'').join('');
+ return `<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${ID} 平面布置工作台 · 练习报告</title>
+<style>body{font:15px/1.6 system-ui,sans-serif;margin:0;padding:1rem;color:${INK};background:${BG}}main{max-width:1150px;margin:auto}article,header{background:${PAPER};border:1px solid ${INK};border-radius:6px;padding:1rem;margin:.6rem 0;min-width:0}h1,h2,h3,h4,p{margin:.35em 0}h2,h3,small{color:${BLUE}}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid rgba(36,49,46,.24);text-align:left;vertical-align:top;padding:.35em;overflow-wrap:anywhere;white-space:pre-wrap}section{border-top:1px solid rgba(36,49,46,.24);margin:.55em 0;padding-top:.3em}details{padding:.28em .4em;border-bottom:1px solid rgba(36,49,46,.24)}.notes,p{white-space:pre-wrap;overflow-wrap:anywhere}.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:.75rem}.scroll{overflow:auto}</style></head>
+<body><main><header><p>专业制图 · CP5 · ${ID} / ${VER}</p><h1>平面布置工作台 · 练习报告</h1><p>${e(s.report_identity)}</p><p>${s.stage_pass.map((b,i)=>`${Object.values(RING_NAMES)[i]}：${b?'已完成':'未完成'}`).join('｜')}</p><p>已核实：课内身份、章节与图号。教学常用值：读本尺寸、比例和线宽。教学假设：本图坐标、模拟行为、过门判据。须核验：实测、门五金、人体通行、隔断位置及现行标准。GB/T 50001、GB/T 50104 只作查核入口，不对真实工程给合规结论。</p></header>
+<article><h2>01 · 观察层</h2><p>确认记录 ${s.metrics.confirmed_count} 条 · 规则错答记录 ${s.metrics.wrong_attempt_count} 条 · 重答记录 ${s.metrics.retry_count} 条。计数不是成绩。</p>
+<h3>A · 定位账：尺寸从哪里量</h3><div class="scroll">${table(['对象','锚点与朝向','原答与实测','学生依据','当前状态'],placementRows)}</div>
+<h3>B · 净宽账：算哪两段、看哪扇门</h3><div class="scroll">${table(['账项','观察'],[
+ ...OCC.map(([k,a])=>row(a,`原填「${n.typed[k]}」；读入 ${mm(c.inputs[k])}`)),row('主通道',mm(c.main_mm)),row('东西余量',mm(c.ew_mm)),row('西段 / 东段',`${mm(c.west_mm)} / ${mm(c.east_mm)}`),row('闭合',c.closed?'两段和等于余量':'未闭合或缺读数'),row('净宽依据',T(n.reason)),row('门扇','原选 '+doorAnswer(c.door.choice)+'；实摆 '+doorWord(c.door.conflict)),row('门扇依据',T(n.doorReason)),row('犹豫原因',T(n.hesitation)),row('当前回合',status(c.confirmed,c.pass))
+ ])}</div>
+<h3>C · 归属账：谁看这张图</h3><div class="scroll">${table(['元素','原选','图号、图名与读者（讲评索引）','学生依据','当前状态'],sheetRows)}</div>
+<h3>全过程记录 · 逻辑序号</h3>${attempts||'<p>暂无记录。</p>'}</article>
+<article><h2>02 · 规则建议层</h2><p>只对教学题设给出逐项检查，不合成总分或综合等级。</p><h3>定位</h3><div class="rules">${pRules}</div><h3>净宽与门扇</h3>${cRules}<h3>六图归属</h3><div class="rules">${sRules}</div>${ul([s2Line(choices)])}</article>
+<article><h2>03 · 教师判断层</h2><p>人工评语：</p><p class="notes">${e(s.teacher_review.comment)}</p><p>署名：${e(s.teacher_review.by)}</p></article>
+<footer><p>回到 CP5 手绘稿：谁看这张图、照哪条线做、尺寸从哪里量。</p></footer></main></body></html>`;
+}
+let cache=null,lastSubmit=null,lastJSON=null;
+function artifact(s,useCache=false){
+ const snapData=snapshot(s),key=JSON.stringify(snapData);
+ if(useCache&&cache?.key===key)return cache;
+ const resultHtml=makeHTML(snapData),hash=sha256(resultHtml);
+ const out={key,snapData,resultHtml,hash};
+ if(useCache)cache=out;
+ return out;
+}
+function pack(a,ts){
+ const s=a.snapData;
+ return copy({lab:s.lab,ver:s.ver,user:s.user,ts,stage_pass:s.stage_pass,metrics:{...s.metrics,report_sha256:a.hash},
+  teacher_review:s.teacher_review,events:s.events,placements:s.placements,clearances:s.clearances,sheet_map:s.sheet_map});
+}
+function exportLab(){return pack(artifact(state,true),new Date().toISOString());}
+function blobDownload(str,mime,name){
+ const blob=new Blob([str],{type:mime});
+ const url=URL.createObjectURL(blob);
+ const link=el('a');link.href=url;link.download=name;link.hidden=true;document.body.append(link);
+ try{link.click();}finally{link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+}
+const formFocus={A:'coordX',B:'nsDesk',C:'sheetChoice'};
+const canvas=$('plan'),ctx=canvas.getContext('2d');
+const boxIds={A:'placeBox',B:'clearBox',C:'sheetBox'};
+const enabled=(r,s=state)=>r==='A'?s.entered:r==='B'?s.stage_pass[0]:r==='C'?s.stage_pass[1]:false;
+const earlier=r=>r==='A'?'先进入任务。':r==='B'?'先完成 A 家具落位。':'先完成 B 动线净宽账。';
+let flash=null,flashTimer=0,drag=null,coordDraft=['',''],shown={};
+function feedback(msg,opt={}){
+ const {point=null,isError=false,note=null}=opt;
+ $('immediate').textContent=msg;
+ $('stageStatus').textContent=`${isError?'ERR':'蓝注'}｜${note||msg}`;
+ $('stageStatus').classList.toggle('err',isError);
+ $('stageStatus').classList.add('flash');
+ $('stageStatus').classList.toggle('errflash',isError);
+ clearTimeout(flashTimer);
+ const a=pd(state,state.view.selected)?.anchor;
+ flash={point:point||(state.activeRing==='A'&&a?project(a,state.view):project([0,0],state.view)),err:isError};
+ draw();
+ flashTimer=setTimeout(()=>{
+  flash=null;$('stageStatus').classList.remove('flash','errflash');draw();
+ },420);
+}
+function checkedRing(r){
+ if(enabled(r))return true;
+ feedback(earlier(r),{isError:true});return false;
+}
+const heading={A:'家具落位 · 双向定位',B:'动线净宽账 · 实测与复算',C:'六图归属 · 按读者选图'};
+const pullCoord=()=>{
+ const a=pd(state,state.view.selected).anchor;
+ coordDraft=a?a.map(String):['',''];
+};
+function sync(id,value){const c=$(id);if(c.value!==String(value))c.value=value;}
+function setMark(id,d,conf,pass,live){
+ const last=d.confirmation?state.events[d.confirmation.t]?.payload:null;
+ const status=conf?(last?.pass?'本题已确认':'已作答但需改正'):live?'已修订 · 待确认':'未作答';
+ $(id).textContent=status;$(id).classList.toggle('err',conf&&(!last?.pass||!pass));
+}
+const asName=id=>FM[id]?.name||QM[id]?.[1]||id;
+function eventLabel(v){
+ const p=v.payload;
+ if(v.type==='enter')return '已进入任务；A 环开放';
+ if(v.type==='place')return `${asName(p.id)}落位 ${coords(p.anchor)}（${p.source==='pointer'?'画布':'坐标'}）`;
+ if(v.type==='rotate')return `文件柜转为${orientLabel(p.orientation)}${p.inside===false?'；轮廓越界':''}`;
+ if(v.type==='submit')return '已生成提交报告制品';
+ if(v.type==='confirm')return `${p.id==='B'?'净宽与门扇':p.id.startsWith('Q')?`${p.id} ${asName(p.id)}`:asName(p.id)} · 第 ${p.attempt} 次${p.retry?'（重答）':''} · ${p.pass?'本次已确认':'本次需改正'}`;
+ return v.type;
+}
+function renderRecords(){
+ const n=state.events.length,entries=state.events.filter(v=>v.type==='confirm');
+ $('obsSummary').textContent=`事件 ${n} 条｜确认 ${entries.length} 条｜错答 ${entries.filter(v=>!v.payload.pass).length} 条｜重答 ${entries.filter(v=>v.payload.retry).length} 条`;
+ if(shown.records===n)return;
+ shown.records=n;
+ const host=$('recordList');host.replaceChildren();
+ if(!n){host.append(el('p','暂无记录。','muted'));return;}
+ state.events.slice(-8).reverse().forEach(v=>{
+  const node=el('details');node.append(el('summary',`#${v.t} ${eventLabel(v)}`));
+  if(v.type==='confirm'){
+   const p=v.payload;
+   const raw=p.ring==='A'?`${coords(p.raw.anchor)} / ${orientLabel(p.raw.orientation)}\n${p.raw.bases.map((b,i)=>`${axisNames[i]} ${faceNames[b]||'未选'} → 原填「${p.raw.values[i]}」，实测 ${mm(p.observed.axes[i].measured)}`).join('\n')}`:
+    p.ring==='B'?`${OCC.map(([k,l])=>`${l}「${p.raw.inputs[k]}」`).join('；')}\n主 ${mm(p.observed.main_mm)}；余 ${mm(p.observed.ew_mm)}；西 ${mm(p.observed.west_mm)}；东 ${mm(p.observed.east_mm)}；闭合 ${p.observed.closed?'是':'否'}\n门扇原选 ${doorAnswer(p.raw.choice)}，实摆 ${doorWord(p.observed.door_conflict)}`:
+    `原选 ${choiceText(p.raw.choice)}`;
+   node.append(el('pre',`${raw}\n依据：${p.reason}${p.ring==='B'?'\n门扇依据：'+p.doorReason:''}\n犹豫：${p.hesitation||'（空白）'}\n当次检查：${Object.entries(p.checks).map(([k,b])=>`${k} ${b?'是':'否'}`).join('；')}`));
+  }else if(v.type==='place'||v.type==='rotate'){
+   node.append(el('pre',`${coords(v.payload.anchor)} · ${orientLabel(v.payload.orientation)}`));
+  }else node.append(el('p',v.type==='submit'?'记录的是制品生成，不表示平台已收件。':'按题设开始底图判读。'));
+  host.append(node);
+ });
+}
+function appendRules(host,lines){
+ const l=el('ul',undefined,'rulelist');
+ lines.forEach(m=>{
+  const li=el('li'),b=el('b',`${m.tag} · ${m.pass?'符合题设':'待核对'}`,m.pass?'blue':'err');
+  li.append(b,document.createTextNode(' '+m.body),el('small','依据：'+m.basis));l.append(li);
+ });
+ host.append(l);
+}
+function guidance(host,body,basis){host.append(el('p',body,'small'),el('p','依据：'+basis,'small muted'));}
+function renderRules(e){
+ const host=$('rulePanel'),ring=state.activeRing;host.replaceChildren();
+ if(!ring||!enabled(ring)){
+  guidance(host,ring?earlier(ring):'先辨认北门、南窗和墙内皮；坐标只用于这张练习图。','第11章 §11.2、§11.3；图上坐标（教学假设）');return;
+ }
+ if(ring==='A'){
+  const d=pd(state,state.view.selected),p=e.aIn[FID.indexOf(d.id)];
+  if(p.confirmed){
+   const at=state.events[d.confirmation.t]?.payload;
+   const ev={E1:at?.checks.E1??p.e.E1,missing:p.e.missing};
+   appendRules(host,pLines(d,p.r,ev));
+  }else{
+   guidance(host,'未到当前版本的确认。先指明两个方向的起量面与量到的边或中心，再提交自己的依据。',BASIS.P2);
+   if(d.anchor&&!p.r.inside)appendRules(host,[definition('P1',false,'轮廓越出内皮；请调整坐标或朝向。')]);
+   if(d.hadWrong)guidance(host,'本件曾有错答；本次还要写上次犹豫原因。',BASIS.E1);
+  }
+ }else if(ring==='B'){
+  const p=e.clear,d=state.clearanceDraft;
+  if(p.confirmed){
+   const ev={E1:state.events[d.confirmation.t]?.payload.checks.E1??p.e.E1,missing:p.e.missing};
+   appendRules(host,cLines(d,p.r,ev));
+  }else{
+   guidance(host,'未到当前版本的确认。分开复算输入余量、两段实摆净宽，再判读实摆文件柜。','第11章 §11.3、动线净宽算例');
+   if(d.hadWrong)guidance(host,'本账曾有错答；本次需补上次犹豫原因。',BASIS.E1);
+  }
+ }else{
+  const d=sd(state,state.view.question),p=e.sIn[QS.findIndex(q=>q[0]===d.id)];
+  if(p.confirmed)appendRules(host,sLines(d,p.r,{E1:true,missing:[]}));
+  else guidance(host,'本题未确认。先确定图上要给谁看、要表达什么，再选图。',BASIS.S1);
+  const answered=Object.fromEntries(state.sheetDrafts.filter(current).map(a=>[a.id,a.choice]));
+  if(AREA_Q.every(q=>Object.hasOwn(answered,q[0])))appendRules(host,[s2Line(answered)]);
+  else guidance(host,'地坪与顶面分别读图。相关题均完成当前确认后检查分图。',BASIS.S2);
+ }
+}
+function update(){
+ const e=evaluate(state);
+ state.stage_pass=e.stage_pass;
+ const n=state.stage_pass.filter(Boolean).length;
+ $('progressText').textContent=`${n}/3`;
+ $('progressArc').setAttribute('stroke-dasharray',`${n} 3`);
+ $('enterTask').textContent=state.entered?'任务已进入':'进入任务';
+ $('stageTitle').textContent=heading[state.activeRing]||'底图判读 · 北向上';
+ for(const r of ['A','B','C']){
+  const active=state.activeRing===r,unlocked=enabled(r),b=$('ring'+r);
+  b.setAttribute('aria-pressed',String(active));b.classList.toggle('locked',!unlocked);
+  b.textContent=`${RING_NAMES[r]}${state.stage_pass['ABC'.indexOf(r)]?' · 已完成':!unlocked?' · 锁定':''}`;
+  $(boxIds[r]).hidden=!active||!unlocked;
+ }
+ $('welcome').hidden=state.entered;
+ $('lockNotice').hidden=!state.activeRing||enabled(state.activeRing);
+ if(!$('lockNotice').hidden)$('lockNotice').textContent=earlier(state.activeRing)+' 你的下游输入仍保留。';
+ const miss=state.stage_pass.findIndex(v=>!v);
+ $('submitReport').title=miss<0?'可正式提交完整报告':`尚未到可提交态：缺 ${RING_NAMES['ABC'[miss]]}`;
+ $('submitReport').setAttribute('aria-label',miss<0?'提交：可提交完整报告':'提交：尚未到可提交态');
+ $('submitReport').classList.toggle('locked',miss>=0);
+ sync('studentName',state.identity.name);sync('studentId',state.identity.studentId);
+ sync('teacherComment',state.teacher_review.comment);sync('teacherBy',state.teacher_review.by);
+ sync('zoom',ZOOMS.indexOf(state.view.zoom));sync('viewMode',state.view.mode);
+ $('zoomValue').textContent=`${state.view.zoom*100}%`;
+ const d=pd(state,state.view.selected),f=FM[d.id],p=e.aIn[FID.indexOf(d.id)];
+ list('[data-furniture]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.furniture===d.id)));
+ $('placeInfo').textContent=`${f.name} · ${f.size}。${f.note} 按表明示：「X 量到${f.targets[0]}，Y 量到${f.targets[1]}」。`;
+ $('positionRead').textContent=`实摆 ${coords(d.anchor)} · ${orientLabel(d.orientation)}`;
+ if(d.anchor&&!p.r.inside)$('positionRead').textContent+=' · 轮廓越界';
+ $('rotateCab').textContent=d.id==='cab'?'转柜 90°':'选文件柜并转向';
+ sync('coordX',coordDraft[0]);sync('coordY',coordDraft[1]);
+ axisNames.forEach((a,i)=>{
+  $('target'+a).textContent=`量到：${f.targets[i]}`;
+  sync('base'+a,d.bases[i]);sync('value'+a,d.values[i]);
+ });
+ sync('placeReason',d.reason);sync('placeRetry',d.hesitation);$('placeRetryLabel').hidden=!d.hadWrong;
+ setMark('placeMark',d,p.confirmed,p.pass,d.rev>0);
+ const cd=state.clearanceDraft;
+ OCC_KEYS.forEach(k=>sync(k,cd.inputs[k]));
+ sync('clearReason',cd.reason);sync('doorReason',cd.doorReason);sync('doorChoice',cd.choice);sync('clearRetry',cd.hesitation);$('clearRetryLabel').hidden=!cd.hadWrong;
+ setMark('clearMark',cd,e.clear.confirmed,all(e.clear.checks),cd.rev>0);
+ const cr=e.clear.r;
+ const rows=[['主通道账',cr.main_mm],['东西余量',cr.ew_mm],['实摆西段',cr.west_mm],['实摆东段',cr.east_mm]];
+ $('liveClear').replaceChildren(...rows.map(([l,v])=>{
+  const tr=el('tr');tr.append(el('th',l),el('td',mm(v),v!==null&&v<0?'mono err':'mono'));return tr;
+ }));
+ const real=state.view.doorMode==='real';
+ $('doorReal').setAttribute('aria-pressed',String(real));$('doorExample').setAttribute('aria-pressed',String(!real));
+ $('doorNote').textContent=real?'实摆：门扇闭扇区，接触算冲突（教学假设）；答案始终针对实摆。不判断柜门五金。':'错例：转向柜另贴东北角，矩形 [4700,5600] × [0,400] mm 与扫掠区相交（教学假设）；不改变实摆或答案。';
+ const q=sd(state,state.view.question),qi=QS.findIndex(v=>v[0]===q.id),s=e.sIn[qi];
+ list('[data-question]').forEach((b,i)=>{
+  b.setAttribute('aria-pressed',String(b.dataset.question===q.id));
+  const it=e.sIn[i];b.classList.toggle('flag',it.confirmed&&!it.pass);
+  b.title=it.confirmed?(it.pass?'已确认':'需改正'):'未确认';
+  b.setAttribute('aria-label',`${b.dataset.question} ${b.title}`);
+ });
+ $('questionPrompt').textContent=`${q.id} · ${QS[qi][1]}。${QS[qi][2]}`;
+ sync('sheetChoice',q.choice);sync('sheetReason',q.reason);sync('sheetRetry',q.hesitation);$('sheetRetryLabel').hidden=!q.hadWrong;
+ setMark('sheetMark',q,s.confirmed,s.pass,q.rev>0);
+ const sp=state.view.sheetPreview;
+ list('[data-sheet-preview]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sheetPreview===sp)));
+ $('previewErrors').hidden=sp!=='errors';
+ $('sheetPreviewNote').textContent=sp==='floor'?'地坪示意：读材料分格与交接，不显示顶面跌级（教学假设）。':
+  sp==='ceiling'?'顶面示意：结构面 ±0.000、完成面 +20 mm、周边 +2600 mm、中部 +2400 mm、跌级 200 mm（教学常用值）。不显示地面分格。':
+  sp==='errors'?'并排看错例，不把两类表达叠进同一张图。依据：第11章 §11.2、§11.4。':'当前看底图；分图预览可切换，不会改答。';
+ renderRecords();renderRules(e);draw();
+}
+function buildControls(){
+ const option=(label,value)=>{const o=el('option',label);o.value=value;return o;};
+ F.forEach(f=>{
+  const b=el('button',f.name);b.type='button';b.dataset.furniture=f.id;b.id='pick_'+f.id;
+  $('furnitureTray').append(b);
+ });
+ axisNames.forEach((a,i)=>{
+  const g=el('div',undefined,'box stack'),h=el('p',undefined,'small blue');h.id='target'+a;
+  const bl=el('label',`${a} 从哪量`,'field'),sel=el('select');sel.id='base'+a;
+  sel.append(option('请选择起量面',''),...faceOptions[i].map(b=>option(faceNames[b],b)));
+  const vl=el('label',`${a} 定位数`,'field'),w=el('span',undefined,'unit'),v=el('input');
+  v.id='value'+a;v.inputMode='numeric';
+  w.append(v,el('span','mm'));vl.append(w);bl.append(sel);g.append(h,bl,vl);$('axesControls').append(g);
+ });
+ OCC.forEach(([k,label],i)=>{
+  const l=el('label',label,'field'),w=el('span',undefined,'unit'),v=el('input');
+  v.id=k;v.inputMode='numeric';w.append(v,el('span','mm'));l.append(w);$(i<2?'nsControls':'ewControls').append(l);
+ });
+ QS.forEach(q=>{
+  const b=el('button',q[0],'mono');b.type='button';b.id='pick_'+q[0];b.dataset.question=q[0];$('questionTray').append(b);
+ });
+ $('sheetChoice').append(option('请选择图号',''),...DIAGRAMS.slice(0,6).map(d=>option(`${d[0]} ${d[1]}`,d[0])),option('OUT · '+OUT,'OUT'));
+ $('diagramList').append(...DIAGRAMS.map(d=>el('p',`${d[0]} ${d[1]} · ${d[2]} · ${d[3]}（教学常用值）`)));
+}
+function draw(){
+ if(!ctx)return;
+ const dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1));
+ const bw=Math.round(LW*dpr),bh=Math.round(LH*dpr);
+ if(canvas.width!==bw||canvas.height!==bh){canvas.width=bw;canvas.height=bh;}
+ ctx.setTransform(bw/LW,0,0,bh/LH,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,LW,LH);
+ ctx.fillStyle=PAPER;ctx.fillRect(0,0,LW,LH);
+ const view=drag?.type==='pan'&&drag.preview?{...state.view,pan:drag.preview}:state.view;
+ const pp=(x,y)=>project([x,y],view);
+ const line=(pts,w=1.25,color=INK,dash=[])=>{
+  ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  ctx.strokeStyle=color;ctx.lineWidth=w;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);
+ };
+ const poly=(pts,w,color,dash)=>line(pts.concat([pts[0]]),w,color,dash);
+ const label=(s,x,y,color=INK,size=13,align='left',font='system-ui,sans-serif')=>{
+  ctx.font=`${size}px ${font}`;ctx.textBaseline='middle';ctx.textAlign=align;ctx.fillStyle=color;ctx.fillText(s,x,y);
+ };
+ const mono=(s,x,y,color=BLUE,size=13,align='center')=>label(s,x,y,color,size,align,'ui-monospace,Consolas,monospace');
+ const lineW=(pts,w,color,dash)=>line(pts.map(a=>pp(...a)),w,color,dash);
+ const dim=(a,b,txt,color=BLUE)=>{
+  line([a,b],1.25,color);
+  const dx=b[0]-a[0],dy=b[1]-a[1],h=Math.hypot(dx,dy)||1,ux=dx/h,uy=dy/h;
+  [a,b].forEach(([x,y])=>line([[x-3*uy-ux*2,y+3*ux-uy*2],[x+3*uy+ux*2,y-3*ux+uy*2]],1.25,color));
+  const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  mono(txt,mid[0]+(Math.abs(dx)<Math.abs(dy)?9:0),mid[1]-(Math.abs(dx)>=Math.abs(dy)?9:0),color,12,Math.abs(dx)<Math.abs(dy)?'left':'center');
+ };
+ function wRect(b,w,color,fill,dash=[]){
+  const a=pp(b.minX,b.minY),z=pp(b.maxX,b.maxY);
+  if(fill){ctx.fillStyle=fill;ctx.fillRect(a[0],a[1],z[0]-a[0],z[1]-a[1]);}
+  if(w)poly([a,[z[0],a[1]],z,[a[0],z[1]]],w,color,dash);
+ }
+ function dot(a,color,r=3){
+  ctx.fillStyle=color;ctx.beginPath();ctx.arc(a[0],a[1],r,0,Math.PI*2);ctx.fill();
+ }
+ function cross(a,color,r=7){
+  line([[a[0]-r,a[1]],[a[0]+r,a[1]]],1.25,color);
+  line([[a[0],a[1]-r],[a[0],a[1]+r]],1.25,color);
+ }
+ function lesion(b,name='ERR'){
+  const a=pp(b.minX,b.minY),z=pp(b.maxX,b.maxY);
+  ctx.beginPath();ctx.ellipse((a[0]+z[0])/2,(a[1]+z[1])/2,Math.max(12,(z[0]-a[0])/2+8),Math.max(9,(z[1]-a[1])/2+8),0,0,Math.PI*2);
+  ctx.strokeStyle=ERR;ctx.lineWidth=1.25;ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);
+  mono(name,Math.max(24,Math.min(770,a[0]+19)),Math.max(44,a[1]-9),ERR,12);
+ }
+ const panel=state.activeRing==='C'&&enabled('C')?state.view.sheetPreview:'base';
+ const isolate=panel==='floor'||panel==='ceiling';
+ const lesson=state.activeRing==='B'&&enabled('B');
+ ctx.save();ctx.beginPath();ctx.rect(0,34,LW,540);ctx.clip();
+ const wallParts=[
+  rect(-240,-240,4490,240),rect(5150,-240,690,240),
+  rect(-240,0,240,4500),rect(5600,0,240,2700),rect(5600,3900,240,600),
+  rect(-240,4500,2140,240),rect(3700,4500,2140,240)
+ ];
+ wallParts.forEach(b=>wRect(b,3.5,INK,BG));
+ wRect(rect(5360,4260,240,240),3.5,INK,BG);
+ [[1900,3700,4500],[1900,3700,4620],[1900,3700,4740]].forEach(([a,b,y])=>lineW([[a,y],[b,y]],1.25,INK));
+ [5600,5720,5840].forEach(x=>lineW([[x,2700],[x,3900]],1.25,INK));
+ if(isolate){
+  if(panel==='floor'){
+   wRect(rect(360,380,4780,3650),1.25,BLUE,null,[5,4]);
+   for(let x=920;x<5140;x+=700)lineW([[x,380],[x,4030]],1.25,INK);
+   for(let y=980;y<4030;y+=600)lineW([[360,y],[5140,y]],1.25,INK);
+   const a=pp(450,520);label('材料分格 · 示意',a[0]+6,a[1]+4,BLUE,14);
+  }else{
+   wRect(rect(610,510,4380,3480),3.5,INK,null);
+   wRect(rect(3920,2920,350,350),1.25,INK,PAPER);
+   const a=pp(2800,2100),b=pp(350,290),c=pp(4080,3150);
+   mono('+2400 mm',a[0],a[1]);mono('+2600 mm',b[0]+8,b[1],BLUE,12,'left');label('检修口示意',c[0]+18,c[1],BLUE,12);
+  }
+ }else{
+  const p=pp(5150,0),rr=90*view.zoom;
+  const cabG=geometryFrom(state).cab;
+  const modeExample=lesson&&state.view.doorMode==='example';
+  const realConflict=lesson&&doorConflict(cabG)===true;
+  const bad=modeExample||realConflict;
+  if(lesson){
+   ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.arc(p[0],p[1],rr,Math.PI,Math.PI/2,true);ctx.closePath();
+   ctx.globalAlpha=.095;ctx.fillStyle=bad?ERR:BLUE;ctx.fill();ctx.globalAlpha=1;
+  }
+  ctx.beginPath();ctx.arc(p[0],p[1],rr,Math.PI,Math.PI/2,true);
+  ctx.strokeStyle=bad?ERR:BLUE;ctx.lineWidth=1.25;ctx.setLineDash(lesson?[]:[4,4]);ctx.stroke();ctx.setLineDash([]);
+  lineW([[5150,0],[5150,900]],1.25,INK);
+  dot(p,INK,2.5);
+  const pin=pp(4700,315);
+  if(view.zoom>=1)label('北门',pin[0]-14,pin[1],BLUE,12);
+  function furniture(d,isGhost=false){
+   const g=geometryOf(d.id,d.anchor,d.orientation);
+   if(!g)return;
+   const f=FM[d.id],active=state.activeRing==='A'&&d.id===state.view.selected&&!isGhost;
+   const err=!g.inside||(isGhost&&d.invalid);
+   const edge=f.fixed?2.5:1.25;
+   ctx.save();
+   if(isGhost)ctx.globalAlpha=.72;
+   const fill=isGhost?null:PAPER;
+   if(d.id==='table'){
+    const [x,y]=pp(...d.anchor);
+    ctx.beginPath();ctx.arc(x,y,45*view.zoom,0,Math.PI*2);
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    ctx.strokeStyle=isGhost?BLUE:INK;ctx.lineWidth=edge;if(isGhost)ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);
+    if(active){ctx.beginPath();ctx.arc(x,y,45*view.zoom+4,0,Math.PI*2);ctx.strokeStyle=BLUE;ctx.lineWidth=1.25;ctx.stroke();}
+   }else{
+    g.parts.forEach(b=>{
+     wRect(b,edge,isGhost?BLUE:INK,fill,isGhost?[5,4]:[]);
+     if(active){
+      const ext=35/view.zoom;
+      wRect({minX:b.minX-ext,maxX:b.maxX+ext,minY:b.minY-ext,maxY:b.maxY+ext},1.25,BLUE);
+     }
+    });
+   }
+   const [cx,cy]=pp((g.box.minX+g.box.maxX)/2,(g.box.minY+g.box.maxY)/2);
+   if(isGhost||d.id!=='chairs'){
+    const compact=d.id==='book'||d.id==='cab';
+    if(compact&&!isGhost){
+     ctx.save();ctx.translate(cx,cy);if(d.orientation!=='rotated')ctx.rotate(-Math.PI/2);label(f.name,0,0,INK,12,'center');ctx.restore();
+    }else label(isGhost?'GHOST '+f.name:f.name,cx,cy,active||isGhost?BLUE:INK,12,'center');
+   }
+   if(active||isGhost)dot(pp(...d.anchor),BLUE,3);
+   ctx.restore();
+   if(err)lesion(g.box);
+  }
+  state.placementDrafts.forEach(d=>furniture(d));
+  if(drag?.type==='move'&&drag.ghost){
+   const d=pd(state,drag.id);furniture({...d,anchor:drag.ghost},true);
+  }
+  if(state.activeRing==='A'&&enabled('A')&&!drag){
+   const d=pd(state,state.view.selected),m=measure(d.id,d.anchor,d.orientation,d.bases);
+   if(m.inside&&d.anchor){
+    const g=m.box,y=Math.max(330,Math.min(4140,(g.minY+g.maxY)/2-200)),x=Math.max(440,Math.min(5000,(g.minX+g.maxX)/2+210));
+    const a=m.axes[0],b=m.axes[1];
+    if(a.measured!==null)dim(pp(a.base==='west'?0:W,y),pp(a.endpoint,y),'X '+mm(a.measured));
+    if(b.measured!==null)dim(pp(x,b.base==='north'?0:H),pp(x,b.endpoint),'Y '+mm(b.measured));
+   }
+  }
+  if(lesson){
+   if(modeExample){
+    ctx.save();ctx.globalAlpha=.13;wRect(EXAMPLE,0,ERR,ERR);ctx.restore();wRect(EXAMPLE,2.5,ERR,null,[5,4]);lesion(EXAMPLE,'ERR · 错例');
+   }else if(realConflict&&cabG)lesion(cabG);
+   const geom=geometryFrom(state),account=cRule(state),book=geom.book,table=geom.table,cab=geom.cab;
+   if(book&&table)dim(pp(book.maxX,2220),pp(table.minX,2220),'西 '+mm(account.west_mm),account.west_mm<0?ERR:BLUE);
+   if(cab&&table)dim(pp(table.maxX,2220),pp(cab.minX,2220),'东 '+mm(account.east_mm),account.east_mm<0?ERR:BLUE);
+   if(account.west_mm<0&&book&&table)lesion(rect(table.minX,2060,book.maxX-table.minX,320),'ERR · 西');
+   if(account.east_mm<0&&cab&&table)lesion(rect(cab.minX,2060,table.maxX-cab.minX,320),'ERR · 东');
+  }
+ }
+ const o=pp(0,0);
+ cross(o,BLUE,6);
+ const originLabel=pp(75,105);mono('O (0,0)',originLabel[0],originLabel[1],BLUE,11,'left');
+ const sx=pp(2800,4640);if(!isolate)label('南窗',sx[0],sx[1],BLUE,12,'center');
+ if(view.zoom<=1.25){
+  dim(pp(0,-400),pp(5600,-400),'5600 mm');
+  dim(pp(-470,0),pp(-470,4500),'4500 mm');
+  const w=pp(5845,3300);label('东高窗',w[0]+7,w[1],BLUE,11);
+  const c=pp(5360,4470);label('柱',c[0]-13,c[1]-13,BLUE,11);
+  const n=pp(4700,-138);mono('900',n[0],n[1],BLUE,11);
+  const l=pp(5375,-138);mono('450',l[0],l[1],BLUE,11);
+ }
+ ctx.restore();
+ label(isolate?(panel==='floor'?'地坪预览 · 分图':'顶面预览 · 分图'):'平面底图 · 青禾巷文具工作室',19,18,INK,15);
+ mono('N ↑',758,18,BLUE,15);
+ label('粗  墙体 / 跌级',19,588,INK,12);line([[19,600],[108,600]],3.5,INK);
+ label('中  固定家具',132,588,INK,12);line([[132,600],[216,600]],2.5,INK);
+ label('细  活动家具 / 尺寸',239,588,INK,12);line([[239,600],[357,600]],1.25,INK);
+ label('蓝注 · 标尺寸　 ERR · 圈病灶　 GHOST · 移动残影',780,592,BLUE,12,'right');
+ if(flash){
+  const a=[clamp(flash.point[0],12,LW-12),clamp(flash.point[1],41,LH-43)],co=flash.err?ERR:BLUE;
+  ctx.beginPath();ctx.arc(a[0],a[1],10,0,Math.PI*2);ctx.strokeStyle=co;ctx.lineWidth=1.25;ctx.stroke();
+  cross(a,co,13);
+ }
+}
+function chooseRing(r){
+ if(!checkedRing(r))return;
+ if(drag)clearDrag();
+ state.activeRing=r;
+ if(r==='A')pullCoord();
+ update();
+ const label={A:'墙内皮与选中件锚点',B:'两向占用与门扇扫掠',C:'该题的读图人'}[r];
+ feedback(`已进入〔${RING_NAMES[r]}〕；先找${label}。`);
+}
+function chooseFurniture(id){
+ if(!checkedRing('A')||state.activeRing!=='A')return;
+ state.view.selected=id;pullCoord();update();
+ const d=pd(state,id);
+ feedback(d.anchor?`已选${FM[id].name}；可拖动或应用坐标。`:`正在预览${FM[id].name}，尚未落位；可点图或输入坐标。`);
+}
+function chooseQuestion(id){
+ if(!checkedRing('C')||state.activeRing!=='C')return;
+ if(!QM[id])return;
+ state.view.question=id;update();
+ feedback(`已进入〔${id} ${QM[id][1]}〕；先找该图的读者。`);
+}
+const inRect=(p,b)=>p[0]>=b.minX&&p[0]<=b.maxX&&p[1]>=b.minY&&p[1]<=b.maxY;
+function hitFurniture(world){
+ const selected=state.view.selected;
+ const order=[selected,...FID.slice().reverse().filter(id=>id!==selected)];
+ for(const id of order){
+  const d=pd(state,id),g=geometryOf(d.id,d.anchor,d.orientation);
+  if(!g)continue;
+  if(id==='table'?(world[0]-d.anchor[0])**2+(world[1]-d.anchor[1])**2<=450**2:g.parts.some(b=>inRect(world,b)))return id;
+ }
+ return null;
+}
+function logicalPoint(ev){
+ const b=canvas.getBoundingClientRect();
+ return[(ev.clientX-b.left)*LW/(b.width||LW),(ev.clientY-b.top)*LH/(b.height||LH)];
+}
+function clearDrag(){
+ if(!drag)return null;
+ const old=drag;drag=null;
+ try{if(canvas.hasPointerCapture(old.pointer))canvas.releasePointerCapture(old.pointer);}catch(_err){}
+ return old;
+}
+function cancelMove(){
+ const old=clearDrag();
+ feedback(old?'已取消移动，位置未变。':'没有待取消的移动。',{point:old?.last});
+}
+function placementCommit(d,raw,source,at){
+ const a=raw.map(snap),g=geometryOf(d.id,a,d.orientation);
+ if(!g?.inside){
+  feedback(source==='pointer'?'轮廓越出内皮，保留原位置。':'坐标未应用：轮廓越出内皮，保留原位置。',{isError:true,point:at||project(a,state.view)});
+  return false;
+ }
+ const changed=putGeometry(state,d,a,d.orientation,source);
+ pullCoord();update();
+ feedback(source==='pointer'?`${FM[d.id].name}已落在${coords(a)}${changed?'。':'，位置未改。'}`:`坐标已应用：${FM[d.id].name} ${coords(a)}${changed?'。':'，与原值相同。'}`,{point:project(a,state.view)});
+ return true;
+}
+function pointerDown(ev){
+ const at=logicalPoint(ev);
+ if(ev.button!==0&&ev.button!==-1){
+  feedback('这里不是可操作对象；请用主键操作。',{point:at,isError:true});return;
+ }
+ if(drag){feedback('正在处理另一个指针；本次未开启新移动。',{point:at});return;}
+ const world=unproject(at,state.view);
+ const base={pointer:ev.pointerId,start:at,last:at};
+ if(state.view.mode==='pan'){
+  drag={...base,type:'pan',startPan:state.view.pan.slice(),preview:null};
+  feedback('正在预览移动视图，工程坐标未变。',{point:at});
+ }else if(state.activeRing==='A'&&enabled('A')){
+  const hit=hitFurniture(world);
+  if(hit){
+   const d=pd(state,hit);
+   state.view.selected=hit;pullCoord();
+   drag={...base,type:'move',id:hit,offset:[world[0]-d.anchor[0],world[1]-d.anchor[1]],ghost:null};
+   update();feedback(`正在预览${FM[hit].name}，尚未落位。`,{point:at});
+  }else{
+   const d=pd(state,state.view.selected);
+   if(!d.anchor&&inRect(world,rect(0,0,W,H))){
+    drag={...base,type:'new',id:d.id};
+    feedback(`正在预览${FM[d.id].name}，尚未落位。`,{point:at});
+   }else{
+    feedback('这里不是可操作对象。',{point:at});return;
+   }
+  }
+ }else{
+  feedback('这里不是可操作对象。',{point:at});return;
+ }
+ try{canvas.setPointerCapture(ev.pointerId);}catch(_err){}
+}
+function pointerMove(ev){
+ if(!drag||ev.pointerId!==drag.pointer)return;
+ const at=logicalPoint(ev);drag.last=at;
+ const dx=at[0]-drag.start[0],dy=at[1]-drag.start[1];
+ if(drag.type==='pan'){
+  if(!dx&&!dy&&!drag.preview)return;
+  drag.preview=[clamp(drag.startPan[0]+dx,-300,300),clamp(drag.startPan[1]+dy,-300,300)];
+ }else if(drag.type==='move'){
+  if(!drag.ghost&&Math.hypot(dx,dy)<2)return;
+  const w=unproject(at,state.view);
+  drag.ghost=w.map((v,i)=>v-drag.offset[i]);
+ }else return;
+ draw();
+}
+function pointerUp(ev){
+ if(!drag||ev.pointerId!==drag.pointer)return;
+ const at=logicalPoint(ev),old=clearDrag();
+ if(old.type==='pan'){
+  state.view.pan=[clamp(old.startPan[0]+at[0]-old.start[0],-300,300),clamp(old.startPan[1]+at[1]-old.start[1],-300,300)];
+  feedback('视图已移动，工程坐标未变。',{point:at});return;
+ }
+ if(!checkedRing('A')||state.activeRing!=='A')return;
+ const d=pd(state,old.id),w=unproject(at,state.view);
+ if(old.type==='move'&&!old.ghost&&Math.hypot(at[0]-old.start[0],at[1]-old.start[1])<2){
+  feedback(`已选中${FM[d.id].name}，位置未变。`,{point:at});return;
+ }
+ if(old.type==='new'&&!inRect(w,rect(0,0,W,H))){
+  feedback('轮廓越出内皮，保留原位置。',{point:at,isError:true});return;
+ }
+ placementCommit(d,old.type==='move'?w.map((x,i)=>x-old.offset[i]):w,'pointer',at);
+}
+function panBy(dx,dy){
+ if(drag)clearDrag();
+ const p=state.view.pan;
+ state.view.pan=[clamp(p[0]+dx,-300,300),clamp(p[1]+dy,-300,300)];
+ feedback('视图已移动，工程坐标未变。');
+}
+function bindDraft(id,evt,r,loc,transform=x=>x){
+ $(id).addEventListener(evt,()=>{
+  if(!checkedRing(r)||state.activeRing!==r){update();return;}
+  const [d,ref,key,label]=loc();
+  const v=transform($(id).value);
+  if(ref[key]!==v){ref[key]=v;touch(state,d,r==='A');}
+  update();feedback(`已更新${label}；若内容改变，需重新确认。`);
+ });
+}
+const selectedDraft=()=>pd(state,state.view.selected);
+const questionDraft=()=>sd(state,state.view.question);
+const direct=(fn,key,label)=>()=>{const d=fn();return[d,d,key,label];};
+function missingFor(r,d){
+ if(r==='A')return[
+  ...(!d.anchor?['实摆锚点']:[]),
+  ...axisNames.flatMap((a,i)=>[...(!d.bases[i]?[`${a} 起量面`]:[]),...(!nonblank(d.values[i])?[`${a} 定位数`]:[])])
+ ];
+ if(r==='B')return[...OCC.filter(([k])=>!nonblank(d.inputs[k])).map(([,l])=>l),...(!d.choice?['门扇答案']:[])];
+ return d.choice?[]:['归属图号'];
+}
+function confirmUI(r){
+ if(!checkedRing(r)||state.activeRing!==r)return;
+ const d=r==='A'?selectedDraft():r==='B'?state.clearanceDraft:questionDraft();
+ const ev=evidence(d,r==='B'?['reason','doorReason']:['reason']);
+ const missing=missingFor(r,d).concat(ev.missing.map(k=>evidenceLabel(r,k)));
+ if(missing.length){
+  feedback(`先补${missing.join('、')}，本次未记为作答。`,{isError:true});return;
+ }
+ const saved=recordAnswer(state,r,d);
+ if(!saved.recorded){feedback('先补依据或犹豫原因，本次未记为作答。',{isError:true});return;}
+ update();
+ const unit=r==='A'?FM[d.id].name:r==='B'?'净宽与门扇':d.id;
+ feedback(`已记录〔${unit}〕的第 ${saved.attempt} 次作答。${saved.pass?'本题已确认。':'已作答但需改正；请看规则建议。'}`,{isError:!saved.pass});
+}
+function onExport(){
+ const a=artifact(state,true);
+ const result=pack(a,new Date().toISOString());
+ lastJSON={hash:a.hash,value:result};
+ if(window.__DSB_QA__){feedback('已生成 JSON（静默，不下载）。');return;}
+ try{
+  blobDownload(JSON.stringify(result,null,2),'application/json;charset=utf-8',`${ID}-过程记录.json`);
+  feedback('已生成 JSON。');
+ }catch(_err){feedback('已生成 JSON，下载未能启动。',{isError:true});}
+}
+function onSubmit(){
+ update();
+ const i=state.stage_pass.findIndex(x=>!x);
+ if(!state.entered||i>=0){
+  feedback(`尚未到可提交态。${!state.entered?'先进入任务。':`先完成〔${RING_NAMES['ABC'[i]]}〕。`}`,{isError:true});return;
+ }
+ log(state,'submit',{stage_pass:state.stage_pass.slice()});
+ const a=artifact(state,true),resultHtml=a.resultHtml;
+ lastSubmit={resultHtml,hash:a.hash,t:state.events.length-1};
+ update();
+ if(window.__DSB_QA__){feedback('已生成报告（静默，不下载、不回传）。');return;}
+ let downloaded=true,sendState='none';
+ try{blobDownload(resultHtml,'text/html;charset=utf-8',`${ID}-练习报告.html`);}
+ catch(_err){downloaded=false;}
+ try{
+  if(window.parent!==window){
+   const targetOrigin=targetFor(window.location.href);
+   if(targetOrigin){
+    window.parent.postMessage({type:'COURSE_PRACTICE_SUBMIT',resultHtml},targetOrigin);
+    sendState='sent';
+   }else sendState='failed';
+  }
+ }catch(_err){sendState='failed';}
+ const local=downloaded?'本地报告已生成':'报告已生成，下载未能启动';
+ feedback(`${local}${sendState==='sent'?'，已发起平台回传（未确认收件）':sendState==='failed'?'，平台回传未完成':''}。`,{isError:!downloaded||sendState==='failed'});
+}
+function selfToggle(force){
+ const dlg=$('selfDialog');
+ const next=force===undefined?!dlg.open:force;
+ if(next&&!dlg.open){
+  const r=selftest();
+  $('selfSummary').textContent=`${r.passed} / ${r.total} 项通过；${r.failed} 项未通过。只读，不改练习记录。`;
+  $('selfTests').replaceChildren(...r.tests.map(t=>{
+   const row=el('tr');row.append(el('td',t.name),el('td',t.pass?'通过':'未通过',t.pass?'blue':'err'),el('td',t.detail));return row;
+  }));
+  $('selfState').textContent=JSON.stringify(state,null,2);
+  $('selfExport').textContent=JSON.stringify(exportLab(),null,2).slice(0,400);
+  feedback('已打开只读自检。');
+  dlg.showModal();
+ }else if(!next&&dlg.open){
+  dlg.close();feedback('已关闭只读自检。');
+ }
+}
+function wire(){
+ $('enterTask').addEventListener('click',()=>{
+  if(state.entered){chooseRing('A');return;}
+  state.entered=true;state.activeRing='A';log(state,'enter',{ring:'A'});pullCoord();update();
+  feedback('已进入〔A 家具落位〕；先找北门、南窗与墙内皮。');
+ });
+ for(const r of ['A','B','C'])$('ring'+r).addEventListener('click',()=>chooseRing(r));
+ list('[data-pan]').forEach(b=>b.addEventListener('click',()=>panBy(...b.dataset.pan.split(',').map(Number))));
+ $('zoom').addEventListener('input',()=>{
+  if(drag)clearDrag();
+  state.view.zoom=ZOOMS[Number($('zoom').value)]??1;update();
+  feedback(`当前缩放 ${state.view.zoom*100}%，工程坐标未变。`);
+ });
+ $('viewMode').addEventListener('change',()=>{
+  if(drag)clearDrag();
+  state.view.mode=$('viewMode').value;update();
+  feedback(state.view.mode==='pan'?'已切到移动视图模式；拖画布或用方向按钮。':'已切到工作模式；视图未复位。');
+ });
+ $('resetView').addEventListener('click',()=>{
+  if(drag)clearDrag();state.view.zoom=1;state.view.pan=[0,0];update();
+  feedback('已恢复全图，工程坐标未变。');
+ });
+ list('[data-furniture]').forEach(b=>b.addEventListener('click',()=>chooseFurniture(b.dataset.furniture)));
+ ['coordX','coordY'].forEach((id,i)=>{
+  $(id).addEventListener('input',()=>{
+   if(!checkedRing('A')||state.activeRing!=='A')return;
+   coordDraft[i]=$(id).value;
+   const a=coordDraft.map(num),valid=a.every(x=>x!==null);
+   feedback(`已更新${axisNames[i]} 坐标草稿，尚未应用。`,{point:valid?project(a.map(snap),state.view):null,isError:nonblank(coordDraft[i])&&a[i]===null});
+  });
+  $(id).addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();$('applyCoord').click();}});
+ });
+ $('applyCoord').addEventListener('click',()=>{
+  if(!checkedRing('A')||state.activeRing!=='A')return;
+  const a=coordDraft.map(num);
+  if(a.includes(null)){
+   feedback(`坐标未应用：${a.map((n,i)=>n===null?axisNames[i]:null).filter(Boolean).join('、')} 须填 0…5600 mm 的十进制整数。`,{isError:true});return;
+  }
+  placementCommit(selectedDraft(),a,'coordinates');
+ });
+ $('rotateCab').addEventListener('click',()=>{
+  if(!checkedRing('A')||state.activeRing!=='A')return;
+  if(state.view.selected!=='cab'){state.view.selected='cab';pullCoord();}
+  const d=selectedDraft(),o=d.orientation==='normal'?'rotated':'normal';
+  putGeometry(state,d,d.anchor,o,'rotate');update();
+  const g=geometryOf('cab',d.anchor,o);
+  feedback(`文件柜转为${orientLabel(o)}，请复核门扇。${g&&!g.inside?'轮廓越出内皮；未自动贴墙。':''}`,{isError:!!g&&!g.inside});
+ });
+ axisNames.forEach((a,i)=>{
+  bindDraft('base'+a,'change','A',()=>{const d=selectedDraft();return[d,d.bases,i,`${a} 起量面`];});
+  bindDraft('value'+a,'input','A',()=>{const d=selectedDraft();return[d,d.values,i,`${a} 定位数`];});
+ });
+ bindDraft('placeReason','input','A',direct(selectedDraft,'reason','定位依据'),v=>text(v,160));
+ bindDraft('placeRetry','input','A',direct(selectedDraft,'hesitation','上次犹豫原因'),v=>text(v,160));
+ OCC.forEach(([k,label])=>bindDraft(k,'input','B',()=>{const d=state.clearanceDraft;return[d,d.inputs,k,label];}));
+ const getClear=()=>state.clearanceDraft;
+ bindDraft('clearReason','input','B',direct(getClear,'reason','净宽依据'),v=>text(v,160));
+ bindDraft('doorReason','input','B',direct(getClear,'doorReason','门扇依据'),v=>text(v,160));
+ bindDraft('doorChoice','change','B',direct(getClear,'choice','实摆门扇答案'));
+ bindDraft('clearRetry','input','B',direct(getClear,'hesitation','上次犹豫原因'),v=>text(v,160));
+ [['doorReal','real'],['doorExample','example']].forEach(([id,mode])=>$(id).addEventListener('click',()=>{
+  if(!checkedRing('B')||state.activeRing!=='B')return;
+  state.view.doorMode=mode;update();
+  feedback(`正在看${mode==='real'?'实摆':'错例'}；答案未变。`,{point:project([5150,200],state.view)});
+ }));
+ list('[data-question]').forEach(b=>b.addEventListener('click',()=>chooseQuestion(b.dataset.question)));
+ $('nextQuestion').addEventListener('click',()=>{
+  if(!checkedRing('C')||state.activeRing!=='C')return;
+  const i=QS.findIndex(q=>q[0]===state.view.question);
+  if(i===QS.length-1){feedback('已到 Q12；可返回任一题签复核。');return;}
+  chooseQuestion(QS[i+1][0]);
+ });
+ bindDraft('sheetChoice','change','C',direct(questionDraft,'choice','归属图号'));
+ bindDraft('sheetReason','input','C',direct(questionDraft,'reason','归属依据'),v=>text(v,160));
+ bindDraft('sheetRetry','input','C',direct(questionDraft,'hesitation','上次犹豫原因'),v=>text(v,160));
+ const previews={base:'底图',floor:'地坪预览',ceiling:'顶面预览',errors:'并排错例'};
+ list('[data-sheet-preview]').forEach(b=>b.addEventListener('click',()=>{
+  if(!checkedRing('C')||state.activeRing!=='C')return;
+  state.view.sheetPreview=b.dataset.sheetPreview;update();
+  feedback(`正在看${previews[state.view.sheetPreview]}；答案未变。`,{point:project([2800,2250],state.view)});
+ }));
+ $('chartReference').addEventListener('click',ev=>{if(ev.target.tagName==='SUMMARY')feedback('已操作六图查阅；当前作答未变。');});
+ $('reading').addEventListener('click',ev=>{if(ev.target.tagName==='SUMMARY')feedback('已操作底图说明；工程坐标未变。');});
+ $('recordList').addEventListener('click',ev=>{if(ev.target.tagName==='SUMMARY')feedback('已切换这条记录的详情；原答保留。');});
+ [['confirmPlace','A'],['confirmClear','B'],['confirmSheet','C']].forEach(([id,r])=>$(id).addEventListener('click',()=>confirmUI(r)));
+ [['studentName',state.identity,'name',40,'姓名'],['studentId',state.identity,'studentId',32,'学号'],
+  ['teacherComment',state.teacher_review,'comment',400,'人工评语'],['teacherBy',state.teacher_review,'by',40,'人工署名']
+ ].forEach(([id,,key,max,label])=>$(id).addEventListener('input',()=>{
+  const target=id.startsWith('student')?state.identity:state.teacher_review;
+  target[key]=text($(id).value,max);sync(id,target[key]);feedback(`已更新${label}，不影响过门判定。`);
+ }));
+ $('exportJSON').addEventListener('click',onExport);$('submitReport').addEventListener('click',onSubmit);
+ $('openSelf').addEventListener('click',()=>selfToggle());$('closeSelf').addEventListener('click',()=>selfToggle(false));
+ $('selfDialog').addEventListener('cancel',ev=>{ev.preventDefault();selfToggle(false);});
+ $('selfDialog').addEventListener('click',ev=>{if(ev.target===$('selfDialog'))feedback('自检为只读；可按 F9 或关闭按钮。');});
+ document.addEventListener('keydown',ev=>{
+  if(ev.key==='F9'){ev.preventDefault();selfToggle();}
+  if(ev.key==='Escape'&&drag){ev.preventDefault();cancelMove();}
+ });
+ canvas.addEventListener('pointerdown',pointerDown);
+ canvas.addEventListener('pointermove',pointerMove);
+ canvas.addEventListener('pointerup',pointerUp);
+ ['pointercancel','lostpointercapture'].forEach(name=>canvas.addEventListener(name,ev=>{
+  if(drag&&ev.pointerId===drag.pointer)cancelMove();
+ }));
+ canvas.addEventListener('keydown',ev=>{
+  const arrows={ArrowLeft:[-40,0],ArrowRight:[40,0],ArrowUp:[0,-40],ArrowDown:[0,40]};
+  if(arrows[ev.key]){ev.preventDefault();panBy(...arrows[ev.key]);}
+  if(ev.key==='Enter'){
+   ev.preventDefault();const r=state.activeRing;
+   if(r&&enabled(r)){
+    $(formFocus[r]).focus({preventScroll:false});feedback('已前往当前环的键盘操作区。');
+   }else{$('enterTask').focus();feedback('已前往进入任务按钮。');}
+  }
+ });
+ window.addEventListener('resize',draw);
+}
+function reset(){
+ clearDrag();clearTimeout(flashTimer);flashTimer=0;flash=null;
+ if($('selfDialog').open)$('selfDialog').close();
+ Object.keys(state).forEach(k=>delete state[k]);Object.assign(state,initial());
+ cache=null;lastSubmit=null;lastJSON=null;shown={};pullCoord();
+ $('immediate').textContent='底图已就绪；尚未进入任务。';
+ $('stageStatus').textContent='蓝注｜先辨认北门、南窗和墙内皮，再进入任务。';
+ $('stageStatus').classList.remove('flash','errflash','err');
+ $('chartReference').open=false;$('reading').open=false;
+ update();return state;
+}
+const fixturePlacement=(f)=>({id:f.id,anchor:f.anchor.slice(),orientation:'normal',bases:f.bases.slice(),values:f.values.map(String),reason:'说明了测量端点。',hesitation:'',rev:0,confirmation:null,hadWrong:false});
+const fixedDrafts=()=>F.map(fixturePlacement);
+const goodGeo=()=>Object.fromEntries(F.map(f=>[f.id,geometryOf(f.id,f.anchor,'normal').box]));
+function geoShifted(){
+ const g=goodGeo();g.table=geometryOf('table',[2799,1900],'normal').box;return g;
+}
+const alter=(k,v)=>({...STD_INPUT,[k]:v});
+function fixedState(){
+ const s=initial();s.entered=true;s.activeRing='C';log(s,'enter',{ring:'A'});
+ s.placementDrafts=fixedDrafts();s.placementDrafts.forEach(d=>recordAnswer(s,'A',d));
+ Object.assign(s.clearanceDraft,{inputs:{...STD_INPUT},choice:'clear',reason:'分别取边。',doorReason:'看扫掠区与柜体。'});
+ recordAnswer(s,'B',s.clearanceDraft);
+ s.sheetDrafts.forEach(d=>{d.choice=areaGroupChoices[d.id];d.reason='按应读内容分图。';recordAnswer(s,'C',d);});
+ s.stage_pass=evaluate(s).stage_pass;return s;
+}
+const oneOff=(d,i)=>{const v=d.values.slice();v[i]=String(Number(v[i])+1);return{...d,values:v};};
+const goodC=(input=STD_INPUT,g=goodGeo(),answer='clear')=>clearanceRule(input,g,answer);
+const noEw=()=>{const g=goodGeo();delete g.cab;return g;};
+const shapeOff={minX:5150,maxX:5250,minY:901,maxY:1001};
+function extra(){
+ const ds=fixedDrafts(),cab=ds[3],c=goodC(),sh=goodC(STD_INPUT,geoShifted()),offEw=goodC(alter('ewCab','401'));
+ return{
+  fiveAnchors:ds.every(d=>placementRule(d).P1)&&!placementRule({...cab,orientation:'rotated'}).P1,
+  insideFaces:ds.every(d=>placementRule(d).P2)&&!placementRule({...ds[0],bases:['east','south']}).P2&&!placementRule({...ds[0],bases:['west','']}).P2,
+  exactDimensions:ds.every(d=>placementRule(d).P3)&&!placementRule({...ds[0],anchor:[2050,3800]}).P3&&!placementRule(oneOff(ds[0],0)).P3,
+  mainExact:c.C1&&c.main_mm===2900&&goodC(alter('nsDesk','701')).main_mm===2899&&!goodC(alter('nsDesk','701')).C1&&goodC(alter('nsDesk','699')).main_mm===2901&&!goodC(alter('nsDesk','699')).C1,
+  sideClosureIndependent:c.C2&&c.C3&&sh.west_mm===2049&&sh.east_mm===1951&&sh.C3&&!sh.C2&&offEw.ew_mm===3999&&!offEw.C3,
+  doorSwing:doorConflict(goodGeo().cab)===false&&doorConflict(EXAMPLE)===true&&doorConflict(CONTACT)===true&&doorConflict(shapeOff)===false,
+  allSheetOwners:QS.every(q=>sheetRule(q[0],areaGroupChoices[q[0]]).S1)&&!sheetRule('Q01','05').S1&&!sheetRule('Q06','OUT').S1,
+  floorCeilingDistinct:separationRule(areaGroupChoices)&&!separationRule({...areaGroupChoices,Q02:'05',Q05:'04'})&&sheetRule('Q11','OUT').S1&&sheetRule('Q11','OUT').detail_sheet==='07'&&sheetRule('Q12','OUT').S1&&sheetRule('Q12','OUT').detail_sheet==='08'
+ };
+}
+const PUBLIC=['lab','ver','user','ts','stage_pass','metrics','teacher_review','events','placements','clearances','sheet_map'];
+const metricsKeys=['contract','started','confirmed_count','wrong_attempt_count','retry_count','report_sha256'];
+const keysAre=(o,keys)=>same(Object.keys(o),keys);
+const validTick=es=>es.every((v,i)=>v.t===i&&keysAre(v,['t','type','payload']));
+const validHash=s=>/^[0-9a-f]{64}$/.test(s);
+function selftest(){
+ const tests=[];
+ function add(name,detail,fn){
+  try{const pass=fn()===true;tests.push({name,pass,detail});}
+  catch(error){tests.push({name,pass:false,detail:`${detail}；异常：${error.message}`});}
+ }
+ add('数据完整','5 件家具、12 题、01…08；引用有效；标准轮廓可绘。',()=>
+  F.length===5&&new Set(FID).size===5&&QS.length===12&&new Set(QS.map(q=>q[0])).size===12&&
+  same(DIAGRAMS.map(d=>d[0]),['01','02','03','04','05','06','07','08'])&&
+  QS.every(q=>!!DM[q[3]]&&!!QM[q[0]])&&F.every(f=>geometryOf(f.id,f.anchor,'normal')?.parts.every(rectOK)));
+ add('几何与投影','五件标准位置、偏 50、贴边与越界 1、四档逆变换。',()=>{
+  const fits=fixedDrafts().every(d=>placementRule(d).P1&&!placementRule({...d,anchor:[d.anchor[0]+50,d.anchor[1]]}).P1);
+  const near=geometryOf('book',[0,900],'normal').inside&&!geometryOf('book',[-1,900],'normal').inside;
+  const pts=[[0,0],[5600,4500],[2800,1900],[-240,-240],[2350,0],[21.75,100.25]];
+  const projected=ZOOMS.every(zoom=>pts.every(p=>{
+   const v={zoom,pan:[-127,220]},back=unproject(project(p,v),v);
+   return back.every((n,i)=>Math.abs(n-p[i])<1e-6);
+  }));
+  return fits&&near&&projected&&same(project([0,0],{zoom:1,pan:[0,0]}),[120,75])&&!geometryOf('chairs',[849,1900],'normal').inside&&geometryOf('chairs',[850,1900],'normal').inside;
+ });
+ add('起量面','每件两轴正例；错内皮、外皮、缺向拒绝；圆桌量至圆心。',()=>{
+  const ds=fixedDrafts();
+  const m=measure('table',[2800,1900],'normal',['east','north']);
+  return ds.every(d=>placementRule(d).P2)&&!placementRule({...ds[0],bases:['east','south']}).P2&&
+   !placementRule({...ds[0],bases:['westOut','south']}).P2&&!placementRule({...ds[0],bases:['west','']}).P2&&
+   m.axes[0].target==='圆心'&&m.axes[0].endpoint===2800&&m.axes[1].endpoint===1900&&
+   measure('table',[2800,1900],'normal',['axis','north']).axes[0].measured===null;
+ });
+ add('定位值','标准尺寸；正确数配错实摆、每轴差 1、出界与未摆。',()=>{
+  const ds=fixedDrafts();
+  return ds.every(d=>placementRule(d).P3&&[0,1].every(i=>!placementRule(oneOff(d,i)).P3))&&
+   !placementRule({...ds[0],anchor:[2050,3800]}).P3&&
+   placementRule({...ds[0],anchor:[2000,3801]}).axes.every(a=>a.measured===null)&&
+   !placementRule({...ds[0],anchor:null}).P3;
+ });
+ add('输入解析','空白、小数、带单位、负数、溢出拒绝；0 与 5600 包含；半格吸附。',()=>
+  ['', ' ','1.0','1 mm','-1','+1','5601','1e2','9007199254740993',undefined].every(x=>num(x)===null)&&
+  num('0')===0&&num(' 000 ')===0&&num('5600')===5600&&num('005')===5&&snap(24)===0&&snap(25)===50&&snap(-25)===0);
+ add('主通道','2900 正例；2899、2901、同和换项和非法输入的反例。',()=>{
+  const lo=goodC(alter('nsDesk','701')),hi=goodC(alter('nsDesk','699')),sw=goodC({...STD_INPUT,nsDesk:'900',nsTable:'700'});
+  return goodC().C1&&goodC().main_mm===2900&&lo.main_mm===2899&&!lo.C1&&hi.main_mm===2901&&!hi.C1&&sw.main_mm===2900&&!sw.C1&&goodC(alter('nsTable','900mm')).main_mm===null;
+ });
+ add('两侧独立取边','4000 / 2050 / 1950；西移 1 仍闭合但 C2 不通过；负数不夹平。',()=>{
+  const a=goodC(),b=goodC(STD_INPUT,geoShifted()),g=goodGeo();g.table=geometryOf('table',[749,1900],'normal').box;
+  const c=goodC(STD_INPUT,g);
+  return a.C2&&a.ew_mm===4000&&a.west_mm===2050&&a.east_mm===1950&&b.west_mm===2049&&b.east_mm===1951&&b.C3&&!b.C2&&c.west_mm===-1;
+ });
+ add('闭合','标准两段和；余量 3999、实摆缺读数、输入缺项均拒绝。',()=>{
+  const e=goodC(alter('ewCab','401')),m=goodC(STD_INPUT,noEw()),i=goodC(alter('ewBook',''));
+  return goodC().C3&&e.ew_mm===3999&&e.closureDiff===1&&!e.C3&&e.west_mm===2050&&e.east_mm===1950&&
+   m.east_mm===null&&!m.C3&&i.ew_mm===null&&!i.C3;
+ });
+ add('门扇正反例','正向避开；转向柜冲突；错误答案或无实摆不可过门。',()=>{
+  const g=goodGeo(),ex={...g,cab:{...EXAMPLE}};
+  return g.cab.minX-5150===50&&doorConflict(g.cab)===false&&doorConflict(ex.cab)===true&&goodC().C4&&
+   !goodC(STD_INPUT,g,'conflict').C4&&goodC(STD_INPUT,ex,'conflict').choiceOK&&!goodC(STD_INPUT,ex,'conflict').C4&&
+   goodC(STD_INPUT,noEw()).door.conflict===null&&!goodC(STD_INPUT,noEw()).C4;
+ });
+ add('门扇边界','接触为真；南移 1 为假；非法、空值未判。',()=>
+  doorConflict(CONTACT)===true&&doorConflict(shapeOff)===false&&doorConflict(null)===null&&
+  doorConflict({minX:5151,maxX:5150,minY:900,maxY:1000})===null&&doorConflict({minX:4000,maxX:4250,minY:0,maxY:0})===true);
+ add('逐题归属','冻结题序逐题查正反；灯位坐标不归顶面，插座平面点位不归 OUT。',()=>{
+  const truth=['06','04','02','03','05','03','05','04','05','01','OUT','OUT'];
+  return QS.every((q,i)=>{
+   const r=sheetRule(q[0],truth[i]);
+   return q[0]===`Q${String(i+1).padStart(2,'0')}`&&r.S1&&r.detail_sheet===(i===10?'07':i===11?'08':truth[i])&&
+    CHOICES.filter(c=>c!==truth[i]).every(c=>!sheetRule(q[0],c).S1);
+  })&&!sheetRule('Q01','05').S1&&!sheetRule('Q06','OUT').S1&&!sheetRule('Q99','01').S1&&!sheetRule('Q11','07').S1;
+ });
+ add('分图','标准图组；互换、合并或未答时失败。',()=>
+  separationRule(areaGroupChoices)&&!separationRule({...areaGroupChoices,Q02:'05',Q05:'04'})&&
+  !separationRule({...areaGroupChoices,Q05:'04',Q07:'04',Q09:'04'})&&!separationRule({...areaGroupChoices,Q02:''}));
+ add('依据与重答','空证据拒绝；首错保留；补犹豫才能重答；净宽有两条依据。',()=>{
+  const s=initial(),d=s.sheetDrafts[0],b=s.clearanceDraft;
+  d.choice='05';d.reason='  ';
+  if(recordAnswer(s,'C',d).recorded)return false;
+  d.reason='先按内容归类。';
+  const wrong=recordAnswer(s,'C',d),old=JSON.stringify(s.events[0]);
+  d.choice='06';touch(s,d);
+  const missing=recordAnswer(s,'C',d);
+  d.hesitation='把坐标与编号混在一起。';touch(s,d);const fixed=recordAnswer(s,'C',d);
+  b.reason='先按量值复算。';
+  return wrong.recorded&&!wrong.pass&&d.hadWrong&&!missing.recorded&&fixed.pass&&s.events.length===2&&JSON.stringify(s.events[0])===old&&
+   s.events[1].payload.retry&&s.events[0].payload.raw.choice==='05'&&!evidence(b,['reason','doorReason']).E1;
+ });
+ add('解锁与修订','A/B/C 全真；改家具失效；恢复 A 仍须复核 B；改单题不撤兄弟题。',()=>{
+  const s=fixedState(),desk=s.placementDrafts[0],k=s.sheetDrafts[0],neighbor=s.sheetDrafts[1];
+  const start=evaluate(s).stage_pass.every(Boolean);
+  putGeometry(s,desk,[2050,3800],'normal','coordinates');
+  const lost=evaluate(s).stage_pass.every(v=>!v)&&s.clearanceDraft.confirmation===null;
+  putGeometry(s,desk,[2000,3800],'normal','coordinates');recordAnswer(s,'A',desk);
+  const restored=same(evaluate(s).stage_pass,[true,false,false])&&current(k)&&current(neighbor);
+  recordAnswer(s,'B',s.clearanceDraft);
+  const clean=evaluate(s).stage_pass.every(Boolean);
+  k.reason='新依据';touch(s,k);
+  return start&&lost&&restored&&clean&&!current(k)&&current(neighbor)&&same(evaluate(s).stage_pass,[true,true,false]);
+ });
+ add('导出结构','字段顺序、嵌套类型、初始化空值、身份前导零、教师空分与连续 tick。',()=>{
+  const empty=pack(artifact(initial()),'2026-11-05T00:00:00.000Z');
+  const s=fixedState();s.identity={name:'学生',studentId:'00032'};
+  const x=pack(artifact(s),'2026-11-05T00:00:00.000Z');
+  return keysAre(empty,PUBLIC)&&keysAre(x.metrics,metricsKeys)&&same(empty.stage_pass,[false,false,false])&&
+   empty.user==='匿名'&&empty.placements.length===5&&empty.placements.every(p=>p.anchor===null&&p.axes.length===2&&p.axes.every(a=>a.measured===null&&a.entered===null))&&
+   keysAre(empty.placements[0],['id','anchor','orientation','axes','checks','confirmed','pass'])&&
+   keysAre(empty.placements[0].axes[0],['axis','base','target','entered','measured','expected','pass'])&&
+   keysAre(empty.clearances,['inputs','main_mm','ew_mm','west_mm','east_mm','closed','door','checks','confirmed','pass'])&&
+   empty.clearances.main_mm===null&&!empty.clearances.closed&&empty.clearances.door.conflict===null&&
+   empty.sheet_map.length===12&&keysAre(empty.sheet_map[0],['id','choice','expected','detail_sheet','confirmed','pass'])&&
+   x.user==='姓名：学生｜学号：00032'&&x.teacher_review.score===null&&validTick(x.events)&&validHash(x.metrics.report_sha256)&&x.sheet_map[11].detail_sheet==='08';
+ });
+ add('确定性与摘要','独立快照完整 JSON 相同；空串、abc、中文标准 UTF-8 向量；改报告重算。',()=>{
+  const vec=[
+   ['', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'],
+   ['abc','ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'],
+   ['中文','72726d8818f693066ceb69afa364218b692e62ea92b385782363780f47529c21']
+  ];
+  const s=fixedState(),a=artifact(s),b=artifact(s);
+  const exp1=pack(a,'2026-11-05T00:00:00.000Z'),exp2=pack(b,'2026-11-05T00:00:01.000Z');
+  delete exp1.ts;delete exp2.ts;s.teacher_review.comment='改过的报告文本';
+  const c=artifact(s);
+  return vec.every(([value,digest])=>sha256(value)===digest)&&same(exp1,exp2)&&a.resultHtml===b.resultHtml&&
+   a.resultHtml!==c.resultHtml&&a.hash!==c.hash&&a.hash===sha256(a.resultHtml)&&c.hash===sha256(c.resultHtml);
+ });
+ add('报告转义与来源','手填符号为文本；来源规范化；拒绝空值、重复、路径、凭据、查询、片段与通配。',()=>{
+  const s=initial(),raw='<>&"\'';
+  s.identity.name=raw;s.teacher_review.comment=raw;s.teacher_review.by=raw;
+  const a=artifact(s),page='file:///buzhi_lab.html?',param=v=>'parentOrigin='+encodeURIComponent(v);
+  return a.resultHtml.includes('&lt;&gt;&amp;&quot;&#39;')&&!a.resultHtml.includes(raw)&&
+   targetFor(page+param('https://EXAMPLE.test:443/'))==='https://example.test'&&
+   targetFor(page+param('http://127.0.0.1:8861'))==='http://127.0.0.1:8861'&&
+   targetFor(page+param('https://example.test')+'&'+param('https://example.test'))===null&&
+   ['', '*','null','file:///','https://example.test/a','https://example.test/a/..','https://u:p@example.test','https://example.test/?','https://example.test/#','https://example.test\\abc','https://*.example.test'].every(v=>targetFor(page+param(v))===null);
+ });
+ const passed=tests.filter(t=>t.pass).length,failed=tests.length-passed;
+ return{ok:failed===0,passed,failed,total:tests.length,tests};
+}
+function smoke(){
+ const steps={entered:false,placed:false,accounted:false,mapped:false,submitted:false,exported:false};
+ const old=window.__DSB_QA__,had=Object.hasOwn(window,'__DSB_QA__');
+ try{
+  window.__DSB_QA__=true;reset();
+  const fill=(id,value,event='input')=>{
+   const n=$(id);n.value=value;n.dispatchEvent(new Event(event,{bubbles:true}));
+  };
+  $('enterTask').click();
+  fill('studentName','样例学生');fill('studentId','00011');
+  steps.entered=state.entered&&enabled('A')&&state.activeRing==='A'&&state.events[0]?.type==='enter';
+  F.forEach((f,i)=>{
+   $('pick_'+f.id).click();
+   if(i===0){
+    const [x,y]=project(f.anchor,state.view),b=canvas.getBoundingClientRect();
+    const opt={pointerId:37,pointerType:'mouse',isPrimary:true,button:0,clientX:b.left+x*b.width/LW,clientY:b.top+y*b.height/LH,bubbles:true};
+    canvas.dispatchEvent(new PointerEvent('pointerdown',{...opt,buttons:1}));
+    canvas.dispatchEvent(new PointerEvent('pointerup',{...opt,buttons:0}));
+   }else{
+    fill('coordX',String(f.anchor[0]));fill('coordY',String(f.anchor[1]));$('applyCoord').click();
+   }
+   f.bases.forEach((v,j)=>fill('base'+axisNames[j],v,'change'));
+   f.values.forEach((v,j)=>fill('value'+axisNames[j],String(v)));
+   fill('placeReason','从所选内皮沿该轴量至题目指定端点。');
+   $('confirmPlace').click();
+  });
+  steps.placed=state.stage_pass[0]&&state.events.some(v=>v.type==='place'&&v.payload.id==='desk'&&v.payload.source==='pointer');
+  $('ringB').click();OCC.forEach(([k,,v])=>fill(k,String(v)));
+  $('doorExample').click();$('doorReal').click();
+  fill('doorChoice','clear','change');fill('clearReason','分别取两侧家具边缘，两个读数的和复核余量。');
+  fill('doorReason','柜西缘在门扇扫掠区最东处之外。');$('confirmClear').click();
+  const c=exportLab().clearances;
+  steps.accounted=state.stage_pass[1]&&c.main_mm===2900&&c.ew_mm===4000&&c.west_mm===2050&&c.east_mm===1950&&c.closed&&c.door.pass;
+  $('ringC').click();
+  QS.forEach((q,i)=>{
+   $('pick_'+q[0]).click();
+   if(i===0){
+    fill('sheetChoice','05','change');fill('sheetReason','我把定位坐标当成顶面符号了。');$('confirmSheet').click();
+    fill('sheetRetry','犹豫在顶面编号与实际 X/Y 定位的区别。');
+   }
+   fill('sheetChoice',areaGroupChoices[q[0]],'change');
+   fill('sheetReason',i===0?'X/Y 坐标应交给读灯位定位账的人。':'按这项元素的表达对象和读者归图。');
+   $('confirmSheet').click();
+  });
+  steps.mapped=state.stage_pass[2]&&state.events.some(v=>v.type==='confirm'&&!v.payload.pass&&v.payload.id==='Q01')&&
+   state.events.some(v=>v.type==='confirm'&&v.payload.retry&&v.payload.pass&&v.payload.id==='Q01');
+  $('submitReport').click();
+  steps.submitted=!!lastSubmit&&state.events.at(-1)?.type==='submit'&&lastSubmit.t===state.events.length-1&&lastSubmit.resultHtml.startsWith('<!doctype html>');
+  $('exportJSON').click();
+  const x=window.__LAB.export();
+  steps.exported=keysAre(x,PUBLIC)&&x.stage_pass.every(Boolean)&&x.user==='姓名：样例学生｜学号：00011'&&
+   validTick(x.events)&&!!lastSubmit&&x.metrics.report_sha256===sha256(lastSubmit.resultHtml)&&x.metrics.report_sha256===lastSubmit.hash&&lastJSON?.hash===lastSubmit.hash;
+ }catch(_err){}finally{
+  if(had)window.__DSB_QA__=old;else delete window.__DSB_QA__;
+ }
+ return{ok:all(steps),steps};
+}
+buildControls();
+wire();
+update();
+window.__LAB={
+ id:ID,ver:VER,state,selftest,export:exportLab,
+ debug:{reset,smoke,extra,measure,placementRule,doorConflict,clearanceRule,sheetRule,separationRule,project,unproject}
+};
+})();
+</script>
+</body>
+</html>

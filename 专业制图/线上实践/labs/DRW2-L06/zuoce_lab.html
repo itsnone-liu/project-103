@@ -1,0 +1,1489 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="data-contract" content="drw2-lab-v1">
+<title>DRW2-L06 · 轴测决策｜专业制图</title>
+<style>
+:root{
+  color-scheme:light;--paper:#E9F0EE;--card:#F3F7F5;--ink:#24312E;--blue:#2C6E8F;--err:#B03A2E;
+  --line:color-mix(in srgb,var(--ink) 25%,var(--paper));--quiet:color-mix(in srgb,var(--ink) 79%,var(--paper));
+  --blue-wash:color-mix(in srgb,var(--blue) 9%,var(--card));--err-wash:color-mix(in srgb,var(--err) 8%,var(--card));
+  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,input,textarea{min-width:0;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:5px}
+button{cursor:pointer;padding:7px 11px;line-height:1.35;font-weight:650}
+button:hover:not(:disabled){background:var(--blue-wash);border-color:var(--blue)}
+button[aria-disabled=true]{border-style:dashed;color:var(--quiet)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+input,select,textarea{padding:7px 8px;width:100%}
+input[data-answer],.mono,output,code,kbd,.tag,.sheet-ref,.small-no{font-family:var(--mono);font-variant-numeric:tabular-nums}
+input:disabled,select:disabled{opacity:1;background:var(--paper);color:var(--quiet);pointer-events:none}
+textarea{resize:vertical;min-height:66px}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure{margin:0}
+h1{font-size:clamp(19px,1.65vw,28px);line-height:1.34}
+h2{font-size:17px;line-height:1.35}
+h3{font-size:15px;line-height:1.4}
+h4{font-size:14px}
+small,.small{font-size:12px}
+[hidden]{display:none!important}
+.blue{color:var(--blue)}
+.quiet{color:var(--quiet)}
+.tag{display:inline-block;padding:1px 5px;border:1px solid var(--line);border-radius:3px;font-size:11px;white-space:nowrap}
+header.page-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;
+  padding:15px 16px;background:var(--card);border-top:4px solid var(--blue);border-bottom:1px solid var(--line)
+}
+.sheet-ref{font-size:12px;letter-spacing:.055em;color:var(--blue);margin-bottom:3px}
+.head-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.progress{
+  --turn:0turn;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+  background:conic-gradient(var(--blue) var(--turn),var(--line) 0turn);flex:none
+}
+.progress span{display:grid;place-items:center;width:36px;height:36px;background:var(--card);border-radius:50%;font:700 12px var(--mono)}
+.primary{border-color:var(--blue);color:var(--blue);background:var(--blue-wash)}
+main{display:grid;grid-template-columns:256px minmax(0,1fr) 320px;align-items:start;gap:16px;margin:16px}
+main>*{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:8px}
+#task,#panel{padding:14px}
+#task>*+*,#panel>*+*{margin-top:11px}
+.section-kicker{font-size:11px;font-weight:750;letter-spacing:.095em;color:var(--blue)}
+.task-list{padding-left:21px;display:grid;gap:4px;font-size:13px}
+.task-list li::marker{font:700 12px var(--mono);color:var(--blue)}
+.info-block{border-top:1px solid var(--line);padding-top:8px}
+.info-block>*+*{margin-top:4px}
+.identity-grid,.teacher-grid{display:grid;gap:6px}
+.identity-grid label,.teacher-grid label{display:grid;gap:2px;font-size:12px}
+#stage{padding:14px}
+.stage-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.stage-head small{display:block}
+.badges{display:flex;gap:5px;align-items:flex-start;flex-wrap:wrap}
+.badges span{border:1px solid var(--line);border-radius:4px;padding:3px 6px;background:var(--paper);color:var(--blue);font-size:12px}
+#ring-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:11px 0}
+#ring-nav button{text-align:left;padding:7px 8px}
+#ring-nav button[aria-current=step]{border-color:var(--blue);box-shadow:inset 3px 0 var(--blue);background:var(--blue-wash)}
+.nav-mark{display:block;margin-top:3px;font-size:11px;font-weight:500}
+.nav-mark.ghost{border:1px dashed var(--line);padding:1px 4px;width:max-content;max-width:100%}
+.plot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.sheet{min-width:0;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+.sheet figcaption{padding:6px 8px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap}
+.sheet figcaption strong{font-size:13px}
+.sheet figcaption span{font:12px var(--mono);color:var(--blue)}
+.sheet svg{display:block;width:100%;height:auto;background:var(--card)}
+.sheet-note{border-top:1px solid var(--line);padding:5px 8px;font-size:11px}
+.shape-face{fill:var(--paper)}
+.shape-roof{fill:var(--card)}
+.ink3,.ink2,.ink1,.lead,.scale-line{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.ink3,.ink2,.ink1{stroke:var(--ink)}
+.ink3{stroke-width:3}.ink2{stroke-width:2}.ink1,.lead,.scale-line{stroke-width:1}
+.lead,.scale-line{fill:none;stroke:var(--blue)}
+.ghost-line{stroke-dasharray:3 3}
+.svg-label{font:4.25px var(--mono);fill:var(--blue);paint-order:stroke;stroke:var(--card);stroke-width:1.6px;stroke-linejoin:round}
+.svg-scale{font-size:3.35px}
+.svg-hit{fill:transparent;stroke:none}
+.svg-link{cursor:pointer}
+.svg-link:hover .svg-label,.svg-link:focus-visible .svg-label,.svg-link.flash .svg-label{fill:var(--blue);font-weight:800;stroke:var(--paper)}
+.svg-link:focus-visible .svg-hit,.svg-link.flash .svg-hit{fill:var(--blue-wash);stroke:var(--blue);stroke-width:.45px}
+.fig-key{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 12px;padding:5px 0 0;font-size:11px}
+.ring-box{margin-top:11px;border-top:1px solid var(--line);padding-top:9px}
+.ring-title{display:flex;align-items:center;gap:7px;flex-wrap:wrap;border-radius:4px}
+.ring-title+.intro{margin-top:4px}
+.stage-form{display:grid;gap:8px;margin-top:8px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.form-grid.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.slot{min-width:0;padding:6px 7px;border:1px solid var(--line);border-radius:5px;background:var(--card);scroll-margin:12px}
+.slot.ghost{border-style:dashed}
+.slot.bad,.slot.invalid,.slot.err-flash{border-color:var(--err);background:var(--err-wash)}
+.slot label{display:flex;gap:4px 6px;flex-wrap:wrap;align-items:baseline;font-weight:650;font-size:13px;margin-bottom:3px}
+.slot-wide{grid-column:1/-1}
+.slot .unit{margin-left:auto;font-size:11px;font-weight:500;color:var(--quiet)}
+.slot output{display:block;font-size:11px;margin-top:3px;color:var(--blue)}
+.slot-state{padding:0 4px;font:10px var(--mono);color:var(--quiet)}
+.bad .slot-state,.invalid .slot-state,.err-flash .slot-state{color:var(--err);border:1px solid var(--err);border-radius:999px}
+fieldset{min-width:0;border:1px solid var(--line);border-radius:5px;padding:6px 8px 8px;margin:0}
+legend{padding:0 4px;font-weight:650}
+.strip{padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:var(--paper);font-size:12px}
+.strip.ok{border-color:var(--blue);color:var(--blue);background:var(--blue-wash)}
+.strip.err{border-color:var(--err);color:var(--err);background:var(--err-wash)}
+.stage-tools{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px;align-items:center}
+#interpretation{margin-top:9px;padding-top:7px;border-top:1px solid var(--line);font-size:11px;color:var(--quiet)}
+.layer{border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.layer h3{padding:5px 8px;background:var(--paper);border-bottom:1px solid var(--line)}
+.layer-body{padding:7px 8px}
+#feedback{padding:6px 8px;border-left:3px solid var(--blue);background:var(--blue-wash);font-size:13px;min-height:34px}
+.obs-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 6px;font-size:12px;margin-top:6px}
+.obs-grid dt{color:var(--quiet)}
+.obs-grid dd{text-align:right}
+.rules-list,.log-list{list-style:none;padding:0}
+.rules-list li{padding:5px 0;border-top:1px solid var(--line);font-size:12px}
+.rules-list li:first-child{border:0;padding-top:0}
+.rules-list small{display:block;margin-top:3px;color:var(--quiet)}
+.stamp{display:inline-block;font:11px var(--mono);color:var(--blue);margin-right:4px}
+.stamp.fail{color:var(--err)}
+.locate{font-size:11px;padding:2px 5px;margin:4px 3px 0 0;color:var(--blue)}
+.log-list{max-height:205px;overflow-y:auto;scrollbar-gutter:stable;font-size:11px}
+.log-list li{padding:3px 0;border-bottom:1px solid var(--line)}
+.log-list li:last-child{border-bottom:0}
+.small-no{color:var(--blue);margin-right:5px}
+.flash:not(.svg-link){outline:2px solid var(--blue);outline-offset:1px}
+.err-flash:not(.svg-link){outline:2px solid var(--err);outline-offset:1px}
+footer.page-foot{margin:0 16px 16px;padding:6px 0;border-top:1px solid var(--line);font-size:12px;color:var(--quiet)}
+dialog{color:var(--ink);background:var(--card);border:2px solid var(--blue);border-radius:8px;padding:14px;width:min(820px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto}
+dialog::backdrop{background:color-mix(in srgb,var(--paper) 68%,transparent)}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+dialog table{width:100%;border-collapse:collapse;font-size:12px}
+dialog th,dialog td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+dialog pre{max-height:185px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 8px;padding:7px;background:var(--paper);border:1px solid var(--line);font:12px/1.4 var(--mono)}
+@media(max-width:1099px){main{grid-template-columns:minmax(0,1fr)}.identity-grid,.teacher-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.plot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.form-grid,.form-grid.tri,.identity-grid,.teacher-grid{grid-template-columns:1fr}.plot-grid{grid-template-columns:1fr}#ring-nav{gap:3px}#ring-nav button{padding:5px}}
+</style>
+</head>
+<body>
+<header class="page-head">
+  <div>
+    <div class="sheet-ref">《专业制图》14733 · DRW2-L06 · 第 6 章实验</div>
+    <h1>轴测决策：选型 ＋ 轴间角与系数 ＋ 同尺寸两图校对</h1>
+  </div>
+  <div class="head-actions">
+    <div id="progress" class="progress" role="progressbar" aria-label="已通过的任务环" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span id="progress-text">0/3</span></div>
+    <button id="export-json" type="button">导出 JSON</button>
+    <button id="submit-report" class="primary" type="button" aria-disabled="true">提交报告</button>
+    <button id="inspect" type="button"><kbd>F9</kbd> 自检</button>
+  </div>
+</header>
+
+<main>
+  <aside id="task" aria-labelledby="task-title">
+    <div>
+      <p class="section-kicker">青禾巷项目组 · 副对象 B</p>
+      <h2 id="task-title">给班组一张能复量的图</h2>
+    </div>
+    <p class="small">高老师量到闻笛的主体深度是 <span class="mono">2000 mm</span>，罩子长轴却是 <span class="mono">984 mm</span>：主体用了斜二测，罩子用了正等测。你要选定交底图的画法，再把同一个形体用两套系数分别画、分别反求，核对它们是否回到同一组尺寸。</p>
+    <div class="info-block">
+      <h3>本轮目标</h3>
+      <ol class="task-list">
+        <li>判用途、选轴测，并说明混用的病根（§6.5）。</li>
+        <li>录斜二测轴间角与 y 轴系数（§6.4）。</li>
+        <li>录正等测轴间角与三轴系数（§6.5）。</li>
+        <li>核两套轴测各自的三向图上长度（§6.4／§6.5）。</li>
+        <li>反求两套三视图尺寸，记校对账（§6.6）。</li>
+        <li>用真实净长、净宽复核面积（§6.6）。</li>
+        <li>校对斜二测短轴与正等测长轴（§6.4／§6.5）。</li>
+      </ol>
+    </div>
+    <div class="info-block">
+      <h3>操作提示</h3>
+      <p class="small">先写规矩再动手；系数一改，图就全变；点右栏条目可定位；返回修改会重新核对后续环。</p>
+    </div>
+    <div class="info-block">
+      <h3>口径声明</h3>
+      <p class="small">副对象 B 一层沿街小开间为教学假设。系数与尺寸为教学常用值，不对真实工程下合规结论。</p>
+    </div>
+    <div class="info-block">
+      <h3>学生身份 <span class="tag">可留空</span></h3>
+      <div class="identity-grid">
+        <label for="student-name">姓名<input id="student-name" data-identity="name" type="text" autocomplete="off" placeholder="填写姓名"></label>
+        <label for="student-id">学号<input id="student-id" data-identity="student_id" type="text" autocomplete="off" placeholder="保留前导零"></label>
+      </div>
+    </div>
+    <div class="info-block small">
+      <h3>形体账</h3>
+      <p>净长×净宽 <span class="mono">6000×4000 mm</span>，净高 <span class="mono">2600 mm</span>，外墙厚 <span class="mono">240 mm</span>（教学常用值）。</p>
+      <p>主体前角切去 <span class="mono">1200×1200 mm</span>；采光罩 <span class="mono">φ1200 mm</span>、高 <span class="mono">600 mm</span>、罩顶 <span class="mono">3200 mm</span>；南墙高窗 <span class="mono">1200×600 mm</span>、窗台 <span class="mono">1800 mm</span>、窗顶 <span class="mono">2400 mm</span>（形体构成：教学假设；尺寸：教学常用值）。</p>
+      <p>西墙单跑直梯：净宽 <span class="mono">1000 mm</span>，<span class="mono">10</span> 级，踢面 <span class="mono">160 mm</span>，踏面 <span class="mono">280 mm</span>，升高 <span class="mono">1600 mm</span>。搭 1 块、挖 2 处、插 2 件（教学假设）。</p>
+    </div>
+  </aside>
+
+  <section id="stage" tabindex="-1" aria-labelledby="stage-title">
+    <div class="stage-head">
+      <div>
+        <p class="section-kicker">描图台 · 同一物体 / 同一比例</p>
+        <h2 id="stage-title">两种轴测，一套真实尺寸</h2>
+        <small id="chosen-title" class="blue">交底图尚未选型</small>
+      </div>
+      <div class="badges"><span id="work-badge">预览模式</span><span id="report-badge">报告未提交</span></div>
+    </div>
+    <nav id="ring-nav" aria-label="任务环">
+      <button type="button" id="ring-1" data-ring="1"><span class="mono">01</span> 选型与混用判别<span class="nav-mark" id="mark-1">预览</span></button>
+      <button type="button" id="ring-2" data-ring="2" aria-disabled="true"><span class="mono">02</span> 参数与三向长度<span class="nav-mark" id="mark-2">锁定</span></button>
+      <button type="button" id="ring-3" data-ring="3" aria-disabled="true"><span class="mono">03</span> 同尺寸校对<span class="nav-mark" id="mark-3">锁定</span></button>
+    </nav>
+    <div id="plots" class="plot-grid"></div>
+    <div class="fig-key quiet">
+      <span>图面数值均为教学常用值；录入后仅替换三向标注，底图仍是同尺度基准稿。</span>
+      <span><b class="blue">蓝注</b> 尺寸 · <b>GHOST</b> 空槽 · <b style="color:var(--err)">ERR</b> 待核位置</span>
+    </div>
+
+    <section id="form-ring-1" class="ring-box">
+      <h3 id="title-1" class="ring-title" tabindex="-1"><span class="tag">01</span> 选型与混用判别</h3>
+      <p class="intro small quiet">先拆开、对投影、再合回去；合时核长对正、高平齐、宽相等。轴测不是第四种说法，而是三张视图叠起来的立体版（第 6 章 §6.2、§6.3，已核实）。</p>
+      <div class="stage-form" id="fields-1"></div>
+    </section>
+    <section id="form-ring-2" class="ring-box" hidden>
+      <h3 id="title-2" class="ring-title" tabindex="-1"><span class="tag">02</span> 参数与三向长度</h3>
+      <p class="intro small quiet">角度填数值，不带度号；系数最多两位小数。图上长度按 <span class="mono">真实长度 × 对应系数</span> 录入。</p>
+      <div class="stage-form" id="fields-2"></div>
+    </section>
+    <section id="form-ring-3" class="ring-box" hidden>
+      <h3 id="title-3" class="ring-title" tabindex="-1"><span class="tag">03</span> 同尺寸校对</h3>
+      <p class="intro small quiet">先用各图实量值除以该方向系数，再写回真实尺寸。面积用反求净长和净宽，不用缩短后的图上长度。</p>
+      <div class="stage-form" id="fields-3"></div>
+    </section>
+    <div class="stage-tools">
+      <button id="begin" class="primary" type="button">开始选型</button>
+      <button id="check-ring" class="primary" type="button" hidden>核对本环</button>
+      <button id="next-ring" type="button" hidden>进入下一环</button>
+      <span id="tool-note" class="small quiet">可先看基准稿；开始后启用答题。</span>
+    </div>
+    <p id="interpretation">判定与容差是本卡教学假设。读本数值为教学常用值，节号为已核实。系数表单限两位小数；规则麦尺保留 ±0.005 的数学边界。本图斜二测取 45° 朝向；正等测两根地面轴各与水平成 30°，高轴竖直，三轴两两成 120°。斜二测椭圆短轴按 424 ±2 mm 核对。</p>
+  </section>
+
+  <aside id="panel" aria-labelledby="panel-title">
+    <div><p class="section-kicker">核对账 · 无总分</p><h2 id="panel-title">记录与反馈</h2></div>
+    <section class="layer" aria-labelledby="obs-title">
+      <h3 id="obs-title">观察层</h3>
+      <div class="layer-body">
+        <p id="feedback" role="status" aria-live="polite" aria-atomic="true">首环预览；还未记录动作。</p>
+        <dl class="obs-grid" id="observations"></dl>
+      </div>
+    </section>
+    <section class="layer" aria-labelledby="rules-title">
+      <h3 id="rules-title">规则建议层</h3>
+      <div class="layer-body" id="rules-content"></div>
+    </section>
+    <section class="layer" aria-labelledby="teacher-title">
+      <h3 id="teacher-title">教师判断层</h3>
+      <div class="layer-body">
+        <p class="small quiet">教师留白；程序不填写评语或分数。</p>
+        <div class="teacher-grid">
+          <label for="teacher-comment">评语<textarea id="teacher-comment" data-teacher="comment" placeholder="留待手填"></textarea></label>
+          <label for="teacher-by">署名<input id="teacher-by" data-teacher="by" type="text" autocomplete="off" placeholder="留待手填"></label>
+        </div>
+        <p class="small quiet" style="margin-top:5px">查核入口（须核验）：通过国家标准全文公开系统或全国标准信息公共服务平台查现行制图标准，再查项目图签与出图要求。</p>
+      </div>
+    </section>
+    <section class="layer" aria-labelledby="log-title">
+      <h3 id="log-title">动作记录 <span class="tag">最近 8 条</span></h3>
+      <div class="layer-body"><ol id="log" class="log-list"></ol></div>
+    </section>
+  </aside>
+</main>
+
+<footer class="page-foot">已核实：《专业制图》14733 · 第六章「形体分析与轴测图：搭、挖、插与摊平看」§6.1–§6.6。记录契约 <code>drw2-lab-v1</code> · <code>DRW2-L06 / 1.0</code>。</footer>
+
+<dialog id="diagnostics" aria-labelledby="diagnostics-title">
+  <div class="dialog-head">
+    <div><p class="section-kicker">只读 · 工作区标记：自检打开</p><h2 id="diagnostics-title"><kbd>F9</kbd> 自检</h2></div>
+    <button type="button" id="close-inspect" autofocus>关闭自检</button>
+  </div>
+  <p id="diagnostics-count" class="small"></p>
+  <table><thead><tr><th scope="col">项目</th><th scope="col">结果</th><th scope="col">断言</th></tr></thead><tbody id="diagnostics-tests"></tbody></table>
+  <h3>当前状态快照</h3><pre id="diagnostics-state" tabindex="0"></pre>
+  <h3>JSON 导出预览（前 400 字符）</h3><pre id="diagnostics-export" tabindex="0"></pre>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  const ID = 'DRW2-L06', VER = '1.0', CONTRACT = 'drw2-lab-v1';
+  const RINGS = ['选型与混用判别','参数与三向长度','同尺寸校对'];
+  const AXES = ['x','y','z'], DIRS = ['长','宽','高'];
+  const REAL = [6000,4000,2600], OB = [6000,2000,2600], ISO = [4920,3280,2132];
+  const OB_KEYS = ['ob_x','ob_y','ob_z'], ISO_KEYS = ['iso_x','iso_y','iso_z'];
+  const REV_OB = ['rev_ob_x','rev_ob_y','rev_ob_z'], REV_ISO = ['rev_iso_x','rev_iso_y','rev_iso_z'];
+  const REV = REV_OB.concat(REV_ISO);
+  const PARAM = ['oblique_angle','iso_angle','oblique_coef','iso_coef'];
+  const LENGTH = OB_KEYS.concat(ISO_KEYS);
+  const ANSWER_KEYS = ['type_choice','mix',...PARAM,...LENGTH,...REV,'area','ellipse_ob','ellipse_iso'];
+  const TYPES = ['斜二轴测','正等轴测','斜等轴测','三视图'];
+  const MIXES = [
+    '一张图只能有一套系数，全图贯彻，系数要写明在图面上',
+    '错在罩子没画透，罩子本来就该画成正圆',
+    '错在两套系数差别太小，肉眼看不出来',
+    '错在斜二测不能画圆，应该改用三视图'
+  ];
+  const QUESTIONS = {
+    type_choice:'这张轴测交底图要交给施工班组看关系、还要反求尺寸回到三视图。选哪种轴测？',
+    mix:'「主体用斜二测、罩子用正等测」为什么是错？'
+  };
+  const USAGE = '只表现体量感和造型、图不给人量时用正等轴测——它三向等缩、形体感最好，但每一段都得除 0.82 才还原。';
+  const STATEMENT = '副对象 B 一层沿街小开间为教学假设。系数与尺寸为教学常用值，不对真实工程下合规结论。';
+  const VERIFY = '查核入口（须核验）：国家标准全文公开系统、全国标准信息公共服务平台及项目图签。';
+  const MISSING = '该卡未提供';
+  const GROUPS = [ANSWER_KEYS.slice(0,2),PARAM.concat(LENGTH),REV.concat(['area','ellipse_ob','ellipse_iso'])];
+
+  // 14 行：两角、两系数、六长度、一组反求、面积、两椭圆。
+  const TOL = [
+    {keys:['oblique_angle'],values:[45],delta:.5,places:1,max:180,unit:'°'},
+    {keys:['iso_angle'],values:[120],delta:.5,places:1,max:180,unit:'°'},
+    {keys:['oblique_coef'],values:[.5],delta:.005,places:2,max:2,unit:''},
+    {keys:['iso_coef'],values:[.82],delta:.005,places:2,max:2,unit:''},
+    ...LENGTH.map((k,i) => ({keys:[k],values:[OB.concat(ISO)[i]],delta:1,places:1,max:9999.9,unit:'mm'})),
+    {keys:REV,values:REAL.concat(REAL),delta:1,places:0,max:9999.9,unit:'mm'},
+    {keys:['area'],values:[24],delta:.01,places:2,max:9999.99,unit:'㎡'},
+    {keys:['ellipse_ob'],values:[424],delta:2,places:0,max:9999.9,unit:'mm'},
+    {keys:['ellipse_iso'],values:[984],delta:1,places:0,max:9999.9,unit:'mm'}
+  ];
+  const SPEC = Object.create(null);
+  TOL.forEach(row => row.keys.forEach((key,i) => {
+    SPEC[key] = {target:row.values[i],delta:row.delta,places:row.places,max:row.max,unit:row.unit};
+  }));
+  const TARGET_ORDER = PARAM.filter((_,i) => i%2===0).concat(
+    OB_KEYS,['ellipse_ob'],PARAM.filter((_,i) => i%2===1),ISO_KEYS,['ellipse_iso'],REV,['area','type_choice','mix']
+  );
+  const FIELD_LABEL = {
+    type_choice:'交底图选型',mix:'混用系数辨析',
+    oblique_angle:'斜二测 x—y 轴间角',iso_angle:'正等测轴间角',
+    oblique_coef:'斜二测 y 向系数',iso_coef:'正等测三轴系数',
+    area:'净面积复核',ellipse_ob:'斜二测椭圆短轴',ellipse_iso:'正等测椭圆长轴'
+  };
+  [OB_KEYS,ISO_KEYS,REV_OB,REV_ISO].forEach((keys,i) => keys.forEach((key,j) => {
+    FIELD_LABEL[key] = ['斜二测图上','正等测图上','斜二测反求','正等测反求'][i] +
+      ' ' + AXES[j] + ' ' + DIRS[j];
+  }));
+
+  const RULES = [
+    {
+      basis:'第 6 章 §6.5 三种轴测的分工', ring:1, keys:['type_choice'], short:'选型',
+      yes:'选型对了：交底图还要反求尺寸，用斜二测——两个方向实长，量得直、错了好查。',
+      no:'选型不对；先问这张图要干什么活：要反求尺寸、要有人照着核对，用斜二测；只表现体量感、图不给人量，用正等测。'
+    },{
+      basis:'第 6 章 §6.4 末段、§6.5 末段', ring:1, keys:['mix'], short:'混用辨析',
+      yes:'混用的病根说到了：一张图只能有一套系数，全图贯彻，系数写明在图面上。',
+      no:'没说到根子上；混用不会当场崩，它只是悄悄错——所以一张图一套系数，系数写在图上。'
+    },{
+      basis:'第 6 章 §6.4、§6.5', ring:2, keys:PARAM.slice(0,2), short:'轴间角',
+      yes:'轴间角对了：斜二测 x—y 45°，正等测三轴 120°。',
+      no:'轴间角判对 {n}/2；斜二测是一根 45° 斜轴，正等测是三根 120° 的 Y 字形。'
+    },{
+      basis:'第 6 章 §6.4、§6.5', ring:2, keys:PARAM.slice(2), short:'系数',
+      yes:'系数对了：斜二测 y 轴 0.5，正等测三轴 0.82。',
+      no:'系数判对 {n}/2；斜二测是两根不缩、一根砍半，正等测是三根一起缩 0.82。'
+    },{
+      basis:'第 6 章 §6.4 算例一', ring:2, keys:OB_KEYS, short:'斜二图长',
+      yes:'斜二测三向长度对了：6000／2000／2600。',
+      no:'斜二测长度判对 {n}/3；y 向要先乘 0.5 再截，深 4000 在纸上只有 2000。'
+    },{
+      basis:'第 6 章 §6.5 算例', ring:2, keys:ISO_KEYS, short:'正等图长',
+      yes:'正等测三向长度对了：4920／3280／2132。',
+      no:'正等测长度判对 {n}/3；三根轴都要乘 0.82，忘了乘就成一眼假。'
+    },{
+      basis:'第 6 章 §6.6', ring:3, keys:REV, short:'反求',
+      yes:'两套反求都回到同一组真实尺寸：6000／4000／2600。',
+      no:'反求判对 {n}/6；轴测图上量出来的长度先除以该方向的系数，才是真实长度。'
+    },{
+      basis:'第 6 章 §6.6 校对账、算例二', ring:3, keys:REV.concat('area'), short:'一致与面积',
+      yes:'两图同尺寸，面积复核 24.00 ㎡ 通过。',
+      no:'两套反求不一致或面积对不上；同一体两种轴测反求出来的三视图必须一模一样。'
+    },{
+      basis:'第 6 章 §6.4、§6.5', ring:3, keys:['ellipse_ob','ellipse_iso'], short:'椭圆',
+      yes:'两个椭圆数对了：斜二测 1200×424 的扁椭圆，正等测 984×984 的正椭圆。',
+      no:'椭圆判对 {n}/2；斜二测里圆画成椭圆、短轴约 0.354 倍，正等测里圆画成正椭圆。'
+    }
+  ];
+
+  function clone(x) { return JSON.parse(JSON.stringify(x)); }
+  function fresh() {
+    return {
+      started:false, active_ring:1, answers:Object.fromEntries(ANSWER_KEYS.map(k => [k,''])),
+      confirmed:[false,false,false], checked:[null,null,null],
+      identity:{name:'',student_id:''}, teacher_review:{comment:'',score:null,by:''},
+      metrics:{answers_filled:0,params_ok:0,lengths_ok:0,crosscheck_ok:0,area_ok:0,ring_pass_count:0},
+      events:[]
+    };
+  }
+  const state = fresh();
+
+  // 纯规则层。表单不收第三位系数小数，规则引擎仍可单独核查半舍入容差。
+  function parseNumeric(key,text,calibration) {
+    const spec = SPEC[key];
+    if (!spec || typeof text !== 'string' || text === '') return {ok:false,value:null};
+    const places = spec.places + (calibration && (key === 'oblique_coef' || key === 'iso_coef') ? 1 : 0);
+    const pattern = places ? new RegExp('^[0-9]+(?:\\.[0-9]{1,'+places+'})?$') : /^[0-9]+$/;
+    if (!pattern.test(text) || /\s/.test(text)) return {ok:false,value:null};
+    const value = Number(text);
+    return Number.isFinite(value) && value >= 0 && value <= spec.max ? {ok:true,value} : {ok:false,value:null};
+  }
+  function numericOk(key,text) { return parseNumeric(key,text,false); }
+  function slotValue(a,k) { return parseNumeric(k,a[k],true).value; }
+  function rawText(value) { return typeof value === 'string' ? value : ''; }
+  function answerData(snapshot) { return snapshot && snapshot.answers && typeof snapshot.answers === 'object' ? snapshot.answers : {}; }
+  function within(value,target,tolerance) {
+    return value !== null && Math.abs(value-target) <= tolerance+1e-10;
+  }
+  function getCrosscheck(a) {
+    const ob = REV_OB.map(k => slotValue(a,k)), iso = REV_ISO.map(k => slotValue(a,k));
+    const complete = ob.concat(iso).every(v => v !== null);
+    const agree = complete && ob.every((v,i) => v === iso[i] && v === REAL[i]);
+    const area = complete ? slotValue(a,'area') : null;
+    return {
+      oblique:{x:ob[0],y:ob[1],z:ob[2]},
+      isometric:{x:iso[0],y:iso[1],z:iso[2]},
+      agree, area, area_ok:complete && within(area,24,.01)
+    };
+  }
+  function evaluate(snapshot) {
+    const a = answerData(snapshot);
+    const cross = getCrosscheck(a);
+    return RULES.map((rule,i) => {
+      const id = 'R0'+(i+1);
+      let threshold = rule.keys.length, targets, actual;
+      if (i === 0 || i === 1) {
+        const key = rule.keys[0];
+        actual = Number(a[key] === (i === 0 ? TYPES[0] : MIXES[0]));
+        targets = actual ? [] : [key];
+      } else if (i === 7) {
+        threshold = 2;
+        actual = Number(cross.agree) + Number(cross.area_ok);
+        targets = REV.filter((key,j) => slotValue(a,key) !== REAL[j%3]);
+        if (!cross.area_ok) targets.push('area');
+      } else {
+        targets = rule.keys.filter(k => !within(slotValue(a,k),SPEC[k].target,SPEC[k].delta));
+        actual = threshold-targets.length;
+      }
+      targets.sort((u,v) => TARGET_ORDER.indexOf(u)-TARGET_ORDER.indexOf(v));
+      return {id,pass:actual===threshold,actual,threshold,targets,basis:rule.basis};
+    });
+  }
+  function progressFrom(snapshot,checks) {
+    const stage_pass = [];
+    for (let i=0;i<3;i++) {
+      stage_pass.push(Boolean(snapshot && snapshot.started===true &&
+        snapshot.confirmed && snapshot.confirmed[i]===true &&
+        (i===0 || stage_pass[i-1]) &&
+        checks.every((c,j) => RULES[j].ring!==i+1 || c.pass)));
+    }
+    return {stage_pass,active_allowed:[true,stage_pass[0],stage_pass[1]]};
+  }
+  function progress(snapshot) { return progressFrom(snapshot,evaluate(snapshot)); }
+  function scaleLength(real,coef) {
+    const value = Number.isFinite(real) && Number.isFinite(coef) ? real*coef : NaN;
+    return {real,coef,paper:Number.isFinite(value) ? value : null};
+  }
+  function inverse(paper,coef) {
+    const value = Number.isFinite(paper) && Number.isFinite(coef) && coef!==0 ? paper/coef : NaN;
+    return {paper,coef,real:Number.isFinite(value) ? value : null};
+  }
+  function filledKey(a,k) {
+    if (k==='type_choice') return TYPES.includes(a[k]);
+    if (k==='mix') return MIXES.includes(a[k]);
+    return slotValue(a,k)!==null;
+  }
+  function makeMetrics(a,checks,cross,pass) {
+    return {
+      answers_filled:ANSWER_KEYS.filter(k => filledKey(a,k)).length,
+      params_ok:checks[2].actual+checks[3].actual,
+      lengths_ok:checks[4].actual+checks[5].actual,
+      crosscheck_ok:Number(checks[7].pass),
+      area_ok:Number(cross.area_ok),
+      ring_pass_count:pass.filter(Boolean).length
+    };
+  }
+  function ruleText(check,index) {
+    return (check.pass ? RULES[index].yes : RULES[index].no).replace('{n}',String(check.actual));
+  }
+  function lessonBasis(index) {
+    return '依据：'+RULES[index].basis+'（已核实）；目标为教学常用值，判定阈值为本卡教学假设。';
+  }
+  function asText(v,unit='',places=null,empty='未录') {
+    return v===null || v===undefined ? empty : (places===null ? String(v) : v.toFixed(places))+(unit ? ' '+unit : '');
+  }
+  function roundDisplay(value) {
+    return value===null || !Number.isFinite(value) ? '未录' : String(Number(value.toFixed(3)));
+  }
+  function inputLimit(k) {
+    const n = SPEC[k];
+    return '0–'+n.max+'；'+(n.places===0 ? '整数' : '最多 '+n.places+' 位小数');
+  }
+  function thresholdText(k) {
+    const spec = SPEC[k];
+    const places = k==='area' ? 2 : null;
+    return asText(spec.target,'',places)+' ±'+spec.delta+(spec.unit ? ' '+spec.unit : '');
+  }
+
+  // 同步 SHA-256：严格对报告字符串的 UTF-8 字节求摘要。
+  const SHA_ROUND = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  function sha256(text) {
+    const bytes = new TextEncoder().encode(String(text));
+    const padded = new Uint8Array(Math.ceil((bytes.length+9)/64)*64);
+    padded.set(bytes);
+    padded[bytes.length]=128;
+    const view = new DataView(padded.buffer), bitCount = bytes.length*8;
+    view.setUint32(padded.length-8,Math.floor(bitCount/0x100000000));
+    view.setUint32(padded.length-4,bitCount>>>0);
+    const H = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+    const W = new Uint32Array(64);
+    const ror = (x,n) => (x>>>n)|(x<<(32-n));
+    for (let base=0;base<padded.length;base+=64) {
+      for (let i=0;i<16;i++) W[i]=view.getUint32(base+i*4);
+      for (let i=16;i<64;i++) {
+        const a=W[i-15],b=W[i-2];
+        W[i]=W[i-16]+(ror(a,7)^ror(a,18)^(a>>>3))+W[i-7]+(ror(b,17)^ror(b,19)^(b>>>10));
+      }
+      let [a,b,c,d,e,f,g,h]=H;
+      for (let i=0;i<64;i++) {
+        const sum1=ror(e,6)^ror(e,11)^ror(e,25);
+        const sum0=ror(a,2)^ror(a,13)^ror(a,22);
+        const t1=(h+sum1+((e&f)^(~e&g))+SHA_ROUND[i]+W[i])>>>0;
+        const t2=(sum0+((a&b)^(a&c)^(b&c)))>>>0;
+        h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+      }
+      H[0]+=a;H[1]+=b;H[2]+=c;H[3]+=d;H[4]+=e;H[5]+=f;H[6]+=g;H[7]+=h;
+    }
+    return Array.from(H,v => v.toString(16).padStart(8,'0')).join('');
+  }
+  const HTML_ESC = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+  function esc(v) { return String(v).replace(/[&<>"']/g,ch => HTML_ESC[ch]); }
+  function identityOf(snapshot) {
+    const x = snapshot.identity || {};
+    return {name:rawText(x.name).trim(),student_id:rawText(x.student_id).trim()};
+  }
+  function teacherOf(snapshot) {
+    const x = snapshot.teacher_review || {};
+    return {comment:rawText(x.comment),score:null,by:rawText(x.by)};
+  }
+  function userOf(identity) {
+    return identity.name || identity.student_id
+      ? '姓名：'+(identity.name||MISSING)+'；学号：'+(identity.student_id||MISSING) : '匿名';
+  }
+  function anglesOf(a) { return {oblique:slotValue(a,'oblique_angle'),isometric:slotValue(a,'iso_angle')}; }
+  function coefsOf(a) { return {oblique_depth:slotValue(a,'oblique_coef'),isometric:slotValue(a,'iso_coef')}; }
+  function reportModel(snapshot,checks,stage_pass,crosscheck) {
+    const a=answerData(snapshot);
+    return {
+      identity:identityOf(snapshot),
+      type_choice:TYPES.includes(a.type_choice) ? a.type_choice : '',
+      mix:MIXES.includes(a.mix) ? a.mix : '',
+      axis_angle:anglesOf(a),coef:coefsOf(a),
+      lengths:{oblique:OB_KEYS.map(k => slotValue(a,k)),isometric:ISO_KEYS.map(k => slotValue(a,k))},
+      crosscheck,
+      ellipses:{oblique:slotValue(a,'ellipse_ob'),isometric:slotValue(a,'ellipse_iso')},
+      checks,stage_pass,teacher_review:teacherOf(snapshot),statement:STATEMENT
+    };
+  }
+  function reportHtml(model) {
+    const m=model, cross=m.crosscheck;
+    const table=(heads,rows) => '<table><thead><tr>'+heads.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+
+      '</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+    const complete=AXES.every(k => cross.oblique[k]!==null && cross.isometric[k]!==null);
+    const calcArea=complete ? cross.oblique.x*cross.oblique.y/1000000 : null;
+    const calcAreaIso=complete ? cross.isometric.x*cross.isometric.y/1000000 : null;
+    return '<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
+      '<meta name="data-contract" content="'+CONTRACT+'"><title>'+ID+' · 轴测校对报告</title><style>'+
+      'html{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#E9F0EE;color:#24312E;font:15px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}'+
+      'main{background:#F3F7F5;max-width:960px;margin:16px auto;padding:22px;border-top:4px solid #2C6E8F}h1,h2{line-height:1.3}h1{font-size:25px}h2{font-size:18px;margin:1.2em 0 .35em}p{margin:.4em 0}'+
+      'table{width:100%;table-layout:fixed;border-collapse:collapse;font:14px/1.45 ui-monospace,monospace;margin:.4em 0}td,th{text-align:left;border:1px solid #2C6E8F;padding:5px 7px}th{background:#E9F0EE}'+
+      'small,.blue{color:#2C6E8F}.err{color:#B03A2E}.hand{white-space:pre-wrap}li{margin:.4em 0}</style></head><body><main>'+
+      '<p class="blue">《专业制图》14733 · '+ID+' · 版本 '+VER+' · '+CONTRACT+'</p>'+
+      '<h1>轴测决策：选型与同尺寸校对报告</h1>'+
+      '<p>姓名：'+esc(m.identity.name||MISSING)+'；学号：'+esc(m.identity.student_id||MISSING)+'</p>'+
+      '<h2>一、选型与混用判据</h2><p>交底图选型：'+esc(m.type_choice||'未录')+'。'+esc(ruleText(m.checks[0],0))+'</p>'+
+      '<p>混用辨析：'+esc(m.mix||'未录')+'。'+esc(ruleText(m.checks[1],1))+'</p>'+
+      '<p><small>'+esc(lessonBasis(0))+' '+esc(lessonBasis(1))+'</small></p>'+
+      '<p>'+esc(USAGE)+'</p>'+
+      '<h2>二、轴间角、系数与三向图上长度</h2><p>图中采用的基准尺寸、轴间角和系数是教学常用值。此处列学生录入值。</p>'+
+      table(['轴测','轴间角','系数声明','长 x','宽 y','高 z'],[
+        ['斜二轴测',asText(m.axis_angle.oblique,'°'),'x、z：1；y：'+asText(m.coef.oblique_depth),...m.lengths.oblique.map(x=>asText(x,'mm'))],
+        ['正等轴测',asText(m.axis_angle.isometric,'°'),'三轴：'+asText(m.coef.isometric),...m.lengths.isometric.map(x=>asText(x,'mm'))]
+      ])+
+      '<h2>三、反求三视图与面积复核</h2>'+
+      '<p>方法：图上长度 ÷ 该方向系数。两套反求逐位严格相等且都回到 6000／4000／2600 mm，才记为同尺寸。</p>'+
+      table(['反求来源','长 x','宽 y','高 z'],[
+        ['斜二轴测',...AXES.map(k=>asText(cross.oblique[k],'mm'))],
+        ['正等轴测',...AXES.map(k=>asText(cross.isometric[k],'mm'))]
+      ])+
+      '<p class="'+(cross.agree?'blue':'err')+'">一致性：'+
+      (cross.agree?'一致，均为冻结真实尺寸。':complete?'未达到同尺寸校对条件。':'未录全，不能比较。')+'</p>'+
+      '<p>真实净长 × 真实净宽 ÷ 1,000,000。按两套录入的反求尺寸计算：'+
+      esc(asText(calcArea,'㎡',2))+'／'+esc(asText(calcAreaIso,'㎡',2))+'。目标为 24.00 ㎡（教学常用值）。</p>'+
+      '<p>录入面积：'+esc(asText(cross.area,'㎡',2))+'；'+(cross.area_ok?'在目标容差内。':cross.area===null?'没有可核对的面积值。':'不在目标容差内。')+'</p>'+
+      '<h2>四、同一个圆的两种投影</h2>'+
+      table(['投影','学生录入','基准（教学常用值）'],[
+        ['斜二测短轴',asText(m.ellipses.oblique,'mm'),'1200×424 mm'],
+        ['正等测长轴',asText(m.ellipses.isometric,'mm'),'984×984 mm']
+      ])+
+      '<h2>五、规则与环进度</h2><ul>'+m.checks.map((c,i)=>
+        '<li><b class="'+(c.pass?'blue':'err')+'">'+esc(c.id)+' · '+(c.pass?'通过':'待核对')+' '+c.actual+'/'+c.threshold+
+        '</b> '+esc(ruleText(c,i))+'<br><small>'+esc(lessonBasis(i))+'</small></li>').join('')+
+      '</ul>'+table(['环','确认进度'],m.stage_pass.map((v,i)=>[RINGS[i],v?'已核对通过':'未确认通过']))+
+      '<h2>六、教师判断留白</h2><p class="hand">评语：'+esc(m.teacher_review.comment||'（留白）')+
+      '</p><p class="hand">署名：'+esc(m.teacher_review.by||'（留白）')+'</p>'+
+      '<p>'+esc(m.statement)+' 全对阈值和容差为本卡教学假设，不是规范条文。</p>'+
+      '<p>'+esc(VERIFY)+'</p></main></body></html>';
+  }
+  function newReportCache() {
+    let entry = null;
+    return {
+      take(model) {
+        const key=JSON.stringify(model);
+        if (!entry || entry.key!==key) {
+          const resultHtml=reportHtml(model);
+          entry={key,resultHtml,digest:sha256(resultHtml)};
+        }
+        return entry;
+      },
+      clear() { entry=null; }
+    };
+  }
+  const reports=newReportCache();
+  function makeExport(snapshot,ts,cache) {
+    const a=answerData(snapshot), checks=evaluate(snapshot), stage_pass=progressFrom(snapshot,checks).stage_pass;
+    const crosscheck=getCrosscheck(a), model=reportModel(snapshot,checks,stage_pass,crosscheck);
+    const pack=cache.take(model);
+    const metrics=makeMetrics(a,checks,crosscheck,stage_pass);
+    metrics.report_sha256=pack.digest;
+    return {
+      lab:ID,ver:VER,user:userOf(model.identity),ts,stage_pass,metrics,
+      teacher_review:model.teacher_review,events:clone(snapshot.events||[]),
+      type_choice:model.type_choice,axis_angle:model.axis_angle,coef:model.coef,crosscheck,checks
+    };
+  }
+  function exportRecord() { return makeExport(state,new Date().toISOString(),reports); }
+  function originOnly(raw) {
+    if (typeof raw!=='string' || raw==='' || raw==='*') return null;
+    try {
+      const u=new URL(raw);
+      return (u.protocol==='https:' || u.protocol==='http:') && u.origin===raw && !u.username && !u.password
+        ? u.origin : null;
+    } catch (_) { return null; }
+  }
+
+  // DOM 一次建成：控件不重建，SVG 之后只改数值和高亮。
+  const $=id => document.getElementById(id);
+  const controls=Object.create(null), slots=Object.create(null), invalidDraft=Object.create(null);
+  const idOf=k => k==='type_choice'?'sel-type':k==='mix'?'sel-mix':'inp-'+k;
+  function selectSlot(k,options) {
+    return '<div class="slot slot-wide" id="slot-'+k+'" data-slot="'+k+'"><label for="'+idOf(k)+'">'+
+      esc(QUESTIONS[k])+' <span class="slot-state" id="slot-mark-'+k+'"></span></label>'+
+      '<select id="'+idOf(k)+'" data-answer="'+k+'" disabled><option value="">请选择</option>'+
+      options.map(opt=>'<option value="'+esc(opt)+'">'+esc(opt)+'</option>').join('')+'</select></div>';
+  }
+  function numberSlot(k) {
+    const n=SPEC[k];
+    return '<div class="slot" id="slot-'+k+'" data-slot="'+k+'"><label for="'+idOf(k)+'">'+
+      esc(FIELD_LABEL[k])+'<span class="unit">'+(n.unit||'无量纲')+'</span><span class="slot-state" id="slot-mark-'+k+'"></span></label>'+
+      '<input id="'+idOf(k)+'" type="text" inputmode="'+(n.places?'decimal':'numeric')+'" data-answer="'+k+
+      '" autocomplete="off" spellcheck="false" aria-describedby="hint-'+k+'" disabled placeholder="'+
+      (n.places?'填数值':'填整数')+'"><output id="hint-'+k+'" for="'+idOf(k)+'"></output></div>';
+  }
+  function group(title,keys,tri=false) {
+    return '<fieldset><legend>'+title+'</legend><div class="form-grid'+(tri?' tri':'')+'">'+keys.map(numberSlot).join('')+'</div></fieldset>';
+  }
+  $('fields-1').innerHTML=selectSlot('type_choice',TYPES)+selectSlot('mix',MIXES);
+  $('fields-2').innerHTML=group('轴间角与缩短系数',PARAM)+
+    group('斜二测：× 1／0.5／1（教学常用值）',OB_KEYS,true)+
+    group('正等测：× 0.82／0.82／0.82（教学常用值）',ISO_KEYS,true);
+  $('fields-3').innerHTML=group('斜二测：分别除以本图系数',REV_OB,true)+
+    group('正等测：分别除以本图系数',REV_ISO,true)+
+    '<p id="agreement" class="strip">一致性：未录全。</p>'+
+    group('净面积复核', ['area'])+
+    '<p id="area-strip" class="strip">面积：未录全反求值。</p>'+
+    group('圆的投影：只填指定的轴', ['ellipse_ob','ellipse_iso']);
+  ANSWER_KEYS.forEach(k => { controls[k]=$(idOf(k)); slots[k]=$('slot-'+k); });
+
+  function plot(oblique) {
+    const mode=oblique?'ob':'iso', title=oblique?'斜二轴测':'正等轴测', list=oblique?OB_KEYS:ISO_KEYS, numbers=oblique?OB:ISO;
+    const s=Math.SQRT1_2, c=Math.sqrt(3)/2;
+    const p=(x,y,z) => oblique
+      ? [22+x+y*.5*s,73+y*.5*s-z]
+      : [57+(x-y)*.82*c,61+(x+y)*.82*.5-z*.82];
+    const fmt=v=>Number(v.toFixed(5));
+    const coords=pair=>pair.map(fmt).join(',');
+    const polygon=(points,style)=>'<polygon class="'+style+'" points="'+points.map(coords).join(' ')+'"/>';
+    const line=(a,b,style)=>'<line class="'+style+'" x1="'+fmt(a[0])+'" y1="'+fmt(a[1])+'" x2="'+fmt(b[0])+'" y2="'+fmt(b[1])+'"/>';
+    const ellipse=(center,rx,ry,style)=>'<ellipse class="'+style+'" cx="'+fmt(center[0])+'" cy="'+fmt(center[1])+'" rx="'+rx+'" ry="'+ry+'"/>';
+    const atFace=(verts,z)=>verts.map(([x,y])=>p(x,y,z));
+    const roof=[[0,0],[60,0],[60,28],[48,40],[0,40]];
+    const bottom=atFace(roof,0), top=atFace(roof,26);
+    const face=(a,b)=>polygon([top[a],top[b],bottom[b],bottom[a]],'shape-face ink3');
+    const coverTop=p(31,19,32), coverBase=p(31,19,26);
+    const rx=oblique?6:4.92, ry=oblique?2.12:4.92;
+    const geometry=
+      line(bottom[0],bottom[1],'ink1 ghost-line')+line(bottom[0],bottom[4],'ink1 ghost-line')+
+      face(1,2)+face(2,3)+face(3,4)+polygon(top,'shape-roof ink3')+
+      polygon([p(15,40,18),p(27,40,18),p(27,40,24),p(15,40,24)],'shape-roof ink2')+
+      line(p(21,40,18),p(21,40,24),'ink1')+
+      ellipse(coverBase,rx,ry,'shape-face ink2')+
+      line([coverTop[0]-rx,coverTop[1]],[coverBase[0]-rx,coverBase[1]],'ink2')+
+      line([coverTop[0]+rx,coverTop[1]],[coverBase[0]+rx,coverBase[1]],'ink2')+
+      ellipse(coverTop,rx,ry,'shape-roof ink2');
+    let dim='';
+    function annotation(i,a,b,offset,textAt,tail) {
+      const key=list[i], v=offset;
+      const from=[a[0]+v[0],a[1]+v[1]],to=[b[0]+v[0],b[1]+v[1]];
+      const tick=q=>line([q[0]-1.1,q[1]+1.1],[q[0]+1.1,q[1]-1.1],'lead');
+      const tx=textAt[0],ty=textAt[1];
+      dim+='<g class="svg-link" id="ann-'+key+'" data-locate="'+key+'" role="button" tabindex="0" aria-label="定位'+
+        esc(FIELD_LABEL[key])+'">'+line(a,from,'lead')+line(b,to,'lead')+line(from,to,'lead')+tick(from)+tick(to)+
+        '<rect class="svg-hit" x="'+(tx-15)+'" y="'+(ty-4.6)+'" width="30" height="6.3" rx="1"/>'+
+        '<text class="svg-label" x="'+tx+'" y="'+ty+'" text-anchor="middle">'+AXES[i]+' '+
+        '<tspan id="dim-'+key+'">'+numbers[i]+'</tspan>'+tail+'</text></g>';
+    }
+    if (oblique) {
+      annotation(0,p(0,0,26),p(60,0,26),[0,-12],[52,34],'');
+      annotation(1,p(60,0,0),p(60,40,0),[12,0],[103,69],'');
+      annotation(2,p(0,0,0),p(0,0,26),[-10,0],[14,62],'');
+    } else {
+      annotation(0,p(0,40,0),p(60,40,0),[-4,9],[47,99],'');
+      annotation(1,p(60,0,0),p(60,40,0),[8,3],[100,91],'');
+      annotation(2,p(0,40,0),p(0,40,26),[-9,0],[16,67],'');
+    }
+    const triadFrom=oblique?[110,24]:[109,22];
+    const ends=oblique?[[120,24],[118,32],[110,13]]:[[119,27.77],[99,27.77],[109,10.45]];
+    const triad=ends.map((b,i)=>line(triadFrom,b,'lead')+
+      '<text class="svg-label svg-scale" x="'+(b[0]+(i===1&&!oblique?-3:1.5))+'" y="'+(b[1]+.5)+'">'+AXES[i]+'</text>').join('');
+    const scale=line([10,109],[20,109],'scale-line')+line([10,107.5],[10,110.5],'scale-line')+
+      line([20,107.5],[20,110.5],'scale-line')+
+      '<text class="svg-label svg-scale" x="23" y="110">1000 mm</text>'+
+      '<text class="svg-label svg-scale" x="73" y="110">图上三向：mm</text>';
+    return '<figure class="sheet"><figcaption><strong>'+title+'</strong><span>'+ (oblique?'y 轴系数 0.5':'三轴系数 0.82')+
+      '</span></figcaption><svg id="plot-'+mode+'" viewBox="0 0 132 115" role="group" aria-labelledby="svg-title-'+mode+
+      '"><title id="svg-title-'+mode+'">'+title+'基准图：副对象 B 的切角主体、采光罩与南墙高窗</title>'+
+      geometry+triad+dim+scale+'</svg><p class="sheet-note"><span class="mono">1 SVG 单位＝真实 100 mm</span> · '+
+      (oblique?'x、z 轴系数 1 · 罩 1200×424 mm':'三轴两两 120° · 罩 984×984 mm')+'</p></figure>';
+  }
+  $('plots').innerHTML=plot(true)+plot(false);
+
+  let flashTimer=0, flashed=[], savedFocus=null;
+  let exportReceipt=null, submitReceipt=null;
+  const badges = {initial:'预览模式',ready:'工作区就绪',report:'报告未提交'};
+  function clearFlash() {
+    clearTimeout(flashTimer); flashTimer=0;
+    flashed.forEach(el=>el.classList.remove('flash','err-flash'));
+    flashed=[];
+  }
+  function flash(nodes,error) {
+    clearFlash();
+    flashed=[...new Set(nodes.filter(Boolean))];
+    flashed.forEach(el=>el.classList.add(error?'err-flash':'flash'));
+    flashTimer=setTimeout(clearFlash,650);
+  }
+  function showAck() {
+    const e=state.events[state.events.length-1];
+    $('feedback').textContent=e ? e.payload.message : '首环预览；还未记录动作。';
+    const rows=state.events.slice(-8).reverse();
+    $('log').innerHTML=rows.length ? rows.map(item=>'<li><span class="small-no">#'+item.t+
+      '</span>'+esc(item.payload.message)+'</li>').join('') : '<li class="quiet">暂无动作记录。</li>';
+  }
+  function respond(type,data,message,nodes,error=false) {
+    state.events.push({t:state.events.length,type,payload:{...data,message}});
+    const feedback=$('feedback');
+    if (feedback.textContent===message) feedback.textContent='';
+    showAck();
+    flash(nodes,error);
+  }
+  function ringFor(key) { return GROUPS.findIndex(g=>g.includes(key))+1; }
+  function ringName(i) { return '〈'+RINGS[i-1]+'〉'; }
+  function firstPrereq(i) {
+    const p=progress(state).stage_pass;
+    for (let j=0;j<i-1;j++) if (!p[j]) return j+1;
+    return null;
+  }
+  function currentStatus() { return progress(state).stage_pass; }
+  function computedCoef(key,a) {
+    if (OB_KEYS.includes(key) || REV_OB.includes(key)) return key.endsWith('_y') ? slotValue(a,'oblique_coef') : 1;
+    return slotValue(a,'iso_coef');
+  }
+  function prettyTriple(row,joiner='／') {
+    return AXES.map(k=>asText(row[k],'')).join(joiner);
+  }
+  function consistency(cross) {
+    if (cross.agree) return {style:'ok',message:'两套反求一致。'};
+    for (let i=0;i<3;i++) {
+      const k=AXES[i], a=cross.oblique[k], b=cross.isometric[k];
+      if (a!==null && b!==null && a!==b) {
+        return {style:'err',message:'两套反求不一致：'+DIRS[i]+'向差 '+Math.abs(a-b)+' mm。'};
+      }
+    }
+    if (AXES.some(k=>cross.oblique[k]===null || cross.isometric[k]===null)) return {style:'',message:'未录全，暂不能核对两套反求。'};
+    const j=AXES.findIndex((k,i)=>cross.oblique[k]!==REAL[i]);
+    return {style:'err',message:'两套反求逐位相同，但'+DIRS[j]+'向未回到真实尺寸。'};
+  }
+  function fieldHint(k,a) {
+    if (invalidDraft[k]) return '格式无效；'+inputLimit(k)+'，不带单位或空格。';
+    if (k==='oblique_angle') return 'x 水平、z 竖直；本图检验 x—y 朝右的夹角。';
+    if (k==='iso_angle') return '同一个轴间角用于三对轴。';
+    if (k==='oblique_coef') {
+      const v=slotValue(a,k);
+      return '4000 × '+(v===null?'所填系数':roundDisplay(v))+(v===null?'':' ＝ '+roundDisplay(scaleLength(4000,v).paper)+' mm');
+    }
+    if (k==='iso_coef') {
+      const v=slotValue(a,k);
+      return '6000 × '+(v===null?'所填系数':roundDisplay(v))+(v===null?'':' ＝ '+roundDisplay(scaleLength(6000,v).paper)+' mm');
+    }
+    if (LENGTH.includes(k)) {
+      const index=LENGTH.indexOf(k)%3, coef=computedCoef(k,a);
+      return REAL[index]+' × '+(coef===null?'所填系数':roundDisplay(coef)+' ＝ '+roundDisplay(scaleLength(REAL[index],coef).paper)+' mm');
+    }
+    if (REV.includes(k)) {
+      const j=REV.indexOf(k);
+      const paper=slotValue(a,LENGTH[j]), coef=computedCoef(k,a);
+      const v=inverse(paper,coef).real;
+      return (paper===null?'图上长度':roundDisplay(paper))+' ÷ '+
+        (coef===null?'所填系数':roundDisplay(coef))+(v===null?'':' ＝ '+roundDisplay(v)+' mm');
+    }
+    if (k==='area') return '反求净长 × 反求净宽 ÷ 1,000,000';
+    if (k==='ellipse_ob') return 'φ1200 × 0.5 × sin 45°（教学常用值）';
+    if (k==='ellipse_iso') return 'φ1200 × 0.82（教学常用值）';
+    return '';
+  }
+  function renderRules(a) {
+    const ring=state.active_ring, result=state.checked[ring-1];
+    let html='';
+    if (!result) {
+      html='<p class="small quiet">'+(state.started?'当前环待填写或待核对；只显示最近一次核对。':'先点「开始选型」，再核对本环。')+'</p>';
+    } else {
+      html='<ul class="rules-list">'+result.map(c=>{
+        const i=Number(c.id.slice(1))-1;
+        const pending=c.targets.some(k=>!filledKey(a,k) && !invalidDraft[k]);
+        const links=c.targets.map(k=>'<button type="button" class="locate" data-locate="'+k+'">定位 '+esc(FIELD_LABEL[k])+'</button>').join('');
+        return '<li><b class="stamp'+(c.pass?'':' fail')+'">'+c.id+' '+c.actual+'/'+c.threshold+' · '+
+          (c.pass?'通过':pending?'待填写':'待核对')+'</b> '+esc(ruleText(c,i))+
+          '<small>'+esc(lessonBasis(i))+'</small>'+links+'</li>';
+      }).join('')+'</ul>';
+    }
+    if (ring===1) {
+      html+='<p class="small" style="margin-top:6px">'+esc(USAGE)+'<br><small class="quiet">依据：第 6 章 §6.5 三种轴测的分工（已核实）；系数为教学常用值。</small></p>';
+    }
+    if (ring===2) {
+      html+='<p class="small quiet" style="margin-top:6px">容差（教学假设）：角 ±0.5°；系数 ±0.005；各图上长度 ±1 mm。依据：第 6 章 §6.4、§6.5（已核实）。</p>';
+    }
+    if (ring===3) {
+      html+='<p class="small quiet" style="margin-top:6px">容差（教学假设）：R07 各维 ±1 mm；R08 一致性须精确，面积 ±0.01 ㎡；短轴 ±2 mm、长轴 ±1 mm。依据：第 6 章 §6.4、§6.5、§6.6（已核实）。</p>';
+    }
+    if (ring===1 && result) {
+      html+='<p class="small quiet" style="margin-top:6px">图签示例：本图采用斜二轴测，x、z 轴系数 1，y 轴系数 0.5（教学常用值）。依据：第 6 章 §6.4 末段（已核实）。</p>';
+    }
+    $('rules-content').innerHTML=html;
+  }
+  function render() {
+    const a=state.answers, checks=evaluate(state), p=progressFrom(state,checks);
+    const cross=getCrosscheck(a), ring=state.active_ring;
+    Object.assign(state.metrics,makeMetrics(a,checks,cross,p.stage_pass));
+    $('progress').style.setProperty('--turn',(state.metrics.ring_pass_count/3)+'turn');
+    $('progress').setAttribute('aria-valuenow',String(state.metrics.ring_pass_count));
+    $('progress-text').textContent=state.metrics.ring_pass_count+'/3';
+    $('chosen-title').textContent=a.type_choice ? '交底图当前所选：'+a.type_choice : '交底图尚未选型';
+    $('begin').hidden=state.started;
+    $('check-ring').hidden=!state.started;
+    $('next-ring').hidden=!state.started || ring===3;
+    $('next-ring').setAttribute('aria-disabled',String(!p.stage_pass[ring-1]));
+    $('submit-report').setAttribute('aria-disabled',String(!p.stage_pass.every(Boolean)));
+    $('tool-note').textContent=!state.started ? '可先看基准稿；开始后启用答题。'
+      : p.stage_pass[ring-1] ? (ring===3?'三环已确认，可以提交报告。':'已确认；可进入下一环。') : '核对后确认；也可按 Enter 核对数值所在环。';
+    const bad=new Set();
+    state.checked.forEach(result => { if (result) result.forEach(c=>c.targets.forEach(k=>bad.add(k))); });
+    for (let i=1;i<=3;i++) {
+      const nav=$('ring-'+i), mark=$('mark-'+i), answered=GROUPS[i-1].some(k=>filledKey(a,k));
+      const needsReview=i>1 && answered && !p.stage_pass[i-1] && !state.checked[i-1] &&
+        state.events.some(e=>e.type==='check_ring' && e.payload.ring===i);
+      $('form-ring-'+i).hidden=ring!==i;
+      nav.setAttribute('aria-disabled',String(!p.active_allowed[i-1]));
+      if (ring===i) nav.setAttribute('aria-current','step');
+      else nav.removeAttribute('aria-current');
+      mark.classList.toggle('ghost',needsReview);
+      mark.textContent=p.stage_pass[i-1]?'已确认':
+        needsReview?'GHOST · 待复核':
+        !p.active_allowed[i-1]?'锁定':
+        !state.started?'预览':
+        state.checked[i-1]?'待核对':ring===i?'进行中':'可进入';
+    }
+    ANSWER_KEYS.forEach(k=>{
+      const owner=ringFor(k), isInvalid=Boolean(invalidDraft[k]), isBad=bad.has(k);
+      const isEmpty=!filledKey(a,k);
+      controls[k].disabled=!state.started || !p.active_allowed[owner-1];
+      slots[k].classList.toggle('ghost',isEmpty);
+      slots[k].classList.toggle('bad',isBad);
+      slots[k].classList.toggle('invalid',isInvalid);
+      $('slot-mark-'+k).textContent=isInvalid?'ERR 格式':isBad?'ERR':isEmpty?'GHOST':'';
+      if (isBad || isInvalid) controls[k].setAttribute('aria-invalid','true');
+      else controls[k].removeAttribute('aria-invalid');
+      if (SPEC[k]) $('hint-'+k).textContent=fieldHint(k,a);
+    });
+    LENGTH.forEach(k=>{
+      const v=slotValue(a,k);
+      const node=$('dim-'+k), text=String(v===null?SPEC[k].target:v);
+      if (node.textContent!==text) node.textContent=text;
+    });
+    const fact=consistency(cross);
+    $('agreement').className='strip '+fact.style;
+    $('agreement').textContent='一致性：'+(fact.style==='err'?'ERR · ':'')+fact.message;
+    const complete=AXES.every(k=>cross.oblique[k]!==null && cross.isometric[k]!==null);
+    const obArea=complete?cross.oblique.x*cross.oblique.y/1000000:null;
+    const isoArea=complete?cross.isometric.x*cross.isometric.y/1000000:null;
+    $('area-strip').className='strip '+(cross.area_ok?'ok':cross.area!==null?'err':'');
+    $('area-strip').textContent='面积账：'+(complete ?
+      '两套反求计算 '+asText(obArea,'㎡',2)+'／'+asText(isoArea,'㎡',2)+'；录入 '+asText(cross.area,'㎡',2)+'。'
+      : '反求未录全；暂不结算面积。');
+    const counts=keys=>keys.filter(k=>filledKey(a,k)).length;
+    const obs=[
+      ['已选类型',a.type_choice||'未选'],
+      ['已填参数',counts(PARAM)+' / 4'],
+      ['已填图上长度',counts(LENGTH)+' / 6'],
+      ['斜二测反求 · mm',prettyTriple(cross.oblique)],
+      ['正等测反求 · mm',prettyTriple(cross.isometric)],
+      ['一致性',cross.agree?'一致':complete?'未达到同尺寸':'未录全'],
+      ['面积当前录入',asText(slotValue(a,'area'),'㎡',2)],
+      ['已过环',state.metrics.ring_pass_count+' / 3']
+    ];
+    $('observations').innerHTML=obs.map(([label,value])=>'<dt>'+esc(label)+'</dt><dd class="mono">'+esc(value)+'</dd>').join('');
+    renderRules(a);
+  }
+
+  // 所有交互经同一批处理器；仅用户操作写确认与逻辑时钟。
+  function focusAt(el,scroll=false) {
+    if (!el) return;
+    el.focus({preventScroll:true});
+    if (scroll) el.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+  function beginAction() {
+    state.started=true;
+    state.active_ring=1;
+    $('work-badge').textContent=badges.ready;
+    render();
+    focusAt($('title-1'),true);
+    respond('begin',{ring:1},'已进入'+ringName(1)+'。',[$('ring-1'),$('title-1')]);
+  }
+  function navigate(ring) {
+    const lock=firstPrereq(ring);
+    if (lock!==null) {
+      respond('nav_locked',{ring,requires:lock},'先核对通过'+ringName(lock)+'。',[$('ring-'+lock),$('title-'+state.active_ring)],true);
+      return;
+    }
+    state.active_ring=ring;
+    render();
+    focusAt($('title-'+ring),true);
+    respond('navigate',{ring},state.started?'已进入'+ringName(ring)+'。':'正在预览'+ringName(ring)+'；点「开始选型」启用作答。',[$('ring-'+ring),$('title-'+ring)]);
+  }
+  function markField(k) {
+    const nodes=[slots[k]];
+    if (LENGTH.includes(k)) nodes.push($('ann-'+k));
+    return nodes;
+  }
+  function locate(k) {
+    const ring=ringFor(k);
+    if (!ring) return;
+    if (!state.started) {
+      respond('locate_locked',{key:k},'该槽尚未启用，先点「开始选型」。',[$('begin'),$('ring-1')],true);
+      return;
+    }
+    const lock=firstPrereq(ring);
+    if (lock!==null) {
+      respond('locate_locked',{key:k,requires:lock},'该槽尚未解锁，先核对'+ringName(lock)+'。',[$('ring-'+lock)],true);
+      return;
+    }
+    if (state.active_ring!==ring) {
+      state.active_ring=ring;
+      render();
+    }
+    focusAt(controls[k],true);
+    respond('locate',{key:k},'已定位〈'+FIELD_LABEL[k]+'〉。',markField(k));
+  }
+  function checkRing() {
+    if (!state.started) {
+      respond('check_locked',{ring:1},'先点「开始选型」。',[$('begin')],true);
+      return;
+    }
+    const ring=state.active_ring;
+    const lock=firstPrereq(ring);
+    if (lock!==null) {
+      respond('check_locked',{ring},'先核对通过'+ringName(lock)+'。',[$('ring-'+lock)],true);
+      return;
+    }
+    const results=evaluate(state).filter((_,i)=>RULES[i].ring===ring);
+    const pass=results.every(c=>c.pass);
+    state.checked[ring-1]=results;
+    state.confirmed[ring-1]=pass;
+    render();
+    const targets=[...new Set(results.flatMap(c=>c.targets))].sort((a,b)=>TARGET_ORDER.indexOf(a)-TARGET_ORDER.indexOf(b));
+    const key=targets[0];
+    if (key) focusAt(controls[key],true);
+    else focusAt($('title-'+ring),true);
+    const summary=results.map(c=>RULES[Number(c.id.slice(1))-1].short+' '+c.actual+'/'+c.threshold).join('、');
+    respond('check_ring',{ring,pass,targets},'本环已核对：'+summary+'。'+
+      (pass?'已写确认。':'请看 ERR 待核槽。'),key?markField(key):[$('title-'+ring),$('ring-'+ring)],!pass);
+  }
+  function answerEdit(el) {
+    const k=el.dataset.answer, ring=ringFor(k);
+    if (!state.started || ring!==state.active_ring || firstPrereq(ring)!==null) {
+      el.value=invalidDraft[k] || state.answers[k];
+      const i=firstPrereq(ring)||1;
+      respond('answer_locked',{key:k},state.started?'该槽尚未启用，请先进入可作答的任务环。':'先点「开始选型」。',[$('ring-'+i)],true);
+      return;
+    }
+    const raw=el.value, priorRaw=invalidDraft[k] || state.answers[k];
+    const valid=raw==='' || (SPEC[k]?numericOk(k,raw).ok:(k==='type_choice'?TYPES:MIXES).includes(raw));
+    if (valid) delete invalidDraft[k];
+    else invalidDraft[k]=raw;
+    const value=valid?raw:'';
+    const changed=raw!==priorRaw;
+    let revoked=false;
+    if (changed) {
+      for (let i=ring-1;i<3;i++) {
+        revoked=revoked || state.confirmed[i] || state.checked[i]!==null;
+        state.confirmed[i]=false;
+        state.checked[i]=null;
+      }
+      state.answers[k]=value;
+      if ($('report-badge').textContent!=='报告未提交') $('report-badge').textContent='报告待更新';
+    }
+    let msg='';
+    if (!valid) msg='〈'+FIELD_LABEL[k]+'〉格式无效，未录入。';
+    else if (k==='type_choice') msg=value?'已选〈'+value+'〉；先问这张图要干什么活。':'已清空交底图选型。';
+    else if (k==='mix') msg=value?'已记录混用辨析选择。':'已清空混用辨析选择。';
+    else if (value==='') msg='已清空〈'+FIELD_LABEL[k]+'〉。';
+    else if (k==='oblique_coef') msg='斜二测 y 向系数已记 '+value+'；4000 × '+value+' ＝ '+roundDisplay(scaleLength(4000,Number(value)).paper)+' mm。';
+    else if (k==='iso_coef') msg='正等测三轴系数已记 '+value+'；6000 × '+value+' ＝ '+roundDisplay(scaleLength(6000,Number(value)).paper)+' mm。';
+    else msg='〈'+FIELD_LABEL[k]+'〉已记 '+value+(SPEC[k].unit?' '+SPEC[k].unit:'')+'。';
+    if (REV.includes(k)) msg+=' '+consistency(getCrosscheck(state.answers)).message;
+    if (revoked) msg+=' 本环及后续确认已撤销，原选择保留。';
+    if (!changed) msg+=' 值未变，保留当前确认。';
+    if (changed) render();
+    const nodes=markField(k);
+    if (REV.includes(k)) nodes.push($('agreement'));
+    if (k==='area') nodes.push($('area-strip'));
+    if (k==='type_choice') nodes.push($('chosen-title'));
+    const mismatch=REV.includes(k) && consistency(getCrosscheck(state.answers)).style==='err';
+    respond('answer_edit',{key:k,ring,changed,accepted:valid},msg,nodes,!valid||mismatch);
+  }
+  function notesEdit(el) {
+    const identityKey=el.dataset.identity, key=identityKey || el.dataset.teacher;
+    const bucket=identityKey?state.identity:state.teacher_review;
+    if (bucket[key]!==el.value && $('report-badge').textContent!=='报告未提交') $('report-badge').textContent='报告待更新';
+    bucket[key]=el.value;
+    $('work-badge').textContent='记录已更新';
+    respond(identityKey?'identity_edit':'teacher_edit',{field:key},
+      identityKey?(key==='name'?'姓名已更新。':'学号已更新。'):'教师留白已更新；不影响环判定。',[$('work-badge')]);
+  }
+
+  function qaQuiet() {
+    return window.__LAB_QA__===true || window.__DRW2_QA__===true || window.__DSB_QA__===true;
+  }
+  function saveFile(parts,mime,name) {
+    const blob=new Blob(parts,{type:mime});
+    const url=URL.createObjectURL(blob);
+    const anchor=document.createElement('a');
+    anchor.href=url;anchor.download=name;
+    try { anchor.click(); }
+    finally { setTimeout(()=>URL.revokeObjectURL(url),1000); }
+  }
+  function exportAction() {
+    const silent=qaQuiet();
+    $('report-badge').textContent='记录已导出';
+    respond('export_json',{qa:silent},'已生成 JSON。'+(silent?'（自检静默，未下载。）':''),[$('report-badge')]);
+    const record=exportRecord();
+    exportReceipt={record,quiet:silent,downloaded:false};
+    if (silent) return;
+    try {
+      saveFile([JSON.stringify(record,null,2)],'application/json;charset=utf-8',ID+'-record.json');
+      exportReceipt.downloaded=true;
+    } catch (_) {
+      $('report-badge').textContent='JSON 下载未启动';
+      respond('download_error',{kind:'json'},'JSON 已生成，但本地下载未能启动。',[$('report-badge')],true);
+    }
+  }
+  function submitAction() {
+    submitReceipt=null;
+    const checks=evaluate(state), pass=progressFrom(state,checks).stage_pass;
+    const i=pass.findIndex(v=>!v);
+    if (i!==-1) {
+      $('report-badge').textContent='报告待核对';
+      respond('submit_locked',{ring:i+1},'还需核对'+ringName(i+1)+'。',[$('ring-'+(i+1)),$('report-badge')],true);
+      return;
+    }
+    const silent=qaQuiet(), pack=reports.take(reportModel(state,checks,pass,getCrosscheck(state.answers)));
+    const resultHtml=pack.resultHtml;
+    submitReceipt={digest:pack.digest,resultHtml,quiet:silent,downloaded:false,posted:false};
+    $('report-badge').textContent='报告已生成';
+    if (silent) {
+      respond('submit_report',{qa:true,local:false,posted:false},'报告已生成。（自检静默，未下载、未回传。）',[$('report-badge')]);
+      return;
+    }
+    try {
+      saveFile([resultHtml],'text/html;charset=utf-8',ID+'-report.html');
+      submitReceipt.downloaded=true;
+    } catch (_) { /* 回传权限和本地保存互不依赖。 */ }
+    try {
+      if (window.parent!==window) {
+        const targetOrigin=originOnly(new URL(window.location.href).searchParams.get('parentOrigin'));
+        if (targetOrigin) {
+          window.parent.postMessage({type:'COURSE_PRACTICE_SUBMIT',resultHtml},targetOrigin);
+          submitReceipt.posted=true;
+        }
+      }
+    } catch (_) { /* 来源参数或平台回传异常时仍保留本地报告。 */ }
+    const local=submitReceipt.downloaded, posted=submitReceipt.posted;
+    respond('submit_report',{qa:false,local,posted},'报告已生成。'+
+      (local?'已启动本地下载。':'本地下载未能启动。')+
+      (posted?'已尝试向平台发送，未确认接收。':'未回传平台。'),[$('report-badge')],!local && !posted);
+  }
+
+  function modalContent() {
+    const tests=selftest();
+    $('diagnostics-count').textContent='通过 '+tests.passed+' / '+tests.total+'；未通过 '+tests.failed+'。';
+    $('diagnostics-tests').innerHTML=tests.tests.map(t=>'<tr><th scope="row">'+esc(t.name)+'</th>'+
+      '<td class="stamp'+(t.pass?'':' fail')+'">'+(t.pass?'通过':'未通过')+'</td><td>'+esc(t.detail)+'</td></tr>').join('');
+    $('diagnostics-state').textContent=JSON.stringify(state,null,2);
+    $('diagnostics-export').textContent=JSON.stringify(exportRecord()).slice(0,400);
+  }
+  function toggleInspect(open) {
+    const dlg=$('diagnostics');
+    if (open && !dlg.open) {
+      savedFocus=document.activeElement;
+      $('work-badge').textContent='自检打开';
+      dlg.showModal();
+      respond('selftest_open',{},'已打开只读自检。',[$('work-badge'),$('diagnostics-title')]);
+      modalContent();
+    } else if (!open && dlg.open) {
+      dlg.close();
+      $('work-badge').textContent=state.started?badges.ready:badges.initial;
+      if (savedFocus && savedFocus.isConnected && savedFocus!==document.body) focusAt(savedFocus);
+      savedFocus=null;
+      respond('selftest_close',{},'已关闭自检。',[$('work-badge')]);
+    }
+  }
+
+  const clickActions = {
+    begin:beginAction,
+    'check-ring':checkRing,
+    'next-ring':()=>navigate(Math.min(3,state.active_ring+1)),
+    'export-json':exportAction,
+    'submit-report':submitAction,
+    inspect:()=>toggleInspect(!$('diagnostics').open),
+    'close-inspect':()=>toggleInspect(false)
+  };
+  function isElement(t) { return t instanceof Element; }
+  const clickable='button,[data-answer],[data-locate],[data-identity],[data-teacher],label,[data-slot]';
+  document.addEventListener('pointerdown',e=>{
+    if (e.button!==0 || !isElement(e.target)) return;
+    const node=e.target.closest(clickable);
+    if (!node || node.matches('[data-slot]') && !node.matches('label')) {
+      if (!e.target.closest('#diagnostics pre')) e.preventDefault();
+    }
+  });
+  document.addEventListener('click',e=>{
+    if (!isElement(e.target)) return;
+    const el=e.target.closest(clickable);
+    if (el && Object.hasOwn(clickActions,el.id)) { clickActions[el.id]();return; }
+    if (el && el.dataset.ring) { navigate(Number(el.dataset.ring));return; }
+    if (el && el.dataset.locate) { locate(el.dataset.locate);return; }
+    if (el && el.matches('label')) {
+      e.preventDefault();
+      const ctl=el.control;
+      if (ctl && !ctl.disabled) focusAt(ctl);
+      if (ctl && ctl.dataset.answer) {
+        const k=ctl.dataset.answer;
+        respond('control_view',{key:k},ctl.disabled?'点「开始选型」后作答。':'查看〈'+FIELD_LABEL[k]+'〉。',ctl.disabled?[slots[k],$('begin')]:markField(k));
+      } else {
+        respond('control_view',{},'已定位填写处；输入后才会更新记录。',[$('work-badge')]);
+      }
+      return;
+    }
+    if (el && el.dataset.answer) {
+      const k=el.dataset.answer;
+      respond('control_view',{key:k},'查看〈'+FIELD_LABEL[k]+'〉，尚未改动记录。',markField(k));
+      return;
+    }
+    if (el && (el.dataset.identity || el.dataset.teacher)) {
+      respond('control_view',{field:el.dataset.identity||el.dataset.teacher},'已定位填写处；输入后才会更新记录。',[$('work-badge')]);
+      return;
+    }
+    if (el && el.dataset.slot && controls[el.dataset.slot].disabled) {
+      respond('control_locked',{key:el.dataset.slot},'点「开始选型」后作答。',[el,$('begin')]);
+      return;
+    }
+    respond('blank',{},'这里不是可操作对象。',[$('stage'),$('diagnostics').open?$('diagnostics-title'):null]);
+  });
+  document.addEventListener('input',e=>{
+    if (!isElement(e.target)) return;
+    const el=e.target;
+    if (el.tagName==='INPUT' && el.dataset.answer) answerEdit(el);
+    else if (el.dataset.identity || el.dataset.teacher) notesEdit(el);
+  });
+  document.addEventListener('change',e=>{
+    if (isElement(e.target) && e.target.tagName==='SELECT' && e.target.dataset.answer) answerEdit(e.target);
+  });
+  document.addEventListener('keydown',e=>{
+    if (e.key==='F9') {
+      e.preventDefault();
+      if (!e.repeat) toggleInspect(!$('diagnostics').open);
+      return;
+    }
+    if (e.isComposing || !isElement(e.target)) return;
+    if ((e.key==='Enter'||e.key===' ') && e.target.matches('g[data-locate]')) {
+      e.preventDefault();locate(e.target.dataset.locate);return;
+    }
+    if (e.key==='Enter' && e.target.matches('input[data-answer]')) {
+      e.preventDefault();checkRing();return;
+    }
+    if (e.key==='Enter' && e.target.matches('select[data-answer]')) {
+      const k=e.target.dataset.answer;
+      respond('control_view',{key:k},'正在确认〈'+FIELD_LABEL[k]+'〉；选项变化时才写记录。',markField(k));
+      return;
+    }
+    if (e.key==='Enter' && e.target.matches('input[data-identity],input[data-teacher]')) {
+      e.preventDefault();
+      respond('control_confirm',{field:e.target.dataset.identity||e.target.dataset.teacher},'当前填写处已记录；不影响环判定。',[$('work-badge')]);
+    }
+  });
+  $('diagnostics').addEventListener('cancel',e=>{e.preventDefault();toggleInspect(false);});
+
+  function reset() {
+    clearFlash();
+    reports.clear();
+    exportReceipt=null;submitReceipt=null;
+    if ($('diagnostics').open) $('diagnostics').close();
+    savedFocus=null;
+    Object.assign(state,fresh());
+    ANSWER_KEYS.forEach(k=>{ delete invalidDraft[k]; controls[k].value=''; });
+    ['student-name','student-id','teacher-comment','teacher-by'].forEach(k=>{$(k).value='';});
+    $('work-badge').textContent=badges.initial;
+    $('report-badge').textContent=badges.report;
+    render();showAck();
+  }
+
+  // 独立夹具：自检不读学生的进度，也不写正式报告缓存。
+  function fixture() {
+    const x=fresh();
+    x.started=true;
+    x.answers.type_choice=TYPES[0];
+    x.answers.mix=MIXES[0];
+    TOL.forEach(row=>row.keys.forEach((k,i)=>{x.answers[k]=String(row.values[i]);}));
+    x.answers.area='24.00';
+    x.confirmed.fill(true);
+    return x;
+  }
+  function variant(changes) {
+    const snap=fixture();
+    Object.assign(snap.answers,changes);
+    return snap;
+  }
+  function oneRule(i,changes={}) { return evaluate(variant(changes))[i].pass; }
+  function gateKeys(obj,keys) {
+    return Boolean(obj) && JSON.stringify(Object.keys(obj))===JSON.stringify(keys);
+  }
+  const EXPORT_KEYS=['lab','ver','user','ts','stage_pass','metrics','teacher_review','events',
+    'type_choice','axis_angle','coef','crosscheck','checks'];
+  function exportShape(out) {
+    const nullableNumber=v=>v===null || Number.isFinite(v);
+    return gateKeys(out,EXPORT_KEYS) &&
+      gateKeys(out.axis_angle,['oblique','isometric']) && Object.values(out.axis_angle).every(nullableNumber) &&
+      gateKeys(out.coef,['oblique_depth','isometric']) && Object.values(out.coef).every(nullableNumber) &&
+      gateKeys(out.crosscheck,['oblique','isometric','agree','area','area_ok']) &&
+      gateKeys(out.crosscheck.oblique,AXES) && gateKeys(out.crosscheck.isometric,AXES) &&
+      AXES.every(k=>nullableNumber(out.crosscheck.oblique[k])&&nullableNumber(out.crosscheck.isometric[k])) &&
+      typeof out.crosscheck.agree==='boolean' && nullableNumber(out.crosscheck.area) && typeof out.crosscheck.area_ok==='boolean' &&
+      out.stage_pass.length===3 && out.stage_pass.every(v=>typeof v==='boolean') &&
+      out.checks.length===9 && out.checks.every((c,i)=>gateKeys(c,['id','pass','actual','threshold','targets','basis']) &&
+        c.id==='R0'+(i+1) && typeof c.pass==='boolean' && Number.isInteger(c.actual) && Number.isInteger(c.threshold) &&
+        Array.isArray(c.targets) && typeof c.basis==='string') &&
+      out.teacher_review.score===null && /^[0-9a-f]{64}$/.test(out.metrics.report_sha256);
+  }
+  function extra() {
+    const f=fixture(), locked=clone(f);
+    locked.confirmed[0]=false;
+    const ell=scaleLength(1200,.354).paper;
+    return {
+      obliqueScale:scaleLength(4000,.5).paper===2000 && scaleLength(6000,1).paper===6000,
+      isometricScale:scaleLength(6000,.82).paper===4920 && scaleLength(4000,.82).paper===3280 && scaleLength(2600,.82).paper===2132,
+      inverseMath:inverse(4920,.82).real===6000 && inverse(2000,.5).real===4000 && inverse(2000,0).real===null,
+      crosscheckAgree:evaluate(f)[7].pass && !oneRule(7,{rev_iso_y:'3999'}),
+      ellipseMath:evaluate(f)[8].pass && ell>=423 && ell<=425,
+      chainLocked:progress(locked).active_allowed[1]===false && progress(f).active_allowed[1]===true
+    };
+  }
+  function selftest() {
+    const tests=[];
+    function test(name,detail,run) {
+      let pass=false;
+      try { pass=run()===true; } catch (_) { pass=false; }
+      tests.push({name,pass,detail});
+    }
+    const equals=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    test('数据完整','21 个有序答案键、14 行容差、两图与校对账目标。',()=>{
+      const fixed='type_choice mix oblique_angle iso_angle oblique_coef iso_coef ob_x ob_y ob_z iso_x iso_y iso_z rev_ob_x rev_ob_y rev_ob_z rev_iso_x rev_iso_y rev_iso_z area ellipse_ob ellipse_iso'.split(' ');
+      return gateKeys(fresh().answers,fixed) && Object.keys(SPEC).length===19 && TOL.length===14 &&
+        equals(OB_KEYS.map(k=>SPEC[k].target),[6000,2000,2600]) &&
+        equals(ISO_KEYS.map(k=>SPEC[k].target),[4920,3280,2132]) &&
+        equals(REV.map(k=>SPEC[k].target),[6000,4000,2600,6000,4000,2600]) &&
+        SPEC.area.target===24 && SPEC.ellipse_ob.target===424 && SPEC.ellipse_iso.target===984;
+    });
+    test('R01 选型','斜二真；正等、三视图及空白假。',()=>oneRule(0) &&
+      !oneRule(0,{type_choice:TYPES[1]}) && !oneRule(0,{type_choice:TYPES[3]}) && !oneRule(0,{type_choice:''}));
+    test('R02 混用','同一套系数通过；画透、看不出与空白不通过。',()=>oneRule(1) &&
+      !oneRule(1,{mix:MIXES[1]}) && !oneRule(1,{mix:MIXES[2]}) && !oneRule(1,{mix:''}));
+    test('R03 轴间角','两向 ±0.5° 边界真；超界与空白假。',()=>oneRule(2) &&
+      ['44.5','45.5'].every(v=>oneRule(2,{oblique_angle:v})) &&
+      ['44.4','45.6',''].every(v=>!oneRule(2,{oblique_angle:v})) &&
+      ['119.5','120.5'].every(v=>oneRule(2,{iso_angle:v})) &&
+      ['119.4','120.6'].every(v=>!oneRule(2,{iso_angle:v})));
+    test('R04 系数','数学容差 ±0.005：半舍入边界真；越界与空白假。',()=>oneRule(3) &&
+      ['0.495','0.505'].every(v=>oneRule(3,{oblique_coef:v})) &&
+      ['0.494','0.506',''].every(v=>!oneRule(3,{oblique_coef:v})) &&
+      ['0.815','0.825'].every(v=>oneRule(3,{iso_coef:v})) &&
+      ['0.814','0.826','0.8',''].every(v=>!oneRule(3,{iso_coef:v})));
+    function unitEdges(i,keys,centers) {
+      return keys.every((k,j)=>[1,-1].every(sign=>
+        oneRule(i,{[k]:String(centers[j]+sign)}) && !oneRule(i,{[k]:String(centers[j]+2*sign)})));
+    }
+    test('R05 斜二长度','三向 ±1 mm 边界真；漏乘 0.5、越界和空白假。',()=>oneRule(4) &&
+      unitEdges(4,OB_KEYS,OB) && !oneRule(4,{ob_y:'4000'}) && !oneRule(4,{ob_y:''}));
+    test('R06 正等长度','三向 ±1 mm 边界真；用实长代替图长与越界假。',()=>oneRule(5) &&
+      unitEdges(5,ISO_KEYS,ISO) && !oneRule(5,{iso_x:'6000'}) && !oneRule(5,{iso_z:'2600'}));
+    test('R07 反求','六维 ±1 mm 边界真；未除系数与缺值假。',()=>oneRule(6) &&
+      unitEdges(6,REV,REAL.concat(REAL)) && !oneRule(6,{rev_ob_y:'2000'}) &&
+      !oneRule(6,{rev_iso_x:'4920'}) && !oneRule(6,{rev_iso_y:''}));
+    test('R08 一致与面积','严格同尺寸；23.99／24.01 真；面积越界、错维、缺值假。',()=>{
+      const missing=getCrosscheck(variant({rev_iso_z:''}).answers);
+      return oneRule(7) && oneRule(7,{area:'24.01'}) && oneRule(7,{area:'23.99'}) &&
+        !oneRule(7,{area:'24.02'}) && !oneRule(7,{area:'23.98'}) && !oneRule(7,{rev_iso_y:'3999'}) &&
+        !oneRule(7,{rev_iso_y:'4001',rev_ob_y:'4001'}) && !oneRule(7,{rev_iso_z:''}) &&
+        missing.isometric.z===null && missing.area===null && missing.area_ok===false && missing.agree===false;
+    });
+    test('R09 椭圆','按 §4.1：422／426 真，420／421／427 假；983／985 真。',()=>oneRule(8) &&
+      ['422','426'].every(v=>oneRule(8,{ellipse_ob:v})) &&
+      ['420','421','427',''].every(v=>!oneRule(8,{ellipse_ob:v})) &&
+      ['983','985'].every(v=>oneRule(8,{ellipse_iso:v})) &&
+      ['982','986'].every(v=>!oneRule(8,{ellipse_iso:v})));
+    test('数字语法','空串、单位、逗号、中文、负数、科学计数、超精度与超范围均拒绝。',()=>
+      ['','45°','四十五','-45','4e1','45\n',' 45','180.1','45.55'].every(v=>!numericOk('oblique_angle',v).ok) &&
+      ['6,000','6000mm','10000','2.22'].every(v=>!numericOk('ob_x',v).ok) &&
+      !numericOk('oblique_coef','0.505').ok && !numericOk('iso_coef','2.01').ok &&
+      !numericOk('rev_ob_x','6000.0').ok && !numericOk('ellipse_ob','424.0').ok &&
+      numericOk('oblique_angle','180').value===180 && numericOk('ob_x','9999.9').ok &&
+      numericOk('area','9999.99').ok && numericOk('area','0').value===0 && !numericOk('not-a-field','1').ok);
+    test('解锁链','先开始；全对还要确认；撤先修拦后环。',()=>{
+      const s=fixture(), before=progress(s);
+      s.confirmed[0]=false;
+      const after=progress(s);
+      s.started=false;s.confirmed[0]=true;
+      return before.stage_pass.every(Boolean) && after.stage_pass.every(v=>!v) &&
+        !after.active_allowed[1] && !after.active_allowed[2] && !progress(s).stage_pass.some(Boolean);
+    });
+    test('导出结构','固定键序、空值、逻辑布尔、前导零与教师留白。',()=>{
+      const x=fixture(), cache=newReportCache();
+      x.identity={name:'核对',student_id:'0006'};
+      const a=makeExport(x,'2026-11-05T00:00:00.000Z',cache);
+      const b=makeExport(fresh(),'2026-11-05T00:00:00.000Z',cache);
+      return exportShape(a) && exportShape(b) && a.user==='姓名：核对；学号：0006' &&
+        b.user==='匿名' && b.axis_angle.oblique===null && b.crosscheck.oblique.x===null;
+    });
+    test('导出确定性','仅 ts 变化，且评估、进度与导出均不修改传入夹具。',()=>{
+      const x=fixture(), original=JSON.stringify(x), cache=newReportCache();
+      const a=makeExport(x,'2026-11-05T00:00:00.000Z',cache),b=makeExport(x,'2026-11-05T00:00:01.000Z',cache);
+      const independent=evaluate(x);
+      independent[0].targets.push('测试');
+      delete a.ts;delete b.ts;
+      return equals(a,b) && JSON.stringify(x)===original && evaluate(x)[0].targets.length===0;
+    });
+    test('SHA-256','ASCII abc、空串及 UTF-8 非 ASCII 固定向量。',()=>
+      sha256('abc')==='ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad' &&
+      sha256('')==='e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855' &&
+      sha256('你好')==='670d9743542cae3ea7ebe36af56bd53648b0a1126162e78d81a32934a711302e');
+    test('报告口径','身份占位，文本转义，报告缓存复用；报告不自带摘要。',()=>{
+      const x=fixture(), cache=newReportCache(), checks=evaluate(x), stage_pass=progress(x).stage_pass;
+      x.identity.name='"<&>';
+      x.teacher_review.comment='<b>手填</b>';
+      const model=reportModel(x,checks,stage_pass,getCrosscheck(x.answers));
+      const p=cache.take(model), q=cache.take(clone(model));
+      return p===q && p.digest===sha256(p.resultHtml) &&
+        p.resultHtml.includes('姓名：&quot;&lt;&amp;&gt;；学号：该卡未提供') &&
+        p.resultHtml.includes('&lt;b&gt;手填&lt;/b&gt;') &&
+        !p.resultHtml.includes('<b>手填</b>') && !p.resultHtml.includes('report_sha256');
+    });
+    test('回传参数','仅规范 HTTP(S) 来源，拒绝通配、路径、凭据、片段与默认端口别名。',()=>
+      originOnly('https://example.test')==='https://example.test' &&
+      originOnly('http://example.test:8861')==='http://example.test:8861' &&
+      ['', '*','null','file://','ftp://example.test','https://example.test/','https://example.test/a',
+       'https://user@example.test','https://example.test?x=1','https://example.test#x','https://example.test:443',
+       'HTTPS://example.test',' https://example.test'].every(s=>originOnly(s)===null));
+    const passed=tests.filter(t=>t.pass).length, total=tests.length;
+    return {ok:passed===total,passed,failed:total-passed,total,tests};
+  }
+  function smoke() {
+    const steps={entered:false,rejectsBlank:false,chosen:false,params:false,crosschecked:false,exported:false,submitted:false};
+    const previous=Object.getOwnPropertyDescriptor(window,'__LAB_QA__');
+    function set(id,value,eventType) {
+      const el=$(id);
+      el.value=value;
+      el.dispatchEvent(new Event(eventType,{bubbles:true}));
+    }
+    function last(type) {
+      const e=state.events[state.events.length-1];
+      return e && e.type===type ? e : null;
+    }
+    function subsetPass(start,end) { return evaluate(state).slice(start,end).every(c=>c.pass); }
+    try {
+      window.__LAB_QA__=true;
+      reset();
+      $('begin').click();
+      steps.entered=state.started && state.active_ring===1 && Boolean(last('begin')) && !controls.type_choice.disabled;
+      $('check-ring').click();
+      steps.rejectsBlank=state.checked[0]!==null && state.checked[0].every(c=>!c.pass) &&
+        !progress(state).active_allowed[1] && $('ring-2').getAttribute('aria-disabled')==='true' &&
+        $('feedback').textContent.includes('本环已核对') && slots.type_choice.classList.contains('err-flash') &&
+        $('slot-mark-type_choice').textContent==='ERR';
+      set('sel-type',TYPES[1],'change');
+      set('sel-mix',MIXES[0],'change');
+      $('check-ring').click();
+      const badChoice=Boolean(last('check_ring')) && last('check_ring').payload.pass===false && !currentStatus()[0];
+      set('sel-type',TYPES[0],'change');
+      $('check-ring').click();
+      steps.chosen=badChoice && state.active_ring===1 && subsetPass(0,2) && currentStatus()[0];
+      $('ring-2').click();
+      GROUPS[1].forEach(k=>set(idOf(k),k==='ob_y'?'4000':String(SPEC[k].target),'input'));
+      $('check-ring').click();
+      const badParam=state.active_ring===2 && Boolean(last('check_ring')) && !last('check_ring').payload.pass &&
+        state.checked[1].some(c=>c.id==='R05' && !c.pass) && !progress(state).active_allowed[2];
+      set('inp-ob_y','2000','input');
+      $('check-ring').click();
+      steps.params=badParam && subsetPass(2,6) && currentStatus()[1];
+      $('ring-3').click();
+      GROUPS[2].forEach(k=>set(idOf(k),k==='area'?'24.00':String(SPEC[k].target),'input'));
+      $('check-ring').click();
+      steps.crosschecked=state.active_ring===3 && subsetPass(6,9) && currentStatus().every(Boolean);
+      set('student-name','闻笛','input');
+      set('student-id','00014733','input');
+      $('export-json').click();
+      const receipt=exportReceipt;
+      steps.exported=Boolean(receipt && receipt.quiet && !receipt.downloaded && last('export_json') &&
+        exportShape(receipt.record) && receipt.record.stage_pass.every(Boolean) &&
+        receipt.record.user==='姓名：闻笛；学号：00014733' && receipt.record.events.every((e,i)=>e.t===i));
+      $('submit-report').click();
+      steps.submitted=Boolean(submitReceipt && receipt && submitReceipt.quiet &&
+        !submitReceipt.downloaded && !submitReceipt.posted && last('submit_report') &&
+        last('submit_report').payload.qa===true &&
+        submitReceipt.digest===receipt.record.metrics.report_sha256 &&
+        sha256(submitReceipt.resultHtml)===submitReceipt.digest &&
+        $('submit-report').getAttribute('aria-disabled')==='false');
+    } catch (_) {
+      // 保留已完成的步骤，错误步骤由门禁标为未通过。
+    } finally {
+      if (previous) Object.defineProperty(window,'__LAB_QA__',previous);
+      else delete window.__LAB_QA__;
+    }
+    return {ok:Object.values(steps).every(v=>v===true),steps};
+  }
+
+  window.__LAB={
+    id:ID,ver:VER,state,selftest,export:exportRecord,
+    debug:{reset,smoke,extra,evaluate,progress,scaleLength,inverse,numericOk,sha256}
+  };
+  reset();
+})();
+</script>
+</body>
+</html>

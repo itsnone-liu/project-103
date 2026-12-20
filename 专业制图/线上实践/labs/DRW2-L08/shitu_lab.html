@@ -1,0 +1,1479 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DRW2-L08 · 建施图寻宝：分层点选与跨图对数</title>
+<style>
+:root{color-scheme:light;--base:#E9F0EE;--card:#F3F7F5;--ink:#24312E;--blue:#2C6E8F;--err:#B03A2E;--line:color-mix(in srgb,var(--ink) 23%,transparent);--wash:color-mix(in srgb,var(--blue) 10%,var(--card));--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);font:14px/1.55 system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button,input,select,textarea{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:.42em .64em;min-width:0}input,select,textarea{max-width:100%}input[type=checkbox]{accent-color:var(--blue)}button:hover,button[aria-pressed=true],.primary{border-color:var(--blue);background:var(--wash);color:var(--blue)}button[aria-disabled=true]{border-style:dashed}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}textarea{resize:vertical;width:100%}h1,h2,h3,p,ol,ul,dl,pre{margin:0}h1{font-size:clamp(17px,1.7vw,25px);line-height:1.28}h2{font-size:16px}h3{font-size:14px}code,.num,output,.code,.sheetcode{font-family:var(--mono);font-variant-numeric:tabular-nums}small,.muted{font-size:12px}.blue{color:var(--blue)}.err{color:var(--err)}.mast{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--line)}.kicker{color:var(--blue);font-size:12px;letter-spacing:.08em}.head-tools,.tools,.tabs,.steps,.chips{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.meter{display:flex;align-items:center;gap:7px;margin-right:5px;font-size:12px}.meter svg{width:37px;height:37px}.meter circle{fill:none;stroke-width:3}.meter .track{stroke:var(--line)}#meterArc{stroke:var(--blue);stroke-linecap:round}main{display:grid;grid-template-columns:260px minmax(0,1fr) 320px;gap:12px;padding:12px 16px 28px;align-items:start}main>*{min-width:0}.card{background:var(--card);border:1px solid var(--line);border-radius:9px}.pad{padding:13px}.stack>*+*{margin-top:10px}.chapter{padding:8px 0;border-block:1px solid var(--line)}.goals{padding-left:1.5em}.goals li+li{margin-top:8px}.scope{border-left:2px solid var(--blue);padding-left:9px;font-size:12px}.scope div+div{margin-top:5px}#stage{overflow:hidden;position:relative}#stagebar{padding:11px 12px;border-bottom:1px solid var(--line)}.stage-title{display:flex;align-items:start;justify-content:space-between;gap:8px}.stage-title output{color:var(--blue);white-space:nowrap}.tabs,.steps{margin-top:7px}.tabs button,.steps button,.tools button,.chips button{font-size:12px}.tabs button[aria-current=true],.steps button[aria-current=true]{border-color:var(--blue);box-shadow:inset 0 -2px var(--blue)}.view-tools{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:8px 12px;background:var(--base);border-bottom:1px solid var(--line)}.view-tools button[aria-pressed=false]{border-style:dashed}.board{background:var(--card);position:relative}#plate{display:block;width:100%;height:clamp(315px,36vw,555px);touch-action:none;user-select:none;overflow:hidden;background:var(--card)}#plate.drag{cursor:grabbing}#plate text{fill:var(--ink);font-family:system-ui,sans-serif}#plate text.mono{font-family:var(--mono)}#plate .bt{fill:var(--blue)}#plate .ln{stroke:var(--ink);fill:none;stroke-linejoin:round;stroke-linecap:round}#plate .th{stroke-width:2.6}#plate .md{stroke-width:1.6}#plate .fn{stroke-width:.8}#plate .anno{stroke:var(--blue)}#plate .dash{stroke-dasharray:9 4 2 4}#plate .paper{fill:var(--card)}#plate .shade{fill:var(--base)}#plate .solid{fill:var(--ink)}#plate .beacon{fill:none;stroke:var(--blue);stroke-width:1.6;pointer-events:none}#plate .bad{stroke:var(--err)}#plate .ghost{stroke-dasharray:3 3;opacity:.65}#plate .hot{fill:transparent;stroke:transparent;outline:none;cursor:crosshair}#plate .hot:focus-visible{stroke:var(--blue);stroke-width:1.6;stroke-dasharray:3 3}#plate .pulse{stroke-width:2.3}.sheetbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 10px;padding:7px 12px;border-block:1px solid var(--line);background:var(--base);font-size:12px}#stageCue{color:var(--blue);display:block;min-height:2em;padding:4px 12px;font-size:12px;overflow-wrap:anywhere}.work{padding:0 12px 12px}.subcard{padding:9px;border:1px solid var(--line);border-radius:7px;margin-top:8px}.field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.field{display:flex;flex-direction:column;gap:3px;font-size:12px}.field input,.field select{width:100%}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:7px 0}.actions:last-child{margin-bottom:0}.read-card{padding:6px 0;border-bottom:1px solid var(--line)}.read-card .read-open{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.read-card .read-editor{margin:7px 0 3px}.read-card.is-active .read-open button{border-color:var(--blue);color:var(--blue)}[aria-invalid=true]{border-color:var(--err);outline:1px solid var(--err);outline-offset:1px}.flash{outline:2px solid var(--blue);outline-offset:2px}.flash.bad-field{outline-color:var(--err)}#panel{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto;overflow-wrap:anywhere}#panel section+section{border-top:1px solid var(--line);padding-top:9px}#recent{background:var(--wash);border-left:3px solid var(--blue);padding:7px 8px;margin-top:5px;min-height:2.6em}.suggestions{padding-left:1.35em}.suggestions li+li{margin-top:5px}.suggestions small{display:block;color:var(--blue)}#history{max-height:145px;overflow:auto;padding-left:1.45em;font-size:12px;scrollbar-gutter:stable}.teacher{display:grid;gap:5px}.teacher textarea{min-height:3.7em}.identity{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.overlay{position:fixed;inset:0;z-index:3;background:color-mix(in srgb,var(--base) 83%,transparent);display:grid;place-items:center;padding:15px}.dialog{background:var(--card);width:min(920px,100%);max-height:92vh;overflow:auto;border:2px solid var(--blue);padding:14px}.dialog .stage-title{align-items:center}.dialog table{border-collapse:collapse;width:100%;font-size:12px}.dialog td,.dialog th{border-bottom:1px solid var(--line);padding:4px;text-align:left}.dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;border:1px solid var(--line);padding:7px;background:var(--base);font-size:12px}[hidden]{display:none!important}
+@media(max-width:1099px){main{grid-template-columns:minmax(0,1fr);padding:10px}#panel{position:static;max-height:none}#plate{height:clamp(280px,52vw,550px)}.goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}.goals li+li{margin-top:0}}
+@media(max-width:575px){.goals{display:block}.goals li+li{margin-top:5px}.mast{padding:10px}.meter{margin-right:0}.stage-title{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div><div class="kicker"><span class="num">14733 · DRW2-L08</span>　专业制图 / 第 8 章</div><h1>建施图寻宝：分层点选与跨图对数</h1></div>
+  <div class="head-tools">
+    <div class="meter" aria-label="任务进度，不是总分"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="track" cx="18" cy="18" r="14"/><circle id="meterArc" cx="18" cy="18" r="14" pathLength="3" transform="rotate(-90 18 18)"/></svg><span>任务进度<br><output id="progress">0 / 3 环</output></span></div>
+    <button type="button" data-act="export" id="exportBtn">导出 JSON</button>
+    <button type="button" data-act="submit" class="primary" id="submitBtn" aria-disabled="true">提交报告</button>
+    <button type="button" data-act="qa" aria-keyshortcuts="F9">F9 自检</button>
+  </div>
+</header>
+<main>
+  <aside id="task" class="card pad stack">
+    <div class="kicker">任务卡 / 图纸交接</div>
+    <h2>替江晓白核对一套建施图</h2>
+    <p>你是第一次接手建施图交接的专科一年级学员。青禾巷 17 号二层文具工作室（教学假设）只问三件事：符号归哪一部分？高度从哪张图、哪个位置取？向不同的人报尺寸，得从哪条线量起？</p>
+    <p class="chapter small"><b>已核实：</b>14733《专业制图》第 8 章《建筑施工图识读：房子的出厂说明书》；CP4 收尾、CP5 前置。</p>
+    <h3>本轮目标</h3>
+    <ol class="goals">
+      <li>先看封面、目录和图签，再打开图面；点出轴号、构造柱、剖切及索引等目标，并归部。</li>
+      <li>先列数名，再从指定图版取值。每格保存点位和自己的依据句；错答及自报犹豫的格子要重答。</li>
+      <li>校对窗台、窗高、窗顶，区分层高、梁底标高和完成面起算的净高。</li>
+      <li>按交接对象选尺寸体系，写出门洞三口径和面积差，留下线上线下对照凭据。</li>
+    </ol>
+    <h3>操作提示</h3>
+    <p class="small">先点「开始读图」。可用滚轮或按钮缩放、按住图面拖移，也可用 Tab 找图中可操作点，按 Enter 或空格点选。依据句请用自己的话；程序只核填写和位置，句意留给教师判断。</p>
+    <div class="scope">
+      <div><b>教学假设：</b>模拟图版，非实拍。本卡只判读，不出新图；不上传图纸照片。案例、图号、图上点位和检收阈值均为教学假设。</div>
+      <div><b>教学常用值：</b>案例内尺寸、标高、面积和图签比例供读图练习，不是现场实测或实际下单量。</div>
+      <div><b>须核验：</b>GB/T 50001《房屋建筑制图统一标准》、GB/T 50104《建筑制图标准》。现行版本、条文、现场尺寸及工程条件另核；本卡不作合规结论。</div>
+    </div>
+  </aside>
+  <section id="stage" class="card" aria-label="读图工作区">
+    <div id="stagebar">
+      <div class="stage-title"><div><div class="kicker">图版 / 读图台</div><h2 id="stageTitle">教学封面</h2></div><output id="viewBadge">缩放 1.00×</output></div>
+      <div class="steps" aria-label="读图顺序">
+        <button type="button" class="primary" data-act="start">开始读图</button>
+        <button type="button" data-act="cover">封面</button><button type="button" data-act="catalog">目录</button>
+        <button type="button" data-act="title">图签</button><button type="button" data-act="drawing">图面</button>
+      </div>
+      <div id="sheetTabs" class="tabs" aria-label="切换图版"></div>
+    </div>
+    <div class="view-tools"><div id="layerTools" class="tools" aria-label="图层开关"></div><div class="tools"><button type="button" data-act="minus" aria-label="缩小">−</button><button type="button" data-act="plus" aria-label="放大">＋</button><button type="button" data-act="home">复位视图</button></div></div>
+    <div class="board">
+      <svg xmlns="http://www.w3.org/2000/svg" id="plate" viewBox="0 0 880 600" preserveAspectRatio="xMidYMid meet" role="group" aria-label="教学图版，可按 Tab 到达图上点位">
+        <defs><clipPath id="paperClip"><rect width="880" height="600"/></clipPath></defs>
+        <g clip-path="url(#paperClip)"><g id="paper"></g><g id="marks" aria-hidden="true"></g></g>
+      </svg>
+    </div>
+    <div class="sheetbar"><span id="titleBlock"></span><span>粗 / 中 / 细 <span class="num">2.6 / 1.6 / 0.8</span>（教学假设：SVG 逻辑单位）</span></div>
+    <output id="stageCue"></output>
+    <div class="work">
+      <div class="chips" aria-label="任务环">
+        <button type="button" data-act="ring" data-ring="1">一 · 分层寻宝</button>
+        <button type="button" data-act="ring" data-ring="2">二 · 跨图对数</button>
+        <button type="button" data-act="ring" data-ring="3">三 · 报数带体系</button>
+      </div>
+      <div id="ring1" class="subcard stack">
+        <h3>分层寻宝 <output id="foundCount" class="num"></output></h3>
+        <p class="small">打开图面，点图上符号，再按六部分归类。各项须经核对（教学假设）。</p>
+        <div id="pendingInfo" class="small blue"></div>
+        <div class="actions"><label for="group">归入</label><select id="group" data-field="group"></select><button type="button" data-act="finding" class="primary">核对归属</button></div>
+      </div>
+      <div id="ring2" class="subcard stack" hidden>
+        <h3>跨图对数</h3><button type="button" data-act="names" class="primary">列出数名</button>
+        <div id="readsZone" hidden>
+          <p class="small">先选行，再切图点源。同一张图上的两个标注不能互换；尺寸框只填数字，单位为 mm。</p>
+          <div id="readRows"></div>
+          <div class="subcard stack">
+            <h3>详图回指</h3>
+            <p class="small">先切到窗台详图，读图签并登记；再回 P-01，在南窗附近点引出圈。详图只核对定位和做法。</p>
+            <div class="actions"><button type="button" data-act="detailTitle">已读详图图签</button><output id="detailStatus"></output></div>
+            <div class="actions"><label for="detailNode">索引编号</label><select id="detailNode" data-field="detail.node"><option value="">请选择</option><option>3</option><option>3/8-3</option><option>1-1</option></select><button type="button" data-act="detailCheck">核对回指</button></div>
+          </div>
+          <div id="chainZone" class="subcard stack" hidden>
+            <h3>四条差值与正误对照</h3>
+            <p class="small">参考数从立面与剖面读，不从题面反推。所有差、标高和复算窗顶输入单位为 mm。</p>
+            <div id="chainFields" class="field-grid"></div>
+            <div class="subcard stack">
+              <p class="small">正链：已确认的窗台 ＋ 你从立面录的窗高 ＝ 窗顶。<br>固定错抄链：<span class="num">2399 − 2300 ＝ 100 mm</span>（教学假设：把中部吊顶错抄为 2399 mm）。请判真假，再填实际差。</p>
+              <div class="field-grid" id="contrastFields"></div>
+            </div>
+            <div class="actions"><button type="button" class="primary" data-act="chainCheck">核对复算与错链</button><output id="chainStatus"></output></div>
+          </div>
+        </div>
+      </div>
+      <div id="ring3" class="subcard stack" hidden>
+        <h3>报数带体系</h3>
+        <div id="sceneFields" class="field-grid"></div>
+        <div class="subcard stack">
+          <h3>门洞三口径</h3>
+          <p class="small">仅沿用本章算例记账约定：轴线栏从内皮读数减半墙厚，外皮栏在内皮读数上加墙厚。轴线栏不是可在图上量的线段，不用于下单。</p>
+          <div id="doorFields" class="field-grid"></div>
+        </div>
+        <div class="subcard stack">
+          <h3>面积账</h3><p class="small">按净尺寸、轴线外包各算一笔并记差额。先分别记至百分之一平方米，再相减（教学假设）。外包面积不是可用面积。</p>
+          <div id="areaFields" class="field-grid"></div>
+        </div>
+        <div class="actions"><button type="button" class="primary" data-act="sizeCheck">核对报数</button><output id="sizeStatus"></output></div>
+      </div>
+    </div>
+  </section>
+  <aside id="panel" class="card pad stack">
+    <section aria-labelledby="obsTitle"><div class="kicker">01 / 客观记录</div><h2 id="obsTitle">观察层</h2><p id="recent" role="status" aria-live="polite">尚未开始。先查看教学封面。</p><p id="obsCounts" class="small num"></p></section>
+    <section aria-labelledby="ruleTitle"><div class="kicker">02 / 逐条核对</div><h2 id="ruleTitle">规则建议层</h2><ul id="rules" class="suggestions small"></ul></section>
+    <section aria-labelledby="teacherTitle"><div class="kicker">03 / 手填留白</div><h2 id="teacherTitle">教师判断层</h2><div class="teacher">
+      <label class="field">评语<textarea rows="2" data-field="teacher.comment"></textarea></label>
+      <label class="field">署名<input type="text" data-field="teacher.by"></label>
+      <p class="small">依据句的准确性由教师判断；程序不填评语，不给总分。</p>
+    </div></section>
+    <section aria-labelledby="recordTitle"><h3 id="recordTitle">操作记录（最近在前）</h3><ol id="history"></ol></section>
+    <section aria-labelledby="idTitle"><h3 id="idTitle">提交身份</h3><div class="identity">
+      <label class="field">姓名<input type="text" autocomplete="name" data-field="identity.name"></label>
+      <label class="field">学号<input type="text" class="num" autocomplete="off" data-field="identity.studentNo"></label>
+    </div><p class="small">姓名与学号仅写入你的导出与提交报告。</p></section>
+  </aside>
+</main>
+<div id="overlay" class="overlay" hidden>
+  <section class="dialog card stack" role="dialog" aria-modal="true" aria-labelledby="qaTitle">
+    <div class="stage-title"><div><div class="kicker">F9 / 只读检查</div><h2 id="qaTitle">实验自检</h2></div><button type="button" data-act="qaClose">关闭自检</button></div>
+    <p id="qaStatus" class="blue small"></p><div id="qaTests"></div><h3>当前状态快照</h3><pre id="qaState"></pre><h3>导出预览（前 400 字符）</h3><pre id="qaExport"></pre>
+  </section>
+</div>
+<script>
+(function(){
+'use strict';
+const ID='DRW2-L08', VER='1.0', CONTRACT='drw-lab-v1', COMMON='(教学常用值)', ASSUMED='(教学假设)', MISSING='该卡未提供';
+const W=880,H=600,MAXZ=2.5,MINZ=1,ZOOM=.25,HIT=14,DRAG=5,FLASH=650,TEXT=[6,120],REASON=[4,120];
+const D={
+  room:{net:[5600,4500],axis:[5840,4740],outer:[6080,4980],wall:240,half:120,glass:120,column:[240,240]},
+  door:{w:900,h:2100,offset:900},south:{w:1800,h:1400},east:{w:1200,h:1200,sill:1400},
+  z:{base:0,finish:20,sill:900,head:2300,beam:2440,ceiling:2400,edge:2600,storey:2800},
+  wrong:{ceiling:2399,claimed:100},
+  detail:{index:'3/8-3',node:'3',mother:'P-01',part:'南墙主窗',version:'R01',materials:['石材台面','窗台砖','抹灰']},
+  plan:{outer:[258,126,622.8,424.8],inner:[272.4,140.4,608.4,410.4],axisX:[265.2,615.6],axisY:[133.2,417.6],scale:.06,bar:1000}
+};
+const Z=D.z, ROOM=D.room, FLOOR_Y=408, levelY=n=>FLOOR_Y-.08*n;
+const AREAS={net:Math.round(ROOM.net[0]*ROOM.net[1]/10000),axis:Math.round(ROOM.axis[0]*ROOM.axis[1]/10000)};
+AREAS.diff=AREAS.axis-AREAS.net;
+const DOORS={net:D.door.w,axis:D.door.w-ROOM.half,outer:D.door.w+ROOM.wall};
+const DELTAS={window:Z.head-Z.sill,beamClear:Z.beam-Z.finish,floorBeam:Z.storey-Z.beam,ceilingGap:Z.ceiling-Z.head};
+const GROUPS=['封面','目录','总平面图','建筑施工图','详图','施工说明'];
+const SHEETS={
+  cover:{name:'教学封面',num:'',ratio:'',group:0},catalog:{name:'教学目录',num:'',ratio:'',group:1},
+  site:{name:'总平面图',num:'S-01',ratio:'1:500',group:2},plan:{name:'二层平面图',num:'P-01',ratio:'1:100',group:3},
+  elev:{name:'南立面图',num:'E-01',ratio:'1:50',group:3},sect:{name:'1-1 剖面图',num:'X-01',ratio:'1:50',group:3},
+  detail:{name:'南窗窗台详图',num:'8-3',ratio:'1:20',group:4},notes:{name:'施工说明',num:'N-01',ratio:'',group:5}
+};
+const LAYERS={axis:'轴网层',wall:'墙体层',opening:'门窗洞口层',level:'标高层',index:'索引符号层'};
+const point=(key,sheet,layer,x,y,group)=>({key,sheet,layer,x,y,group});
+const TARGETS=[
+  point('cross','plan','axis',265.2,133.2,3),point('bubble','plan','axis',265.2,455,3),
+  point('column','plan','wall',615.6,393.6,3),point('sillBuild','detail','wall',436,296,4),
+  point('door','plan','opening',554.4,133.2,3),point('southWin','plan','opening',440.4,417.6,3),
+  point('headMark','elev','level',590,224,3),point('floorMark','sect','level',676,408,3),
+  point('cut','plan','index',470,97,3),point('ref','plan','index',508,464,3),
+  point('legend','notes','index',286,248,5)
+];
+const TARGET_NAME={cross:'1/A 轴线交点',bubble:'1 号轴圈',column:'东墙填实构造柱',sillBuild:'南窗窗台做法',door:'北门洞口',southWin:'南窗洞口',headMark:'南窗顶标高',floorMark:'结构面标高',cut:'1-1 剖切号',ref:'南窗索引圈 3/8-3',legend:'构造柱图例'};
+const mapByKey=a=>Object.fromEntries(a.map(h=>[h.key,h]));
+const T=mapByKey(TARGETS);
+const RPOINTS=[point('zStorey','sect','level',676,184),point('zBeam','sect','level',630,251),point('zSill','plan','level',397,465),T.headMark,T.ref];
+const RP=mapByKey(RPOINTS);
+const ROWS={
+  storey:{name:'层高',key:'zStorey',value:Z.storey,pos:'剖面层高标高栏',base:'本层到上层楼面'},
+  beam:{name:'北侧梁底',key:'zBeam',value:Z.beam,pos:'引线指北侧梁底',base:'结构面起算的标高'},
+  sill:{name:'南窗台',key:'zSill',value:Z.sill,pos:'引线指南窗内侧',base:'结构面起算的标高'},
+  head:{name:'南窗顶',key:'headMark',value:Z.head,pos:'引线指南窗顶',base:'结构面起算的标高'}
+};
+const CHAINS={window:'窗高',beamClear:'梁下净空',floorBeam:'楼面至梁底差',ceilingGap:'窗顶至中部吊顶差'};
+const SYSTEMS={net:'净尺寸（内表面之间）',axis:'轴距（轴线之间）',outer:'外皮（外表面之间）',storey:'层高（本层至上层楼面）',beam:'梁底标高（结构面至北梁底）',clear:'净高（完成面至中部吊顶）'};
+const SCENES={
+ owner:{name:'业主问屋里能用多长',want:'net',reading:()=>ROOM.net[0]+' mm'},
+ setout:{name:'瓦工按轴放线',want:'axis',reading:()=>ROOM.axis[0]+' mm'},
+ supplier:{name:'厂家核南立面外轮廓宽度（不问洞口下单量）',want:'outer',reading:()=>ROOM.outer[0]+' mm'},
+ furniture:{name:'自己算地面面积、摆家具',want:'net',reading:()=>ROOM.net.join('×')+' mm'},
+ heightStorey:{name:'报楼层间距',want:'storey',reading:()=>Z.storey+' mm'},
+ heightBeam:{name:'从结构基准报北梁底',want:'beam',reading:()=>Z.beam+' mm'},
+ heightClear:{name:'人在中部吊顶下有多高',want:'clear',reading:()=>Z.ceiling-Z.finish+' mm'}
+};
+const DOOR_LABELS={net:'内皮栏',axis:'轴线栏',outer:'外皮栏'};
+const AREA_LABELS={net:'净面积',axis:'轴线外包',diff:'面积差'};
+const B={
+ R1:'第 8 章 §8.1 封面—目录—图签—图面',R2:'第 8 章 §8.2 轴网定位、§8.3 五步读图、§8.5 图面符号',
+ R3:'第 8 章 §8.1 六部分分工、§8.5 索引',R4:'第 8 章 §8.3 平面窗台、§8.4 剖面层高和梁底、立面窗顶',
+ R5:'第 8 章线上实践步骤；触发与文本阈值'+ASSUMED,R6:'第 8 章 §8.5 目录—图签—图面三头对接',
+ R7:'第 8 章 §8.3、§8.4 跨图对数与完成面换算',R8:'第 8 章 §8.3、§8.4 窗台／窗高／窗顶',
+ R9:'第 8 章 §8.2 尺寸体系、§8.4 高度分工',R10:'第 8 章 §8.2 半墙厚；章末门洞定位算例',
+ R11:'第 8 章 §8.2 三套尺寸体系、章末面积算例'
+};
+const READ_STEPS={idle:'开始读图',cover:'封面',catalog:'目录',title:'图签',drawing:'图面'};
+const clone=x=>JSON.parse(JSON.stringify(x));
+const keys=Object.keys;
+const entries=Object.entries;
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const emptyMap=o=>Object.fromEntries(keys(o).map(k=>[k,'']));
+const q=(s,root=document)=>root.querySelector(s);
+const qa=(s,root=document)=>Array.from(root.querySelectorAll(s));
+const $=s=>document.getElementById(s);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mm=x=>x==null?'未记录':x+' mm '+COMMON;
+const m2=x=>x==null?'未记录':(x/100).toFixed(2)+' ㎡ '+COMMON;
+const plus=n=>n>0?'+'+n:String(n);
+const titleOf=k=>SHEETS[k]?.num||SHEETS[k]?.name||'未记录';
+const ht=(h)=>h?{key:h.key,sheet:h.sheet,layer:h.layer,x:h.x,y:h.y}:null;
+const rule=(r,pass,code)=>({pass:!!pass,code,basis:B[r]});
+function checkReading(step,verified,action,ticket){
+  if(action==='start'&&step==='idle') return {...rule('R1',true,'cover'),step:'cover',verified:false};
+  if(action==='cover'&&step==='cover') return {...rule('R1',true,'catalog'),step:'catalog',verified:false};
+  if(action==='catalog'&&step==='catalog') return {...rule('R1',true,'title'),step:'title',verified:false};
+  if(action==='title'&&step==='title'&&ticket?.num==='P-01'&&ticket.ver===D.detail.version) return {...rule('R1',true,'verified'),step:'title',verified:true};
+  if(action==='drawing'&&step==='title'&&verified) return {...rule('R1',true,'drawing'),step:'drawing',verified:true};
+  return {...rule('R1',false,'sequence'),step,verified:!!verified};
+}
+const freshView=()=>({z:1,tx:0,ty:0});
+const trim=(x)=>typeof x==='string'?x.trim():null;
+function lengthValue(raw){
+  const s=trim(raw);
+  return s!==null&&/^[0-9]{1,5}$/.test(s)?Number(s):null;
+}
+function areaValue(raw){
+  const s=trim(raw);
+  if(s===null||!/^[0-9]{1,5}(?:\.[0-9]{1,2})?$/.test(s)) return null;
+  const [a,b='']=s.split('.');
+  return Number(a)*100+Number(b.padEnd(2,'0'));
+}
+function textOK(raw,[min,max]){
+  const s=trim(raw);
+  return s!==null&&[...s].length>=min&&[...s].length<=max&&/\p{L}/u.test(s);
+}
+const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+const bounded=(z,tx,ty)=>({z,tx:clamp(tx,W*(1-z),0),ty:clamp(ty,H*(1-z),0)});
+function toView(rect,client){
+  if(!rect||!client||!(rect.width>0&&rect.height>0)) return null;
+  const x=(client.clientX??client.x)-(rect.left??rect.x??0),y=(client.clientY??client.y)-(rect.top??rect.y??0);
+  const s=Math.min(rect.width/W,rect.height/H);
+  const vx=(x-(rect.width-W*s)/2)/s,vy=(y-(rect.height-H*s)/2)/s;
+  return Number.isFinite(vx)&&Number.isFinite(vy)&&vx>=-1e-9&&vx<=W+1e-9&&vy>=-1e-9&&vy<=H+1e-9?{x:clamp(vx,0,W),y:clamp(vy,0,H)}:null;
+}
+function toPaper(view,rect,client){
+  const v=toView(rect,client);
+  return v&&view&&view.z>0&&[view.z,view.tx,view.ty].every(Number.isFinite)?{x:(v.x-view.tx)/view.z,y:(v.y-view.ty)/view.z}:null;
+}
+function candidates(sheet,ring,layers){
+  return (ring===1?TARGETS:ring===2?RPOINTS:[]).filter(h=>h.sheet===sheet&&layers?.[h.layer]===true);
+}
+function hitTest(sheet,ring,layers,p){
+  if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y))return null;
+  let k=null,best=Infinity;
+  for(const h of candidates(sheet,ring,layers)){
+    const d=(p.x-h.x)**2+(p.y-h.y)**2;
+    if(d>HIT*HIT+1e-9)continue;
+    if(d<best-1e-9||(Math.abs(d-best)<=1e-9&&(k===null||h.key<k))){k=h.key;best=d;}
+  }
+  return k;
+}
+const sameSource=(s,h)=>!!s&&!!h&&s.key===h.key&&s.sheet===h.sheet&&s.layer===h.layer;
+function checkFinding(hitKey,group){
+  const h=own(T,hitKey)?T[hitKey]:null;
+  return !h?rule('R3',false,'noPoint'):group===GROUPS[h.group]?rule('R3',true,'groupOK'):rule('R3',false,'groupWrong');
+}
+function checkRead(rowKey,draft,prior){
+  const row=own(ROWS,rowKey)?ROWS[rowKey]:null;
+  const v=lengthValue(draft?.valueRaw);
+  if(!row)return rule('R4',false,'row');
+  if(v===null)return rule('R4',false,'number');
+  if(v!==row.value)return rule('R4',false,'value');
+  if(!sameSource(draft?.source,RP[row.key]))return rule('R4',false,'source');
+  if(!textOK(draft?.basis,TEXT))return rule('R4',false,'basisText');
+  const retry=!!(prior?.needsRetry||prior?.last?.pass===false||prior?.pass===false);
+  if(draft?.hesitant)return rule('R5',false,'hesitant');
+  if(retry&&!textOK(draft?.reason,REASON))return rule('R5',false,'retryReason');
+  return retry?rule('R5',true,'retryOK'):rule('R4',true,'readOK');
+}
+function checkDetail(draft){
+  const h=draft?.source;
+  const isOrdered=draft?.signed===true&&draft?.returned===true;
+  return isOrdered&&draft?.node===D.detail.index&&sameSource(h,T.ref)?rule('R6',true,'detailOK'):rule('R6',false,!isOrdered?'detailOrder':'detailPoint');
+}
+const validRead=r=>!!r&&r.dirty===false&&!r.needsRetry&&r.last?.pass===true;
+function readEvidence(rowKey,r){
+  const row=ROWS[rowKey],h=RP[row.key], ok=validRead(r);
+  return {value:ok?lengthValue(r.last.input.valueRaw):null,unit:'mm',sheet:titleOf(h.sheet),position:row.pos,datum:row.base};
+}
+const operand=(raw,sheet,position,datum)=>({value:lengthValue(raw),unit:'mm',sheet:titleOf(sheet),position,datum});
+function checkChains(reads,draft){
+  const r=Object.fromEntries(keys(ROWS).map(k=>[k,readEvidence(k,reads?.[k])]));
+  const height=operand(draft?.winHeight,'elev','南窗竖尺寸','窗台至窗顶');
+  const finish=operand(draft?.finish,'sect','完成面标高引线','结构面起算');
+  const ceiling=operand(draft?.ceiling,'sect','中部吊顶标高引线','结构面起算');
+  const pairsIn=[
+    ['window',r.head,r.sill,height.value===D.south.h,'立面窗高'],
+    ['beamClear',r.beam,finish,finish.value===Z.finish,'完成面标高'],
+    ['floorBeam',r.storey,r.beam,true,''],
+    ['ceilingGap',ceiling,r.head,ceiling.value===Z.ceiling,'中部吊顶标高']
+  ];
+  const pairs=pairsIn.map(([key,left,right,refOK,refName])=>{
+    const entered=lengthValue(draft?.diff?.[key]), have=left.value!==null&&right.value!==null;
+    const difference=have?left.value-right.value:null;
+    const complete=have&&entered!==null,truth=complete&&entered===difference;
+    const pass=truth&&refOK&&difference===DELTAS[key];
+    const fault=left.value===null?left.position:right.value===null?right.position:!refOK?refName:!pass?'差值项':'';
+    return {key,left,right,difference,entered,complete,truth,pass,fault};
+  });
+  const positive=lengthValue(draft?.forward),actual=lengthValue(draft?.actual);
+  const sum=r.sill.value===null||height.value===null?null:r.sill.value+height.value;
+  const posPass=sum!==null&&height.value===D.south.h&&positive===sum&&positive===r.head.value;
+  pairs[0].addition={sill:r.sill.value,height,computed:sum,entered:positive,confirmedHead:r.head.value,pass:posPass};
+  const wrongDifference=D.wrong.ceiling-Z.head, wrongTruth=wrongDifference===D.wrong.claimed;
+  const decision=draft?.decision==='false'||draft?.decision==='true'?draft.decision:null;
+  const negPass=decision==='false'&&!wrongTruth&&actual===wrongDifference;
+  pairs[3].contrast={left:D.wrong.ceiling,right:Z.head,claimed:D.wrong.claimed,difference:wrongDifference,truth:wrongTruth,decision,entered:actual,pass:negPass};
+  const contrastPass=posPass&&negPass;
+  return {pairs,contrastPass,pass:pairs.every(p=>p.truth&&p.pass)&&contrastPass};
+}
+function checkSize(draft){
+  const choices=Object.fromEntries(entries(SCENES).map(([k,s])=>{
+    const selected=own(SYSTEMS,draft?.choices?.[k])?draft.choices[k]:null;
+    const pass=selected===s.want;
+    return [k,{selected,pass,code:pass?'choiceOK':'choiceWrong',basis:B.R9}];
+  }));
+  const pack=(source,expected,labels,parse,r)=>{
+    const out={};
+    for(const k of keys(labels)){
+      const raw=typeof source?.[k]==='string'?source[k]:'';
+      const value=parse(raw);
+      const pass=value===expected[k]&&(r!=='R11'||k!=='diff'||(out.net.value!==null&&out.axis.value!==null&&value===out.axis.value-out.net.value));
+      out[k]={raw,value,pass};
+    }
+    out.pass=keys(labels).every(k=>out[k].pass);
+    out.code=out.pass?'ok':keys(labels).find(k=>!out[k].pass);
+    out.basis=B[r];
+    return out;
+  };
+  const door=pack(draft?.door,DOORS,DOOR_LABELS,lengthValue,'R10'),areas=pack(draft?.areas,AREAS,AREA_LABELS,areaValue,'R11');
+  return {choices,door,areas,pass:entries(choices).every(([,v])=>v.pass)&&door.pass&&areas.pass};
+}
+function draftRead(){
+  return {valueRaw:'',source:null,basis:'',hesitant:false,reason:'',dirty:false,needsRetry:false,last:null,attempts:[]};
+}
+function fresh(){
+  return {readStep:'idle',titleVerified:false,ring:1,namesListed:false,sheet:'cover',layers:Object.fromEntries(keys(LAYERS).map(k=>[k,true])),viewport:freshView(),
+    pending:null,activeRow:null,groupDraft:null,findings:[],reads:Object.fromEntries(keys(ROWS).map(k=>[k,draftRead()])),
+    detailLink:{signed:false,returned:false,node:'',source:null,check:null},chainDraft:{winHeight:'',finish:'',ceiling:'',diff:emptyMap(CHAINS),forward:'',decision:'',actual:''},chainCheck:null,
+    sizeDraft:{choices:emptyMap(SCENES),door:emptyMap(DOOR_LABELS),areas:emptyMap(AREA_LABELS)},sizeCheck:null,stage_pass:[false,false,false],
+    identity:{name:'',studentNo:''},teacher_review:{comment:'',score:null,by:''},events:[],tick:0,lastFeedback:'尚未开始。先查看教学封面。',suggestions:[]};
+}
+const S=fresh();
+function recordRead(rowKey,r){
+  const input=clone({valueRaw:r.valueRaw,source:r.source,basis:r.basis,hesitant:r.hesitant,reason:r.reason});
+  const previous=r.attempts.at(-1);
+  const retry=!!r.needsRetry, verdict=checkRead(rowKey,input,r);
+  const attempt={...verdict,input,retry,original:retry&&previous?clone(previous.input):null,previousCode:retry&&previous?previous.code:null};
+  return {...r,dirty:false,needsRetry:!verdict.pass,last:attempt,attempts:[...r.attempts,attempt]};
+}
+function stagePass(s){
+  const latest=Object.fromEntries(s.findings.map(x=>[x.target,x]));
+  const a=s.readStep==='drawing'&&TARGETS.every(h=>latest[h.key]?.pass===true);
+  const b=a&&s.namesListed&&keys(ROWS).every(k=>validRead(s.reads[k]))&&s.detailLink.check?.pass===true&&s.chainCheck?.pass===true;
+  const c=b&&s.sizeCheck?.pass===true;
+  return [a,b,c];
+}
+const canSubmit=s=>stagePass(s).every(Boolean);
+function dropFrom(s,ring){
+  if(ring<=2)s.chainCheck=null;
+  s.sizeCheck=null;
+}
+function add(type,payload,msg){
+  S.events.push({t:S.tick++,type,payload:{...clone(payload),observation:msg}});
+  S.lastFeedback=msg;
+}
+const item=(r,text,pass)=>({rule:r,text,pass,basis:B[r]});
+const needReading=()=>S.readStep==='title'&&S.titleVerified?'图面':READ_STEPS[S.readStep];
+const readingNeeded=()=>`先完成${needReading()}。`;
+const ready=(ring=S.ring)=>ring===1||S.stage_pass[ring-2]===true;
+const listed=()=>S.namesListed&&keys(ROWS).every(k=>validRead(S.reads[k]));
+const describeSource=s=>s?`${titleOf(s.sheet)} · (${s.x}, ${s.y}) · ${LAYERS[s.layer]} ${ASSUMED}`:'未选来源';
+function findingMessage(a){
+  if(!a.target)return '请先点中可见图层里的目标，再选部类。';
+  return a.pass?`此处归入${a.group}。`:`${a.group||'未选部类'}不对应此点；先核对图号，再改归属。`;
+}
+const READ_MSG={row:'请先选择一个数名。',number:'请填有效毫米数。',value:'数值与该标注不符。',source:'来源未指到本行标注。',basisText:'请补依据句。',hesitant:'这一格须重答，请写当时为什么犹豫，并在重答时取消犹豫勾选。',retryReason:'这一格须重答，请写当时为什么犹豫。',retryOK:'重答与原因已留存。',readOK:'此数与所选标注相符；已记依据句。'};
+function detailMessage(pass){return pass?'详图已回指到平面南窗窗台。':'编号、母图、所指部位要一起对；只看一个圈号不能确认为同一节点。';}
+function chainSuggestions(result){
+  return [...result.pairs.map(p=>item('R7',p.pass?`${CHAINS[p.key]}相减与图面读数相符：${mm(p.difference)}。`:`${CHAINS[p.key]}未对上：先核${p.fault}。${!p.complete?'暂未成式。':p.truth?'算式成立，但题设参考值或来源未对上。':'所填算式不成立。'}`,p.pass)),
+    item('R8',result.contrastPass?'窗链已闭合，错抄算式已判假。':'分别核对正链窗顶和错抄链实际差；不能只凭窗顶数字选真假。',result.contrastPass)];
+}
+function sizeSuggestions(result){
+  return [...entries(result.choices).map(([k,v])=>item('R9',v.pass?`${SCENES[k].name}：此场景用${SYSTEMS[v.selected]}，起算界面已标明。`:`${SCENES[k].name}：此场景不取${SYSTEMS[v.selected]||'未选体系'}；先判断问的是哪两条线或哪两个面。`,v.pass)),
+    item('R10',result.door.pass?'门洞三栏与本题口径一致。':`${DOOR_LABELS[result.door.code]}未对上；这是本题记账约定，不用屏幕图量轴线栏。`,result.door.pass),
+    item('R11',result.areas.pass?'两套面积及其差额对上了。':`${AREA_LABELS[result.areas.code]}未对上；轴线外包不能替代净面积。`,result.areas.pass)];
+}
+function displayName(identity){
+  const name=identity.name.trim(),studentNo=identity.studentNo.trim();
+  return name||studentNo?`姓名：${name||MISSING}；学号：${studentNo||MISSING}`:'匿名';
+}
+function exportPairs(result){
+  return result.pairs.map(({key,left,right,difference,entered,complete,truth,pass,addition,contrast})=>({
+    key,left,right,difference,entered,complete,truth,pass,...(addition?{addition}:{}),...(contrast?{contrast}:{})
+  }));
+}
+function evidence(s){
+  const chains=checkChains(s.reads,s.chainDraft);
+  const size=checkSize(s.sizeDraft);
+  const gate=stagePass(s);
+  const rows=Object.fromEntries(entries(s.reads).map(([k,r])=>[k,{
+    name:ROWS[k].name,datum:ROWS[k].base,valueRaw:r.valueRaw,value:lengthValue(r.valueRaw),source:r.source,basis:r.basis,
+    hesitant:r.hesitant,reason:r.reason,confirmed:validRead(r),dirty:r.dirty,needsRetry:r.needsRetry,last:r.last,attempts:r.attempts,
+    retries:r.attempts.filter(a=>a.retry)
+  }]));
+  return clone({
+    gate,identity:s.identity,teacher_review:s.teacher_review,readStep:s.readStep,findings:s.findings,rows,detail:s.detailLink,
+    chain_pairs:exportPairs(chains),chainChecked:s.chainCheck!==null,contrastPass:chains.contrastPass,
+    size_system:{choices:size.choices,door:size.door,areas:size.areas,checked:s.sizeCheck!==null,pass:gate[2]},
+    counts:{hits:s.events.filter(e=>e.type==='point'&&e.payload.hit===true).length,
+      findingAttempts:s.findings.length,readAttempts:entries(rows).reduce((n,[,r])=>n+r.attempts.length,0),
+      retries:entries(rows).reduce((n,[,r])=>n+r.retries.length,0),
+      detailChecks:s.events.filter(e=>e.type==='detailCheck').length,
+      chainChecks:s.events.filter(e=>e.type==='chainCheck').length,sizeChecks:s.events.filter(e=>e.type==='sizeCheck').length}
+  });
+}
+function makeReport(o){
+  const row=(cells,tag='td')=>'<tr>'+cells.map(v=>`<${tag}>${esc(v)}</${tag}>`).join('')+'</tr>';
+  const table=(heading,rows)=>'<table><thead>'+row(heading,'th')+'</thead><tbody>'+rows.map(r=>row(r)).join('')+'</tbody></table>';
+  const basis=(id,s)=>`<li>${esc(s)} <small>依据：${esc(B[id])}</small></li>`;
+  const readRows=entries(o.rows).map(([k,r])=>[
+    r.name,r.valueRaw===''?'未填写':r.valueRaw+'（mm，学生录入）',describeSource(r.source),r.datum,r.basis||'未填写',r.confirmed?'已核对':r.needsRetry?'须重答':'未经当前核对'
+  ]);
+  const retryRows=entries(o.rows).flatMap(([,r])=>r.attempts.map((a,i)=>[
+    `${r.name} / ${i+1}`,a.retry?'重答':a.input.hesitant?'自报犹豫':'核对',
+    a.original?`${a.original.valueRaw||'空'} mm；${describeSource(a.original.source)}；${a.original.basis||'无依据句'}；${READ_MSG[a.previousCode]||''}`:'—',
+    `${a.input.valueRaw||'空'} mm；${describeSource(a.input.source)}；${a.input.basis||'无依据句'}`,
+    a.input.reason||'—',READ_MSG[a.code]
+  ]));
+  const ops=x=>`${mm(x.value)}；${x.sheet} / ${x.position}；${x.datum}`;
+  const p0=o.chain_pairs[0].addition,p3=o.chain_pairs[3].contrast;
+  const size=o.size_system;
+  const fixtureResult=checkSize({choices:Object.fromEntries(entries(size.choices).map(([k,v])=>[k,v.selected])),door:Object.fromEntries(keys(DOOR_LABELS).map(k=>[k,size.door[k].raw])),areas:Object.fromEntries(keys(AREA_LABELS).map(k=>[k,size.areas[k].raw]))});
+  const foundRows=o.findings.map(a=>[TARGET_NAME[a.target],titleOf(a.sheet),describeSource(T[a.target]),a.group||'未选',a.hit?'命中':'未命中',a.pass?'归部相符':'归部未对上']);
+  const hasErrors=entries(o.rows).some(([,r])=>r.attempts.some(a=>!a.pass))||o.findings.some(x=>!x.pass);
+  const groupReview=o.findings.map(a=>basis('R3',`${TARGET_NAME[a.target]}：${findingMessage(a)}`)).join('');
+  const readReview=entries(o.rows).map(([,r])=>r.last?basis(r.last.basis===B.R5?'R5':'R4',`${r.name}：${READ_MSG[r.last.code]}${r.dirty?' 当前草稿已编辑，须重新核对。':''}`):'').join('');
+  const chainReview=chainSuggestions({pairs:o.chain_pairs.map(p=>({...p,fault:p.left.value==null?p.left.position:p.right.value==null?p.right.position:p.key==='beamClear'&&p.right.value!==Z.finish?'完成面标高':p.key==='ceilingGap'&&p.left.value!==Z.ceiling?'中部吊顶标高':p.key==='window'&&p.addition.height.value!==D.south.h?'立面窗高':'差值项'})),contrastPass:o.contrastPass});
+  return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${ID} 读图交接报告</title><style>
+  :root{--base:#E9F0EE;--card:#F3F7F5;--ink:#24312E;--blue:#2C6E8F;--err:#B03A2E}*{box-sizing:border-box}body{margin:0;padding:20px;background:var(--base);color:var(--ink);font:15px/1.6 system-ui,sans-serif}main{max-width:1080px;margin:auto}section,header{background:var(--card);margin:0 0 12px;padding:14px;border:1px solid var(--blue);border-radius:6px}h1,h2,h3,p{margin:0 0 7px}small,h2{color:var(--blue)}table{width:100%;border-collapse:collapse;margin:0 0 12px;table-layout:fixed;font-size:13px;font-variant-numeric:tabular-nums}td,th{text-align:left;vertical-align:top;padding:5px;border-bottom:1px solid var(--blue)}td,p,li{overflow-wrap:anywhere}code{font-family:ui-monospace,monospace}.pre{white-space:pre-wrap}</style>
+  <main><header><small>14733 专业制图 · ${ID} · 第 8 章 / CP4 收尾、CP5 前置（已核实）</small><h1>建施图寻宝：分层点选与跨图对数</h1>
+  <p>姓名：${esc(o.identity.name.trim()||MISSING)}　学号：${esc(o.identity.studentNo.trim()||MISSING)}</p>
+  <p>A · 青禾巷 17 号二层文具工作室 ${ASSUMED}。模拟图版，非实拍；仅作判读，不出新图。</p>
+  <p>任务进度 ${o.gate.filter(Boolean).length} / 3 环 ${ASSUMED}；不是总分，不作工程合规结论。</p></header>
+  <section><h2>观察层</h2><p>入口：${esc(READ_STEPS[o.readStep])}；命中 ${o.counts.hits} 次，归部核对 ${o.counts.findingAttempts} 次，取数核对 ${o.counts.readAttempts} 次，其中重答 ${o.counts.retries} 次。</p>
+  <h3>寻宝定位与归属</h3>${table(['目标','图号','点位','所选部类','点选','核对'],foundRows)}
+  <h3>四个数名及取数证据</h3>${table(['数名','原输入','图号 / 点位','基准','依据句（学生自述）','状态'],readRows)}
+  <h3>尝试与重答</h3>${table(['数名 / 次序','类型','前次输入与错因','本次输入','犹豫原因','结果'],retryRows)}
+  <p>详图：节点 ${D.detail.node} · ${SHEETS.detail.num} · 母图 ${D.detail.mother} · ${D.detail.part} · ${D.detail.version} ${ASSUMED}。所选 ${esc(o.detail.node||'未选择')}；回指 ${esc(describeSource(o.detail.source))}；${o.detail.check?.pass?'已核对回指':'未确认回指'}。做法：${D.detail.materials.join('／')} ${ASSUMED}，不设分层厚度，也不从详图取独立层高。</p>
+  <h3>复算账（${o.chainChecked?'已核对':'当前草稿，未核对'}）</h3>
+  ${table(['差值链','左值 / 来源 / 基准','右值 / 来源 / 基准','算得','所填（学生录入）','真假 / 判定'],o.chain_pairs.map(p=>[CHAINS[p.key],ops(p.left),ops(p.right),mm(p.difference),p.entered==null?'未填写':p.entered+' mm',(!p.complete?'暂未成式':p.truth?'算式成立':'算式不成立')+'；'+(p.pass?'相符':'未对上')]))}
+  <p>正向窗链：${mm(p0.sill)} ＋ ${mm(p0.height.value)} → ${mm(p0.computed)}；所填 ${p0.entered==null?'未填':p0.entered+' mm'}；确认窗顶 ${mm(p0.confirmedHead)}。</p>
+  <p>${hasErrors?'另列固定教学错链':'无个人错答时以固定教学错链作对照'}：<code>${p3.left} − ${p3.right} ＝ ${p3.claimed} mm</code> ${ASSUMED}；独立求差 ${p3.difference} mm（教学错例复算）；所判 ${p3.decision==='true'?'真':p3.decision==='false'?'假':'未选'}，实际差填 ${p3.entered==null?'未填':p3.entered+' mm'}。</p>
+  <p>高度分工：层高 ${mm(Z.storey)}；北梁底结构标高 ${mm(Z.beam)}；中部净高 <code>${Z.ceiling} − ${Z.finish} ＝ ${Z.ceiling-Z.finish} mm</code> ${COMMON}，从完成面起算。中部净高是本章控制净空，周边吊顶 ${mm(Z.edge)} 不作梁底。</p>
+  <h3>交接报数（${size.checked?'已核对':'当前草稿，未核对'}）</h3>
+  ${table(['交接对象与问题','所选体系 / 起算面','核对与参考报数'],entries(SCENES).map(([k,s])=>[s.name,SYSTEMS[size.choices[k].selected]||'未选',size.choices[k].pass?'相符：'+s.reading()+' '+COMMON:'未对上']))}
+  ${table(['门洞栏名','原输入（mm）','算例记账式','结果'],keys(DOOR_LABELS).map(k=>[DOOR_LABELS[k],size.door[k].raw||'未填',(k==='axis'?`${DOORS.net}−${ROOM.half}＝`:k==='outer'?`${DOORS.net}＋${ROOM.wall}＝`:'')+mm(DOORS[k]),size.door[k].pass?'相符':'未对上']))}
+  ${table(['面积栏名','原输入（㎡）','记账复算','结果'],keys(AREA_LABELS).map(k=>[AREA_LABELS[k],size.areas[k].raw||'未填',(k==='diff'?`${(AREAS.axis/100).toFixed(2)}−${(AREAS.net/100).toFixed(2)}＝`:ROOM[k].join('×')+' mm² → ')+m2(AREAS[k]),size.areas[k].pass?'相符':'未对上']))}
+  <p>外包面积不是可用面积；门洞轴线栏不是实测线段，不作实际下单量。线上可据表内图号、点位及基准复核，线下现场尺寸另核。</p></section>
+  <section><h2>规则建议层</h2><ul>${basis('R1',o.readStep==='drawing'?'已按顺序核对图面入口。':'尚未按顺序完成图面入口。')}${groupReview}${readReview}${basis('R6',detailMessage(o.detail.check?.pass))}${chainReview.map(a=>basis(a.rule,a.text)).join('')}${sizeSuggestions(fixtureResult).map(a=>basis(a.rule,a.text)).join('')}</ul></section>
+  <section><h2>教师判断层</h2><p>依据句准确性留给教师判断；以下仅为手填内容。</p><p class="pre">评语：${esc(o.teacher_review.comment)}</p><p>署名：${esc(o.teacher_review.by)}</p></section>
+  <section><h2>口径与查核入口</h2><p>课程与章次为已核实；案例、图号、点位与本题阈值为教学假设；图纸工程尺寸、比例与复算值是教学常用值，不是现场实测。</p><p>须核验：GB/T 50001《房屋建筑制图统一标准》、GB/T 50104《建筑制图标准》。现行版本、条文、现场尺寸与真实工程条件另核。</p></section></main></html>`;
+}
+const SHA_K=[
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+];
+function sha256(text){
+  const b=new TextEncoder().encode(text),n=b.length,m=Math.ceil((n+9)/64)*64;
+  const a=new Uint8Array(m);a.set(b);a[n]=128;
+  const dv=new DataView(a.buffer),w=new Int32Array(64);
+  dv.setUint32(m-8,Math.floor(n/0x20000000));dv.setUint32(m-4,n*8);
+  const h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const rot=(v,k)=>(v>>>k)|(v<<(32-k));
+  for(let o=0;o<m;o+=64){
+    for(let i=0;i<16;i++)w[i]=dv.getInt32(o+i*4);
+    for(let i=16;i<64;i++){
+      const u=w[i-15],v=w[i-2];
+      w[i]=(w[i-16]+(rot(u,7)^rot(u,18)^(u>>>3))+w[i-7]+(rot(v,17)^rot(v,19)^(v>>>10)))|0;
+    }
+    let [A,C1,C2,F0,E,F1,G,H0]=h;
+    for(let i=0;i<64;i++){
+      const t1=(H0+(rot(E,6)^rot(E,11)^rot(E,25))+((E&F1)^(~E&G))+SHA_K[i]+w[i])|0;
+      const t2=((rot(A,2)^rot(A,13)^rot(A,22))+((A&C1)^(A&C2)^(C1&C2)))|0;
+      H0=G;G=F1;F1=E;E=(F0+t1)|0;F0=C2;C2=C1;C1=A;A=(t1+t2)|0;
+    }
+    const v=[A,C1,C2,F0,E,F1,G,H0];for(let i=0;i<8;i++)h[i]=(h[i]+v[i])|0;
+  }
+  return h.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+}
+let reportCache=null;
+function reportBundle(snapshot){
+  const key=JSON.stringify(snapshot);
+  if(reportCache?.key===key)return reportCache;
+  const resultHtml=makeReport(snapshot);
+  reportCache={key,resultHtml,hash:sha256(resultHtml)};
+  return reportCache;
+}
+function packExport(s,snap,hash,ts){
+  return {
+    lab:ID,ver:VER,user:displayName(snap.identity),ts,stage_pass:snap.gate,
+    metrics:{contract:CONTRACT,...snap.counts,readStep:snap.readStep,reads:snap.rows,detail:snap.detail,
+      chain_checked:snap.chainChecked,contrast_pass:snap.contrastPass,report_sha256:hash},
+    teacher_review:snap.teacher_review,events:clone(s.events),findings:snap.findings,chain_pairs:snap.chain_pairs,size_system:snap.size_system
+  };
+}
+function exportJSON(){
+  const snapshot=evidence(S);
+  return packExport(S,snapshot,reportBundle(snapshot).hash,new Date().toISOString());
+}
+function targetOrigin(search){
+  try{
+    const params=new URLSearchParams(search).getAll('parentOrigin');
+    if(params.length!==1||!/^https?:\/\/[^/?#\\@\s]+\/?$/i.test(params[0]))return null;
+    const u=new URL(params[0]);
+    return (u.protocol==='https:'||u.protocol==='http:')&&!u.username&&!u.password&&u.pathname==='/'&&!u.search&&!u.hash?u.origin:null;
+  }catch(_){return null;}
+}
+function download(bytes,type,name){
+  const u=URL.createObjectURL(new Blob([bytes],{type}));
+  const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1200);
+}
+const svg=$('plate'),paper=$('paper'),marks=$('marks');
+const line=(x1,y1,x2,y2,c='fn')=>`<line class="ln ${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+const rect=(x,y,w,h,c='fn')=>`<rect class="ln ${c}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const path=(d,c='fn')=>`<path class="ln ${c}" d="${d}"/>`;
+const circ=(x,y,r,c='fn')=>`<circle class="ln ${c}" cx="${x}" cy="${y}" r="${r}"/>`;
+const tx=(x,y,s,opt={})=>`<text x="${x}" y="${y}" font-size="${opt.size||14}"${opt.anchor?' text-anchor="'+opt.anchor+'"':''} class="${opt.blue?'bt ':''}${opt.mono?'mono':''}">${esc(s)}</text>`;
+const small=(x,y,s)=>tx(x,y,s,{size:12,blue:true});
+const ntext=(x,y,s,a)=>tx(x,y,s,{size:13,blue:true,mono:true,anchor:a});
+const dash='fn dash';
+const tickMark=(x,y)=>line(x-3,y+3,x+3,y-3,'fn anno');
+function dimH(a,b,y,anchor,text){
+  return line(a,anchor,a,y+5,'fn anno')+line(b,anchor,b,y+5,'fn anno')+line(a,y,b,y,'fn anno')+tickMark(a,y)+tickMark(b,y)+ntext((a+b)/2,y-5,text,'middle');
+}
+function dimV(a,b,x,anchor,text,side=1){
+  return line(anchor,a,x+4,a,'fn anno')+line(anchor,b,x+4,b,'fn anno')+line(x,a,x,b,'fn anno')+tickMark(x,a)+tickMark(x,b)+ntext(x+side*8,(a+b)/2+4,text,side===1?'start':'end');
+}
+const panelRect=(x,y,w,h)=>rect(x,y,w,h,'fn shade');
+function boardFrame(sheet){
+  const s=SHEETS[sheet];
+  return rect(22,20,836,560,'fn')+line(22,72,858,72)+line(22,520,858,520)+
+    tx(43,52,s.name,{size:21})+ntext(837,49,s.num?`建施 / ${s.num}`:'教 学 摘 编','end')+
+    small(43,545,s.num?'图中文字内的工程尺寸、标高、面积及比例均标作 '+COMMON:'图号、版式、索引与坐标 '+ASSUMED+'；模拟图版，非实拍')+
+    small(43,566,s.num?'长度与标高默认单位 mm；出图比例不是屏幕物理比例。':'14733 专业制图 · 第 8 章（已核实）')+
+    ntext(837,545,s.ratio?s.ratio+' '+COMMON:(s.num?'无比例':'版本 R01'),'end')+
+    ntext(837,566,s.num?'R01 '+ASSUMED:'DRW2-L08','end');
+}
+function coverArt(){
+  return panelRect(449,111,369,356)+line(473,422,792,422,'fn dash')+
+    path('M493 332 L628 258 L785 298 L650 374 Z M493 332 V376 L650 418 V374 M650 418 L785 343 V298 M628 258 V304','md')+
+    path('M518 344 V367 L550 375 V351 M567 356 V382 L599 391 V364 M683 365 V382 L752 345 V327','md anno')+
+    path('M518 334 L629 275 L752 307 M650 394 L785 319','fn dash')+
+    small(473,146,'图  A / 交接对象示意')+small(473,451,'只判读 · 不复刻新图')+
+    small(58,140,'DRW2-L08 / CP4 → CP5')+
+    tx(58,195,'建筑施工图识读',{size:30})+tx(58,231,'房子的出厂说明书',{size:20})+
+    line(58,254,390,254,'fn anno')+tx(58,292,'A　青禾巷 17 号',{size:17})+
+    tx(58,321,'二层文具工作室',{size:17})+small(58,350,'虚构案例 '+ASSUMED)+
+    small(58,404,'01 封面 → 02 目录 → 03 图签 → 04 图面')+
+    small(58,436,'先问图面管什么，再问数字从哪里起算。');
+}
+function catalogArt(){
+  let a=tx(57,108,'教学目录 · 对照图号与出图比例',{size:18})+
+    small(60,145,'图号')+small(187,145,'图名')+small(445,145,'出图比例')+small(665,145,'六部分归类')+line(56,157,822,157);
+  keys(SHEETS).slice(2).forEach((k,i)=>{
+    const s=SHEETS[k],y=193+i*46;
+    a+=ntext(60,y,s.num)+tx(187,y,s.name)+tx(445,y,s.ratio?s.ratio+' '+COMMON:'无比例')+tx(665,y,GROUPS[s.group])+line(56,y+13,822,y+13);
+  });
+  return a+small(60,491,'本套另含教学封面、教学目录；正看图签时先核 P-01 / R01。');
+}
+function firstTitleArt(verified){
+  return panelRect(115,145,650,275)+tx(145,195,'首次图签核对',{size:24})+line(145,222,735,222)+
+    tx(145,263,'建施 P-01 · 二层平面图',{size:21})+
+    ntext(145,303,`版本 R01 ${ASSUMED}　/　出图比例 ${SHEETS.plan.ratio} ${COMMON}`)+
+    tx(145,346,'图签说明出图身份，不是屏幕上的比例尺。')+
+    small(145,383,verified?'已核图签。点「图面」进入 P-01。':'核对图号 P-01 与版本 R01，再点上方「图签」。');
+}
+function siteArt(l){
+  let a=tx(54,111,'巷道与建筑位置示意',{size:19})+small(56,139,'本页不标用地实测数。');
+  if(l.axis)a+=path('M110 368 H760 M110 414 H760 M618 115 V445 M668 115 V445','md dash')+small(128,400,'青禾巷 · 道路示意')+
+    path('M746 196 V122 l-8 20 m8 -20 l8 20','md anno')+tx(746,114,'北',{anchor:'middle',blue:true});
+  if(l.wall)a+=rect(259,180,317,152,'th shade')+rect(281,196,273,118,'md')+tx(417,250,'A',{size:34,anchor:'middle'})+
+    small(304,285,'青禾巷 17 号二层文具工作室');
+  return a+small(55,490,'本页只答：朝向、道路、建筑在哪里。');
+}
+function planArt(l){
+  const [x,y,r,b]=D.plan.outer,[ix,iy,ir,ib]=D.plan.inner,[ax,bx]=D.plan.axisX,[ay,by]=D.plan.axisY;
+  const d=T.door,w=T.southWin,sd=D.door.w*D.plan.scale/2,sw=D.south.w*D.plan.scale/2;
+  const dw1=d.x-sd,dw2=d.x+sd,win1=w.x-sw,win2=w.x+sw,eo1=239,eo2=eo1+D.east.w*D.plan.scale;
+  let a=small(47,104,'北 ↑')+small(47,124,'平面 / 二层')+small(47,166,'内皮到内皮：净尺寸')+small(47,185,'轴线到轴线：放线')+small(47,204,'外皮到外皮：外轮廓')+
+    small(675,102,'尺寸索引')+small(675,124,'从量起界面辨读数')+
+    ntext(675,174,`${ROOM.net.join('×')} 净`)+ntext(675,195,`${ROOM.axis.join('×')} 轴距`)+ntext(675,216,`${ROOM.outer.join('×')} 外皮`)+
+    ntext(675,250,`外墙 ${ROOM.wall} / 半墙 ${ROOM.half}`)+ntext(675,272,`玻璃隔断 ${ROOM.glass}`)+small(675,294,'隔断不替代外墙')+
+    line(675,380,735,380,'md anno')+line(675,374,675,386,'fn anno')+line(735,374,735,386,'fn anno')+ntext(675,404,`${D.plan.bar} mm`)+small(675,426,'教学尺条 · 随图缩放');
+  if(l.axis){
+    a+=line(ax,111,ax,445,dash)+line(bx,111,bx,445,dash)+line(228,ay,649,ay,dash)+line(228,by,649,by,dash);
+    for(const [v,lab] of [[ax,'1'],[bx,'2']])a+=circ(v,455,10,'md paper')+tx(v,460,lab,{anchor:'middle'});
+    for(const [v,lab] of [[ay,'A'],[by,'B']])a+=circ(221,v,10,'md paper')+tx(221,v+5,lab,{anchor:'middle'});
+    a+=dimH(ax,bx,113,ay,`${ROOM.axis[0]} 轴距`)+dimH(ix,ir,367,345,`${ROOM.net[0]} 净`)+dimV(iy,ib,300,ix,`${ROOM.net[1]} 净`)+dimH(x,r,500,b,`${ROOM.outer[0]} 外皮`);
+  }
+  if(l.wall){
+    a+=path(`M${dw1} ${y} H${x} V${b} H${win1} V${ib} H${ix} V${iy} H${dw1} Z`,'th shade')+
+      path(`M${dw2} ${y} H${r} V${eo1} H${ir} V${iy} H${dw2} Z`,'th shade')+
+      path(`M${r} ${eo2} V${b} H${win2} V${ib} H${ir} V${eo2} Z`,'th shade')+
+      rect(ir,T.column.y-7.2,14.4,14.4,'md solid')+
+      rect(317,384,72,ROOM.glass*D.plan.scale,'md')+
+      path('M346 384 V362 H413','fn anno')+small(354,354,'南侧玻璃隔断')+
+      path(`M${T.column.x} ${T.column.y} H660 L673 367`,'fn anno')+ntext(675,367,`构造柱 ${ROOM.column.join('×')}`);
+  }
+  if(l.opening){
+    a+=line(dw1,y,dw1,iy,'md')+line(dw2,y,dw2,iy,'md')+path(`M${dw2} ${iy} V${iy+54} A54 54 0 0 1 ${dw1} ${iy}`,'md')+
+      dimH(dw1,dw2,213,iy+54,`${D.door.w} 洞宽`)+ntext(435,236,`北门 ${D.door.w}×${D.door.h}`)+ntext(435,255,`洞心距东墙内皮 ${D.door.offset}`)+
+      rect(win1,ib,sw*2,b-ib,'md paper')+line(win1,by,win2,by,'md')+dimH(win1,win2,439,b,`${D.south.w} 洞口宽`)+
+      rect(ir,eo1,r-ir,eo2-eo1,'md paper')+line(bx,eo1,bx,eo2,'md')+
+      path(`M${bx} 272 H650 L666 312`,'fn anno')+ntext(675,317,`东高窗 ${D.east.w}×${D.east.h}`);
+  }
+  if(l.level){
+    a+=path(`M${w.x-6} ${ib} H414 L397 465 H322`,'fn anno')+circ(RP.zSill.x,RP.zSill.y,2,'md anno')+
+      ntext(319,470,`南窗台 ${plus(Z.sill)}`,'end')+ntext(675,337,`东窗台 ${plus(D.east.sill)}`);
+  }
+  if(l.index){
+    a+=path('M470 97 V125 m-5 -17 l5 6 5 -6 M470 145 V340 M470 359 V410 m-5 -12 l5 6 5 -6','md anno dash')+
+      ntext(479,101,'1-1')+path('M476 412 L491 438 L503 449','fn anno')+
+      circ(T.ref.x,T.ref.y,15,'md paper anno')+line(494,464,522,464,'fn anno')+ntext(508,460,D.detail.node,'middle')+ntext(508,478,SHEETS.detail.num,'middle');
+  }
+  return a;
+}
+function elevArt(l){
+  const floor=levelY(Z.base),top=levelY(Z.storey),sill=levelY(Z.sill),head=levelY(Z.head);
+  let a=small(53,112,'面向南立面 / 外轮廓')+small(53,150,'先找窗顶，再读竖尺寸。')+small(53,172,'窗高从窗台量到窗顶。');
+  if(l.wall)a+=rect(238,top,382,floor-top,'th shade')+line(202,floor,693,floor,'th')+line(238,top+13,620,top+13,'md');
+  if(l.opening)a+=rect(360,head,114,sill-head,'md paper')+line(417,head,417,sill,'md')+line(360,(head+sill)/2,474,(head+sill)/2,'fn')+dimH(238,620,461,floor,`${ROOM.outer[0]} 外皮宽`);
+  if(l.level)a+=dimV(head,sill,509,474,`${D.south.h} 窗高`)+
+    path(`M474 ${head} H590 l8 -6 h43`,'md anno')+circ(T.headMark.x,T.headMark.y,3,'md anno')+ntext(648,217,`窗顶 ${plus(Z.head)}`)+
+    line(203,floor,234,floor,'fn anno')+ntext(192,floor+4,'±0.000','end');
+  return a+small(53,490,'外皮用于题设外轮廓核对；不是门窗洞口下单尺。');
+}
+function sectArt(l){
+  const y0=levelY(Z.base),top=levelY(Z.storey),b=levelY(Z.beam),f=levelY(Z.finish),c=levelY(Z.ceiling),edge=levelY(Z.edge);
+  let a=small(53,117,'1-1 / 剖切示意')+small(53,150,'南 ↔ 北')+small(53,176,'细蓝线标高基準：结构面')+small(53,198,'净高须改由完成面起算。');
+  if(l.wall)a+=path(`M243 ${y0} V${top} H605 V${y0} M218 ${y0} H628 M242 ${top+10} H526 V${b} H605 M242 ${y0+12} H605`,'th')+
+    path(`M253 ${edge} H307 V${c} H454 V${edge} H512`,'md')+rect(526,top,79,b-top,'md shade')+small(431,151,'上层楼面')+small(535,204,'北侧梁');
+  if(l.opening)a+=path(`M243 ${levelY(Z.head)} h10 v${levelY(Z.sill)-levelY(Z.head)} h-10`,'md paper');
+  if(l.level){
+    a+=line(605,top,698,top,'fn anno')+line(676,top,676,y0,'fn anno dash')+circ(RP.zStorey.x,RP.zStorey.y,3,'md anno')+ntext(686,176,`层高 ${Z.storey}`)+
+      path(`M554 ${b} H613 L630 251 H718`,'fn anno')+circ(RP.zBeam.x,RP.zBeam.y,3,'md anno')+ntext(641,246,`北梁底 ${plus(Z.beam)}`)+
+      path(`M380 ${c} L355 272 H265`,'fn anno')+ntext(265,289,`中部吊顶 ${plus(Z.ceiling)}`)+
+      path(`M290 ${edge} L282 231 H208`,'fn anno')+ntext(198,236,`周边 ${plus(Z.edge)}`,'end')+
+      line(248,f,605,f,'fn anno')+path(`M464 ${f} L492 371 H595`,'fn anno')+ntext(497,364,`完成面 ${plus(Z.finish)}`)+
+      line(628,y0,676,y0,'fn anno')+circ(T.floorMark.x,T.floorMark.y,3,'md anno')+ntext(688,412,'结构面 ±0.000')+ntext(688,434,`(${Z.base} mm)`);
+  }
+  return a+small(53,490,'标高位置按结构基准绘制；引线文字错开放置。');
+}
+function detailArt(l){
+  let a=small(53,117,'窗台节点 / 索引回指')+small(53,150,`母图 ${D.detail.mother} · ${D.detail.part} ${ASSUMED}`)+small(53,171,`节点 ${D.detail.node} · ${D.detail.version} · 索引 ${D.detail.index} ${ASSUMED}`)+
+    small(53,480,'只扫读材料做法；不设分层厚度，不读取独立的层高。');
+  if(l.wall){
+    a+=path('M293 366 V310 H547 V432 H293 Z M282 292 H557 V309 H282 Z','th shade')+
+      path('M293 329 H547 M293 350 H547 M293 378 H547 M293 406 H547 M331 350 V378 M393 350 V378 M455 350 V378 M517 350 V378 M361 378 V406 M423 378 V406 M485 378 V406','fn')+
+      circ(T.sillBuild.x,T.sillBuild.y,3,'md anno')+
+      path('M436 296 L506 261 H715 M529 330 L580 318 H714 M543 396 H714','fn anno')+
+      tx(604,251,D.detail.materials[0])+tx(604,308,D.detail.materials[1])+tx(604,386,D.detail.materials[2]);
+  }
+  if(l.opening)a+=path('M407 209 H438 V292 H407 Z M418 209 V285 M429 209 V285','md paper');
+  if(l.index)a+=circ(739,146,23,'md anno')+line(716,146,762,146,'fn anno')+ntext(739,142,'3','middle')+ntext(739,162,'8-3','middle');
+  return a;
+}
+function notesArt(l){
+  let a=tx(53,111,'读说明时要核的六件事',{size:19});
+  const notes=[
+    ['图例','辨构造柱、轴线、索引符号。'],
+    ['材料做法','窗台节点只扫读做法，详见 8-3（教学假设）。'],
+    ['尺寸与标高','尺寸单位 mm；标高注明结构基准或完成面起算。'],
+    ['使用维护','本卡不给维护做法或现场施工指令。'],
+    ['专业配合','如遇机电、结构冲突，回查对应专业图。'],
+    ['标准查核入口','GB/T 50001、GB/T 50104：须核验版本和条文。']
+  ];
+  notes.forEach(([k,v],i)=>{const y=147+i*53;a+=tx(54,y,k,{size:14,blue:true})+tx(i===0?323:224,y,v,{size:13})+line(52,y+16,826,y+16);});
+  if(l.index)a+=rect(271,233,30,30,'th solid')+path('M301 248 L322 267 H373','fn anno')+small(379,272,'构造柱图例 · 填实方块');
+  return a+small(53,499,'按说明、图签与图面互证，不据模拟图作工程判断。');
+}
+const art={cover:coverArt,catalog:catalogArt,site:siteArt,plan:planArt,elev:elevArt,sect:sectArt,detail:detailArt,notes:notesArt};
+let tempView=null,gesture=null,flashTimer=0,flashData=null,flashNode=null,errPoint=null,paperKey='',qaFocus=null;
+function drawPaper(){
+  const auth=S.readStep==='drawing', preview=S.readStep==='title';
+  const formReady=auth&&ready()&&(S.ring===1||(S.ring===2&&S.namesListed));
+  const v=tempView||S.viewport;
+  paper.setAttribute('transform',`translate(${v.tx} ${v.ty}) scale(${v.z})`);
+  const visible=formReady?candidates(S.sheet,S.ring,S.layers):[];
+  const k=JSON.stringify([S.sheet,preview,S.titleVerified,S.layers,visible.map(h=>h.key)]);
+  if(k!==paperKey){
+    const old=document.activeElement?.getAttribute('data-hot');
+    paperKey=k;
+    const contents=preview?firstTitleArt(S.titleVerified):art[S.sheet](S.layers);
+    paper.innerHTML=boardFrame(S.sheet)+contents+
+      visible.map((h,i)=>`<circle class="hot" cx="${h.x}" cy="${h.y}" r="${HIT}" tabindex="0" role="button" aria-label="图上可操作点 ${i+1}" data-hot="${h.key}"/>`).join('');
+    if(old){const next=q(`[data-hot="${old}"]`,paper);if(next)next.focus({preventScroll:true});}
+  }
+  drawMarks();
+}
+function drawMarks(){
+  const view=tempView||S.viewport;
+  const draw=(p,cls,r,logical=false)=>{
+    if(!p)return '';
+    const x=logical?p.x:p.x*view.z+view.tx,y=logical?p.y:p.y*view.z+view.ty;
+    return `<circle cx="${x}" cy="${y}" r="${r}" class="beacon ${cls}"/>`;
+  };
+  const p=S.pending;
+  const usable=p&&p.sheet===S.sheet&&S.layers[p.layer];
+  marks.innerHTML=(usable?draw(p,'',11):'')+
+    (errPoint&&errPoint.sheet===S.sheet&&S.layers[errPoint.layer]?draw(errPoint,'bad ghost',13)+tx(errPoint.x*view.z+view.tx+14,errPoint.y*view.z+view.ty-9,'ERR',{size:11,blue:true}):'')+
+    (flashData?draw(flashData.p,flashData.bad?'bad pulse':'pulse',8,flashData.logical):'');
+}
+const varsField={group:'归属', 'detail.node':'索引编号','chain.winHeight':'立面窗高','chain.finish':'完成面标高','chain.ceiling':'中部吊顶标高',
+  'chain.forward':'正链窗顶','chain.decision':'错抄链真假','chain.actual':'错抄链实际差','teacher.comment':'评语','teacher.by':'署名','identity.name':'姓名','identity.studentNo':'学号'};
+const READ_LABEL={valueRaw:'毫米数',basis:'依据句',hesitant:'犹豫勾选',reason:'犹豫原因'};
+const fieldLabel=key=>{
+  if(own(varsField,key))return varsField[key];
+  const [a,b,c]=key.split('.');
+  if(a==='read')return ROWS[b].name+' · '+READ_LABEL[c];
+  if(a==='chain'&&b==='diff')return CHAINS[c]+'差值';
+  if(a==='size')return b==='choices'?SCENES[c].name:b==='door'?DOOR_LABELS[c]:AREA_LABELS[c];
+  return key;
+};
+const inputField=(name,label,mode='numeric')=>`<label class="field">${esc(label)}<input type="text" class="num" autocomplete="off" inputmode="${mode}" data-field="${name}"></label>`;
+const selectField=(name,label,options,blank='请选择')=>`<label class="field">${esc(label)}<select data-field="${name}"><option value="">${blank}</option>${options.map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join('')}</select></label>`;
+function build(){
+  $('sheetTabs').innerHTML=entries(SHEETS).map(([k,s])=>`<button type="button" data-act="sheet" data-sheet="${k}">${s.num?`<span class="sheetcode">${s.num}</span> `:''}${s.name}</button>`).join('');
+  $('layerTools').innerHTML=entries(LAYERS).map(([k,name])=>`<button type="button" data-act="layer" data-layer="${k}" aria-pressed="true">${name}</button>`).join('');
+  $('group').innerHTML='<option value="">选择六部分之一</option>'+GROUPS.map(g=>`<option>${g}</option>`).join('');
+  $('readRows').innerHTML=entries(ROWS).map(([k,row],i)=>`<div class="read-card" data-row-card="${k}">
+    <div class="read-open"><button type="button" data-act="row" data-row="${k}"><span class="num">0${i+1}</span> ${row.name}</button><output data-row-status="${k}"></output></div>
+    <div class="read-editor stack" data-editor="${k}" hidden>
+      <p class="small blue" data-source="${k}" tabindex="-1"></p>
+      <div class="field-grid">${inputField(`read.${k}.valueRaw`,'读数（mm）')}<label class="field">依据句<textarea rows="2" data-field="read.${k}.basis"></textarea></label></div>
+      <label class="small"><input type="checkbox" data-field="read.${k}.hesitant"> 我对这一格有犹豫</label>
+      <label class="field">犹豫／错后重答原因<input type="text" data-field="read.${k}.reason" autocomplete="off"></label>
+      <button type="button" data-act="readCheck" data-row="${k}" class="primary">核对此行</button>
+    </div></div>`).join('');
+  $('chainFields').innerHTML=inputField('chain.winHeight','立面 · 南窗竖尺寸（mm）')+inputField('chain.finish','剖面 · 完成面标高（mm）')+inputField('chain.ceiling','剖面 · 中部吊顶（mm）')+
+    entries(CHAINS).map(([key,name])=>inputField(`chain.diff.${key}`,name+'（mm）')).join('');
+  $('contrastFields').innerHTML=inputField('chain.forward','正链 · 所得窗顶（mm）')+
+    selectField('chain.decision','错抄等式',[['false','假'],['true','真']])+inputField('chain.actual','错链 · 实际差（mm）');
+  $('sceneFields').innerHTML=entries(SCENES).map(([k,x])=>selectField('size.choices.'+k,x.name,entries(SYSTEMS).slice(k.startsWith('height')?3:0,k.startsWith('height')?6:3))).join('');
+  $('doorFields').innerHTML=entries(DOOR_LABELS).map(([k,v])=>inputField('size.door.'+k,v+'（mm）')).join('');
+  $('areaFields').innerHTML=entries(AREA_LABELS).map(([k,v])=>inputField('size.areas.'+k,v+'（㎡）','decimal')).join('');
+}
+function locateField(key){
+  const [a,b,c]=key.split('.');
+  switch(a){
+    case 'group':return [S,'groupDraft'];
+    case 'identity':return [S.identity,b];
+    case 'teacher':return [S.teacher_review,b];
+    case 'read':return [S.reads[b],c];
+    case 'detail':return [S.detailLink,b];
+    case 'chain':return c?[S.chainDraft[b],c]:[S.chainDraft,b];
+    case 'size':return [S.sizeDraft[b],c];
+    default:return null;
+  }
+}
+const feedbackOnly=()=>{$('recent').textContent=S.lastFeedback;$('stageCue').textContent=S.lastFeedback;};
+function render(){
+  const n=S.stage_pass.filter(Boolean).length;
+  $('progress').textContent=n+' / 3 环';
+  $('meterArc').setAttribute('stroke-dasharray',`${n} 3`);
+  $('submitBtn').setAttribute('aria-disabled',String(!canSubmit(S)));
+  $('viewBadge').textContent=`缩放 ${S.viewport.z.toFixed(2)}×`;
+  $('stageTitle').textContent=S.readStep==='title'?'P-01 首次图签':SHEETS[S.sheet].name;
+  const sheet=SHEETS[S.sheet], code=sheet.num?(S.sheet==='detail'?'节点 ':'建施 ')+sheet.num:sheet.name;
+  let title=`${code} · R01 ${ASSUMED} · ${sheet.ratio?sheet.ratio+' '+COMMON:'无比例'}`;
+  if(S.sheet==='detail')title+=` · 节点 ${D.detail.node} · 母图 ${D.detail.mother} · ${D.detail.part}`;
+  $('titleBlock').textContent=title;
+  qa('[data-act="sheet"]').forEach(b=>{b.setAttribute('aria-current',String(b.dataset.sheet===S.sheet));b.setAttribute('aria-disabled',String(S.readStep!=='drawing'));});
+  qa('.steps button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.act===(S.readStep==='idle'?'start':S.readStep))));
+  qa('[data-act="layer"]').forEach(b=>{
+    const k=b.dataset.layer,on=S.layers[k];
+    b.textContent=LAYERS[k]+(on?'':' · GHOST');
+    b.setAttribute('aria-pressed',String(on));
+    b.setAttribute('aria-disabled',String(S.readStep!=='drawing'));
+  });
+  qa('[data-act="ring"]').forEach(b=>{
+    const ring=+b.dataset.ring;
+    b.setAttribute('aria-pressed',String(ring===S.ring));b.setAttribute('aria-disabled',String(!ready(ring)));
+    b.textContent=['一 · 分层寻宝','二 · 跨图对数','三 · 报数带体系'][ring-1]+(S.stage_pass[ring-1]?' ✓':!ready(ring)?' · 待解锁':'');
+    $('ring'+ring).hidden=ring!==S.ring;
+  });
+  const findings=Object.fromEntries(S.findings.map(a=>[a.target,a]));
+  $('foundCount').textContent=`${TARGETS.filter(h=>findings[h.key]?.pass).length} / ${TARGETS.length}`;
+  $('pendingInfo').textContent=S.pending&&S.ring===1?describeSource(S.pending):'当前没有待归部点。';
+  $('readsZone').hidden=!S.namesListed;
+  q('[data-act="names"]').hidden=S.namesListed;
+  $('chainZone').hidden=!listed();
+  Object.keys(ROWS).forEach(k=>{
+    const r=S.reads[k],active=S.activeRow===k;
+    q(`[data-editor="${k}"]`).hidden=!active;
+    q(`[data-row-card="${k}"]`).classList.toggle('is-active',active);
+    q(`[data-row="${k}"][data-act="row"]`).setAttribute('aria-expanded',String(active));
+    const status=q(`[data-row-status="${k}"]`);
+    status.textContent=validRead(r)?'已确认':r.needsRetry?'须重答':r.dirty?'待核对':'未核对';
+    status.classList.toggle('err',r.needsRetry);
+    q(`[data-source="${k}"]`).textContent=`来源：${describeSource(r.source)}`;
+  });
+  $('detailStatus').textContent=(S.detailLink.signed?'已读图签':'未读图签')+' · '+(S.detailLink.source?'已记回指点':'未记回指点')+(S.detailLink.check?.pass?' · 已核对':'');
+  $('chainStatus').textContent=S.chainCheck?(S.chainCheck.pass?'四条差值及正误对照已核对':'已留存本次复算，仍有未对上的项'):'当前草稿尚未确认';
+  $('sizeStatus').textContent=S.sizeCheck?(S.sizeCheck.pass?'全部报数已核对':'已留存本次报数，仍有未对上的项'):'当前草稿尚未确认';
+  qa('[data-field]').forEach(el=>{
+    const [o,k]=locateField(el.dataset.field);const v=o[k];
+    if(el.type==='checkbox'){if(el.checked!==!!v)el.checked=!!v;}
+    else if(el.value!==(v??''))el.value=v??'';
+  });
+  refreshErrors();
+  feedbackOnly();
+  const hits=S.events.reduce((a,e)=>a+(e.type==='point'&&e.payload.hit===true?1:0),0);
+  $('obsCounts').textContent=`命中 ${hits} 次 · 归部核对 ${S.findings.length} 次 · 取数核对 ${entries(S.reads).reduce((a,[,r])=>a+r.attempts.length,0)} 次`;
+  $('rules').innerHTML=S.suggestions.length?S.suggestions.map(a=>`<li${a.pass?'':' class="err"'}>${esc(a.text)}<small>依据：${esc(a.basis)}</small></li>`).join(''):'<li>先完成封面、目录、图签的顺序核对。<small>依据：第 8 章 §8.1 封面—目录—图签—图面</small></li>';
+  $('history').innerHTML=S.events.slice(-60).reverse().map(e=>`<li><span class="num">#${e.t}</span> ${esc(e.payload.observation)}</li>`).join('')||'<li>暂无记录。</li>';
+  drawPaper();
+  if(!$('overlay').hidden)renderQAState();
+}
+function refreshErrors(){
+  qa('#stage [aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
+  const mark=(k)=>q(`[data-field="${k}"]`)?.setAttribute('aria-invalid','true');
+  for(const [k,r] of entries(S.reads)){
+    const err={number:'valueRaw',value:'valueRaw',basisText:'basis',retryReason:'reason',hesitant:'hesitant'}[r.last?.code];
+    if(err&&r.last&&!r.last.pass&&!r.dirty)mark(`read.${k}.${err}`);
+    const src=q(`[data-source="${k}"]`);
+    src.classList.toggle('err',r.last?.code==='source'&&!r.dirty);
+  }
+  if(S.detailLink.check&&!S.detailLink.check.pass&&S.detailLink.node!==D.detail.index)mark('detail.node');
+  const c=S.chainCheck;
+  if(c){
+    if(lengthValue(c.input.winHeight)!==D.south.h)mark('chain.winHeight');
+    if(lengthValue(c.input.finish)!==Z.finish)mark('chain.finish');
+    if(lengthValue(c.input.ceiling)!==Z.ceiling)mark('chain.ceiling');
+    for(const p of c.pairs)if(!p.truth)mark('chain.diff.'+p.key);
+    if(pickForwardError(c.pairs[0].addition))mark('chain.forward');
+    if(c.pairs[3].contrast.decision!=='false')mark('chain.decision');
+    if(c.pairs[3].contrast.entered!==c.pairs[3].contrast.difference)mark('chain.actual');
+  }
+  const size=S.sizeCheck;
+  if(size){
+    entries(size.choices).forEach(([k,v])=>{if(!v.pass)mark('size.choices.'+k);});
+    for(const [name,ls] of [['door',DOOR_LABELS],['areas',AREA_LABELS]])keys(ls).forEach(k=>{if(!size[name][k].pass)mark(`size.${name}.${k}`);});
+  }
+}
+function pickForwardError(a){return a.entered===null||(a.computed!==null&&a.entered!==a.computed)||(a.confirmedHead!==null&&a.entered!==a.confirmedHead);}
+function pulse(el,p=null,logical=false,bad=false){
+  clearTimeout(flashTimer);
+  if(flashNode)flashNode.classList.remove('flash','bad-field');
+  flashNode=el&&el!==svg&&el instanceof HTMLElement&&!el.hidden?el:$('stageCue');
+  flashNode.classList.add('flash');if(bad)flashNode.classList.add('bad-field');
+  flashData=p?{p,logical,bad}:null;
+  drawMarks();
+  flashTimer=setTimeout(()=>{
+    if(flashNode)flashNode.classList.remove('flash','bad-field');
+    flashNode=null;flashData=null;flashTimer=0;drawMarks();
+  },FLASH);
+}
+function actFeedback(type,payload,msg,el,opts={}){
+  if(opts.rules!==undefined)S.suggestions=opts.rules;
+  S.stage_pass=stagePass(S);
+  add(type,payload,msg);
+  render();
+  pulse(el,opts.p,opts.logical,opts.bad);
+}
+function cancelGesture(){
+  const id=gesture?.id;gesture=null;tempView=null;svg.classList.remove('drag');
+  if(id!=null&&svg.hasPointerCapture(id))try{svg.releasePointerCapture(id);}catch(_){}
+}
+function switchSheet(key){
+  cancelGesture();
+  S.sheet=key;S.pending=null;S.groupDraft=null;S.viewport=freshView();errPoint=null;
+  flashData=null;
+  if(S.ring===2&&S.detailLink.signed&&key==='plan')S.detailLink.returned=true;
+}
+function blocked(el,reason=readingNeeded(),rules){
+  actFeedback('blocked',{action:el?.dataset.act||'point'},reason,el,{rules});
+}
+function readPhase(action,el){
+  if(S.readStep==='drawing'&&['cover','catalog','title','drawing'].includes(action)){
+    const key=action==='cover'||action==='catalog'?action:action==='title'?S.sheet:'plan';
+    if(action==='title'){
+      actFeedback('reading',{action,sheet:key},`已查看${SHEETS[key].name}图签。下一步：按任务选图。`,$('titleBlock'),{rules:[item('R1','已按顺序核对图面入口。',true)]});
+    }else{
+      switchSheet(key);
+      actFeedback('reading',{action,sheet:key},`已查看${SHEETS[key].name}。下一步：按任务选图。`,el);
+    }
+    return;
+  }
+  const verdict=checkReading(S.readStep,S.titleVerified,action,{num:SHEETS.plan.num,ver:D.detail.version});
+  if(!verdict.pass){
+    const missing=needReading();
+    blocked(el,readingNeeded(),[item('R1',`还没核对${missing}，不能跳到图面。`,false)]);
+    return;
+  }
+  S.readStep=verdict.step;S.titleVerified=verdict.verified;
+  switchSheet(verdict.step==='cover'?'cover':verdict.step==='catalog'?'catalog':'plan');
+  const msg={start:'已查看教学封面。下一步：点「封面」，登记并翻到目录。',cover:'已查看封面。下一步：核对目录里的图名、图号和比例。',catalog:'已查看目录。下一步：核对 P-01 / R01 图签。',title:'已查看 P-01 / R01 图签。下一步：点「图面」。',drawing:'已查看二层平面图。下一步：分层点选并归部。'}[action];
+  actFeedback('reading',{action,step:S.readStep,titleVerified:S.titleVerified,sheet:S.sheet},msg,action==='title'?$('titleBlock'):el,{rules:action==='drawing'?[item('R1','已按顺序核对图面入口。',true)]:[]});
+}
+function zoom(step,el){
+  if(S.readStep!=='drawing'){blocked(el);return;}
+  const v=S.viewport,z=clamp(v.z+step,MINZ,MAXZ);
+  if(v.z===z){
+    actFeedback('zoom',{z,boundary:true},'已到视图边界。',$('viewBadge'));
+    return;
+  }
+  cancelGesture();
+  S.viewport=bounded(z,W/2-(W/2-v.tx)*z/v.z,H/2-(H/2-v.ty)*z/v.z);
+  actFeedback('zoom',{view:S.viewport},`缩放 ${z.toFixed(2)}×。`,$('viewBadge'));
+}
+function dispatch(el){
+  const action=el.dataset.act;
+  if(['start','cover','catalog','title','drawing'].includes(action)){readPhase(action,el);return;}
+  if(action==='qa'||action==='qaClose'){toggleQA(action==='qa',el);return;}
+  if(action==='export'){onExport(el);return;}
+  if(action==='submit'){onSubmit(el);return;}
+  if(action==='plus'||action==='minus'){zoom(action==='plus'?ZOOM:-ZOOM,el);return;}
+  if(action==='home'){
+    if(S.readStep!=='drawing'){blocked(el);return;}
+    cancelGesture();S.viewport=freshView();actFeedback('viewReset',{view:S.viewport},'视图已复位。',$('viewBadge'));return;
+  }
+  if(action==='ring'){
+    const k=Number(el.dataset.ring);
+    if(!ready(k)){blocked(el,`先完成任务环${k===2?'一：分层寻宝':'二：跨图对数'}。`);return;}
+    S.ring=k;S.pending=null;S.groupDraft=null;errPoint=null;
+    actFeedback('ring',{ring:k},`已进入任务环${['一：分层寻宝','二：跨图对数','三：报数带体系'][k-1]}。`,el,{rules:[]});return;
+  }
+  if(S.readStep!=='drawing'){blocked(el);return;}
+  if(action==='sheet'){
+    const k=el.dataset.sheet;switchSheet(k);
+    actFeedback('sheet',{sheet:k},`已切换到${SHEETS[k].name}。`,$('titleBlock'));return;
+  }
+  if(action==='layer'){
+    const k=el.dataset.layer,on=!S.layers[k];
+    S.layers[k]=on;
+    if(!on&&S.pending?.layer===k){S.pending=null;S.groupDraft=null;}
+    if(!on&&errPoint?.layer===k)errPoint=null;
+    actFeedback('layer',{layer:k,visible:on},`${LAYERS[k]}已${on?'显示':'隐藏'}。`,el);return;
+  }
+  if(!ready()){blocked(el,'先修复前一任务环。已填草稿保留。');return;}
+  if(action==='finding'){
+    const h=S.ring===1?S.pending:null,g=S.groupDraft;
+    if(!h||!g){
+      actFeedback('findingBlocked',{reason:!h?'noPoint':'noGroup'},!h?'请先点中一处目标。':'请先选择一个归属。',el,{rules:[item('R3',!h?'请先点中可见图层里的目标，再选部类。':'当前点位还没有部类选择。',false)]});return;
+    }
+    const r=checkFinding(h.key,g);
+    const a={target:h.key,layer:h.layer,sheet:h.sheet,group:g,hit:true,pass:r.pass};
+    S.findings.push(a);
+    if(!r.pass)dropFrom(S,1);
+    errPoint=r.pass?null:ht(h);
+    actFeedback('finding',a,`已核对 ${titleOf(h.sheet)} 的归部${r.pass?'；归属相符':'；原点位已标 ERR'}。`,el,{rules:[item('R3',findingMessage(a),r.pass)],p:h,bad:!r.pass});return;
+  }
+  if(action==='names'){
+    S.namesListed=true;
+    actFeedback('names',{keys:keys(ROWS)},'已列出四个数名。请先选一行。',q('[data-act="row"]'),{rules:[]});return;
+  }
+  if(action==='row'){
+    if(!S.namesListed){blocked(el,'先完成列出数名。');return;}
+    S.activeRow=el.dataset.row;S.pending=null;errPoint=null;
+    actFeedback('row',{row:S.activeRow},`正在记录${ROWS[S.activeRow].name}。`,el);return;
+  }
+  if(action==='readCheck'){onReadCheck(el);return;}
+  if(action==='detailTitle'){
+    if(!S.namesListed||S.sheet!=='detail'){
+      blocked(el,'先切到南窗窗台详图，核对图签。',[item('R6',detailMessage(false),false)]);return;
+    }
+    if(!S.detailLink.signed){S.detailLink.signed=true;S.detailLink.returned=false;}
+    actFeedback('detailTitle',{sheet:S.sheet,num:SHEETS.detail.num,mother:D.detail.mother},`已查看详图图签。下一步：回 ${D.detail.mother} 点南窗引出圈。`,$('titleBlock'));return;
+  }
+  if(action==='detailCheck'){
+    if(!S.namesListed){blocked(el,'先完成列出数名。');return;}
+    const r=checkDetail(S.detailLink);S.detailLink.check=clone(r);
+    if(!r.pass)dropFrom(S,2);
+    actFeedback('detailCheck',{node:S.detailLink.node,source:S.detailLink.source,...r},'本次回指核对已记录；查看规则建议。',el,{rules:[item('R6',detailMessage(r.pass),r.pass)],bad:!r.pass});return;
+  }
+  if(action==='chainCheck'){
+    if(!listed()){blocked(el,'先确认四行原数，错答或犹豫须重答。');return;}
+    const r=checkChains(S.reads,S.chainDraft);
+    S.chainCheck=clone({...r,input:S.chainDraft});
+    if(!r.pass)S.sizeCheck=null;
+    actFeedback('chainCheck',{...S.chainCheck},'本次复算与错链核对已记录；查看规则建议。',el,{rules:chainSuggestions(r),bad:!r.pass});return;
+  }
+  if(action==='sizeCheck'){
+    const r=checkSize(S.sizeDraft);S.sizeCheck=clone(r);
+    actFeedback('sizeCheck',{...r},'本次报数核对已记录；查看规则建议。',el,{rules:sizeSuggestions(r),bad:!r.pass});return;
+  }
+}
+function onReadCheck(el){
+  const k=el.dataset.row;
+  if(S.activeRow!==k||!S.namesListed){blocked(el,'先选择要核对的数名。');return;}
+  const r=recordRead(k,S.reads[k]);S.reads[k]=r;
+  if(!r.last.pass)dropFrom(S,2);
+  const h=r.source?.sheet===S.sheet?r.source:null;
+  errPoint=!r.last.pass&&r.last.code==='source'&&h?h:null;
+  const id=r.last.basis===B.R5?'R5':'R4';
+  const target={number:'valueRaw',value:'valueRaw',basisText:'basis',retryReason:'reason',hesitant:'hesitant'}[r.last.code];
+  const anchor=target?q(`[data-field="read.${k}.${target}"]`):r.last.code==='source'?q(`[data-source="${k}"]`):el;
+  actFeedback('readCheck',{row:k,attempt:r.last},`${ROWS[k].name}：本次核对已记录；查看规则建议。`,anchor,
+    {rules:[item(id,READ_MSG[r.last.code],r.last.pass)],p:errPoint,bad:!r.last.pass});
+}
+function handlePoint(p,v,via){
+  if(S.readStep!=='drawing'){actFeedback('blocked',{action:'point',via},readingNeeded(),svg,{p:v,logical:true});return;}
+  if(!ready()){actFeedback('blocked',{action:'point',via},'先修复前一任务环。已填草稿保留。',svg,{p:v,logical:true});return;}
+  if(S.ring===2&&!S.namesListed){actFeedback('blocked',{action:'point',via},'先完成列出数名，再选行取点。',svg,{p:v,logical:true});return;}
+  const k=hitTest(S.sheet,S.ring,S.layers,p);
+  if(k===null){
+    actFeedback('point',{sheet:S.sheet,ring:S.ring,hit:false,paper:p,via},'这里不是可操作对象；已关闭的图层不参与命中。',svg,
+      {p:v,logical:true,rules:[item('R2','没有点中当前可见层的目标。',false)]});return;
+  }
+  const h=ht((S.ring===1?T:RP)[k]);
+  S.pending=h;errPoint=null;
+  const rules=[item('R2','已定位此图面目标。',true)];
+  let note='';
+  if(S.ring===1)S.groupDraft=null;
+  else if(k==='ref'){
+    S.detailLink.source=clone(h);S.detailLink.check=null;dropFrom(S,2);
+    note=' 已登记回指点；请核对索引编号和访问顺序。';
+    if(!S.detailLink.signed||!S.detailLink.returned)rules.push(item('R6',detailMessage(false),false));
+  }else if(S.activeRow){
+    const r=S.reads[S.activeRow];
+    r.source=clone(h);r.dirty=true;dropFrom(S,2);
+    note=` 已记作${ROWS[S.activeRow].name}的来源。`;
+  }else note=' 先选一个数名，才会登记来源。';
+  actFeedback('point',{sheet:S.sheet,ring:S.ring,hit:true,key:k,via,paper:p,source:h,activeRow:S.activeRow},
+    `已选${titleOf(S.sheet)}上的点位。${note}`,svg,{p:h,rules});
+}
+function setField(el,changed){
+  const key=el.dataset.field,[a,b]=key.split('.'),[obj,k]=locateField(key);
+  const value=el.type==='checkbox'?el.checked:el.value;
+  if(a==='group'&&(!S.pending||S.readStep!=='drawing')){
+    el.value=S.groupDraft||'';
+    if(changed)blocked(el,S.readStep!=='drawing'?readingNeeded():'请先点中一处目标，再登记归属。');
+    return;
+  }
+  if(!['identity','teacher','group'].includes(a)&&!ready()){
+    if(el.type==='checkbox')el.checked=!!obj[k];else el.value=obj[k];
+    if(changed)blocked(el,'先修复前一任务环。已填草稿保留。');
+    return;
+  }
+  if(obj[k]!==value){
+    obj[k]=value;
+    if(a==='read'){S.reads[b].dirty=true;errPoint=null;dropFrom(S,2);}
+    if(a==='detail'){S.detailLink.check=null;dropFrom(S,2);}
+    if(a==='chain')dropFrom(S,2);
+    if(a==='size')S.sizeCheck=null;
+    if(['read','detail','chain','size'].includes(a))S.suggestions=[];
+  }
+  const name=fieldLabel(key);
+  const msg=a==='group'?value?`已把当前点归入${value}，等待核对。`:'已清空当前归属选择。':
+    a==='identity'||a==='teacher'?`${name}已更新。`:`已记${name}。`;
+  if(changed){
+    const isPrivate=['identity','teacher'].includes(a);
+    const isOption=el.tagName==='SELECT'||el.type==='checkbox';
+    actFeedback('field',{field:key,...(!isPrivate&&isOption?{selected:value}:{})},msg,el);
+  }else{
+    S.stage_pass=stagePass(S);S.lastFeedback=msg;render();pulse(el);
+  }
+}
+function onExport(el){
+  const out=exportJSON();
+  actFeedback('export',{quiet:!!window.__DSB_QA__,fields:keys(out)},window.__DSB_QA__?'已准备导出。自检静默：未下载 JSON。':'已准备导出。',el);
+  if(window.__DSB_QA__)return;
+  try{download(JSON.stringify(out,null,2),'application/json;charset=utf-8',ID+'-过程记录.json');}
+  catch(_){actFeedback('downloadFailure',{format:'JSON'},'浏览器未能启动 JSON 下载。',el);}
+}
+function onSubmit(el){
+  if(!canSubmit(S)){blocked(el,'先完成三环全部核对（教学假设），再提交报告。');return;}
+  const {resultHtml,hash}=reportBundle(evidence(S));
+  if(window.__DSB_QA__){
+    actFeedback('submit',{quiet:true,sent:false,downloaded:false,hash},'报告已生成；自检静默：未下载、未回传。',el);return;
+  }
+  let started=false,sent=false,skip='独立打开，未回传';
+  try{download(resultHtml,'text/html;charset=utf-8',ID+'-读图交接报告.html');started=true;}catch(_){}
+  try{
+    if(window.parent!==window){
+      const origin=targetOrigin(window.location.search);
+      skip=origin?'未能发送':'平台来源未提供或无效，未回传';
+      if(origin){
+        window.parent.postMessage({type:'COURSE_PRACTICE_SUBMIT',resultHtml},origin);
+        sent=true;
+      }
+    }
+  }catch(_){skip='回传调用失败';}
+  actFeedback('submit',{quiet:false,sent,downloaded:started,hash},`报告已生成；${started?'已启动下载':'未能启动下载'}；${sent?'已发送消息（不表示平台已收件）':skip}。`,el);
+}
+function clientOf(e){return {x:e.clientX,y:e.clientY};}
+svg.addEventListener('pointerdown',e=>{
+  if(gesture||e.button!==0)return;
+  const v=toView(svg.getBoundingClientRect(),e);
+  gesture={id:e.pointerId,start:clientOf(e),view:{...S.viewport},startInside:!!v,dragged:false};
+  try{svg.setPointerCapture(e.pointerId);}catch(_){}
+});
+function movePointer(e){
+  if(!gesture||gesture.id!==e.pointerId)return;
+  const g=gesture,rect=svg.getBoundingClientRect(),dx=e.clientX-g.start.x,dy=e.clientY-g.start.y;
+  if(Math.hypot(dx,dy)>DRAG)g.dragged=true;
+  if(g.dragged&&g.startInside&&S.readStep==='drawing'){
+    const factor=Math.min(rect.width/W,rect.height/H);
+    if(factor>0){
+      tempView=bounded(g.view.z,g.view.tx+dx/factor,g.view.ty+dy/factor);
+      svg.classList.add('drag');drawPaper();
+    }
+  }
+}
+svg.addEventListener('pointermove',movePointer);
+svg.addEventListener('pointerup',e=>{
+  if(!gesture||gesture.id!==e.pointerId)return;
+  movePointer(e);
+  const g=gesture,next=tempView;cancelGesture();
+  if(g.dragged){
+    if(!next){
+      actFeedback('pan',{moved:false},S.readStep!=='drawing'?readingNeeded():'这里不是可操作对象；从图纸范围内开始拖移。',$('viewBadge'));return;
+    }
+    const moved=next.tx!==g.view.tx||next.ty!==g.view.ty;
+    S.viewport=next;
+    actFeedback('pan',{view:next,moved},moved?'已平移图纸。':'已到视图边界。',$('viewBadge'));
+    return;
+  }
+  const rect=svg.getBoundingClientRect();
+  handlePoint(toPaper(S.viewport,rect,e),toView(rect,e),'pointer');
+});
+function pointerCancel(e){
+  if(!gesture||gesture.id!==e.pointerId)return;
+  cancelGesture();actFeedback('panCancel',{},'已取消本次拖移。',$('viewBadge'));
+}
+svg.addEventListener('pointercancel',pointerCancel);
+svg.addEventListener('lostpointercapture',pointerCancel);
+svg.addEventListener('wheel',e=>{if(e.deltaY){e.preventDefault();zoom(e.deltaY<0?ZOOM:-ZOOM,$('viewBadge'));}},{passive:false});
+function hotActivate(el){
+  const center=(S.ring===1?T:RP)[el.dataset.hot];
+  if(center)handlePoint({x:center.x,y:center.y},null,'keyboard');
+}
+svg.addEventListener('keydown',e=>{
+  const spot=e.target.closest('[data-hot]');
+  if(spot&&(e.key==='Enter'||e.key===' ')){e.preventDefault();hotActivate(spot);}
+});
+svg.addEventListener('click',e=>{
+  const spot=e.target.closest('[data-hot]');
+  if(spot&&e.detail===0)hotActivate(spot);
+});
+document.addEventListener('input',e=>{if(e.target.matches('[data-field]'))setField(e.target,false);});
+document.addEventListener('change',e=>{if(e.target.matches('[data-field]'))setField(e.target,true);});
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');
+  if(el){dispatch(el);return;}
+  if(e.target===$('overlay')){toggleQA(false,e.target);return;}
+  if(e.target.closest('#plate,#overlay'))return;
+  const field=e.target.closest('[data-field]')||e.target.closest('label')?.querySelector('[data-field]');
+  if(field){S.lastFeedback=`正在填写${fieldLabel(field.dataset.field)}。`;feedbackOnly();pulse(field);return;}
+  if(e.target.closest('#stage,#task,#panel,header')){
+    actFeedback('blank',{},'这里不是可操作对象。',null);
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='F9'){e.preventDefault();toggleQA($('overlay').hidden,q('[data-act="qa"]'));return;}
+  if($('overlay').hidden)return;
+  if(e.key==='Escape'){e.preventDefault();toggleQA(false,q('[data-act="qaClose"]'));return;}
+  if(e.key==='Tab'){e.preventDefault();q('[data-act="qaClose"]').focus();}
+});
+function renderQAState(){
+  $('qaState').textContent=JSON.stringify(S,null,2);
+  $('qaExport').textContent=[...JSON.stringify(exportJSON())].slice(0,400).join('');
+}
+function toggleQA(open,el){
+  const overlay=$('overlay');
+  if(open){
+    qaFocus=document.activeElement;
+    const result=selftest();
+    $('qaTests').innerHTML='<table><thead><tr><th>用例</th><th>结果</th><th>检查内容</th></tr></thead><tbody>'+
+      result.tests.map(t=>`<tr><td>${esc(t.name)}</td><td class="${t.pass?'blue':'err'}">${t.pass?'通过':'失败'}</td><td>${esc(t.detail)}</td></tr>`).join('')+'</tbody></table>';
+    $('qaStatus').textContent=`已打开只读自检。${result.passed} / ${result.total} 项通过。`;
+  }
+  overlay.hidden=!open;
+  actFeedback('selftestPanel',{open},open?'已打开只读自检。':'已关闭只读自检。',open?q('[data-act="qaClose"]'):q('[data-act="qa"]'));
+  if(open)q('[data-act="qaClose"]').focus();
+  else if(qaFocus?.isConnected)qaFocus.focus();
+}
+function manifest(sheets,layers,targets,rows,readPoints){
+  const valid=h=>!!h&&own(sheets,h.sheet)&&!!sheets[h.sheet].num&&own(layers,h.layer)&&Number.isFinite(h.x)&&Number.isFinite(h.y);
+  const expectedTargets='cross bubble column sillBuild door southWin headMark floorMark cut ref legend'.split(' ');
+  const expectedRows=['storey','beam','sill','head'];
+  const targetKeys=new Set(targets.map(h=>h.key));
+  const sourceKeys=new Set(readPoints.map(h=>h.key));
+  return keys(sheets).length===8&&keys(SHEETS).every(k=>own(sheets,k))&&keys(layers).length===5&&keys(LAYERS).every(k=>own(layers,k))&&
+    targets.length===11&&targetKeys.size===11&&expectedTargets.every(k=>targetKeys.has(k))&&targets.every(h=>valid(h)&&!!GROUPS[h.group])&&
+    keys(rows).length===4&&readPoints.length===5&&sourceKeys.size===5&&readPoints.every(valid)&&
+    expectedRows.every(k=>rows[k]&&sourceKeys.has(rows[k].key)&&readPoints.find(h=>h.key===rows[k].key).layer==='level');
+}
+function fixtures(){
+  const basis='引线所指部位与本行数名对应';
+  const read=(k,changes={})=>({...draftRead(),valueRaw:String(ROWS[k].value),source:ht(RP[ROWS[k].key]),basis,...changes});
+  const reads=Object.fromEntries(keys(ROWS).map(k=>[k,recordRead(k,read(k))]));
+  const details={signed:true,returned:true,node:D.detail.index,source:ht(T.ref)};
+  const chain={
+    winHeight:String(D.south.h),finish:String(Z.finish),ceiling:String(Z.ceiling),
+    diff:Object.fromEntries(entries(DELTAS).map(([k,v])=>[k,String(v)])),forward:String(Z.head),
+    decision:'false',actual:String(D.wrong.ceiling-Z.head)
+  };
+  const size={
+    choices:Object.fromEntries(entries(SCENES).map(([k,v])=>[k,v.want])),
+    door:{net:'900',axis:'780',outer:'1140'},areas:{net:'25.20',axis:'27.68',diff:'2.48'}
+  };
+  return {read,reads,details,chain,size,layers:fresh().layers};
+}
+function testSpecs(){
+  const f=fixtures(),cr=(k,props,prior)=>checkRead(k,f.read(k,props),prior);
+  const runChain=(d={},diff={},r=f.reads)=>checkChains(r,{...f.chain,...d,diff:{...f.chain.diff,...diff}});
+  const runSize=(p,k,v)=>checkSize({...f.size,[p]:{...f.size[p],[k]:v}});
+  const rect0={left:10,top:20,width:880,height:800},h=T.cross;
+  const readFlow=()=>{
+    let step='idle',verified=false;
+    for(const a of ['start','cover','catalog','title','drawing']){
+      const now=checkReading(step,verified,a,{num:'P-01',ver:'R01'});
+      if(!now.pass)return false;
+      step=now.step;verified=now.verified;
+    }
+    return step==='drawing'&&!checkReading('cover',false,'catalog').pass&&
+      !checkReading('title',false,'drawing').pass&&!checkReading('title',false,'title',{num:'E-01',ver:'R01'}).pass&&
+      !checkReading('title',false,'title',{num:'P-01',ver:'R02'}).pass;
+  };
+  const hit=()=>{
+    return hitTest('plan',1,f.layers,h)==='cross'&&hitTest('plan',1,f.layers,{x:h.x-14,y:h.y})==='cross'&&
+      hitTest('plan',1,f.layers,{x:h.x-14.01,y:h.y})===null&&hitTest('plan',1,{...f.layers,axis:false},h)===null&&
+      hitTest('sect',1,f.layers,h)===null&&hitTest('plan',3,f.layers,h)===null&&
+      hitTest('plan',1,f.layers,toPaper(freshView(),rect0,{x:20,y:110}))===null;
+  };
+  const coords=()=>{
+    const close=(a,b)=>a&&Math.abs(a.x-b.x)<1e-8&&Math.abs(a.y-b.y)<1e-8;
+    const view={z:2,tx:-75,ty:-90};
+    return close(toPaper(freshView(),rect0,{x:h.x+10,y:h.y+120}),h)&&
+      close(toPaper(view,rect0,{x:h.x*2-75+10,y:h.y*2-90+120}),h)&&
+      toPaper(view,rect0,{x:891,y:200})===null&&toPaper(view,rect0,{x:90,y:119.99})===null;
+  };
+  const group=()=>checkFinding('column','建筑施工图').pass&&checkFinding('sillBuild','详图').pass&&
+    !checkFinding('column','详图').pass&&!checkFinding('sillBuild','建筑施工图').pass&&!checkFinding(null,'建筑施工图').pass;
+  const sourcesA=()=>cr('storey',{valueRaw:'2800'}).pass&&cr('beam',{valueRaw:'2440'}).pass&&
+    !cr('storey',{source:ht(RP.zBeam)}).pass&&!cr('beam',{valueRaw:'2800',source:ht(RP.zStorey)}).pass;
+  const sourcesB=()=>cr('sill',{valueRaw:'900'}).pass&&cr('head',{valueRaw:'2300'}).pass&&
+    !cr('sill',{valueRaw:'880'}).pass&&!cr('head',{source:{...ht(RP.headMark),sheet:'plan'}}).pass&&
+    !cr('sill',{source:{...ht(RP.zSill),key:'headMark'}}).pass;
+  const syntax=()=>lengthValue(' 00000 ')===0&&lengthValue('99999')===99999&&cr('beam',{valueRaw:' 02440 '}).pass&&
+    ['','900mm','+900','-1','9e2','900.0','９００','100000'].every(s=>lengthValue(s)===null)&&
+    !cr('beam',{basis:'不足句'}).pass&&!cr('beam',{basis:'12345678'}).pass&&
+    textOK('𠀀'.repeat(6),TEXT)&&textOK('测'.repeat(120),TEXT)&&!textOK('测'.repeat(121),TEXT)&&!textOK('𠀀'.repeat(5),TEXT);
+  const retry=()=>{
+    const wrong=recordRead('beam',f.read('beam',{valueRaw:'2441'}));
+    const hesitate=recordRead('sill',f.read('sill',{hesitant:true}));
+    const fixed=recordRead('beam',{...wrong,valueRaw:'2440',reason:'误看周边引线'});
+    return validRead(f.reads.beam)&&wrong.needsRetry&&!cr('beam',{},wrong).pass&&!cr('sill',{},hesitate).pass&&
+      !cr('sill',{reason:'1234'},hesitate).pass&&!cr('sill',{reason:'误读了',hesitant:false},hesitate).pass&&
+      cr('sill',{reason:'认错基准'},hesitate).pass&&validRead(fixed)&&fixed.attempts.length===2&&
+      !fixed.attempts[0].pass&&fixed.last.original.valueRaw==='2441'&&wrong.attempts.length===1;
+  };
+  const detail=()=>checkDetail(f.details).pass&&!checkDetail({...f.details,node:'3'}).pass&&
+    !checkDetail({...f.details,signed:false}).pass&&!checkDetail({...f.details,returned:false}).pass&&
+    !checkDetail({...f.details,source:ht(T.cut)}).pass;
+  const dWin=()=>{
+    const ok=runChain().pairs[0],bad=runChain({},{window:'1399'}).pairs[0],pending=runChain({}, {}, {...f.reads,sill:draftRead()}).pairs[0];
+    return ok.pass&&!bad.truth&&!bad.pass&&!pending.complete&&!pending.truth&&pending.right.value===null&&pending.difference===null;
+  };
+  const dBeam=()=>{
+    const bad=runChain({finish:'0'},{beamClear:'2440'}).pairs[1],pending=runChain({finish:' '}).pairs[1];
+    return runChain().pairs[1].pass&&bad.truth&&!bad.pass&&bad.complete&&!pending.complete&&!pending.truth;
+  };
+  const dFloor=()=>runChain().pairs[2].pass&&!runChain({},{floorBeam:'361'}).pairs[2].pass;
+  const dCeiling=()=>{
+    const bad=runChain({ceiling:'2399'}).pairs[3];
+    return runChain().pairs[3].pass&&bad.complete&&!bad.truth&&!bad.pass&&bad.difference===99;
+  };
+  const contrast=()=>runChain().contrastPass&&!runChain({decision:'true'}).contrastPass&&
+    !runChain({actual:'100'}).contrastPass&&!runChain({forward:'2301'}).contrastPass&&
+    !runChain({ceiling:'2399',decision:'',actual:''}).contrastPass;
+  const choices=()=>checkSize(f.size).pass&&entries(SCENES).every(([k,v])=>keys(SYSTEMS).filter(s=>s!==v.want).every(s=>!runSize('choices',k,s).choices[k].pass));
+  const door=()=>checkSize(f.size).door.pass&&!checkSize({...f.size,door:{net:'780',axis:'900',outer:'1140'}}).door.pass&&
+    keys(DOORS).every(k=>!runSize('door',k,String(DOORS[k]+1)).door.pass&&!runSize('door',k,'').door.pass);
+  const area=()=>checkSize(f.size).areas.pass&&runSize('areas','net','25.2').areas.pass&&
+    !checkSize({...f.size,areas:{net:'27.68',axis:'25.20',diff:'2.48'}}).areas.pass&&
+    !runSize('areas','diff','2.49').areas.pass&&!runSize('areas','net','25.200').areas.pass&&
+    areaValue('99999.99')===9999999&&areaValue('0')===0&&areaValue('.20')===null;
+  const cascade=()=>{
+    const s=fresh();
+    s.readStep='drawing';s.findings=TARGETS.map(h=>({target:h.key,pass:true}));
+    s.namesListed=true;s.reads=clone(f.reads);s.detailLink.check=checkDetail(f.details);
+    s.chainDraft=clone(f.chain);s.chainCheck=checkChains(s.reads,s.chainDraft);
+    s.sizeDraft=clone(f.size);s.sizeCheck=checkSize(s.sizeDraft);
+    const ok=canSubmit(s),saved=JSON.stringify([s.chainDraft,s.sizeDraft]);
+    s.findings.push({target:'column',pass:false});dropFrom(s,1);
+    const locked=stagePass(s).every(v=>!v);
+    s.findings.push({target:'column',pass:true});
+    const repaired=JSON.stringify(stagePass(s))==='[true,false,false]'&&!canSubmit(s);
+    return ok&&locked&&repaired&&saved===JSON.stringify([s.chainDraft,s.sizeDraft]);
+  };
+  const structure=()=>{
+    const state=fresh(),snap=evidence(state),hash=sha256(makeReport(snap));
+    const a=packExport(state,snap,hash,'2000-01-01T00:00:00.000Z');
+    const b=packExport(state,evidence(state),hash,'2000-01-01T00:00:01.000Z');
+    const removeTs=({ts,...rest})=>rest;
+    const missing={...a};delete missing.chain_pairs;
+    return exportFields(a)&&!exportFields(missing)&&
+      JSON.stringify(a.teacher_review)==='{"comment":"","score":null,"by":""}'&&
+      JSON.stringify(removeTs(a))===JSON.stringify(removeTs(b))&&state.tick===0&&
+      displayName({name:'',studentNo:'7'})===`姓名：${MISSING}；学号：7`;
+  };
+  const report=()=>{
+    const state=fresh();state.identity.name='<样例>&';
+    const a=makeReport(evidence(state)),hash=sha256(a);
+    return sha256('abc')==='ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'&&
+      sha256('')==='e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'&&
+      a===makeReport(evidence(state))&&a.includes('&lt;样例&gt;&amp;')&&!a.includes('<样例>')&&
+      sha256(makeReport(evidence(fresh())))!==hash;
+  };
+  const origins=()=>targetOrigin('?parentOrigin=https%3A%2F%2Fexample.test%3A8861%2F')==='https://example.test:8861'&&
+    [null,'*','file:///','https://x.test/a','https://x.test/?','https://x.test/#','https://u@x.test','https://x.test\\a'].every(x=>!targetOrigin(x?'?parentOrigin='+encodeURIComponent(x):''))&&
+    !targetOrigin('?parentOrigin=https://x.test&parentOrigin=https://x.test');
+  return {readFlow,hit,coords,group,sourcesA,sourcesB,syntax,retry,detail,dWin,dBeam,dFloor,dCeiling,contrast,choices,door,area,cascade,structure,report,origins};
+}
+const EXPORT_KEYS=['lab','ver','user','ts','stage_pass','metrics','teacher_review','events','findings','chain_pairs','size_system'];
+function exportFields(e){
+  return !!e&&keys(e).length===EXPORT_KEYS.length&&EXPORT_KEYS.every(k=>own(e,k))&&e.lab===ID&&e.ver===VER&&
+    typeof e.user==='string'&&typeof e.ts==='string'&&/^\d{4}-\d\d-\d\dT/.test(e.ts)&&
+    Array.isArray(e.stage_pass)&&e.stage_pass.length===3&&e.stage_pass.every(x=>typeof x==='boolean')&&
+    e.metrics?.contract===CONTRACT&&/^[a-f0-9]{64}$/.test(e.metrics?.report_sha256)&&
+    typeof e.teacher_review?.comment==='string'&&e.teacher_review.score===null&&typeof e.teacher_review.by==='string'&&
+    Array.isArray(e.events)&&e.events.every((v,i)=>v.t===i&&typeof v.type==='string'&&!!v.payload)&&Array.isArray(e.findings)&&
+    Array.isArray(e.chain_pairs)&&e.chain_pairs.map(x=>x.key).join('/')==='window/beamClear/floorBeam/ceilingGap'&&
+    !!e.size_system&&typeof e.size_system.checked==='boolean'&&typeof e.size_system.pass==='boolean';
+}
+function selftest(){
+  const t=testSpecs();
+  const badTargets=TARGETS.slice();badTargets[10]=TARGETS[0];
+  const list=[
+    ['清单完整',()=>manifest(SHEETS,LAYERS,TARGETS,ROWS,RPOINTS)&&!manifest(SHEETS,LAYERS,TARGETS.slice(1),ROWS,RPOINTS)&&!manifest(SHEETS,LAYERS,badTargets,ROWS,RPOINTS),'八页、五层、十一目标、四行；删项、重复键拒绝。'],
+    ['R1 阅读顺序',t.readFlow,'正序解锁；跳目录、错图签及未核图签均拒绝。'],
+    ['R2 可见层与命中半径',t.hit,'圈心、含 14 边界；14.01、隐藏、错页、留白拒绝。'],
+    ['R2 坐标与留边',t.coords,'等比居中、平移与倍率还原；视窗外返回空。'],
+    ['R3 六部分归属',t.group,'柱与窗台做法各归其位；互换或无点拒绝。'],
+    ['R4 层高与梁底',t.sourcesA,'数值与两处唯一来源不可互换。'],
+    ['R4 窗台与窗顶',t.sourcesB,'检验正确读数、错页、错热点与 880 错例。'],
+    ['R4 输入格式与依据句',t.syntax,'验证长度端点、前导零、码点长度和字母条件。'],
+    ['R5 重答与旧记录',t.retry,'错误和犹豫均触发；原因符合后重答，旧记录保留。'],
+    ['R6 详图回指',t.detail,'编号、母图点位和访问顺序必须同时匹配。'],
+    ['R7 窗高',t.dWin,'正确差、差一毫米、无确认值三个用例。'],
+    ['R7 梁下净空',t.dBeam,'完成面 20 正例；填 0 可真但不满足；空值暂未成式。'],
+    ['R7 楼面至梁底',t.dFloor,'360 通过，361 不通过。'],
+    ['R7 窗顶吊顶',t.dCeiling,'2399 − 2300 实为 99。'],
+    ['R8 正误对照',t.contrast,'正链窗顶、真假选项和实际差单独核对。'],
+    ['R9 场景唯一映射',t.choices,'逐场景遍历其他选项。'],
+    ['R10 门洞记账',t.door,'逐栏精确比较；测试空白、互换及偏差。'],
+    ['R11 面积厘位',t.area,'等值格式、最大输入、互换、三位小数与差额。'],
+    ['导出字段与确定性',t.structure,'顶层键、链序、教师空栏、身份占位及两次导出。'],
+    ['报告摘要与转义',t.report,'标准摘要向量、快照稳定、修改敏感和文本转义。'],
+    ['解锁联动',t.cascade,'前环撤销会锁提交；后环草稿不清空，须重新核对。'],
+    ['平台来源校验',t.origins,'唯一来源；拒绝缺失、通配、重复、凭据与非根路径。']
+  ];
+  const tests=list.map(([name,run,detail])=>{
+    try{return {name,pass:run()===true,detail};}
+    catch(e){return {name,pass:false,detail:detail+' 检查异常：'+e.message};}
+  });
+  const passed=tests.filter(x=>x.pass).length,total=tests.length,failed=total-passed;
+  return {ok:failed===0,passed,failed,total,tests};
+}
+function extra(){
+  const t=testSpecs();
+  return {readingOrder:t.readFlow(),layerHitAndGroup:t.hit()&&t.coords()&&t.group(),
+    sourceAndRetry:t.sourcesA()&&t.sourcesB()&&t.retry(),detailBacklink:t.detail(),fourDeltas:t.dWin()&&t.dBeam()&&t.dFloor()&&t.dCeiling(),
+    false2399:t.dCeiling()&&t.contrast(),uniqueSystems:t.choices(),doorExact:t.door(),areaDistinct:t.area(),cascadeLock:t.cascade()};
+}
+function reset(){
+  cancelGesture();clearTimeout(flashTimer);
+  if(flashNode)flashNode.classList.remove('flash','bad-field');
+  flashTimer=0;flashData=null;flashNode=null;errPoint=null;paperKey='';reportCache=null;qaFocus=null;
+  $('overlay').hidden=true;
+  for(const k of keys(S))delete S[k];
+  Object.assign(S,fresh());
+  render();
+}
+function smoke(){
+  const steps={entered:false,found:false,sourced:false,chained:false,typed:false,exported:false,submitted:false};
+  const had=own(window,'__DSB_QA__'),old=window.__DSB_QA__;
+  const press=(a,attributes='')=>{
+    const el=q(`[data-act="${a}"]${attributes}`);
+    if(!el)throw new Error('找不到控件');
+    el.click();
+  };
+  const field=(k,v)=>{
+    const el=q(`[data-field="${k}"]`);
+    if(!el)throw new Error('找不到字段');
+    if(el.type==='checkbox')el.checked=!!v;else el.value=v;
+    el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));
+  };
+  const sheet=k=>press('sheet',`[data-sheet="${k}"]`);
+  const spot=k=>{
+    const el=q(`[data-hot="${k}"]`,svg);
+    if(!el)throw new Error('找不到图面点位');
+    el.dispatchEvent(new MouseEvent('click',{bubbles:true,detail:0}));
+  };
+  try{
+    window.__DSB_QA__=true;
+    reset();
+    ['start','cover','catalog','title','drawing'].forEach(a=>press(a));
+    steps.entered=S.readStep==='drawing'&&S.titleVerified;
+    press('layer','[data-layer="axis"]');
+    const hidden=!q('[data-hot="cross"]',svg);
+    press('layer','[data-layer="axis"]');
+    for(const h of TARGETS){
+      sheet(h.sheet);spot(h.key);
+      if(h.key==='column'){field('group','详图');press('finding');}
+      field('group',GROUPS[h.group]);press('finding');
+    }
+    steps.found=hidden&&S.stage_pass[0]&&S.findings.length===12&&S.findings.some(x=>x.target==='column'&&!x.pass)&&
+      S.findings.some(x=>x.target==='column'&&x.pass);
+    press('ring','[data-ring="2"]');press('names');
+    for(const [k,row] of entries(ROWS)){
+      press('row',`[data-row="${k}"]`);sheet(RP[row.key].sheet);spot(row.key);
+      field(`read.${k}.basis`,'依据对应图号与引线所指部位');
+      if(k==='beam'){
+        field(`read.${k}.valueRaw`,'2441');press('readCheck',`[data-row="${k}"]`);
+        field(`read.${k}.reason`,'初读时误抄了梁底末位');
+      }
+      field(`read.${k}.valueRaw`,String(row.value));press('readCheck',`[data-row="${k}"]`);
+    }
+    sheet('detail');press('detailTitle');sheet('plan');spot('ref');field('detail.node',D.detail.index);press('detailCheck');
+    steps.sourced=listed()&&S.reads.beam.attempts.length===2&&S.reads.beam.attempts[0].pass===false&&
+      S.reads.beam.last.original.valueRaw==='2441'&&S.detailLink.check?.pass===true;
+    field('chain.winHeight','1400');field('chain.finish','20');field('chain.ceiling','2400');
+    for(const [k,v] of entries(DELTAS))field('chain.diff.'+k,String(v));
+    field('chain.forward','2300');field('chain.decision','false');field('chain.actual','99');press('chainCheck');
+    steps.chained=S.stage_pass[1]&&S.chainCheck.pairs.every(x=>x.truth&&x.pass)&&S.chainCheck.contrastPass;
+    press('ring','[data-ring="3"]');
+    for(const [k,v] of entries(SCENES))field('size.choices.'+k,v.want);
+    for(const [k,v] of entries(DOORS))field('size.door.'+k,String(v));
+    for(const [k,v] of entries(AREAS))field('size.areas.'+k,(v/100).toFixed(2));
+    press('sizeCheck');
+    steps.typed=S.stage_pass[2]&&$('submitBtn').getAttribute('aria-disabled')==='false';
+    field('identity.name','教学自检');field('identity.studentNo','L08-001');
+    press('export');
+    const out=exportJSON();
+    steps.exported=S.events.at(-1).type==='export'&&S.lastFeedback.includes('已准备导出')&&exportFields(out)&&out.user==='姓名：教学自检；学号：L08-001';
+    press('submit');
+    const ev=S.events.at(-1);
+    steps.submitted=ev.type==='submit'&&ev.payload.quiet&&ev.payload.sent===false&&ev.payload.downloaded===false&&
+      ev.payload.hash===out.metrics.report_sha256&&S.lastFeedback.includes('自检静默')&&canSubmit(S);
+  }catch(_){
+    return {ok:false,steps};
+  }finally{
+    if(had)window.__DSB_QA__=old;else delete window.__DSB_QA__;
+  }
+  return {ok:Object.values(steps).every(Boolean),steps};
+}
+build();
+render();
+window.__LAB={
+  id:ID,ver:VER,state:S,selftest,export:exportJSON,
+  debug:{reset,smoke,extra,toPaper,hitTest,checkFinding,checkRead,checkDetail,checkChains,checkSize}
+};
+})();
+</script>
+</body>
+</html>

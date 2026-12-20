@@ -16,6 +16,25 @@
    },
    "finish": "stop",
    "chars": 71389
+  },
+  {
+   "purpose": "codegen regen1",
+   "model": "gpt-6.1-sol",
+   "effort": "high",
+   "secs": 533.0,
+   "usage": {
+    "prompt_tokens": 16636,
+    "completion_tokens": 26555,
+    "total_tokens": 43191,
+    "prompt_tokens_details": {
+     "cached_tokens": 16363
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 2212
+    }
+   },
+   "finish": "stop",
+   "chars": 72262
   }
  ]
 }

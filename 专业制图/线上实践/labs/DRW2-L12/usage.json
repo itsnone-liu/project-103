@@ -1,0 +1,79 @@
+{
+ "calls": [
+  {
+   "purpose": "design spec",
+   "model": "gpt-6.1-sol",
+   "effort": "high",
+   "secs": 259.9,
+   "usage": {
+    "prompt_tokens": 24781,
+    "completion_tokens": 12880,
+    "total_tokens": 37661,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 2318
+    }
+   },
+   "chars": 15097
+  },
+  {
+   "purpose": "codegen gen",
+   "model": "gpt-6.1-sol",
+   "effort": "high",
+   "secs": 836.7,
+   "usage": {
+    "prompt_tokens": 13591,
+    "completion_tokens": 41726,
+    "total_tokens": 55317,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3208
+    }
+   },
+   "finish": "stop",
+   "chars": 105241
+  },
+  {
+   "purpose": "codegen fix1",
+   "model": "gpt-6.1-sol",
+   "effort": "high",
+   "secs": 778.7,
+   "usage": {
+    "prompt_tokens": 13789,
+    "completion_tokens": 38798,
+    "total_tokens": 52587,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 2218
+    }
+   },
+   "finish": "stop",
+   "chars": 101106
+  },
+  {
+   "purpose": "codegen regen1",
+   "model": "gpt-6.1-sol",
+   "effort": "high",
+   "secs": 749.3,
+   "usage": {
+    "prompt_tokens": 13907,
+    "completion_tokens": 37301,
+    "total_tokens": 51208,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 2218
+    }
+   },
+   "finish": "stop",
+   "chars": 95568
+  }
+ ]
+}
