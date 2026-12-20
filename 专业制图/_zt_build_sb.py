@@ -16,6 +16,10 @@ _segs = []
 for _p in sorted((ROOT / "专业制图").glob("_zt*_spec.json")):
     _segs += json.loads(_p.read_text(encoding="utf-8"))["segments"]
 SEGS = {s["seg"]: s for s in _segs}
+# B3/B4：每段口算等式表（子代理撰写，与教材算例逐条对号）——缺省时不写 ch4 的旧自检行
+MATH = {}
+for _p in sorted((ROOT / "专业制图").glob("_zt_b34_math_ch*.json")):
+    MATH.update(json.loads(_p.read_text(encoding="utf-8")))
 
 
 def build(seg: str) -> str:
@@ -58,8 +62,11 @@ def build(seg: str) -> str:
     out.append("- 本段 54 句＝6 节，句数小计 " + "＋".join(str(c) for c in counts))
     out.append(f"- 旁白字符数（含标点）={chars}（种子目标 1,440—1,470，门禁 1,420—1,480）")
     out.append(f"- 预估时长 ≈ {chars / 4.82:.0f} s（4.82 字/s 默认语速，门禁 280—330 s）")
-    out.append("- 数学自检：240＝20＋20＋200；1:20 下 12＝1＋1＋10；1:50 下 4.8＝0.4＋4.0＋0.4；"
-               "剖面 4500÷20＝225；外皮 4500＋240＋240＝4980→249；225＋12＋12＝249")
+    math_lines = sp.get("math_check") or MATH.get(seg) or []
+    if math_lines:
+        out.append("- 数学自检：" + "；".join(str(x) for x in math_lines))
+    else:
+        out.append("- 数学自检：本段口播里的数与算式逐句沿用教材冻结包（青禾巷 17 号），不另列")
     if figs:
         out.append("- 对证图：" + "、".join(figs))
     else:

@@ -1,0 +1,135 @@
+{
+ "batch": "B3",
+ "ok": 14,
+ "n": 14,
+ "fail": [],
+ "durs": [
+  290.83,
+  288.92,
+  296.79,
+  301.12,
+  287.62,
+  298.25,
+  295.75,
+  290.5,
+  302.62,
+  290.25,
+  299.58,
+  297.17,
+  302.29,
+  300.21
+ ],
+ "dur_min": 287.62,
+ "dur_max": 302.62,
+ "dur_total": 4141.9,
+ "total_mb": 224.7,
+ "token_by_stage": {
+  "decide_stepA": {
+   "prompt": 85782,
+   "completion": 6481,
+   "total": 92263
+  },
+  "decide_stepB": {
+   "prompt": 19747,
+   "completion": 9467,
+   "total": 29214
+  },
+  "codegen": {
+   "prompt": 130071,
+   "completion": 245081,
+   "total": 375152
+  },
+  "codegen_retry_subtitle_gate": {
+   "prompt": 10043,
+   "completion": 15721,
+   "total": 25764
+  }
+ },
+ "token_total": 522393,
+ "segments": [
+  {
+   "seg": "zt-7-01",
+   "pass": true,
+   "dur": 290.83,
+   "bytes": 16961712
+  },
+  {
+   "seg": "zt-7-02",
+   "pass": true,
+   "dur": 288.92,
+   "bytes": 13450134
+  },
+  {
+   "seg": "zt-7-03",
+   "pass": true,
+   "dur": 296.79,
+   "bytes": 14804443
+  },
+  {
+   "seg": "zt-7-05",
+   "pass": true,
+   "dur": 301.12,
+   "bytes": 16049143
+  },
+  {
+   "seg": "zt-8-01",
+   "pass": true,
+   "dur": 287.62,
+   "bytes": 17423148
+  },
+  {
+   "seg": "zt-8-02",
+   "pass": true,
+   "dur": 298.25,
+   "bytes": 17456725
+  },
+  {
+   "seg": "zt-8-03",
+   "pass": true,
+   "dur": 295.75,
+   "bytes": 15745298
+  },
+  {
+   "seg": "zt-8-04",
+   "pass": true,
+   "dur": 290.5,
+   "bytes": 14856772
+  },
+  {
+   "seg": "zt-8-05",
+   "pass": true,
+   "dur": 302.62,
+   "bytes": 16779900
+  },
+  {
+   "seg": "zt-9-01",
+   "pass": true,
+   "dur": 290.25,
+   "bytes": 16269299
+  },
+  {
+   "seg": "zt-9-02",
+   "pass": true,
+   "dur": 299.58,
+   "bytes": 15451406
+  },
+  {
+   "seg": "zt-9-03",
+   "pass": true,
+   "dur": 297.17,
+   "bytes": 14797081
+  },
+  {
+   "seg": "zt-9-04",
+   "pass": true,
+   "dur": 302.29,
+   "bytes": 19000522
+  },
+  {
+   "seg": "zt-9-05",
+   "pass": true,
+   "dur": 300.21,
+   "bytes": 15623036
+  }
+ ]
+}

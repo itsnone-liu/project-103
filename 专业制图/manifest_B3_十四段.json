@@ -1,0 +1,148 @@
+{
+ "batch": "B3（专业制图·ch7—9 十四段，zt-7-04 种子不重产）",
+ "model": "gpt-6.2-sol（gpt 直连 codex 代理 127.0.0.1:8080）effort=high",
+ "tts": "CosyVoice v2 longxiaochun_v2（DashScope）",
+ "render": "chrome-frames + h264_nvenc (p4/vbr/cq20) shards=4，无 CPU 回退",
+ "qa": "14/14 PASS（时长窗/ass 对齐/字幕带/禁语/nvenc 凭证）",
+ "remote_dir": "/apps/ss2archive/103/专业制图/视频",
+ "n": 14,
+ "total_bytes": 224668619,
+ "total_dur_s": 4141.9,
+ "token_by_stage": {
+  "decide_stepA": {
+   "prompt": 85782,
+   "completion": 6481,
+   "total": 92263
+  },
+  "decide_stepB": {
+   "prompt": 19747,
+   "completion": 9467,
+   "total": 29214
+  },
+  "codegen": {
+   "prompt": 130071,
+   "completion": 245081,
+   "total": 375152
+  },
+  "codegen_retry_subtitle_gate": {
+   "prompt": 10043,
+   "completion": 15721,
+   "total": 25764
+  }
+ },
+ "token_total": 522393,
+ "files": [
+  {
+   "seg": "zt-7-01",
+   "name": "final_zt-7-01.mp4",
+   "bytes": 16961712,
+   "sha256": "e3a780dc8b48e66a68a6b4753d7807ce308057de2dd25ffbd16fcec04171ea3e",
+   "dur_s": 290.83,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\zt-7-01\\out\\final_zt-7-01.mp4"
+  },
+  {
+   "seg": "zt-7-02",
+   "name": "final_zt-7-02.mp4",
+   "bytes": 13450134,
+   "sha256": "3ae5ac5d3fad34df09d50befb06cca1c134abe950656d268e4bc7ccb835d168b",
+   "dur_s": 288.92,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\zt-7-02\\out\\final_zt-7-02.mp4"
+  },
+  {
+   "seg": "zt-7-03",
+   "name": "final_zt-7-03.mp4",
+   "bytes": 14804443,
+   "sha256": "d5144ad0510e0469bf01e9b6bd7e265a1946a9a02227efdfaca3537a597c9b14",
+   "dur_s": 296.79,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\zt-7-03\\out\\final_zt-7-03.mp4"
+  },
+  {
+   "seg": "zt-7-05",
+   "name": "final_zt-7-05.mp4",
+   "bytes": 16049143,
+   "sha256": "71de0d53323cfc23bafc9f90261f819c830c4cd9d292debbe6f727db11a1f6ca",
+   "dur_s": 301.12,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\zt-7-05\\out\\final_zt-7-05.mp4"
+  },
+  {
+   "seg": "zt-8-01",
+   "name": "final_zt-8-01.mp4",
+   "bytes": 17423148,
+   "sha256": "58f9e4eebc6b181c6bbc3a483272260ac04c5a4ff59647b31aac8905feb43a65",
+   "dur_s": 287.62,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\zt-8-01\\out\\final_zt-8-01.mp4"
+  },
+  {
+   "seg": "zt-8-02",
+   "name": "final_zt-8-02.mp4",
+   "bytes": 17456725,
+   "sha256": "573e1e28f75febdc398c3be183694c707b8104ad07870079a8a6f1be2be36ca5",
+   "dur_s": 298.25,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\zt-8-02\\out\\final_zt-8-02.mp4"
+  },
+  {
+   "seg": "zt-8-03",
+   "name": "final_zt-8-03.mp4",
+   "bytes": 15745298,
+   "sha256": "5a72eed8f7c5fdef38cc9bb4be00f5fd9a98536708f927adb68f4443285e66e0",
+   "dur_s": 295.75,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\zt-8-03\\out\\final_zt-8-03.mp4"
+  },
+  {
+   "seg": "zt-8-04",
+   "name": "final_zt-8-04.mp4",
+   "bytes": 14856772,
+   "sha256": "c5107651f5ca7914638434907b73a19e3993c6a8860561a41524cf6d24762f9d",
+   "dur_s": 290.5,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\zt-8-04\\out\\final_zt-8-04.mp4"
+  },
+  {
+   "seg": "zt-8-05",
+   "name": "final_zt-8-05.mp4",
+   "bytes": 16779900,
+   "sha256": "649432ba464a85c79932a8b4e9c7c0837eab1a96ecf45d39b3e2da5a567e477d",
+   "dur_s": 302.62,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\zt-8-05\\out\\final_zt-8-05.mp4"
+  },
+  {
+   "seg": "zt-9-01",
+   "name": "final_zt-9-01.mp4",
+   "bytes": 16269299,
+   "sha256": "8e90f94c4a80fe43d48233951c63b99380e971aa3607dc2f1b4af1585585ba68",
+   "dur_s": 290.25,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\zt-9-01\\out\\final_zt-9-01.mp4"
+  },
+  {
+   "seg": "zt-9-02",
+   "name": "final_zt-9-02.mp4",
+   "bytes": 15451406,
+   "sha256": "b7abb00d80a29776727ffad3595a6220ad84ca9bf385ee605e18d37704b277eb",
+   "dur_s": 299.58,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\zt-9-02\\out\\final_zt-9-02.mp4"
+  },
+  {
+   "seg": "zt-9-03",
+   "name": "final_zt-9-03.mp4",
+   "bytes": 14797081,
+   "sha256": "1a3ac5f1d2e4480f2b035e0a3ddf19f3d2a7c4b8987fb03c0024db7084e3626d",
+   "dur_s": 297.17,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\zt-9-03\\out\\final_zt-9-03.mp4"
+  },
+  {
+   "seg": "zt-9-04",
+   "name": "final_zt-9-04.mp4",
+   "bytes": 19000522,
+   "sha256": "e344dd3d852b4535dfba11a20178de36c20b42aa2bc1f704d98c47664e08a1a1",
+   "dur_s": 302.29,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\zt-9-04\\out\\final_zt-9-04.mp4"
+  },
+  {
+   "seg": "zt-9-05",
+   "name": "final_zt-9-05.mp4",
+   "bytes": 15623036,
+   "sha256": "be29bc34ef14969c55550fa233f47fde263477ca3ba0c39ce78e8470fb2d91e1",
+   "dur_s": 300.21,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\zt-9-05\\out\\final_zt-9-05.mp4"
+  }
+ ]
+}

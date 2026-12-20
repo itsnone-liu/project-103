@@ -1,0 +1,137 @@
+{
+ "batch": "B4",
+ "ok": 15,
+ "n": 15,
+ "fail": [],
+ "durs": [
+  296.33,
+  296.96,
+  300.88,
+  294.62,
+  303.12,
+  294.21,
+  293.04,
+  301.21,
+  304.29,
+  297.83,
+  297.17,
+  291.25,
+  298.5,
+  295.83,
+  300.0
+ ],
+ "dur_min": 291.25,
+ "dur_max": 304.29,
+ "dur_total": 4465.24,
+ "total_mb": 254.0,
+ "token_by_stage": {
+  "decide_stepA": {
+   "prompt": 93313,
+   "completion": 6141,
+   "total": 99454
+  },
+  "decide_stepB": {
+   "prompt": 21174,
+   "completion": 9956,
+   "total": 31130
+  },
+  "codegen": {
+   "prompt": 140782,
+   "completion": 265971,
+   "total": 406753
+  }
+ },
+ "token_total": 537337,
+ "segments": [
+  {
+   "seg": "zt-10-01",
+   "pass": true,
+   "dur": 296.33,
+   "bytes": 15752434
+  },
+  {
+   "seg": "zt-10-02",
+   "pass": true,
+   "dur": 296.96,
+   "bytes": 15431104
+  },
+  {
+   "seg": "zt-10-03",
+   "pass": true,
+   "dur": 300.88,
+   "bytes": 15755032
+  },
+  {
+   "seg": "zt-10-04",
+   "pass": true,
+   "dur": 294.62,
+   "bytes": 14493848
+  },
+  {
+   "seg": "zt-10-05",
+   "pass": true,
+   "dur": 303.12,
+   "bytes": 16588009
+  },
+  {
+   "seg": "zt-11-01",
+   "pass": true,
+   "dur": 294.21,
+   "bytes": 21249885
+  },
+  {
+   "seg": "zt-11-02",
+   "pass": true,
+   "dur": 293.04,
+   "bytes": 15317812
+  },
+  {
+   "seg": "zt-11-03",
+   "pass": true,
+   "dur": 301.21,
+   "bytes": 14852623
+  },
+  {
+   "seg": "zt-11-04",
+   "pass": true,
+   "dur": 304.29,
+   "bytes": 15508785
+  },
+  {
+   "seg": "zt-11-05",
+   "pass": true,
+   "dur": 297.83,
+   "bytes": 17902918
+  },
+  {
+   "seg": "zt-12-01",
+   "pass": true,
+   "dur": 297.17,
+   "bytes": 21868695
+  },
+  {
+   "seg": "zt-12-02",
+   "pass": true,
+   "dur": 291.25,
+   "bytes": 14405859
+  },
+  {
+   "seg": "zt-12-03",
+   "pass": true,
+   "dur": 298.5,
+   "bytes": 16399979
+  },
+  {
+   "seg": "zt-12-04",
+   "pass": true,
+   "dur": 295.83,
+   "bytes": 20783174
+  },
+  {
+   "seg": "zt-12-05",
+   "pass": true,
+   "dur": 300.0,
+   "bytes": 17651036
+  }
+ ]
+}
