@@ -155,6 +155,11 @@ def call(model: str, messages: list, *, max_tokens: int | None = None,
             payload["thinking"] = {"type": "disabled"}
     if model == "grok":
         payload["stream"] = True   # 网关流式透传；长 codegen 保活 + 聚合器兼容 reasoning_content
+    if model == "astra_llmapi":
+        # 2026-12-20 修（xgt-3-03 种子实测）：llmapi 非流式整响应，codegen 高推理长生成
+        # 42 min 无字节 → _post 读超时 2700s 触发 transport retry（全额重烧）。走 SSE 流式
+        # 保活（垫片聚合 delta/usage，同 ds/grok 先例）；decide 两步已实测流式与非流式等价。
+        payload["stream"] = True
     if effort and model in ("luna", "sol", "solapi", "m4", "opus", "astra", "astra_llmapi", "astra_gptw"):
         # 2026-12-20 修：astra_gptw 漏在白名单外，effort 会被静默丢掉（种子要求 astra6.3 高推理）
         payload["reasoning_effort"] = effort

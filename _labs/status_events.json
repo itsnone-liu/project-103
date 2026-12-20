@@ -216,5 +216,9 @@
   "scope": "考务与配图版（视频线除外）",
   "event": "kaowu_figs_round2_done",
   "detail": "精修2幅+DOCX v1.1(96图)+纲要40,822B+题库240题12/12+练习卷/答案+网盘11件REMOTE_CHECK全对+token785,371+交接v1.1.0"
+ },
+ {
+  "time": "2026-12-20",
+  "event": "专业效果图（14731）视频线一期立项＋种子成片：分段方案 v1（61 段 R 系八型）＋参考库裁决（不新增）＋xgt.profile.yaml；种子 xgt-3-03 全链（llmapi astra6.3 SSE 流式＋NVENC 硬编码）298.62 s／16.20 MB，QA 5 硬门＋冻结读法 6/6＋对证 fig-03-03/04 抽帧目检过；token 120,792；网盘第三轮 5 件 REMOTE_CHECK 全对；修 pipeline/llm.py astra_llmapi 流式保活"
  }
 ]
