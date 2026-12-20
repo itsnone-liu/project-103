@@ -1,0 +1,362 @@
+{
+ "XGT-L01": {
+  "card": "pandu_lab.html",
+  "s1_embed_origin": {
+   "mode": "with",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 1,
+   "firstLen": 24899,
+   "firstOrigin": "http://127.0.0.1:57239",
+   "errors": 0,
+   "errList": []
+  },
+  "s2_embed_plain": {
+   "mode": "without",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 0,
+   "firstLen": 0,
+   "firstOrigin": "",
+   "errors": 0,
+   "errList": []
+  },
+  "s3_file": {
+   "rc": 0,
+   "title_ok": true
+  },
+  "pass": true
+ },
+ "XGT-L02": {
+  "card": "huacai_lab.html",
+  "s1_embed_origin": {
+   "mode": "with",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 1,
+   "firstLen": 16535,
+   "firstOrigin": "http://127.0.0.1:57239",
+   "errors": 0,
+   "errList": []
+  },
+  "s2_embed_plain": {
+   "mode": "without",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 0,
+   "firstLen": 0,
+   "firstOrigin": "",
+   "errors": 0,
+   "errList": []
+  },
+  "s3_file": {
+   "rc": 0,
+   "title_ok": true
+  },
+  "pass": true
+ },
+ "XGT-L03": {
+  "card": "yidian_lab.html",
+  "s1_embed_origin": {
+   "mode": "with",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 1,
+   "firstLen": 7163,
+   "firstOrigin": "http://127.0.0.1:57239",
+   "errors": 0,
+   "errList": []
+  },
+  "s2_embed_plain": {
+   "mode": "without",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 0,
+   "firstLen": 0,
+   "firstOrigin": "",
+   "errors": 0,
+   "errList": []
+  },
+  "s3_file": {
+   "rc": 0,
+   "title_ok": true
+  },
+  "pass": true
+ },
+ "XGT-L04": {
+  "card": "liangdian_lab.html",
+  "s1_embed_origin": {
+   "mode": "with",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 1,
+   "firstLen": 8260,
+   "firstOrigin": "http://127.0.0.1:57239",
+   "errors": 0,
+   "errList": []
+  },
+  "s2_embed_plain": {
+   "mode": "without",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 0,
+   "firstLen": 0,
+   "firstOrigin": "",
+   "errors": 0,
+   "errList": []
+  },
+  "s3_file": {
+   "rc": 0,
+   "title_ok": true
+  },
+  "pass": true
+ },
+ "XGT-L05": {
+  "card": "yuanying_lab.html",
+  "s1_embed_origin": {
+   "mode": "with",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 1,
+   "firstLen": 5672,
+   "firstOrigin": "http://127.0.0.1:57239",
+   "errors": 0,
+   "errList": []
+  },
+  "s2_embed_plain": {
+   "mode": "without",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 0,
+   "firstLen": 0,
+   "firstOrigin": "",
+   "errors": 0,
+   "errList": []
+  },
+  "s3_file": {
+   "rc": 0,
+   "title_ok": true
+  },
+  "pass": true
+ },
+ "XGT-L06": {
+  "card": "shigong_lab.html",
+  "s1_embed_origin": {
+   "mode": "with",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 1,
+   "firstLen": 4372,
+   "firstOrigin": "http://127.0.0.1:57239",
+   "errors": 0,
+   "errList": []
+  },
+  "s2_embed_plain": {
+   "mode": "without",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 0,
+   "firstLen": 0,
+   "firstOrigin": "",
+   "errors": 0,
+   "errList": []
+  },
+  "s3_file": {
+   "rc": 0,
+   "title_ok": true
+  },
+  "pass": true
+ },
+ "XGT-L07": {
+  "card": "heibai_lab.html",
+  "s1_embed_origin": {
+   "mode": "with",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 1,
+   "firstLen": 40557,
+   "firstOrigin": "http://127.0.0.1:57239",
+   "errors": 0,
+   "errList": []
+  },
+  "s2_embed_plain": {
+   "mode": "without",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 0,
+   "firstLen": 0,
+   "firstOrigin": "",
+   "errors": 0,
+   "errList": []
+  },
+  "s3_file": {
+   "rc": 0,
+   "title_ok": true
+  },
+  "pass": true
+ },
+ "XGT-L08": {
+  "card": "secai_lab.html",
+  "s1_embed_origin": {
+   "mode": "with",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 1,
+   "firstLen": 5918,
+   "firstOrigin": "http://127.0.0.1:57239",
+   "errors": 0,
+   "errList": []
+  },
+  "s2_embed_plain": {
+   "mode": "without",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 0,
+   "firstLen": 0,
+   "firstOrigin": "",
+   "errors": 0,
+   "errList": []
+  },
+  "s3_file": {
+   "rc": 0,
+   "title_ok": true
+  },
+  "pass": true
+ },
+ "XGT-L09": {
+  "card": "caizhi_lab.html",
+  "s1_embed_origin": {
+   "mode": "with",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 1,
+   "firstLen": 4640,
+   "firstOrigin": "http://127.0.0.1:57239",
+   "errors": 0,
+   "errList": []
+  },
+  "s2_embed_plain": {
+   "mode": "without",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 0,
+   "firstLen": 0,
+   "firstOrigin": "",
+   "errors": 0,
+   "errList": []
+  },
+  "s3_file": {
+   "rc": 0,
+   "title_ok": true
+  },
+  "pass": true
+ },
+ "XGT-L10": {
+  "card": "makebi_lab.html",
+  "s1_embed_origin": {
+   "mode": "with",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 1,
+   "firstLen": 5969,
+   "firstOrigin": "http://127.0.0.1:57239",
+   "errors": 0,
+   "errList": []
+  },
+  "s2_embed_plain": {
+   "mode": "without",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 0,
+   "firstLen": 0,
+   "firstOrigin": "",
+   "errors": 0,
+   "errList": []
+  },
+  "s3_file": {
+   "rc": 0,
+   "title_ok": true
+  },
+  "pass": true
+ },
+ "XGT-L11": {
+  "card": "chenggao_lab.html",
+  "s1_embed_origin": {
+   "mode": "with",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 1,
+   "firstLen": 22160,
+   "firstOrigin": "http://127.0.0.1:57239",
+   "errors": 0,
+   "errList": []
+  },
+  "s2_embed_plain": {
+   "mode": "without",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 0,
+   "firstLen": 0,
+   "firstOrigin": "",
+   "errors": 0,
+   "errList": []
+  },
+  "s3_file": {
+   "rc": 0,
+   "title_ok": true
+  },
+  "pass": true
+ },
+ "XGT-L12": {
+  "card": "fupan_lab.html",
+  "s1_embed_origin": {
+   "mode": "with",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 1,
+   "firstLen": 9611,
+   "firstOrigin": "http://127.0.0.1:57239",
+   "errors": 0,
+   "errList": []
+  },
+  "s2_embed_plain": {
+   "mode": "without",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 0,
+   "firstLen": 0,
+   "firstOrigin": "",
+   "errors": 0,
+   "errList": []
+  },
+  "s3_file": {
+   "rc": 0,
+   "title_ok": true
+  },
+  "pass": true
+ }
+}
