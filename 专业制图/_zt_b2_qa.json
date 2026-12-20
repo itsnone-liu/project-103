@@ -1,0 +1,142 @@
+{
+ "batch": "B2",
+ "ok": 15,
+ "n": 15,
+ "fail": [],
+ "durs": [
+  299.5,
+  300.42,
+  295.83,
+  298.08,
+  295.0,
+  288.58,
+  292.42,
+  298.54,
+  292.54,
+  299.5,
+  297.08,
+  298.92,
+  292.33,
+  291.46,
+  300.46
+ ],
+ "dur_min": 288.58,
+ "dur_max": 300.46,
+ "dur_total": 4440.66,
+ "total_mb": 237.6,
+ "token_by_stage": {
+  "decide_stepA": {
+   "prompt": 83278,
+   "completion": 7149,
+   "total": 90427
+  },
+  "decide_stepB": {
+   "prompt": 21135,
+   "completion": 10914,
+   "total": 32049
+  },
+  "codegen": {
+   "prompt": 130708,
+   "completion": 263746,
+   "total": 394454
+  },
+  "codegen_retry_subtitle_gate": {
+   "prompt": 9047,
+   "completion": 16521,
+   "total": 25568
+  }
+ },
+ "token_total": 542498,
+ "segments": [
+  {
+   "seg": "zt-4-01",
+   "pass": true,
+   "dur": 299.5,
+   "bytes": 14335418
+  },
+  {
+   "seg": "zt-4-02",
+   "pass": true,
+   "dur": 300.42,
+   "bytes": 15898055
+  },
+  {
+   "seg": "zt-4-03",
+   "pass": true,
+   "dur": 295.83,
+   "bytes": 13802543
+  },
+  {
+   "seg": "zt-4-04",
+   "pass": true,
+   "dur": 298.08,
+   "bytes": 15548048
+  },
+  {
+   "seg": "zt-4-05",
+   "pass": true,
+   "dur": 295.0,
+   "bytes": 15503463
+  },
+  {
+   "seg": "zt-5-01",
+   "pass": true,
+   "dur": 288.58,
+   "bytes": 17965433
+  },
+  {
+   "seg": "zt-5-02",
+   "pass": true,
+   "dur": 292.42,
+   "bytes": 15253767
+  },
+  {
+   "seg": "zt-5-03",
+   "pass": true,
+   "dur": 298.54,
+   "bytes": 14483182
+  },
+  {
+   "seg": "zt-5-04",
+   "pass": true,
+   "dur": 292.54,
+   "bytes": 15521124
+  },
+  {
+   "seg": "zt-5-05",
+   "pass": true,
+   "dur": 299.5,
+   "bytes": 17887071
+  },
+  {
+   "seg": "zt-6-01",
+   "pass": true,
+   "dur": 297.08,
+   "bytes": 15901836
+  },
+  {
+   "seg": "zt-6-02",
+   "pass": true,
+   "dur": 298.92,
+   "bytes": 17541397
+  },
+  {
+   "seg": "zt-6-03",
+   "pass": true,
+   "dur": 292.33,
+   "bytes": 16340039
+  },
+  {
+   "seg": "zt-6-04",
+   "pass": true,
+   "dur": 291.46,
+   "bytes": 15292217
+  },
+  {
+   "seg": "zt-6-05",
+   "pass": true,
+   "dur": 300.46,
+   "bytes": 16360144
+  }
+ ]
+}
