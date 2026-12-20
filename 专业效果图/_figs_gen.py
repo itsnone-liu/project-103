@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""《专业效果图》配图生成器 v1.0（gpt 直连 astra 6.3 高推理 · codex 代理 8080）
+"""《专业效果图》配图生成器 v1.1（astra 6.3 高推理 · llmapi.pro 直连；gpt 直连 8080 额度满时切换）
 用法: python _figs_gen.py <章号> <0|1>     # 0=前4幅 1=后4幅
 读: _chapters/chNN_*.md 的《配图位规划》表 → 拼 prompt → astra(effort=high) → 解析 SVG → _figures/svg/
 """
@@ -14,6 +14,9 @@ sys.path.insert(0, r'D:\qjcNetDiskDownload\deepseek-harness\project\103')
 from pipeline import llm  # noqa: E402
 
 ROW_RE = re.compile(r'^\| (fig-(\d+)-(\d+)) \| ([^|]+?) \| (.+?) \| (.+?) \|$')
+
+# 通道：2026-12-20 用户令「换通道」→ llmapi.pro 直连 astra 6.3（gpt 直连 8080 五小时额度满）
+ENDPOINT = 'astra_llmapi'
 
 CYAN = ('#253736', '#3D5450', '#5B7370', '#8AA3A0')
 BGS = ('#AFCBC6', '#D7E7E3', '#E4EFEC', '#F1F6F4')
@@ -83,13 +86,13 @@ def call_astra(prompt):
     for attempt in range(3):
         t0 = time.time()
         try:
-            content, usage = llm.call('astra', msgs, max_tokens=65536, effort='high')
-            return content, usage, 'astra', round(time.time() - t0, 1)
+            content, usage = llm.call(ENDPOINT, msgs, max_tokens=65536, effort='high')
+            return content, usage, ENDPOINT, round(time.time() - t0, 1)
         except Exception as e:  # noqa: BLE001
             last = e
-            print(f'  astra 第{attempt + 1}次失败: {repr(e)[:160]}', flush=True)
+            print(f'  {ENDPOINT} 第{attempt + 1}次失败: {repr(e)[:160]}', flush=True)
             time.sleep(8)
-    raise RuntimeError(f'astra 通道失败: {last!r}')
+    raise RuntimeError(f'{ENDPOINT} 通道失败: {last!r}')
 
 
 def main():

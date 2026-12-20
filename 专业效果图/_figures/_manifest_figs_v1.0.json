@@ -1,0 +1,1552 @@
+{
+ "course": "专业效果图",
+ "code": "14731",
+ "version": "v1.0",
+ "count": 96,
+ "canvas": "1600x1200",
+ "generator": "gpt 直连（codex 代理 8080）astra 6.3（gpt-6.3-astra，effort=high）· 24 批×4 幅",
+ "qa": {
+  "结构/配色/禁语/尺寸/非空白/XML 良构": "96/96 PASS",
+  "版面几何（playwright+Edge：越界/文本互压/字号<15）": "96/96 PASS"
+ },
+ "svg_bytes": 838421,
+ "png_bytes": 11285842,
+ "files": [
+  {
+   "fig": "fig-01-01",
+   "cls": "A",
+   "content": "施工图与效果图并置：同一间房两种说话方式",
+   "intent": "一图一职",
+   "svg": {
+    "name": "fig-01-01.svg",
+    "bytes": 15487,
+    "sha16": "950a81ece00fe78b"
+   },
+   "png": {
+    "name": "fig-01-01.png",
+    "bytes": 159686,
+    "sha16": "a098d377d8346e79"
+   }
+  },
+  {
+   "fig": "fig-01-02",
+   "cls": "A",
+   "content": "三类读者视线落点示意（同图三个焦点圈）",
+   "intent": "三副眼睛读三样东西",
+   "svg": {
+    "name": "fig-01-02.svg",
+    "bytes": 12771,
+    "sha16": "05ff4d4989877cbd"
+   },
+   "png": {
+    "name": "fig-01-02.png",
+    "bytes": 262898,
+    "sha16": "8e1c3f4f9f8a4868"
+   }
+  },
+  {
+   "fig": "fig-01-03",
+   "cls": "F",
+   "content": "四判据顺序链（空间感→材质→光感→完成度）",
+   "intent": "判据有先后",
+   "svg": {
+    "name": "fig-01-03.svg",
+    "bytes": 11850,
+    "sha16": "5d206bcb204f93c7"
+   },
+   "png": {
+    "name": "fig-01-03.png",
+    "bytes": 164541,
+    "sha16": "0c42e17d81545f64"
+   }
+  },
+  {
+   "fig": "fig-01-04",
+   "cls": "B",
+   "content": "读者角色卡抽签与计时观察记录流程",
+   "intent": "演示点一操作步骤",
+   "svg": {
+    "name": "fig-01-04.svg",
+    "bytes": 13902,
+    "sha16": "fedd91de8b923616"
+   },
+   "png": {
+    "name": "fig-01-04.png",
+    "bytes": 221475,
+    "sha16": "a029606a912ad88a"
+   }
+  },
+  {
+   "fig": "fig-01-05",
+   "cls": "B",
+   "content": "四判据打分表填写对照（有依据 vs 只写分数）",
+   "intent": "纠错：依据句写法",
+   "svg": {
+    "name": "fig-01-05.svg",
+    "bytes": 7986,
+    "sha16": "9c3f852722108c0b"
+   },
+   "png": {
+    "name": "fig-01-05.png",
+    "bytes": 114399,
+    "sha16": "33a212de52e725b9"
+   }
+  },
+  {
+   "fig": "fig-01-06",
+   "cls": "C",
+   "content": "汇报期成图版面示意（标\"模拟图版，非实拍\"）",
+   "intent": "汇报图的样子",
+   "svg": {
+    "name": "fig-01-06.svg",
+    "bytes": 19047,
+    "sha16": "ad3fd795787b6db7"
+   },
+   "png": {
+    "name": "fig-01-06.png",
+    "bytes": 209879,
+    "sha16": "72b5a40e2cd89148"
+   }
+  },
+  {
+   "fig": "fig-01-07",
+   "cls": "F",
+   "content": "返工成本阶梯账（四级翻倍柱图）",
+   "intent": "问题发现越早越便宜",
+   "svg": {
+    "name": "fig-01-07.svg",
+    "bytes": 6236,
+    "sha16": "e8348fe98d7d1a5c"
+   },
+   "png": {
+    "name": "fig-01-07.png",
+    "bytes": 92619,
+    "sha16": "207d60d80beeb65a"
+   }
+  },
+  {
+   "fig": "fig-01-08",
+   "cls": "B",
+   "content": "完成度阶梯四小图（线稿→黑白灰→全色→排版）",
+   "intent": "本课十二章＝四级台阶",
+   "svg": {
+    "name": "fig-01-08.svg",
+    "bytes": 17057,
+    "sha16": "ef218d4c45164728"
+   },
+   "png": {
+    "name": "fig-01-08.png",
+    "bytes": 280511,
+    "sha16": "464cc84f53ca1f77"
+   }
+  },
+  {
+   "fig": "fig-02-01",
+   "cls": "B",
+   "content": "程野鼓包图复盘：洇边/鼓包/透背三处标注",
+   "intent": "纸错配的\"三连毁\"",
+   "svg": {
+    "name": "fig-02-01.svg",
+    "bytes": 14575,
+    "sha16": "bc7d4ff08267dc88"
+   },
+   "png": {
+    "name": "fig-02-01.png",
+    "bytes": 242465,
+    "sha16": "c6b5930db1ed0d51"
+   }
+  },
+  {
+   "fig": "fig-02-02",
+   "cls": "A",
+   "content": "两种纸剖面示意：纤维厚薄与墨量关系",
+   "intent": "为什么是两种纸",
+   "svg": {
+    "name": "fig-02-02.svg",
+    "bytes": 13324,
+    "sha16": "95e3238e82d0fa6a"
+   },
+   "png": {
+    "name": "fig-02-02.png",
+    "bytes": 185464,
+    "sha16": "7a343a023b25be8d"
+   }
+  },
+  {
+   "fig": "fig-02-03",
+   "cls": "F",
+   "content": "六支笔任务认领表（8 项任务 6 支笔）",
+   "intent": "笔的配置检验",
+   "svg": {
+    "name": "fig-02-03.svg",
+    "bytes": 11531,
+    "sha16": "fc28b5de6f47fcd9"
+   },
+   "png": {
+    "name": "fig-02-03.png",
+    "bytes": 105624,
+    "sha16": "19cd379f21e8b3fd"
+   }
+  },
+  {
+   "fig": "fig-02-04",
+   "cls": "B",
+   "content": "马克笔三个笔头角度的三种线型",
+   "intent": "笔性试验操作",
+   "svg": {
+    "name": "fig-02-04.svg",
+    "bytes": 12405,
+    "sha16": "3ee6f7a6627129ed"
+   },
+   "png": {
+    "name": "fig-02-04.png",
+    "bytes": 186606,
+    "sha16": "9616b258601a8c0d"
+   }
+  },
+  {
+   "fig": "fig-02-05",
+   "cls": "A",
+   "content": "叠色遍数色阶条（一遍/两遍/三遍对比）",
+   "intent": "加深规律",
+   "svg": {
+    "name": "fig-02-05.svg",
+    "bytes": 5500,
+    "sha16": "1db99a9e2b6bf1ec"
+   },
+   "png": {
+    "name": "fig-02-05.png",
+    "bytes": 67768,
+    "sha16": "6faf61dd7a104164"
+   }
+  },
+  {
+   "fig": "fig-02-06",
+   "cls": "B",
+   "content": "工作台三分区布防图（作画/工具/晾干）",
+   "intent": "台面组织",
+   "svg": {
+    "name": "fig-02-06.svg",
+    "bytes": 8859,
+    "sha16": "62706c594a645e25"
+   },
+   "png": {
+    "name": "fig-02-06.png",
+    "bytes": 83213,
+    "sha16": "7026537a5335f7b4"
+   }
+  },
+  {
+   "fig": "fig-02-07",
+   "cls": "B",
+   "content": "扫描三条规格对照（正拍 vs 斜拍 vs 顶光）",
+   "intent": "线上交图第一道规格",
+   "svg": {
+    "name": "fig-02-07.svg",
+    "bytes": 9951,
+    "sha16": "99a168ff827c2c72"
+   },
+   "png": {
+    "name": "fig-02-07.png",
+    "bytes": 121730,
+    "sha16": "e8621311157ec046"
+   }
+  },
+  {
+   "fig": "fig-02-08",
+   "cls": "F",
+   "content": "A3 裁 4 份用量账（80 小稿/40 灰稿/20 正稿）",
+   "intent": "纸的裁切=时点纪律",
+   "svg": {
+    "name": "fig-02-08.svg",
+    "bytes": 9025,
+    "sha16": "2345ae23a1af8769"
+   },
+   "png": {
+    "name": "fig-02-08.png",
+    "bytes": 111835,
+    "sha16": "2e141ada22812e4b"
+   }
+  },
+  {
+   "fig": "fig-03-01",
+   "cls": "A",
+   "content": "视平线、视高、主点在一张室内的位置",
+   "intent": "三条线一句话",
+   "svg": {
+    "name": "fig-03-01.svg",
+    "bytes": 5807,
+    "sha16": "77b7916b90e36086"
+   },
+   "png": {
+    "name": "fig-03-01.png",
+    "bytes": 82272,
+    "sha16": "811e5abcbd7f082d"
+   }
+  },
+  {
+   "fig": "fig-03-02",
+   "cls": "A",
+   "content": "视平线上下：看到底面与顶面的示意",
+   "intent": "高低决定露哪面",
+   "svg": {
+    "name": "fig-03-02.svg",
+    "bytes": 5962,
+    "sha16": "af81bb656dd708e2"
+   },
+   "png": {
+    "name": "fig-03-02.png",
+    "bytes": 108325,
+    "sha16": "81d94d7b22991eaf"
+   }
+  },
+  {
+   "fig": "fig-03-03",
+   "cls": "B",
+   "content": "七步起稿分解（四格：视平线→近框→收南墙→五面体）",
+   "intent": "顺序不能倒",
+   "svg": {
+    "name": "fig-03-03.svg",
+    "bytes": 7480,
+    "sha16": "3e5b3139f35441f5"
+   },
+   "png": {
+    "name": "fig-03-03.png",
+    "bytes": 73817,
+    "sha16": "4caf86e3ece0cb58"
+   }
+  },
+  {
+   "fig": "fig-03-04",
+   "cls": "F",
+   "content": "缩放表（0.75/0.86/1.00/1.20/1.50）与画面尺寸",
+   "intent": "复算账",
+   "svg": {
+    "name": "fig-03-04.svg",
+    "bytes": 7463,
+    "sha16": "6db6c3ba90dfa9ec"
+   },
+   "png": {
+    "name": "fig-03-04.png",
+    "bytes": 114649,
+    "sha16": "f360b5b639d427f2"
+   }
+  },
+  {
+   "fig": "fig-03-05",
+   "cls": "B",
+   "content": "深度分割对比（等距画 vs 按缩放）",
+   "intent": "反例与正例",
+   "svg": {
+    "name": "fig-03-05.svg",
+    "bytes": 5843,
+    "sha16": "b170e77787f2070c"
+   },
+   "png": {
+    "name": "fig-03-05.png",
+    "bytes": 93605,
+    "sha16": "a3ba07cf0bc3536f"
+   }
+  },
+  {
+   "fig": "fig-03-06",
+   "cls": "B",
+   "content": "对角线法四步演示",
+   "intent": "公式管骨架、对角线管细节",
+   "svg": {
+    "name": "fig-03-06.svg",
+    "bytes": 6711,
+    "sha16": "278ed9d20601d0a5"
+   },
+   "png": {
+    "name": "fig-03-06.png",
+    "bytes": 134293,
+    "sha16": "54eee09ef5a55f75"
+   }
+  },
+  {
+   "fig": "fig-03-07",
+   "cls": "C",
+   "content": "主视点成稿线稿示意（标\"模拟图版，非实拍\"）",
+   "intent": "目标样子",
+   "svg": {
+    "name": "fig-03-07.svg",
+    "bytes": 17819,
+    "sha16": "ca365b7eff596928"
+   },
+   "png": {
+    "name": "fig-03-07.png",
+    "bytes": 255033,
+    "sha16": "c4209845522d4161"
+   }
+  },
+  {
+   "fig": "fig-03-08",
+   "cls": "F",
+   "content": "五种歪法示意（灭点不统一/视平线飘/不压缩/越界/不落地）",
+   "intent": "自检表",
+   "svg": {
+    "name": "fig-03-08.svg",
+    "bytes": 11689,
+    "sha16": "8edaf876a581888b"
+   },
+   "png": {
+    "name": "fig-03-08.png",
+    "bytes": 127884,
+    "sha16": "e3705fb53db02104"
+   }
+  },
+  {
+   "fig": "fig-04-01",
+   "cls": "A",
+   "content": "一点与两点对比：一面正脸 vs 两面各露半脸",
+   "intent": "为什么会有两个灭点",
+   "svg": {
+    "name": "fig-04-01.svg",
+    "bytes": 5459,
+    "sha16": "c4561ebfe0c305c2"
+   },
+   "png": {
+    "name": "fig-04-01.png",
+    "bytes": 103477,
+    "sha16": "930a084e50d45441"
+   }
+  },
+  {
+   "fig": "fig-04-02",
+   "cls": "A",
+   "content": "两灭点共线＋竖线竖直示意（标\"两\"与\"一\"）",
+   "intent": "记住两句",
+   "svg": {
+    "name": "fig-04-02.svg",
+    "bytes": 4864,
+    "sha16": "cbb83ac725db215d"
+   },
+   "png": {
+    "name": "fig-04-02.png",
+    "bytes": 109054,
+    "sha16": "06a5c68c93948037"
+   }
+  },
+  {
+   "fig": "fig-04-03",
+   "cls": "F",
+   "content": "灭点/量点位置账（291/97/45/97 mm）",
+   "intent": "算出来的不是猜的",
+   "svg": {
+    "name": "fig-04-03.svg",
+    "bytes": 5760,
+    "sha16": "9618d99057b2960b"
+   },
+   "png": {
+    "name": "fig-04-03.png",
+    "bytes": 87048,
+    "sha16": "87870e4825cfc1b5"
+   }
+  },
+  {
+   "fig": "fig-04-04",
+   "cls": "B",
+   "content": "量点法四步分解（基线量 80 mm→连量点→交点→立竖线）",
+   "intent": "操作可复现",
+   "svg": {
+    "name": "fig-04-04.svg",
+    "bytes": 6647,
+    "sha16": "c8650cdd45b7aeb0"
+   },
+   "png": {
+    "name": "fig-04-04.png",
+    "bytes": 98762,
+    "sha16": "be09d22659a1246a"
+   }
+  },
+  {
+   "fig": "fig-04-05",
+   "cls": "B",
+   "content": "高度传递示意（真高线 84 mm→朝灭点引线→远端 59 mm）",
+   "intent": "高度只能量一处",
+   "svg": {
+    "name": "fig-04-05.svg",
+    "bytes": 7502,
+    "sha16": "995befbb66a97494"
+   },
+   "png": {
+    "name": "fig-04-05.png",
+    "bytes": 94916,
+    "sha16": "9c1d4e28b6b4b278"
+   }
+  },
+  {
+   "fig": "fig-04-06",
+   "cls": "B",
+   "content": "30°/60° 与 45°/45° 对比（谁当主角）",
+   "intent": "角度分配",
+   "svg": {
+    "name": "fig-04-06.svg",
+    "bytes": 8285,
+    "sha16": "e942d72c9e9437c3"
+   },
+   "png": {
+    "name": "fig-04-06.png",
+    "bytes": 111800,
+    "sha16": "de32bd6ba816749d"
+   }
+  },
+  {
+   "fig": "fig-04-07",
+   "cls": "B",
+   "content": "五种歪法示意（不共线/竖线歪/真高线错/不收/量点串墙）",
+   "intent": "上色前体检",
+   "svg": {
+    "name": "fig-04-07.svg",
+    "bytes": 10779,
+    "sha16": "c76b076c4dc112af"
+   },
+   "png": {
+    "name": "fig-04-07.png",
+    "bytes": 144427,
+    "sha16": "377b49540b608098"
+   }
+  },
+  {
+   "fig": "fig-04-08",
+   "cls": "C",
+   "content": "副对象 B 成角成稿示意（标\"模拟图版，非实拍\"）",
+   "intent": "目标样子",
+   "svg": {
+    "name": "fig-04-08.svg",
+    "bytes": 18197,
+    "sha16": "049e5adb226b06f5"
+   },
+   "png": {
+    "name": "fig-04-08.png",
+    "bytes": 271125,
+    "sha16": "45da392cccbb1dbf"
+   }
+  },
+  {
+   "fig": "fig-05-01",
+   "cls": "A",
+   "content": "正圆 vs 透视椭圆（同一直径，两种眼睛位置）",
+   "intent": "为什么圆变椭圆",
+   "svg": {
+    "name": "fig-05-01.svg",
+    "bytes": 6524,
+    "sha16": "54826888415e6824"
+   },
+   "png": {
+    "name": "fig-05-01.png",
+    "bytes": 110050,
+    "sha16": "50533cc254d0d864"
+   }
+  },
+  {
+   "fig": "fig-05-02",
+   "cls": "F",
+   "content": "椭圆比例账（h/D/宽/高 表＋0.27 示意）",
+   "intent": "扁是算出来的",
+   "svg": {
+    "name": "fig-05-02.svg",
+    "bytes": 8494,
+    "sha16": "4311057a117515b8"
+   },
+   "png": {
+    "name": "fig-05-02.png",
+    "bytes": 115137,
+    "sha16": "3cf68110b248b28e"
+   }
+  },
+  {
+   "fig": "fig-05-03",
+   "cls": "B",
+   "content": "八点法四步（方框→对角线→八点→连椭圆）",
+   "intent": "曲线变直线",
+   "svg": {
+    "name": "fig-05-03.svg",
+    "bytes": 7999,
+    "sha16": "68173dcfada44919"
+   },
+   "png": {
+    "name": "fig-05-03.png",
+    "bytes": 115706,
+    "sha16": "a1a2fab620646dfc"
+   }
+  },
+  {
+   "fig": "fig-05-04",
+   "cls": "B",
+   "content": "切点检验（亲四边中点 vs 尖两头反例）",
+   "intent": "自检标准",
+   "svg": {
+    "name": "fig-05-04.svg",
+    "bytes": 8845,
+    "sha16": "ead53e9d22a2f29a"
+   },
+   "png": {
+    "name": "fig-05-04.png",
+    "bytes": 134711,
+    "sha16": "7c5ef72f6f611608"
+   }
+  },
+  {
+   "fig": "fig-05-05",
+   "cls": "A",
+   "content": "圆柱上下口：两椭圆同宽不同扁",
+   "intent": "采光罩怎么画",
+   "svg": {
+    "name": "fig-05-05.svg",
+    "bytes": 7708,
+    "sha16": "b904f12d66f9b527"
+   },
+   "png": {
+    "name": "fig-05-05.png",
+    "bytes": 112752,
+    "sha16": "27b91a0f26cf0bae"
+   }
+  },
+  {
+   "fig": "fig-05-06",
+   "cls": "F",
+   "content": "45° 影长与南窗光斑账（900—2300）",
+   "intent": "光斑可算",
+   "svg": {
+    "name": "fig-05-06.svg",
+    "bytes": 9527,
+    "sha16": "94077ddd30e8635b"
+   },
+   "png": {
+    "name": "fig-05-06.png",
+    "bytes": 112691,
+    "sha16": "7163b5d56904dd61"
+   }
+  },
+  {
+   "fig": "fig-05-07",
+   "cls": "B",
+   "content": "玻璃三要素（淡轮廓/亮带/略降清晰度）",
+   "intent": "玻璃不是镜子",
+   "svg": {
+    "name": "fig-05-07.svg",
+    "bytes": 10494,
+    "sha16": "ada4367434f8219b"
+   },
+   "png": {
+    "name": "fig-05-07.png",
+    "bytes": 170384,
+    "sha16": "d5c5927bfddfe4f3"
+   }
+  },
+  {
+   "fig": "fig-05-08",
+   "cls": "B",
+   "content": "网格法三步（打格→搬格→认格）",
+   "intent": "地毯法",
+   "svg": {
+    "name": "fig-05-08.svg",
+    "bytes": 11126,
+    "sha16": "1d857edc4bc5600c"
+   },
+   "png": {
+    "name": "fig-05-08.png",
+    "bytes": 84580,
+    "sha16": "20005358a39b015d"
+   }
+  },
+  {
+   "fig": "fig-06-01",
+   "cls": "A",
+   "content": "施工图（正投影）vs 效果图（中心投影）并置",
+   "intent": "尺寸与关系的分工",
+   "svg": {
+    "name": "fig-06-01.svg",
+    "bytes": 12543,
+    "sha16": "147d57e39edb25d2"
+   },
+   "png": {
+    "name": "fig-06-01.png",
+    "bytes": 148395,
+    "sha16": "cbbb4cbf9a0b0740"
+   }
+  },
+  {
+   "fig": "fig-06-02",
+   "cls": "F",
+   "content": "平面图点视点、画面线、缩放标注",
+   "intent": "第一笔是视点",
+   "svg": {
+    "name": "fig-06-02.svg",
+    "bytes": 9281,
+    "sha16": "3cd8cbd3c42cb654"
+   },
+   "png": {
+    "name": "fig-06-02.png",
+    "bytes": 140349,
+    "sha16": "b43548f38f179bd6"
+   }
+  },
+  {
+   "fig": "fig-06-03",
+   "cls": "B",
+   "content": "搬格三步（打格／搬格／认格）",
+   "intent": "地毯法进阶",
+   "svg": {
+    "name": "fig-06-03.svg",
+    "bytes": 11248,
+    "sha16": "e452362b489b2905"
+   },
+   "png": {
+    "name": "fig-06-03.png",
+    "bytes": 111565,
+    "sha16": "65d63fe1d9838a40"
+   }
+  },
+  {
+   "fig": "fig-06-04",
+   "cls": "B",
+   "content": "立墙四步（南墙→两侧→顶地）",
+   "intent": "盒子先成",
+   "svg": {
+    "name": "fig-06-04.svg",
+    "bytes": 7606,
+    "sha16": "8451bcfd1d138148"
+   },
+   "png": {
+    "name": "fig-06-04.png",
+    "bytes": 77434,
+    "sha16": "03cff55986e3b48e"
+   }
+  },
+  {
+   "fig": "fig-06-05",
+   "cls": "F",
+   "content": "南墙分段账（40.5＋54＋40.5＝135；27＋42＋9＝78）",
+   "intent": "分段可对账",
+   "svg": {
+    "name": "fig-06-05.svg",
+    "bytes": 4162,
+    "sha16": "dd15360861792086"
+   },
+   "png": {
+    "name": "fig-06-05.png",
+    "bytes": 52125,
+    "sha16": "a273b96dae25a67c"
+   }
+  },
+  {
+   "fig": "fig-06-06",
+   "cls": "B",
+   "content": "窗洞进深 7 mm 与窗台面",
+   "intent": "窗要像洞",
+   "svg": {
+    "name": "fig-06-06.svg",
+    "bytes": 7262,
+    "sha16": "5dc082e35a03aa9b"
+   },
+   "png": {
+    "name": "fig-06-06.png",
+    "bytes": 66095,
+    "sha16": "051e98a25cf9022c"
+   }
+  },
+  {
+   "fig": "fig-06-07",
+   "cls": "B",
+   "content": "线宽三档＋遮挡断线对照",
+   "intent": "层次与前后",
+   "svg": {
+    "name": "fig-06-07.svg",
+    "bytes": 7312,
+    "sha16": "023fad474bbe7f83"
+   },
+   "png": {
+    "name": "fig-06-07.png",
+    "bytes": 88816,
+    "sha16": "2f5ea2b37a717d0c"
+   }
+  },
+  {
+   "fig": "fig-06-08",
+   "cls": "C",
+   "content": "工作室一点透视线稿成稿（标\"模拟图版，非实拍\"）",
+   "intent": "目标样子",
+   "svg": {
+    "name": "fig-06-08.svg",
+    "bytes": 19858,
+    "sha16": "720da75c97d441da"
+   },
+   "png": {
+    "name": "fig-06-08.png",
+    "bytes": 250601,
+    "sha16": "494fe93eae180c77"
+   }
+  },
+  {
+   "fig": "fig-07-01",
+   "cls": "A",
+   "content": "单主光示意（南窗 45°／影朝北／光斑 900—2300）",
+   "intent": "光向只有一个",
+   "svg": {
+    "name": "fig-07-01.svg",
+    "bytes": 7760,
+    "sha16": "c1b936bb700d7a83"
+   },
+   "png": {
+    "name": "fig-07-01.png",
+    "bytes": 92491,
+    "sha16": "6363c41525313f98"
+   }
+  },
+  {
+   "fig": "fig-07-02",
+   "cls": "A",
+   "content": "三大面五调标注（圆桌＋桌腿）",
+   "intent": "五调是位置不是颜色",
+   "svg": {
+    "name": "fig-07-02.svg",
+    "bytes": 7076,
+    "sha16": "7305ad4cc4542403"
+   },
+   "png": {
+    "name": "fig-07-02.png",
+    "bytes": 140570,
+    "sha16": "83326e2bfb99d685"
+   }
+  },
+  {
+   "fig": "fig-07-03",
+   "cls": "F",
+   "content": "黑白灰三段账（15／50／35）与南墙窗面积账",
+   "intent": "先算面积再分亮暗",
+   "svg": {
+    "name": "fig-07-03.svg",
+    "bytes": 6264,
+    "sha16": "4026f30fa58c3017"
+   },
+   "png": {
+    "name": "fig-07-03.png",
+    "bytes": 95143,
+    "sha16": "c4655fbada158f86"
+   }
+  },
+  {
+   "fig": "fig-07-04",
+   "cls": "B",
+   "content": "三分钟小稿三步（留白→铺灰→压暗）",
+   "intent": "小稿省时间",
+   "svg": {
+    "name": "fig-07-04.svg",
+    "bytes": 13115,
+    "sha16": "456d645c9f947347"
+   },
+   "png": {
+    "name": "fig-07-04.png",
+    "bytes": 211785,
+    "sha16": "68cab1500a7f34c1"
+   }
+  },
+  {
+   "fig": "fig-07-05",
+   "cls": "B",
+   "content": "明暗交界线\"带\"vs\"描边\"对照",
+   "intent": "五调是过渡",
+   "svg": {
+    "name": "fig-07-05.svg",
+    "bytes": 8606,
+    "sha16": "d003bde53d7ffa7c"
+   },
+   "png": {
+    "name": "fig-07-05.png",
+    "bytes": 131235,
+    "sha16": "8b2b3aa155272e0a"
+   }
+  },
+  {
+   "fig": "fig-07-06",
+   "cls": "B",
+   "content": "三种平涂病示意（满墙亮／暗涂死／处处高光）",
+   "intent": "错例可辨",
+   "svg": {
+    "name": "fig-07-06.svg",
+    "bytes": 11499,
+    "sha16": "a0907d3929f886c0"
+   },
+   "png": {
+    "name": "fig-07-06.png",
+    "bytes": 133872,
+    "sha16": "62d69008dc88cb38"
+   }
+  },
+  {
+   "fig": "fig-07-07",
+   "cls": "C",
+   "content": "工作室黑白灰成稿（标\"模拟图版，非实拍\"）",
+   "intent": "目标样子",
+   "svg": {
+    "name": "fig-07-07.svg",
+    "bytes": 21948,
+    "sha16": "cdffbdea284e599d"
+   },
+   "png": {
+    "name": "fig-07-07.png",
+    "bytes": 246863,
+    "sha16": "3169c8b5a8a340ff"
+   }
+  },
+  {
+   "fig": "fig-07-08",
+   "cls": "B",
+   "content": "眯眼＋转灰阶自检示意",
+   "intent": "自检有办法",
+   "svg": {
+    "name": "fig-07-08.svg",
+    "bytes": 13638,
+    "sha16": "b47950be65b81b68"
+   },
+   "png": {
+    "name": "fig-07-08.png",
+    "bytes": 167434,
+    "sha16": "e8c91599ad5ec123"
+   }
+  },
+  {
+   "fig": "fig-08-01",
+   "cls": "A",
+   "content": "色环冷暖两侧＋三支主色位置",
+   "intent": "冷暖是两条轴",
+   "svg": {
+    "name": "fig-08-01.svg",
+    "bytes": 8550,
+    "sha16": "78299d94a87611b8"
+   },
+   "png": {
+    "name": "fig-08-01.png",
+    "bytes": 131004,
+    "sha16": "14e83d913fb1394e"
+   }
+  },
+  {
+   "fig": "fig-08-02",
+   "cls": "F",
+   "content": "60／30／10 面积账（换算成手掌）",
+   "intent": "点缀有配额",
+   "svg": {
+    "name": "fig-08-02.svg",
+    "bytes": 8416,
+    "sha16": "1d5f61c781dad0f0"
+   },
+   "png": {
+    "name": "fig-08-02.png",
+    "bytes": 141841,
+    "sha16": "8f3918d4879bd37a"
+   }
+  },
+  {
+   "fig": "fig-08-03",
+   "cls": "B",
+   "content": "同一间房三版色卡（A 冷／B 暖／C 中偏暖）",
+   "intent": "比选有依据",
+   "svg": {
+    "name": "fig-08-03.svg",
+    "bytes": 13317,
+    "sha16": "6afbef6f76293d54"
+   },
+   "png": {
+    "name": "fig-08-03.png",
+    "bytes": 195039,
+    "sha16": "db8fb4fbafff361d"
+   }
+  },
+  {
+   "fig": "fig-08-04",
+   "cls": "F",
+   "content": "三版转灰阶对照（B 版无暗区）",
+   "intent": "灰阶是骨架",
+   "svg": {
+    "name": "fig-08-04.svg",
+    "bytes": 11561,
+    "sha16": "29eaa959e8cd9cd4"
+   },
+   "png": {
+    "name": "fig-08-04.png",
+    "bytes": 176218,
+    "sha16": "310e95f6ee44e132"
+   }
+  },
+  {
+   "fig": "fig-08-05",
+   "cls": "B",
+   "content": "一支笔一个角色（六支笔分工表）",
+   "intent": "角色不打架",
+   "svg": {
+    "name": "fig-08-05.svg",
+    "bytes": 9950,
+    "sha16": "a7fe354e3fc35a08"
+   },
+   "png": {
+    "name": "fig-08-05.png",
+    "bytes": 109362,
+    "sha16": "500ccd49131dddef"
+   }
+  },
+  {
+   "fig": "fig-08-06",
+   "cls": "B",
+   "content": "影子偏冷、亮面偏暖对照",
+   "intent": "冷暖拉明暗",
+   "svg": {
+    "name": "fig-08-06.svg",
+    "bytes": 6253,
+    "sha16": "4c08fc25caeddbd2"
+   },
+   "png": {
+    "name": "fig-08-06.png",
+    "bytes": 88093,
+    "sha16": "b3fd4f268863b40e"
+   }
+  },
+  {
+   "fig": "fig-08-07",
+   "cls": "C",
+   "content": "工作室全色成稿（标\"模拟图版，非实拍\"）",
+   "intent": "目标样子",
+   "svg": {
+    "name": "fig-08-07.svg",
+    "bytes": 8942,
+    "sha16": "2c1b0c8b80cd47b8"
+   },
+   "png": {
+    "name": "fig-08-07.png",
+    "bytes": 87014,
+    "sha16": "35ceff4c40d79e25"
+   }
+  },
+  {
+   "fig": "fig-08-08",
+   "cls": "B",
+   "content": "五种配色病示意（点缀变主／冷暖对半）",
+   "intent": "错例可辨",
+   "svg": {
+    "name": "fig-08-08.svg",
+    "bytes": 8989,
+    "sha16": "39f920e5acf2a80e"
+   },
+   "png": {
+    "name": "fig-08-08.png",
+    "bytes": 69834,
+    "sha16": "b1536d2d4f29cd52"
+   }
+  },
+  {
+   "fig": "fig-09-01",
+   "cls": "A",
+   "content": "六材质的光学签名（反光／纹理／透光）",
+   "intent": "材质不是颜色",
+   "svg": {
+    "name": "fig-09-01.svg",
+    "bytes": 8105,
+    "sha16": "25bb42336ea339a4"
+   },
+   "png": {
+    "name": "fig-09-01.png",
+    "bytes": 107604,
+    "sha16": "ceb4402b4f8f4884"
+   }
+  },
+  {
+   "fig": "fig-09-02",
+   "cls": "B",
+   "content": "木：顺纹三步（疏纹→暗部叠→光带）",
+   "intent": "木靠方向",
+   "svg": {
+    "name": "fig-09-02.svg",
+    "bytes": 7840,
+    "sha16": "afe93a578b436b89"
+   },
+   "png": {
+    "name": "fig-09-02.png",
+    "bytes": 58398,
+    "sha16": "4a99b34a53d8c84d"
+   }
+  },
+  {
+   "fig": "fig-09-03",
+   "cls": "B",
+   "content": "石：留斑＋落缝＋硬边",
+   "intent": "石要\"脏一点\"",
+   "svg": {
+    "name": "fig-09-03.svg",
+    "bytes": 7060,
+    "sha16": "9f968d11cf78c6ad"
+   },
+   "png": {
+    "name": "fig-09-03.png",
+    "bytes": 67202,
+    "sha16": "1272857911fa120b"
+   }
+  },
+  {
+   "fig": "fig-09-04",
+   "cls": "B",
+   "content": "金：一黑一白紧邻（含反例中灰块）",
+   "intent": "金属靠对比",
+   "svg": {
+    "name": "fig-09-04.svg",
+    "bytes": 4862,
+    "sha16": "388be8a45be26029"
+   },
+   "png": {
+    "name": "fig-09-04.png",
+    "bytes": 70736,
+    "sha16": "bcc4485caa73aa63"
+   }
+  },
+  {
+   "fig": "fig-09-05",
+   "cls": "B",
+   "content": "玻：透＋反＋边（三样拆开）",
+   "intent": "玻璃少画才像",
+   "svg": {
+    "name": "fig-09-05.svg",
+    "bytes": 3734,
+    "sha16": "7aba85fecaad304a"
+   },
+   "png": {
+    "name": "fig-09-05.png",
+    "bytes": 70932,
+    "sha16": "8f4729877bc486e6"
+   }
+  },
+  {
+   "fig": "fig-09-06",
+   "cls": "B",
+   "content": "织与涂：软边 vs 无高光",
+   "intent": "两组反义",
+   "svg": {
+    "name": "fig-09-06.svg",
+    "bytes": 5460,
+    "sha16": "689a64aee417264c"
+   },
+   "png": {
+    "name": "fig-09-06.png",
+    "bytes": 82088,
+    "sha16": "1f98aba4c4fd753a"
+   }
+  },
+  {
+   "fig": "fig-09-07",
+   "cls": "F",
+   "content": "六材质笔触账（方向／遍数／留白）",
+   "intent": "一表记三事",
+   "svg": {
+    "name": "fig-09-07.svg",
+    "bytes": 4282,
+    "sha16": "6bcd8c584d005bce"
+   },
+   "png": {
+    "name": "fig-09-07.png",
+    "bytes": 74154,
+    "sha16": "094217d29e65bbc2"
+   }
+  },
+  {
+   "fig": "fig-09-08",
+   "cls": "C",
+   "content": "材质细部成稿（标\"模拟图版，非实拍\"）",
+   "intent": "目标样子",
+   "svg": {
+    "name": "fig-09-08.svg",
+    "bytes": 6296,
+    "sha16": "c572d5dffabf9537"
+   },
+   "png": {
+    "name": "fig-09-08.png",
+    "bytes": 77071,
+    "sha16": "b96d638783f5795c"
+   }
+  },
+  {
+   "fig": "fig-10-01",
+   "cls": "B",
+   "content": "三种笔触（平扫／点／排线）＋软边侧扫",
+   "intent": "笔有脾气",
+   "svg": {
+    "name": "fig-10-01.svg",
+    "bytes": 6568,
+    "sha16": "ddd22802a2e769c9"
+   },
+   "png": {
+    "name": "fig-10-01.png",
+    "bytes": 77484,
+    "sha16": "de9c82773fda53c3"
+   }
+  },
+  {
+   "fig": "fig-10-02",
+   "cls": "F",
+   "content": "叠色遍数→五档明度对照条",
+   "intent": "深浅不换笔",
+   "svg": {
+    "name": "fig-10-02.svg",
+    "bytes": 4622,
+    "sha16": "6113d9a19940d778"
+   },
+   "png": {
+    "name": "fig-10-02.png",
+    "bytes": 84503,
+    "sha16": "0d60750d5b33ffc2"
+   }
+  },
+  {
+   "fig": "fig-10-03",
+   "cls": "B",
+   "content": "三轴扫法（地纵／墙竖／顶横）",
+   "intent": "方向×3",
+   "svg": {
+    "name": "fig-10-03.svg",
+    "bytes": 6171,
+    "sha16": "5ad2f9fea508c723"
+   },
+   "png": {
+    "name": "fig-10-03.png",
+    "bytes": 64600,
+    "sha16": "44fc20e3d8d3f9ca"
+   }
+  },
+  {
+   "fig": "fig-10-04",
+   "cls": "F",
+   "content": "40 分钟时间盒三段与三个闸",
+   "intent": "计时是取舍",
+   "svg": {
+    "name": "fig-10-04.svg",
+    "bytes": 5123,
+    "sha16": "0db21499e017e645"
+   },
+   "png": {
+    "name": "fig-10-04.png",
+    "bytes": 76964,
+    "sha16": "461f759cd8f7117e"
+   }
+  },
+  {
+   "fig": "fig-10-05",
+   "cls": "B",
+   "content": "留白先圈（圈里跳过去）",
+   "intent": "白靠纸面",
+   "svg": {
+    "name": "fig-10-05.svg",
+    "bytes": 5857,
+    "sha16": "2df6578ca7807fae"
+   },
+   "png": {
+    "name": "fig-10-05.png",
+    "bytes": 81775,
+    "sha16": "751a6f1978431762"
+   }
+  },
+  {
+   "fig": "fig-10-06",
+   "cls": "B",
+   "content": "白笔适用三点 vs 不适用三处",
+   "intent": "白笔是救急",
+   "svg": {
+    "name": "fig-10-06.svg",
+    "bytes": 6274,
+    "sha16": "308e658888231203"
+   },
+   "png": {
+    "name": "fig-10-06.png",
+    "bytes": 98510,
+    "sha16": "fbe2ba3dac559826"
+   }
+  },
+  {
+   "fig": "fig-10-07",
+   "cls": "B",
+   "content": "六种马克笔病示意（叠死黑／接痕／湿叠）",
+   "intent": "错例可辨",
+   "svg": {
+    "name": "fig-10-07.svg",
+    "bytes": 9813,
+    "sha16": "5e2f3d0f95c9002f"
+   },
+   "png": {
+    "name": "fig-10-07.png",
+    "bytes": 102631,
+    "sha16": "23b712703521427e"
+   }
+  },
+  {
+   "fig": "fig-10-08",
+   "cls": "C",
+   "content": "40 分钟成图（标\"模拟图版，非实拍\"）",
+   "intent": "目标样子",
+   "svg": {
+    "name": "fig-10-08.svg",
+    "bytes": 7512,
+    "sha16": "774583fde1eea5bd"
+   },
+   "png": {
+    "name": "fig-10-08.png",
+    "bytes": 92551,
+    "sha16": "707b8fd1f244c1ac"
+   }
+  },
+  {
+   "fig": "fig-11-01",
+   "cls": "A",
+   "content": "焦点＝一处最亮＋一处最细（相邻）",
+   "intent": "焦点唯一",
+   "svg": {
+    "name": "fig-11-01.svg",
+    "bytes": 5258,
+    "sha16": "e20f34f12f51a241"
+   },
+   "png": {
+    "name": "fig-11-01.png",
+    "bytes": 91456,
+    "sha16": "6f0e59ab77693b7f"
+   }
+  },
+  {
+   "fig": "fig-11-02",
+   "cls": "F",
+   "content": "成图五段与过闸点",
+   "intent": "段段有闸",
+   "svg": {
+    "name": "fig-11-02.svg",
+    "bytes": 8380,
+    "sha16": "d7ed41174fff2471"
+   },
+   "png": {
+    "name": "fig-11-02.png",
+    "bytes": 95306,
+    "sha16": "b1a85f30aca97d12"
+   }
+  },
+  {
+   "fig": "fig-11-03",
+   "cls": "B",
+   "content": "日光 vs 夜景两套账对照",
+   "intent": "两套光不混",
+   "svg": {
+    "name": "fig-11-03.svg",
+    "bytes": 4401,
+    "sha16": "fb94b5476cbb5978"
+   },
+   "png": {
+    "name": "fig-11-03.png",
+    "bytes": 72644,
+    "sha16": "c792e36d4050a433"
+   }
+  },
+  {
+   "fig": "fig-11-04",
+   "cls": "F",
+   "content": "光池账：四盏 98% vs 两盏 49%",
+   "intent": "夜景靠减灯",
+   "svg": {
+    "name": "fig-11-04.svg",
+    "bytes": 5162,
+    "sha16": "af46814a605d0a6f"
+   },
+   "png": {
+    "name": "fig-11-04.png",
+    "bytes": 110633,
+    "sha16": "3704f1d75244a715"
+   }
+  },
+  {
+   "fig": "fig-11-05",
+   "cls": "B",
+   "content": "光池的衰减（中心亮、边缘化）",
+   "intent": "灯无硬边",
+   "svg": {
+    "name": "fig-11-05.svg",
+    "bytes": 3595,
+    "sha16": "be003326458de49d"
+   },
+   "png": {
+    "name": "fig-11-05.png",
+    "bytes": 82498,
+    "sha16": "7b7b46ce7d28afce"
+   }
+  },
+  {
+   "fig": "fig-11-06",
+   "cls": "B",
+   "content": "满图发光版 vs 一处最亮版",
+   "intent": "错例可辨",
+   "svg": {
+    "name": "fig-11-06.svg",
+    "bytes": 4431,
+    "sha16": "ceb3bb0f03016e59"
+   },
+   "png": {
+    "name": "fig-11-06.png",
+    "bytes": 76775,
+    "sha16": "73d453056f03ef93"
+   }
+  },
+  {
+   "fig": "fig-11-07",
+   "cls": "F",
+   "content": "12 项成图检查表",
+   "intent": "逐条指得出",
+   "svg": {
+    "name": "fig-11-07.svg",
+    "bytes": 8748,
+    "sha16": "3093aea607ed1818"
+   },
+   "png": {
+    "name": "fig-11-07.png",
+    "bytes": 78503,
+    "sha16": "37dcaee388299448"
+   }
+  },
+  {
+   "fig": "fig-11-08",
+   "cls": "C",
+   "content": "夜景成稿（标\"模拟图版，非实拍\"）",
+   "intent": "目标样子",
+   "svg": {
+    "name": "fig-11-08.svg",
+    "bytes": 8916,
+    "sha16": "1d57c35373167a0f"
+   },
+   "png": {
+    "name": "fig-11-08.png",
+    "bytes": 103543,
+    "sha16": "0dd85b957cd7fcfe"
+   }
+  },
+  {
+   "fig": "fig-12-01",
+   "cls": "A",
+   "content": "交图四件套（成图／记录／自查／错例）",
+   "intent": "一套不是一张",
+   "svg": {
+    "name": "fig-12-01.svg",
+    "bytes": 4898,
+    "sha16": "7d88564f9976507a"
+   },
+   "png": {
+    "name": "fig-12-01.png",
+    "bytes": 68913,
+    "sha16": "d1e774fec0d75cbd"
+   }
+  },
+  {
+   "fig": "fig-12-02",
+   "cls": "F",
+   "content": "A3 三分区尺寸账（内框 390×267）",
+   "intent": "版面靠量",
+   "svg": {
+    "name": "fig-12-02.svg",
+    "bytes": 6435,
+    "sha16": "0e708b888dc3ed9d"
+   },
+   "png": {
+    "name": "fig-12-02.png",
+    "bytes": 87554,
+    "sha16": "b8e3f05271670214"
+   }
+  },
+  {
+   "fig": "fig-12-03",
+   "cls": "B",
+   "content": "三分区版式示意（2/3＋1/6＋1/6）",
+   "intent": "主图要大",
+   "svg": {
+    "name": "fig-12-03.svg",
+    "bytes": 3819,
+    "sha16": "58e6bd622875bd8d"
+   },
+   "png": {
+    "name": "fig-12-03.png",
+    "bytes": 50119,
+    "sha16": "90b170f1322b6bf4"
+   }
+  },
+  {
+   "fig": "fig-12-04",
+   "cls": "B",
+   "content": "平面小图标视点／箭头／画面线",
+   "intent": "视点可读",
+   "svg": {
+    "name": "fig-12-04.svg",
+    "bytes": 4388,
+    "sha16": "b08f603f5b693d56"
+   },
+   "png": {
+    "name": "fig-12-04.png",
+    "bytes": 58488,
+    "sha16": "cac4283eec85ffac"
+   }
+  },
+  {
+   "fig": "fig-12-05",
+   "cls": "B",
+   "content": "说明区五样与\"一句话＋三行数据\"",
+   "intent": "不写文学",
+   "svg": {
+    "name": "fig-12-05.svg",
+    "bytes": 6195,
+    "sha16": "52b7123fd4a63ff9"
+   },
+   "png": {
+    "name": "fig-12-05.png",
+    "bytes": 86603,
+    "sha16": "037a7ee931f1ea72"
+   }
+  },
+  {
+   "fig": "fig-12-06",
+   "cls": "B",
+   "content": "扫描四要点＋命名六段",
+   "intent": "交得出去",
+   "svg": {
+    "name": "fig-12-06.svg",
+    "bytes": 7731,
+    "sha16": "10b017f178f6a614"
+   },
+   "png": {
+    "name": "fig-12-06.png",
+    "bytes": 77078,
+    "sha16": "6b746069d7f7d9b3"
+   }
+  },
+  {
+   "fig": "fig-12-07",
+   "cls": "F",
+   "content": "CP1—CP6 成长账",
+   "intent": "六关一条线",
+   "svg": {
+    "name": "fig-12-07.svg",
+    "bytes": 7334,
+    "sha16": "55189e9f8ad520b4"
+   },
+   "png": {
+    "name": "fig-12-07.png",
+    "bytes": 50925,
+    "sha16": "d7b95a798e62f483"
+   }
+  },
+  {
+   "fig": "fig-12-08",
+   "cls": "C",
+   "content": "汇报版面成稿（标\"模拟图版，非实拍\"）",
+   "intent": "目标样子",
+   "svg": {
+    "name": "fig-12-08.svg",
+    "bytes": 7505,
+    "sha16": "79c3f311975f9450"
+   },
+   "png": {
+    "name": "fig-12-08.png",
+    "bytes": 77212,
+    "sha16": "2fc70a84092f0139"
+   }
+  }
+ ]
+}
