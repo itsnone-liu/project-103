@@ -9,8 +9,8 @@
   "结构/配色/禁语/尺寸/非空白/XML 良构": "96/96 PASS",
   "版面几何（playwright+Edge：越界/文本互压/字号<15）": "96/96 PASS"
  },
- "svg_bytes": 838421,
- "png_bytes": 11285842,
+ "svg_bytes": 828925,
+ "png_bytes": 11118229,
  "files": [
   {
    "fig": "fig-01-01",
@@ -19,13 +19,13 @@
    "intent": "一图一职",
    "svg": {
     "name": "fig-01-01.svg",
-    "bytes": 15487,
-    "sha16": "950a81ece00fe78b"
+    "bytes": 12020,
+    "sha16": "f465682db2041715"
    },
    "png": {
     "name": "fig-01-01.png",
-    "bytes": 159686,
-    "sha16": "a098d377d8346e79"
+    "bytes": 117615,
+    "sha16": "d236c5a160077f23"
    }
   },
   {
@@ -147,13 +147,13 @@
    "intent": "纸错配的\"三连毁\"",
    "svg": {
     "name": "fig-02-01.svg",
-    "bytes": 14575,
-    "sha16": "bc7d4ff08267dc88"
+    "bytes": 8546,
+    "sha16": "4eacd6523f4134c3"
    },
    "png": {
     "name": "fig-02-01.png",
-    "bytes": 242465,
-    "sha16": "c6b5930db1ed0d51"
+    "bytes": 116923,
+    "sha16": "b89531cca781957e"
    }
   },
   {

@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XGT-L08 · 色彩与调子</title>
+<style>
+:root{--shell:#E4EFEC;--paper:#F1F6F4;--ink:#253736;--good:#0E7C6B;--err:#C0392B;--blue:#275F91;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--shell);color:var(--ink);font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif}button,input,textarea,select{font:inherit;color:inherit}button,input,textarea,select,.sheet{background:var(--paper);border:1px solid var(--ink);border-radius:6px}button{cursor:pointer;padding:6px 10px}button:hover{background:var(--shell)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}button[aria-pressed=true],button[aria-current=step]{border-color:var(--blue);box-shadow:inset 0 -3px var(--blue);color:var(--blue)}button[aria-disabled=true]{border-style:dashed}input,select,textarea{padding:5px 7px;min-width:0;max-width:100%}input[readonly]{background:var(--shell);border-style:dashed}textarea{display:block;width:100%;resize:vertical;min-height:64px}select{width:100%}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(19px,2vw,27px);line-height:1.28}h2{font-size:18px}h3{font-size:14px}p+p{margin-top:6px}small,.small{font-size:12px}strong{font-weight:700}.num,output,pre,.tick,input[inputmode],#studentId{font-family:var(--mono);font-variant-numeric:tabular-nums}.blue{color:var(--blue)}.good{color:var(--good)}.muted{opacity:.82}.kicker{font-size:12px;letter-spacing:.08em}.tag{display:inline-block;border:1px solid currentColor;border-radius:4px;padding:0 5px;font-size:11px;vertical-align:baseline}.wrap{overflow-wrap:anywhere}[hidden]{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--paper);border-bottom:1px solid var(--ink);padding:13px 16px}header p{margin-bottom:3px}.tools,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.tools{justify-content:flex-end}.primary{border:2px solid var(--ink);font-weight:700}.progress{--sweep:0deg;display:grid;place-items:center;flex:0 0 49px;height:49px;border:1px solid var(--ink);border-radius:50%;background:conic-gradient(var(--good) var(--sweep),var(--shell) 0)}.progress span{display:grid;place-items:center;border-radius:50%;width:37px;height:37px;background:var(--paper);font:12px var(--mono)}
+main{display:grid;grid-template-columns:minmax(220px,1fr) minmax(490px,3.25fr) minmax(300px,1.35fr);gap:12px;align-items:start;margin:14px 16px 22px}aside,section#stage{min-width:0}.sheet{padding:13px}.stack{display:grid;gap:10px}.field{display:grid;gap:3px}.field>input{width:100%}.rule{border-top:1px solid var(--ink);padding-top:9px}.task-list{padding-left:1.65em;margin:3px 0}.task-list li+li{margin-top:4px}.scope{display:grid;gap:5px;font-size:12px}.stage-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.ring-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.ring-nav button{padding:5px 3px;min-height:44px;line-height:1.3}.ring-nav small{display:block}.statusline{border-left:3px solid var(--blue);padding:4px 8px;background:var(--shell);min-height:30px}.ring{display:grid;gap:10px;min-width:0}.ringfoot{justify-content:space-between;border-top:1px solid var(--ink);padding-top:9px}.flash{outline:2px solid var(--blue);outline-offset:2px}.flashline{box-shadow:inset 0 0 0 2px var(--blue)}.flashrect{stroke:var(--blue)!important;stroke-width:3!important}.baskets,.pool{display:grid;gap:7px}.baskets{grid-template-columns:repeat(3,minmax(0,1fr))}.pool{grid-template-columns:repeat(auto-fit,minmax(131px,1fr))}.basket,.card{border:1px solid var(--ink);border-radius:6px;padding:7px;min-width:0}.basket{background:var(--shell);min-height:100px}.basket>button{width:100%;text-align:left;margin-bottom:6px}.basket .card+.card{margin-top:4px}.card{display:block;width:100%;text-align:left;touch-action:none;overflow-wrap:anywhere}.card strong,.card small{display:block}.card small{line-height:1.3;margin-top:3px}.card[aria-pressed=true]{background:var(--shell)}.ghost{position:fixed;z-index:8;pointer-events:none;border:2px dashed var(--blue);background:var(--paper);color:var(--blue);padding:5px 8px;border-radius:5px;max-width:calc(100vw - 24px)}.refs,.vers,.samples{display:grid;gap:8px}.refs,.samples{grid-template-columns:repeat(2,minmax(0,1fr))}.refs{align-items:stretch}.inset{border:1px solid var(--ink);border-radius:6px;padding:7px 9px;min-width:0}.refs svg,.sample svg{display:block;width:100%;height:auto}.refs svg{max-height:117px}.inklist{display:flex;flex-wrap:wrap;gap:5px 9px}.swatch{display:inline-block;width:13px;height:13px;border:1px solid var(--ink);vertical-align:-2px;margin-right:3px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{border-bottom:1px solid var(--ink);padding:5px 6px;vertical-align:top}thead{background:var(--shell)}.calc td input{width:100%;max-width:138px}.plot{background:var(--shell);border:1px solid var(--ink);border-radius:5px;overflow:hidden}.plot svg{display:block;width:100%;height:auto;aspect-ratio:5/1}.plot svg[data-hit]{cursor:crosshair}.zoom{justify-content:space-between}.zoom button{min-width:35px}.slider{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}.slider input{width:100%;accent-color:var(--blue)}.vers{grid-template-columns:repeat(3,minmax(0,1fr))}.vcard{display:grid;gap:6px;align-content:start}.vcard p{line-height:1.4}.pieces{display:flex;flex-wrap:wrap;gap:2px 6px}.case-row{display:grid;grid-template-columns:minmax(104px,1fr) minmax(115px,1fr) minmax(145px,1.6fr) auto;gap:6px;align-items:end;border-bottom:1px solid var(--ink);padding:5px 0}.case-row button{white-space:normal}.case-row .proof{align-self:end}.sample{display:grid;gap:5px;align-content:start}.badtitle,.err{color:var(--err)}.review-items,.facts,.log{margin:0;padding-left:1.35em}.review-items li+li,.facts li+li,.log li+li{margin-top:4px}.review-items small{display:block;color:var(--blue)}.log{font-size:12px;max-height:220px;overflow:auto;list-style:none;padding:0}.tick{color:var(--blue)}.obsline{font-weight:650;min-height:24px}.teacher-fields{display:grid;gap:6px}.teacher-fields input{width:100%}
+dialog{background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:8px;width:min(820px,calc(100% - 32px));max-height:90vh;padding:14px;overflow:auto}dialog::backdrop{background:var(--shell);opacity:.93}dialog .dialogtop{display:flex;justify-content:space-between;gap:8px;align-items:center}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:200px;overflow:auto;border:1px solid var(--ink);padding:7px;margin:4px 0 0;background:var(--shell);font-size:12px}.testgrid td{font-size:12px}
+@media(max-width:1250px){.vers{grid-template-columns:1fr}.vcard .plot{max-width:100%}.case-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1099px){main{grid-template-columns:minmax(0,1fr)}.vers{grid-template-columns:repeat(3,minmax(0,1fr))}.case-row{grid-template-columns:minmax(104px,1fr) minmax(115px,1fr) minmax(145px,1.6fr) auto}header{flex-wrap:wrap}.tools{justify-content:flex-start}}
+@media(max-width:660px){main{margin:8px;gap:8px}header{padding:9px}.sheet{padding:9px}.vers{grid-template-columns:1fr}.case-row,.refs{grid-template-columns:repeat(2,minmax(0,1fr))}.baskets{grid-template-columns:1fr}.basket{min-height:0}}
+@media(max-width:400px){.refs,.samples{grid-template-columns:1fr}.ring-nav button{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div><p class="kicker"><span class="num">14731 · XGT-L08</span>　专业效果图　<span class="tag">已核实</span></p><h1>色彩与调子：60／30／10 面积账与三版比选</h1></div>
+  <div class="tools">
+    <div id="progress" class="progress" role="progressbar" aria-label="完成环数" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="progressText">0/5</span></div>
+    <button type="button" id="exportBtn" data-action="export">导出 JSON</button>
+    <button type="button" id="submitBtn" class="primary" data-action="submit">提交报告</button>
+    <button type="button" id="inspectBtn" data-action="inspect" aria-haspopup="dialog" aria-keyshortcuts="F9">F9 自检</button>
+  </div>
+</header>
+<main>
+  <aside id="task" class="sheet stack" aria-labelledby="taskTitle">
+    <h2 id="taskTitle">任务卡 <span class="tag blue">CP4 前半</span></h2>
+    <div class="field"><label for="studentName">姓名</label><input id="studentName" data-field="identity" data-key="name" maxlength="40" autocomplete="off"></div>
+    <div class="field"><label for="studentId">学号</label><input id="studentId" data-field="identity" data-key="student_id" maxlength="32" autocomplete="off"></div>
+    <div class="rule">
+      <h3>周总的委托</h3>
+      <p>周总问：这间房到底是暖的还是冷的？先替她写一句调子，再给墙、地、家具和小件分工。最后把三版转成灰阶，交一个主推方案、一个备选方案，并留下一个修正前后的错例。</p>
+      <p class="small">你是《专业效果图》学生，接手江晓白铺好黑白灰的工作室线稿。青禾巷 17 号二层，委托人周慧兰（周总）。文具工作室要「待得住、看得清」；线索是白墙、浅木地、木家具。净尺寸 <span class="num">5600 × 4500 mm</span>，净面积 <span class="num">25.20 m²</span>（教学假设；只作案例说明，不代入画面面积账）。</p>
+    </div>
+    <div class="rule">
+      <h3>本轮五个动作</h3>
+      <ol class="task-list">
+        <li>判读对象、用途和已有材料，定调后归位。</li>
+        <li>先核对比例，再逐项复算面积。</li>
+        <li>把点缀换算成手掌，与未舍入面积比较。</li>
+        <li>用用途、灰阶、点缀比三版。</li>
+        <li>给配色病选修法，保留前后对照。</li>
+      </ol>
+      <p class="small blue">可拖卡入篮，也可用键盘依次激活卡和篮。确认本环后，主动点击下一环。</p>
+    </div>
+    <div class="rule scope">
+      <h3>口径与交付</h3>
+      <div><span class="tag">已核实</span> 读本第 8 章、CP4 前半；承接第 7 章黑白灰。</div>
+      <div><span class="tag">教学常用值</span> 三分起始比例、三灰与三主色的用笔分工。</div>
+      <div><span class="tag">教学假设</span> 案例、算例基数、示意片位和程序边界，不是现场量测。</div>
+      <div><span class="tag">须核验</span> 实物色、光照、实际材料与做法。本卡不作真实工程合规判断。</div>
+      <div>报告提供可抄入 CP4 色稿对照表的证据，不代替 A3 手绘稿、实际色卡和照片。</div>
+    </div>
+  </aside>
+  <section id="stage" class="sheet stack" aria-labelledby="stageTitle">
+    <div class="stage-top"><div><p class="kicker blue">工作区 · 第 8 章</p><h2 id="stageTitle">色稿工作台</h2></div><span class="tag blue">模拟图版，非实拍</span></div>
+    <nav id="ringNav" class="ring-nav" aria-label="任务环"></nav>
+    <div id="workNote" class="statusline blue small wrap">蓝注 · 先定调，再给物件分工。</div>
+    <div id="rings"></div>
+  </section>
+  <aside id="panel" class="stack" aria-label="记录与反馈">
+    <section class="sheet stack" aria-labelledby="obsTitle">
+      <h2 id="obsTitle">观察层</h2>
+      <p id="feedback" class="obsline blue wrap" role="status" aria-live="polite">等待操作：当前为第一环。</p>
+      <ul id="facts" class="facts small"></ul>
+    </section>
+    <section class="sheet stack" aria-labelledby="adviceTitle">
+      <h2 id="adviceTitle">规则建议层</h2>
+      <ul id="advice" class="review-items"></ul>
+    </section>
+    <section class="sheet stack" aria-labelledby="teacherTitle">
+      <h2 id="teacherTitle">教师判断层</h2>
+      <p class="small">手填留白；程序不填，不给总分。</p>
+      <div class="teacher-fields">
+        <label for="teacherComment">评语</label><textarea id="teacherComment" maxlength="600" data-field="teacher" data-key="comment"></textarea>
+        <label for="teacherBy">署名</label><input id="teacherBy" maxlength="40" data-field="teacher" data-key="by" autocomplete="off">
+      </div>
+    </section>
+    <section class="sheet stack" aria-labelledby="logTitle">
+      <h2 id="logTitle">操作记录</h2>
+      <p class="small">最近 <span class="num">12</span> 条；导出保留全量。</p>
+      <ol id="log" class="log"></ol>
+    </section>
+  </aside>
+</main>
+<div id="ghost" class="ghost" hidden aria-hidden="true"></div>
+<dialog id="selfDialog" aria-labelledby="diagTitle">
+  <div class="dialogtop"><h2 id="diagTitle">F9 · 只读自检</h2><button type="button" id="closeDiag" data-action="close-inspect">关闭</button></div>
+  <div id="selfResults" class="stack"></div>
+</dialog>
+<script>
+(() => {
+'use strict';
+
+function freeze(value) {
+  if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+    Object.values(value).forEach(freeze);
+    Object.freeze(value);
+  }
+  return value;
+}
+const ID='XGT-L08', VER='1.0', TOTAL=104000, PALM=15000, SCALE=1040;
+const REF=freeze([60,30,10]), EXPECT=freeze([62400,31200,10400]);
+const ROLES=freeze(['bg','body','accent']);
+const ROLE=freeze({bg:'背景',body:'主体',accent:'点缀'});
+const CARDS=freeze([
+  {key:'wall',label:'白墙',role:'bg',note:'哑光涂面，偏冷浅灰'},
+  {key:'floor',label:'浅木地板',role:'bg',note:'偏暖浅灰，不用主体暖木满铺'},
+  {key:'ceiling',label:'顶面',role:'bg',note:'浅灰、留亮'},
+  {key:'furniture',label:'暖木家具',role:'body',note:'工作台、书柜、圆桌；暖木'},
+  {key:'frame',label:'深灰门窗框',role:'body',note:'中灰或深灰压边'},
+  {key:'teal',label:'灰青饰件',role:'accent',note:'抱枕、书脊或容器的小色块'},
+  {key:'yellow',label:'暖黄灯罩',role:'accent',note:'暖意只给亮点'}
+]);
+const CARD=freeze(Object.fromEntries(CARDS.map(c=>[c.key,c])));
+const TONES=freeze({cool:'清爽的冷',hot:'热的暖',quiet:'安静的暖'});
+const REL=freeze({lt:'小于（不到）',eq:'等于',gt:'大于（超过）'});
+const DECISIONS=freeze({alt:'备选',discard:'不推荐',recommend:'主推'});
+const REASONS=freeze({
+  cool_no_highlight:'有亮灰暗，缺暖黄记忆点',
+  no_dark:'只有第 2–3 档，无暗区',
+  zones_and_accents:'用途吻合、三区齐、两种点缀分工明确'
+});
+const AB=freeze(['A','B','C']);
+const EDGE=freeze([0,180,360,492,540,576,600]);
+const WEIGHTS=freeze(EDGE.slice(1).map((x,i)=>x-EDGE[i]));
+const SLOT=freeze(['墙','地与顶','家具','框与影','灰青件','暖黄件']);
+const GRAY=freeze([241,205,156,103,58]);
+const V=freeze({
+  A:{tone:'cool',palette:'偏冷白墙与灰调地／浅木与灰框／灰青',use:'评审、图纸对照',accents:'末两片同灰青；缺暖黄亮点',bands:[1,2,3,4,4,4],rgb:[[232,240,241],[197,207,204],[170,150,127],[97,108,112],[83,116,120],[83,116,120]],decision:'alt',reason:'cool_no_highlight'},
+  B:{tone:'hot',palette:'暖米墙与暖木地／暖木满铺／暖黄',use:'想要热乎的业主',accents:'末两片同暖黄；大片暖木不能替代暗区',bands:[2,3,3,3,2,2],rgb:[[219,200,172],[174,145,114],[171,139,108],[168,138,107],[220,197,128],[220,197,128]],decision:'discard',reason:'no_dark'},
+  C:{tone:'quiet',palette:'偏冷白墙与浅木地／暖木与深灰框／灰青、暖黄',use:'周总的文具工作室',accents:'灰青给小件，暖黄给亮点',bands:[1,2,3,4,4,2],rgb:[[233,240,241],[211,201,179],[172,148,119],[97,102,99],[86,119,120],[221,200,132]],decision:'recommend',reason:'zones_and_accents'}
+});
+const RINGS=freeze(['定调与归位','分步算面积','手掌核对','三版比选','辨病与对照']);
+const KEYS=freeze(['many','split','accent','flat','material']);
+const DISEASE=freeze({many:'多色打架',split:'冷暖对半',accent:'点缀变主',flat:'灰不成灰',material:'色不合物'});
+const BASE=freeze({colorCount:3,coolPct:20,warmPct:80,accentPct:10,bands:[1,3,4],material:'clear_glass',treatment:'translucent_teal'});
+const REPAIRS=freeze({
+  reduce_inks:'回三主色加三灰，小件只留一个亮点',
+  set_dominant:'本案例暖做面、冷做点',
+  shrink_accent:'同色减面积',
+  restore_values:'回黑白稿补暗',
+  restore_glass:'保留透与反，用淡灰青提示'
+});
+const CASE=freeze({
+  many:{clue:'书脊用色',wrong:'书脊抢眼用色 5 种',repair:'reduce_inks',before:{...BASE,colorCount:5},after:{...BASE}},
+  split:{clue:'冷暖面积',wrong:'冷 50%／暖 50%',repair:'set_dominant',before:{...BASE,coolPct:50,warmPct:50},after:{...BASE,coolPct:10,warmPct:90}},
+  accent:{clue:'大柜灰青',wrong:'灰青铺到大柜，点缀 35%',repair:'shrink_accent',before:{...BASE,accentPct:35},after:{...BASE}},
+  flat:{clue:'明度片',wrong:'明度片 2／3／3 档',repair:'restore_values',before:{...BASE,bands:[2,3,3]},after:{...BASE}},
+  material:{clue:'普通透明玻璃',wrong:'普通透明玻璃画成不透的暖木',repair:'restore_glass',before:{...BASE,treatment:'opaque_wood'},after:{...BASE}}
+});
+const BASIS=freeze({
+  tone:'依据：第8章调子三问',
+  roles:'依据：第8章三色分工',
+  ratio:'依据：第8章面积账 (教学常用值)',
+  area:'依据：第8章面积算例 (教学假设)',
+  palm:'依据：第8章手掌核对 (教学假设)',
+  zones:'依据：第8章灰阶骨架；第7章黑白灰三段账',
+  versions:'依据：第8章用途—灰阶—点缀比选',
+  many:'依据：第8章三色卡对照 (教学假设)',
+  split:'依据：第8章冷暖主次 (教学假设)',
+  accent:'依据：第8章五种配色病 (教学假设)',
+  flat:'依据：第8章灰阶检查',
+  material:'依据：第8章材料关、第9章玻璃透与反',
+  diagnoses:'依据：第8章按病因修改'
+});
+const CHECK_IDS=freeze(['tone','roles','ratio','area','palm','zones','versions',...KEYS,'diagnoses']);
+const MARK=' (教学假设)', COMMON=' (教学常用值)';
+const ZOOM=freeze([1,1.25,1.5]);
+const KEY_NAMES=freeze({name:'姓名',student_id:'学号',comment:'教师手填项（评语）',by:'教师手填项（署名）'});
+const KEY_CAPS=freeze({name:40,student_id:32,comment:600,by:40});
+const MISSING='该卡未提供';
+const own=(o,k)=>o!=null&&Object.prototype.hasOwnProperty.call(o,k);
+const copy=x=>JSON.parse(JSON.stringify(x));
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const collect=(keys,fn)=>Object.fromEntries(keys.map(k=>[k,fn(k)]));
+const fmt=n=>n==null?'—':String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const rgb=a=>`rgb(${a.join(',')})`;
+const grayFill=n=>rgb([GRAY[n-1],GRAY[n-1],GRAY[n-1]]);
+
+function initial() {
+  return {
+    activeRing:0,confirmed:[false,false,false,false,false],
+    tone:null,selectedCard:null,roles:collect(CARDS.map(c=>c.key),()=>null),
+    ratioText:['','',''],areaText:['','',''],ratioConfirmed:false,
+    palmChoice:null,trialPct:10,grayOn:false,graySeen:false,
+    versions:collect(AB,()=>({decision:null,reason:null})),
+    diagnoses:collect(KEYS,()=>({disease:null,repair:null})),proofCase:null,
+    identity:{name:'',student_id:''},teacher_review:{comment:'',score:null,by:''},
+    view:{zoomIndex:0,anchor:[300,60],piece:null,lastText:'等待操作：当前为第一环。',lastKey:null,f9:false,caseKey:'many'},
+    events:[]
+  };
+}
+
+/* 规则：只读取传入值与冻结的案例表。 */
+function ruleTone(key) {
+  return {ok:key==='quiet',key:own(TONES,key)?key:null,missing:key==null||key===''};
+}
+function ruleRoles(map) {
+  const rows=CARDS.map(({key,label,role})=>{
+    const val=own(map,key)?map[key]:null;
+    return {item:key,label,assigned:own(ROLE,val)?val:null,expected:role,ok:val===role};
+  });
+  const missing=CARDS.filter(c=>!own(map,c.key)||map[c.key]==null||map[c.key]==='').map(c=>c.key);
+  const wrong=rows.filter(r=>!r.ok&&!missing.includes(r.item)).map(r=>r.item);
+  return {ok:missing.length===0&&wrong.length===0,missing,wrong,rows};
+}
+function parseIntText(text,max) {
+  if(typeof text!=='string'||!/^[0-9]+$/.test(text.trim())) return null;
+  const val=Number(text.trim());
+  return Number.isInteger(val)&&val>=0&&val<=max?val:null;
+}
+function readVector(texts,max) {
+  const shape=Array.isArray(texts)&&texts.length===3;
+  const values=ROLES.map((k,i)=>parseIntText(shape?texts[i]:null,max));
+  return {values,sum:values.includes(null)?null:values.reduce((a,b)=>a+b,0)};
+}
+function ruleRatio(texts) {
+  const {values,sum}=readVector(texts,100);
+  const closed=sum===100,exact=REF.every((v,i)=>v===values[i]);
+  return {ok:closed&&exact,values,sum,closed,exact};
+}
+function ruleArea(texts) {
+  const {values,sum}=readVector(texts,TOTAL);
+  const first=EXPECT.findIndex((v,i)=>v!==values[i]);
+  return {ok:first===-1&&sum===TOTAL,values,sum,first};
+}
+function comparePalm(areaMm2,palmMm2) {
+  if(!Number.isFinite(areaMm2)||!Number.isFinite(palmMm2)||areaMm2<0||palmMm2<=0) return null;
+  return areaMm2<palmMm2?'lt':areaMm2===palmMm2?'eq':'gt';
+}
+function grayZones(bands,weights) {
+  const out={light:false,gray:false,dark:false,ok:false};
+  if(!Array.isArray(bands)||!bands.length||(weights!==undefined&&(!Array.isArray(weights)||weights.length!==bands.length))) return out;
+  for(let i=0;i<bands.length;i++){
+    const w=weights===undefined?1:weights[i],b=bands[i];
+    if(!Number.isFinite(w)||w<0||(w>0&&(!Number.isInteger(b)||b<1||b>5))) return out;
+  }
+  for(let i=0;i<bands.length;i++){
+    if(weights!==undefined&&weights[i]===0) continue;
+    const b=bands[i];
+    out[b<=2?'light':b===3?'gray':'dark']=true;
+  }
+  out.ok=out.light&&out.gray&&out.dark;
+  return out;
+}
+function ruleVersions(graySeen,rows) {
+  const out=AB.map(id=>{
+    const item=V[id], row=rows?.[id];
+    const zones=grayZones(item.bands,WEIGHTS);
+    const decision=own(DECISIONS,row?.decision)?row.decision:null;
+    const reason=own(REASONS,row?.reason)?row.reason:null;
+    const ok=graySeen===true&&decision===item.decision&&reason===item.reason&&(id==='B'?(!zones.ok&&!zones.dark):zones.ok);
+    return {id,tone:TONES[item.tone],bands:item.bands.slice(),zones,decision,reason,expected_decision:item.decision,expected_reason:item.reason,ok};
+  });
+  return {ok:out.every(row=>row.ok),rows:out};
+}
+const isPct=x=>Number.isFinite(x)&&x>=0&&x<=100;
+function validSample(s) {
+  if(!s||!['colorCount','coolPct','warmPct','accentPct','bands','material','treatment'].every(k=>own(s,k))) return false;
+  return Number.isInteger(s.colorCount)&&s.colorCount>=0&&isPct(s.coolPct)&&isPct(s.warmPct)&&s.coolPct+s.warmPct===100&&
+    isPct(s.accentPct)&&Array.isArray(s.bands)&&s.bands.length>0&&Array.from(s.bands).every(b=>Number.isInteger(b)&&b>=1&&b<=5)&&
+    s.material==='clear_glass'&&['opaque_wood','translucent_teal'].includes(s.treatment);
+}
+function detectDiseases(sample) {
+  if(!validSample(sample)) return collect(KEYS,()=>false);
+  return {
+    many:sample.colorCount>3,
+    split:sample.coolPct===50&&sample.warmPct===50,
+    accent:sample.accentPct>30,
+    flat:!grayZones(sample.bands).ok,
+    material:sample.treatment==='opaque_wood'
+  };
+}
+function caseFacts(key) {
+  const pair=CASE[key],before=detectDiseases(pair.before),after=detectDiseases(pair.after);
+  const ok=validSample(pair.before)&&validSample(pair.after)&&KEYS.every(k=>before[k]===(k===key)&&!after[k]);
+  return {ok,before,after};
+}
+function ruleDiagnoses(answers,proofCase) {
+  const rows=KEYS.map(id=>{
+    const answer=answers?.[id];
+    const disease=own(DISEASE,answer?.disease)?answer.disease:null;
+    const repair=own(REPAIRS,answer?.repair)?answer.repair:null;
+    const facts=caseFacts(id);
+    return {id,disease,repair,expected_disease:id,expected_repair:CASE[id].repair,ok:facts.ok&&disease===id&&repair===CASE[id].repair,before:facts.before,after:facts.after};
+  });
+  const proofOk=rows.some(r=>r.id===proofCase&&r.ok);
+  return {ok:rows.every(r=>r.ok)&&proofOk,proofOk,rows};
+}
+function exam(s) {
+  const tone=ruleTone(s.tone),roles=ruleRoles(s.roles),ratio=ruleRatio(s.ratioText),area=ruleArea(s.areaText);
+  const expected=comparePalm(EXPECT[2],PALM),palm=s.palmChoice===expected;
+  const versions=ruleVersions(s.graySeen,s.versions),diagnoses=ruleDiagnoses(s.diagnoses,s.proofCase);
+  const q=[tone.ok&&roles.ok,ratio.ok&&s.ratioConfirmed===true&&area.ok,palm,versions.ok,diagnoses.ok];
+  let chain=true;
+  const pass=q.map((ok,i)=>{
+    chain=chain&&s.confirmed[i]===true&&ok;
+    return chain;
+  });
+  return {tone,roles,ratio,area,expected,palm,versions,diagnoses,q,pass};
+}
+function zoneText(z) {
+  const missing=[['light','亮'],['gray','灰'],['dark','暗']].filter(([k])=>!z[k]).map(([,v])=>v);
+  return z.ok?'亮、灰、暗三区仍在':`转灰阶后缺${missing.join('、')}；先回黑白稿查档位`;
+}
+function sampleText(k,s) {
+  switch(k){
+    case 'many':return `抢眼色 ${s.colorCount} 种`;
+    case 'split':return `冷 ${s.coolPct}%／暖 ${s.warmPct}%（仅以计入冷暖的面积为分母）`;
+    case 'accent':return `点缀 ${s.accentPct}%`;
+    case 'flat':return `明度片 ${s.bands.join('／')} 档；${s.bands.map(b=>b<=2?'亮':b===3?'灰':'暗').join('／')}`;
+    default:return s.treatment==='opaque_wood'?'普通透明玻璃被画成暖木实面':'淡灰青提示透明玻璃，保留透与反；不模拟染色玻璃';
+  }
+}
+function diseaseMessage(k,s,hit) {
+  if(k==='many') return hit?'错在哪：抢眼色过多，先撤回多余颜色':'未触发多色打架';
+  if(k==='split') return hit?'错在哪：冷暖对半，先定一边做面':'未触发本题的冷暖对半';
+  if(k==='accent') return hit?'错在哪：点缀面积成了大色块':`${s.accentPct===30?'已达到课堂对照线；':''}未越过本题点缀变主线；仍可和起始参考比`;
+  if(k==='flat') return hit?`错在哪：${zoneText(grayZones(s.bands)).replace('转灰阶后','灰阶')}`:'三区仍在';
+  return hit?'错在哪：普通透明玻璃画成了暖木实面':'本题玻璃仍有通透提示';
+}
+function checksFor(s,e) {
+  const row=(id,ok,observed,message)=>({id,ok,observed,message,basis:BASIS[id]});
+  const t=e.tone,r=e.roles,p=e.ratio,a=e.area;
+  const roleIssues=[...r.missing.map(k=>`${CARD[k].label}待放入`),...r.wrong.map(k=>`回看${CARD[k].label}：它在本题负责${ROLE[CARD[k].role]}`)];
+  const vz=e.versions.rows.map(v=>({id:v.id,...v.zones}));
+  const wrongV=e.versions.rows.find(v=>!v.ok);
+  const wrongD=e.diagnoses.rows.find(d=>!d.ok);
+  const proof=e.diagnoses.proofOk?s.proofCase:null;
+  const messages={
+    tone:row('tone',t.ok,t.key,t.ok?'给周总的调子已写下：安静的暖':`${t.missing?'待选调子。':''}回看用途和材料：待得住、看得清，保留暖木与冷浅墙的对比`),
+    roles:row('roles',r.ok,{missing:r.missing,wrong:r.wrong},r.ok?'全部物件已按背景、主体、点缀归位':roleIssues.join('；')),
+    ratio:row('ratio',p.ok,{values:p.values,sum:p.sum,closed:p.closed,exact:p.exact},p.ok?'比例闭合，且与本算例一致':p.sum===null?'待填或格式有误：每项只收 0–100 的整数数字串，不带逗号或百分号':!p.closed?`比例未闭合；当前合计 ${p.sum}%`:'虽闭合，但不是本题给定的三分比例'),
+    area:row('area',a.ok,{values:a.values,sum:a.sum,first:a.first<0?null:ROLES[a.first]},a.ok?'三项复算相符':`${ROLE[ROLES[a.first]]}：${a.values[a.first]===null?'待填或格式有误；':''}用主画区面积×该角色比例复算；不可把近似值填入本题`),
+    palm:row('palm',e.palm,{choice:s.palmChoice,expected:e.expected,accent_mm2:EXPECT[2],palm_mm2:PALM},e.palm?'点缀不到一个手掌':`${s.palmChoice==null?'待选比较符。':''}请比较未舍入的两项面积，不用四舍五入的手掌数判断`),
+    zones:row('zones',vz.every(v=>v.ok),vz,s.graySeen?vz.map(v=>`${v.id}：${zoneText(v)}`).join('；'):'待观察：切到灰阶后逐版查找亮、灰、暗区'),
+    versions:row('versions',e.versions.ok,{graySeen:s.graySeen,rows:e.versions.rows.map(v=>({id:v.id,decision:v.decision,reason:v.reason,ok:v.ok}))},e.versions.ok?'A 备选；B 无暗，不推荐；C 主推':!s.graySeen?'先看灰阶':`${wrongV.id} 的去留与理由还没有对应`),
+    diagnoses:row('diagnoses',e.diagnoses.ok,{rows:e.diagnoses.rows,proofCase:proof},e.diagnoses.ok?'五种病与修法已对应，已留存一处前后对照':wrongD?`请补${CASE[wrongD.id].clue}病例的病名或修法`:'请保存一处前后对照')
+  };
+  for(const k of KEYS){
+    const before=proof?CASE[proof].before:null;
+    const flags=before?detectDiseases(before):null;
+    messages[k]=row(k,!!flags&&!flags[k],flags?{case:proof,triggered:flags[k],sample:copy(before)}:null,flags?diseaseMessage(k,before,flags[k]):'未留证');
+  }
+  return CHECK_IDS.map(k=>messages[k]);
+}
+
+/* 图版：固定片位、线型和图层。 */
+const PAPER='#F1F6F4', SHELL='#E4EFEC', INK='#253736', BLUE='#275F91', ERR='#C0392B', GOOD='#0E7C6B';
+function wheel() {
+  const labels=['红','橙','黄','黄绿','绿','青','蓝','紫'];
+  const polar=(a,r)=>[92+Math.cos(a)*r,64+Math.sin(a)*r];
+  const shapes=labels.map((label,i)=>{
+    const a=(i-2)*Math.PI/4,b=a+Math.PI/4;
+    const p=polar(a,56),q=polar(b,56),u=polar(b,23),v=polar(a,23),t=polar((a+b)/2,41);
+    const fill=i<3?rgb(V.C.rgb[5]):i<5?SHELL:rgb(V.A.rgb[1]);
+    return `<path d="M${p} A56 56 0 0 1 ${q} L${u} A23 23 0 0 0 ${v}Z" fill="${fill}" stroke="${INK}" stroke-width="0.75"/><text x="${t[0]}" y="${t[1]+4}" text-anchor="middle" font-size="11" fill="${INK}">${label}</text>`;
+  }).join('');
+  return `<svg viewBox="0 0 276 128" role="img" aria-label="八段色环，暖侧、冷侧与过渡"><rect width="276" height="128" fill="${PAPER}"/><circle cx="92" cy="64" r="56" fill="${SHELL}" stroke="${INK}" stroke-width="3"/>${shapes}<text x="92" y="68" text-anchor="middle" font-size="10" fill="${BLUE}">色相</text><g fill="${BLUE}" font-size="11"><text x="162" y="37">暖侧　红橙黄</text><text x="162" y="63">过渡　黄绿、绿</text><text x="162" y="89">冷侧　青蓝紫</text></g></svg>`;
+}
+function windowBox(mult,anchor) {
+  const w=600/mult,h=120/mult;
+  return [Math.min(600-w,Math.max(0,anchor[0]-w/2)),Math.min(120-h,Math.max(0,anchor[1]-h/2)),w,h];
+}
+function roleEdges(p) {
+  return [0,p[0]*6,(p[0]+p[1])*6,600];
+}
+function barSvg(key,edges,colors,labels,box,selected,version) {
+  const rects=colors.map((fill,i)=>`<rect x="${edges[i]}" y="30" width="${edges[i+1]-edges[i]}" height="60" fill="${fill}"/>`).join('');
+  const lines=edges.slice(1,-1).map((x,i)=>`<path d="M${x} 30V90" stroke="${INK}" stroke-width="${!version||i===1||i===3?1.5:0.75}"/>`).join('');
+  const words=labels.map((label,i)=>{
+    const w=edges[i+1]-edges[i],x=(edges[i]+edges[i+1])/2;
+    return w<(version?10:43)?'':`<text x="${x}" y="${version?110:67}" text-anchor="middle" font-size="${version?12:Math.min(16,w/4.8)}" fill="${INK}">${esc(label)}</text>`;
+  }).join('');
+  const marked=colors.map((_,i)=>{
+    const w=edges[i+1]-edges[i];
+    return w<=0?'':`<rect data-mark="${key}-${i}" x="${edges[i]+Math.min(2,w/4)}" y="32" width="${w-Math.min(4,w/2)}" height="56" fill="none" stroke="${selected===i?BLUE:'none'}" stroke-width="1.5"/>`;
+  }).join('');
+  return `<svg viewBox="${box.join(' ')}" preserveAspectRatio="xMidYMid meet" data-hit="${key}" role="img" aria-label="${version?`${key} 版六片账条`:'画面角色面积账条'}"><rect width="600" height="120" fill="${SHELL}"/>${rects}<rect x="0" y="30" width="600" height="60" fill="none" stroke="${INK}" stroke-width="3"/>${lines}${words}<g pointer-events="none">${marked}</g></svg>`;
+}
+function specimenSvg(key,s,bad,withGhost=false) {
+  const warm=rgb(V.C.rgb[2]),warmLight=rgb(V.C.rgb[1]),teal=rgb(V.C.rgb[4]),yellow=rgb(V.C.rgb[5]);
+  let art='',label='',path='',gx='';
+  if(key==='many'){
+    const colors=[warm,teal,yellow,rgb(V.A.rgb[0]),rgb(V.B.rgb[3])];
+    for(let i=0;i<s.colorCount;i++) art+=`<rect x="${44+i*22}" y="${i%2?32:24}" width="17" height="${i%2?43:51}" fill="${colors[i]}" stroke="${INK}" stroke-width="0.75"/>`;
+    art+=`<path d="M30 76H190" stroke="${INK}" stroke-width="1.5"/>`;
+    path='<ellipse cx="142" cy="48" rx="27" ry="30"/>';label=`${s.colorCount} 种抢眼用色`;
+    gx='<rect x="110" y="22" width="45" height="55"/>';
+  }else if(key==='split'){
+    const x=26+168*s.coolPct/100;
+    art=`<rect x="26" y="28" width="${x-26}" height="48" fill="${rgb(V.A.rgb[1])}"/><rect x="${x}" y="28" width="${194-x}" height="48" fill="${warmLight}"/><rect x="26" y="28" width="168" height="48" fill="none" stroke="${INK}" stroke-width="1.5"/><path d="M${x} 28V76" stroke="${INK}" stroke-width="1.5"/>`;
+    path='<ellipse cx="110" cy="51" rx="18" ry="28"/>';label=`冷 ${s.coolPct}%／暖 ${s.warmPct}%`;
+    gx='<path d="M110 24V80"/>';
+  }else if(key==='accent'){
+    const w=s.accentPct*1.6;
+    art=`<rect x="30" y="23" width="160" height="54" fill="${warmLight}" stroke="${INK}" stroke-width="1.5"/><rect x="30" y="23" width="${w}" height="54" fill="${teal}" stroke="${INK}" stroke-width="0.75"/><path d="M110 23V77M150 23V77" stroke="${INK}" stroke-width="0.75"/>`;
+    path='<ellipse cx="56" cy="51" rx="38" ry="32"/>';label=`点缀 ${s.accentPct}%`;
+    gx='<rect x="30" y="23" width="56" height="54"/>';
+  }else if(key==='flat'){
+    art=s.bands.map((b,i)=>`<rect x="${28+55*i}" y="27" width="55" height="48" fill="${grayFill(b)}" stroke="${INK}" stroke-width="0.75"/>`).join('');
+    path='<ellipse cx="162" cy="51" rx="32" ry="29"/>';label=`第 ${s.bands.join('／')} 档`;
+    gx=`<rect x="139" y="30" width="48" height="42"/>`;
+  }else{
+    const wood=s.treatment==='opaque_wood';
+    art=`<path d="M25 69L168 24M29 45L192 69" stroke="${BLUE}" stroke-width="0.75"/><rect x="65" y="17" width="89" height="65" fill="${wood?warm:teal}" fill-opacity="${wood?1:.24}" stroke="${INK}" stroke-width="1.5"/><path d="${wood?'M69 33Q105 25 150 42M69 55Q103 43 148 67':'M75 39L96 23M80 47L109 26M126 60L145 45'}" stroke="${wood?INK:BLUE}" stroke-width="1.5" fill="none"/>`;
+    path='<ellipse cx="110" cy="49" rx="51" ry="38"/>';label=wood?'不透的暖木实面':'透线可续，保留反光提示';
+    gx='<rect x="65" y="17" width="89" height="65"/>';
+  }
+  return `<svg viewBox="0 0 220 105" role="img" aria-label="${esc(label)}"><rect x="1.5" y="1.5" width="217" height="102" fill="${PAPER}" stroke="${INK}" stroke-width="3"/>${art}<text x="110" y="94" text-anchor="middle" fill="${INK}" font-size="10">${esc(label)}</text>${bad?`<g fill="none" stroke="${ERR}" stroke-width="1.5">${path}</g><text x="8" y="14" fill="${ERR}" font-size="10">ERR</text>`:''}${withGhost?`<g fill="none" stroke="${BLUE}" opacity=".65" stroke-width="1.5" stroke-dasharray="4 3">${gx}</g><text x="8" y="14" fill="${BLUE}" font-size="9">GHOST</text>`:''}</svg>`;
+}
+
+/* 报告摘要：标准 SHA-256，输入为报告字符串的 UTF-8 字节。 */
+const K256=freeze([
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+]);
+function sha256(text) {
+  const input=new TextEncoder().encode(text);
+  const n=input.length, bytes=new Uint8Array(Math.ceil((n+9)/64)*64);
+  bytes.set(input);bytes[n]=128;
+  const view=new DataView(bytes.buffer);
+  view.setUint32(bytes.length-8,Math.floor(n/0x20000000));
+  view.setUint32(bytes.length-4,(n*8)>>>0);
+  const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const w=new Uint32Array(64), r=(x,k)=>(x>>>k)|(x<<(32-k));
+  for(let off=0;off<bytes.length;off+=64){
+    for(let i=0;i<16;i++) w[i]=view.getUint32(off+i*4);
+    for(let i=16;i<64;i++){
+      const x=w[i-15],y=w[i-2];
+      w[i]=w[i-16]+(r(x,7)^r(x,18)^(x>>>3))+w[i-7]+(r(y,17)^r(y,19)^(y>>>10));
+    }
+    let [a,b,c,d,e,f,g,h]=H;
+    for(let i=0;i<64;i++){
+      const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K256[i]+w[i])>>>0;
+      const t2=((r(a,2)^r(a,13)^r(a,22))+((a&b)^(a&c)^(b&c)))>>>0;
+      h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+    }
+    [a,b,c,d,e,f,g,h].forEach((v,i)=>{H[i]=(H[i]+v)>>>0;});
+  }
+  return H.map(v=>v.toString(16).padStart(8,'0')).join('');
+}
+const palmUnits=area=>Number((area/PALM).toFixed(1));
+const displayIdentity=s=>({name:s.name.trim()||MISSING,student_id:s.student_id.trim()||MISSING});
+function report(data,identity) {
+  const a=data.area_calc,p=data.palm_check;
+  const proof=data.checks.find(c=>c.id==='diagnoses').observed.proofCase;
+  const rr=data.role_rows.map(r=>`<tr><td>${r.label}</td><td>${ROLE[r.assigned]||'未归位'}</td><td>${ROLE[r.expected]}</td></tr>`).join('');
+  const ar=ROLES.map((k,i)=>`<tr><td>${ROLE[k]}</td><td>${a.ratio_pct[i]===null?'待填或无效':a.ratio_pct[i]+'%'}</td><td>${a.areas_mm2[i]===null?'待填或无效':fmt(a.areas_mm2[i])+' mm²'}</td><td>${fmt(a.expected_mm2[i])} mm²</td></tr>`).join('');
+  const vr=data.ver_rows.map(r=>`<tr><td>${r.id} · ${r.tone}</td><td>${V[r.id].use}；${V[r.id].accents}</td><td>${data.metrics.gray_seen?`${r.bands.join('／')} 档；${zoneText(r.zones)}`:'未观察'}</td><td>${DECISIONS[r.decision]||'未选'}／${REASONS[r.reason]||'未选'}</td></tr>`).join('');
+  const dr=data.checks.find(c=>c.id==='diagnoses').observed.rows.map(r=>`<tr><td>${CASE[r.id].clue}</td><td>${DISEASE[r.disease]||'未选'}</td><td>${REPAIRS[r.repair]||'未选'}</td></tr>`).join('');
+  const proofBlock=proof?`<p>已留存案例：${CASE[proof].clue}；${DISEASE[proof]}。修法：${REPAIRS[CASE[proof].repair]}。</p><div class="samples"><figure>${specimenSvg(proof,CASE[proof].before,true)}<figcaption>错在哪：${sampleText(proof,CASE[proof].before)}</figcaption></figure><figure>${specimenSvg(proof,CASE[proof].after,false,true)}<figcaption>修正后：${sampleText(proof,CASE[proof].after)}</figcaption></figure></div><p>模拟图版，非实拍 (教学假设)。</p>`:'<p>未留存前后对照。</p>';
+  const review=data.checks.map(c=>`<li>${esc(c.message)}<small>${esc(c.basis)}</small></li>`).join('');
+  return `<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XGT-L08 · CP4 练习报告</title>
+<style>body{margin:0;background:${SHELL};color:${INK};font:15px/1.6 system-ui,sans-serif}main{max-width:940px;margin:20px auto;padding:20px;background:${PAPER};border:1px solid ${INK};border-radius:8px}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:6px;border-bottom:1px solid ${INK};vertical-align:top}th{background:${SHELL}}section{margin-top:20px}small{display:block;color:${BLUE}}.wrap{white-space:pre-wrap;overflow-wrap:anywhere}.samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}figure{margin:0}svg{display:block;width:100%;max-height:200px}.table{overflow:auto}@media(max-width:660px){main{margin:8px;padding:10px}}</style></head>
+<body><main><header><p>14731 专业效果图 · XGT-L08 · 读本第 8 章 · CP4 前半（已核实）</p><h1>色彩与调子：CP4 色稿对照证据</h1><p>姓名：<span class="wrap">${esc(identity.name)}</span><br>学号：<span class="wrap">${esc(identity.student_id)}</span></p><p>青禾巷 17 号二层文具工作室；周总要「待得住、看得清」${MARK}。冷暖描述色相倾向，灰阶检查明暗结构。</p></header>
+<section><h2>五环进度</h2><ol>${RINGS.map((n,i)=>`<li>${n}：${data.stage_pass[i]?'已确认':'未完成'}</li>`).join('')}</ol><p>学生所选调子：${TONES[data.metrics.tone]||'未选'}。</p></section>
+<section><h2>观察层</h2><h3>物件分工</h3><div class="table"><table><thead><tr><th>物件</th><th>归位</th><th>案例角色</th></tr></thead><tbody>${rr}</tbody></table></div>
+<h3>面积与手掌</h3><p>主画区 ${fmt(TOTAL)} mm²，手掌 150 × 100 = ${fmt(PALM)} mm²${MARK}。60%／30%／10% 是起始参考${COMMON}，不是工程限值。</p><div class="table"><table><thead><tr><th>角色</th><th>作答比例</th><th>复算面积</th><th>固定算例</th></tr></thead><tbody>${ar}</tbody></table></div>
+<p>合计：${a.sum_pct===null?'待填或无效':a.sum_pct+'%'}／${a.sum_mm2===null?'待填或无效':fmt(a.sum_mm2)+' mm²'}；比例分步确认：${a.ratio_confirmed?'已核对':'未完成'}。</p><p>固定点缀 ${fmt(p.accent_mm2)} mm²，约 ${p.palm_units.toFixed(1)} 个手掌；所选比较：${REL[p.choice]||'未选'}。独立试算：${p.trial_pct}% → ${fmt(p.trial_mm2)} mm²，不改作答${MARK}。</p>
+<h3>三版判词</h3><p>${data.metrics.gray_seen?'已打开过灰阶。':'未打开灰阶。'} 档位 1–2／3／4–5 分别为亮／灰／暗${MARK}。</p><div class="table"><table><thead><tr><th>版与调子</th><th>用途与点缀</th><th>灰阶观察</th><th>学生去留／理由</th></tr></thead><tbody>${vr}</tbody></table></div>
+<h3>病例作答与前后对照</h3><div class="table"><table><thead><tr><th>线索</th><th>病名</th><th>修法</th></tr></thead><tbody>${dr}</tbody></table></div>${proofBlock}</section>
+<section><h2>规则建议层</h2><ul>${review}</ul></section>
+<section><h2>教师判断层</h2><p>教师手填，程序不评价，不给总分。</p><p class="wrap">评语：${esc(data.teacher_review.comment)}</p><p class="wrap">署名：${esc(data.teacher_review.by)}</p></section>
+<footer><p>本证据可抄入 CP4 色稿对照表，不替代 A3 手绘稿、实际色卡或照片。实物色、光照与实际材料做法须核验；不作真实工程合规结论。</p></footer></main></body></html>`;
+}
+function build(s,ts) {
+  const e=exam(s), identity=displayIdentity(s.identity);
+  const data={
+    lab:ID,ver:VER,user:s.identity.name.trim()||s.identity.student_id.trim()?`姓名：${identity.name}｜学号：${identity.student_id}`:'匿名',
+    ts,stage_pass:e.pass,
+    metrics:{action_count:s.events.length,completed_rings:e.pass.filter(Boolean).length,tone:e.tone.key,gray_seen:s.graySeen,report_sha256:''},
+    teacher_review:{comment:s.teacher_review.comment,score:null,by:s.teacher_review.by},events:copy(s.events),
+    role_rows:e.roles.rows,
+    area_calc:{base_mm2:TOTAL,ratio_pct:e.ratio.values,areas_mm2:e.area.values,sum_pct:e.ratio.sum,sum_mm2:e.area.sum,expected_mm2:EXPECT.slice(),ratio_confirmed:s.ratioConfirmed},
+    palm_check:{accent_mm2:EXPECT[2],palm_mm2:PALM,expected_relation:e.expected,choice:s.palmChoice,palm_units:palmUnits(EXPECT[2]),trial_pct:s.trialPct,trial_mm2:s.trialPct*SCALE,ok:e.palm},
+    ver_rows:e.versions.rows,checks:checksFor(s,e)
+  };
+  const resultHtml=report(data,identity);
+  data.metrics.report_sha256=sha256(resultHtml);
+  return {data,resultHtml};
+}
+
+/* 自检不操作当前练习。 */
+const correctRoles=()=>collect(CARDS.map(c=>c.key),k=>CARD[k].role);
+const correctVersions=()=>collect(AB,k=>({decision:V[k].decision,reason:V[k].reason}));
+const correctDiagnoses=()=>collect(KEYS,k=>({disease:k,repair:CASE[k].repair}));
+function missingB() {
+  const v=correctVersions();v.B.reason=null;return v;
+}
+function extra() {
+  const mix=ruleRatio(['59','31','10']),noB=ruleVersions(true,missingB());
+  return {
+    roles_exact:ruleRoles(correctRoles()).ok&&!ruleRoles({...correctRoles(),floor:'body'}).ok,
+    ratio_closure_not_enough:mix.closed&&!mix.ok&&ruleRatio(['60','30','10']).ok,
+    area_zero_tolerance:ruleArea(['62400','31200','10400']).ok&&!ruleArea(['62401','31199','10400']).ok,
+    palm_strict_boundary:comparePalm(14999,15000)==='lt'&&comparePalm(15000,15000)==='eq'&&comparePalm(15001,15000)==='gt',
+    b_requires_reason:!noB.ok&&!noB.rows[1].ok&&ruleVersions(true,correctVersions()).rows[1].ok,
+    diseases_isolated:KEYS.every(k=>caseFacts(k).ok)
+  };
+}
+function selftest() {
+  const tests=[];
+  function test(name,detail,run) {
+    let pass=false;
+    try{pass=run()===true;}catch(_){pass=false;}
+    tests.push({name,pass,detail});
+  }
+  test('data','固定键、角色顺序、病例与六片全宽覆盖',()=>{
+    const cardKeys=CARDS.map(c=>c.key);
+    return same(cardKeys,['wall','floor','ceiling','furniture','frame','teal','yellow'])&&new Set(cardKeys).size===7&&
+      same(Object.keys(ROLE),ROLES)&&same(Object.keys(V),AB)&&same(Object.keys(CASE),KEYS)&&
+      new Set(KEYS.map(k=>CASE[k].repair)).size===5&&CARDS.every(c=>c.label&&c.note&&ROLES.includes(c.role))&&
+      AB.every(k=>V[k].bands.length===6&&V[k].rgb.length===6&&Object.values(TONES).includes(TONES[V[k].tone]))&&
+      EDGE[0]===0&&WEIGHTS.length===6&&WEIGHTS.every(w=>w>0)&&WEIGHTS.reduce((a,b)=>a+b,0)===600&&TOTAL/PALM>1;
+  });
+  test('tone','安静的暖通过；热的暖和未选不通过',()=>ruleTone('quiet').ok&&!ruleTone('hot').ok&&!ruleTone(null).ok);
+  test('roles','全对、缺卡、错篮分别检查',()=>{
+    const all=correctRoles(), absent={...all};delete absent.wall;
+    const wrong=ruleRoles({...all,frame:'accent'}), missing=ruleRoles(absent);
+    return ruleRoles(all).ok&&!missing.ok&&missing.missing.includes('wall')&&!wrong.ok&&wrong.wrong.includes('frame');
+  });
+  test('ratio','先闭合再比值；拒绝缺项、符号、逗号及越界',()=>{
+    const r=ruleRatio([' 60 ','30','10']), w=ruleRatio(['59','31','10']);
+    return r.ok&&r.closed&&r.exact&&w.closed&&!w.ok&&[['60','','10'],['60','-1','10'],['60','3,0','10'],['101','0','0'],['60','３０','10']].every(v=>ruleRatio(v).sum===null);
+  });
+  test('area','三项复算正确；合计不变、差 1 mm² 仍拒绝',()=>{
+    const ok=ruleArea(['62400','31200','10400']),bad=ruleArea(['62401','31199','10400']);
+    return ok.ok&&!bad.ok&&bad.sum===TOTAL&&bad.first===0&&ruleArea(['62400','31199','10400']).first===1&&ruleArea(['104001','0','0']).sum===null;
+  });
+  test('palm','固定算例小于；等值两侧各差 1 mm²；无效值拒绝',()=>
+    comparePalm(10400,15000)==='lt'&&same([14999,15000,15001].map(x=>comparePalm(x,15000)),['lt','eq','gt'])&&comparePalm(-1,15000)===null&&comparePalm(1,0)===null&&palmUnits(10400)===.7&&palmUnits(20800)===1.4);
+  test('gray','A/C 三区；B 缺暗；零面积暗片不计',()=>
+    grayZones(V.A.bands,WEIGHTS).ok&&grayZones(V.C.bands,WEIGHTS).ok&&!grayZones(V.B.bands,WEIGHTS).dark&&
+    !grayZones([1,3,4],[1,1,0]).ok&&grayZones([2,3,4],[1,1,1]).ok&&!grayZones([0,3,4],[1,1,1]).ok);
+  test('versions','观看门槛、B 理由、A/C 不可对调',()=>{
+    const v=correctVersions();
+    return ruleVersions(true,v).ok&&!ruleVersions(false,v).ok&&!ruleVersions(true,missingB()).rows[1].ok&&!ruleVersions(true,{...v,A:v.C,C:v.A}).ok;
+  });
+  test('many_split','抢眼色 3／4；冷暖 49／51 与 50／50',()=>
+    !detectDiseases(BASE).many&&detectDiseases({...BASE,colorCount:4}).many&&!detectDiseases({...BASE,coolPct:49,warmPct:51}).split&&
+    detectDiseases({...BASE,coolPct:50,warmPct:50}).split&&!detectDiseases({...BASE,coolPct:50,warmPct:49}).split);
+  test('accent','29% 与 30% 不触发，31% 触发',()=>same([29,30,31].map(accentPct=>detectDiseases({...BASE,accentPct}).accent),[false,false,true]));
+  test('flat_material','缺暗与补暗、实木与通透；缺字段不命中',()=>
+    detectDiseases(CASE.flat.before).flat&&!detectDiseases(CASE.flat.after).flat&&detectDiseases(CASE.material.before).material&&
+    !detectDiseases(CASE.material.after).material&&!validSample({...BASE,treatment:'无效'})&&!Object.values(detectDiseases({colorCount:5})).some(Boolean));
+  test('diagnoses','每例仅一病，修后无病；病名、修法、留证都必需',()=>{
+    const d=correctDiagnoses();
+    return KEYS.every(k=>caseFacts(k).ok)&&ruleDiagnoses(d,'material').ok&&!ruleDiagnoses(d,null).ok&&
+      !ruleDiagnoses({...d,many:{disease:null,repair:'reduce_inks'}},'many').ok&&
+      !ruleDiagnoses({...d,split:{disease:'split',repair:null}},'split').ok;
+  });
+  test('chain','未确认、缺前置或改错不能通过；完整顺序可通过',()=>{
+    const s=initial();Object.assign(s,{tone:'quiet',roles:correctRoles(),ratioText:['60','30','10'],areaText:['62400','31200','10400'],ratioConfirmed:true,palmChoice:'lt',graySeen:true,versions:correctVersions(),diagnoses:correctDiagnoses(),proofCase:'flat'});
+    const none=exam(s).pass.every(p=>!p);
+    s.confirmed=[false,true,true,true,true];
+    const blocked=exam(s).pass.every(p=>!p);
+    s.confirmed[0]=true;
+    const complete=exam(s).pass.every(Boolean);
+    s.ratioText[1]='31';
+    return none&&blocked&&complete&&same(exam(s).pass,[true,false,false,false,false]);
+  });
+  test('export_shape','通用键与五个专属键；类型、空身份、空教师分数',()=>{
+    const a=build(initial(),'2026-11-05T00:00:00.000Z').data;
+    return same(Object.keys(a),['lab','ver','user','ts','stage_pass','metrics','teacher_review','events','role_rows','area_calc','palm_check','ver_rows','checks'])&&
+      a.lab===ID&&a.ver===VER&&a.user==='匿名'&&new Date(a.ts).toISOString()===a.ts&&
+      same(a.stage_pass,[false,false,false,false,false])&&Array.isArray(a.events)&&a.events.length===0&&
+      same(a.teacher_review,{comment:'',score:null,by:''})&&a.role_rows.length===7&&a.role_rows.every(r=>r.assigned===null)&&
+      same(a.area_calc.ratio_pct,[null,null,null])&&a.area_calc.sum_mm2===null&&typeof a.palm_check.ok==='boolean'&&
+      a.ver_rows.length===3&&same(a.checks.map(c=>c.id),CHECK_IDS)&&/^[0-9a-f]{64}$/.test(a.metrics.report_sha256);
+  });
+  test('report','标准空串与 abc 摘要、文本转义、跨时间与视图复现',()=>{
+    const s=initial();s.identity.name='<试&"题>';s.teacher_review.comment='<b>评语</b>';
+    const x=build(s,'2026-11-05T00:00:00.000Z');
+    s.view.lastText='临时蓝注';s.view.zoomIndex=2;s.view.f9=true;
+    const y=build(s,'2026-11-05T00:00:01.000Z');
+    s.events.push({t:0,type:'export',payload:{}});
+    const z=build(s,'2026-11-05T00:00:02.000Z');
+    const {ts:xt,...xd}=x.data,{ts:yt,...yd}=y.data;
+    return sha256('')==='e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'&&
+      sha256('abc')==='ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'&&
+      x.resultHtml.includes('&lt;试&amp;&quot;题&gt;')&&x.resultHtml.includes('&lt;b&gt;评语&lt;/b&gt;')&&!x.resultHtml.includes('<b>评语</b>')&&
+      xt!==yt&&same(xd,yd)&&x.resultHtml===y.resultHtml&&y.resultHtml===z.resultHtml&&sha256(z.resultHtml)===z.data.metrics.report_sha256;
+  });
+  const passed=tests.filter(t=>t.pass).length;
+  return {ok:passed===tests.length,passed,failed:tests.length-passed,total:tests.length,tests};
+}
+
+/* 静态控件只创建一次；状态变化时只更新必要的内容。 */
+const state=initial();
+const $=id=>document.getElementById(id);
+const ui={
+  stage:$('stage'),workNote:$('workNote'),panels:$('rings'),nav:$('ringNav'),feedback:$('feedback'),
+  facts:$('facts'),advice:$('advice'),log:$('log'),ghost:$('ghost'),dialog:$('selfDialog'),
+  selfResults:$('selfResults'),progress:$('progress'),progressText:$('progressText')
+};
+const btn=(text,attrs='')=>`<button type="button" ${attrs}>${text}</button>`;
+const options=(map,placeholder)=>`<option value="">${placeholder}</option>${Object.entries(map).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}`;
+const field=(id,label,control)=>`<div class="field"><label for="${id}" class="small">${label}</label>${control}</div>`;
+const inset=(html,attrs='')=>`<div class="inset" ${attrs}>${html}</div>`;
+const footer=(i,hint)=>`<div class="row ringfoot" data-mark="confirm-${i}"><p class="small blue" id="hint-${i}">${hint}</p>${btn('确认本环',`class="primary" data-action="confirm" data-i="${i}" id="confirm-${i}"`)}</div>`;
+const section=(i,content)=>`<section class="ring" id="ring-${i}" aria-labelledby="ringTitle-${i}"${i>0?' hidden':''}>${content}</section>`;
+const heading=(i,text)=>`<div><p class="kicker blue">R${i+1} · ${['定调','面积','核对','比选','修正'][i]}</p><h3 id="ringTitle-${i}">${RINGS[i]}</h3><p class="small">${text}</p></div>`;
+const zoomControls=i=>`<div class="row zoom" data-mark="zoom"><span class="small blue">账条缩放 · <output id="zoom-${i}" class="num">1×</output></span><div class="row">${btn('−','data-action="zoom" data-step="-1" aria-label="缩小账条"')}${btn('＋','data-action="zoom" data-step="1" aria-label="放大账条"')}</div></div>`;
+function renderShell() {
+  ui.nav.innerHTML=RINGS.map((name,i)=>btn(`<span class="num">R${i+1}</span> ${name}<small id="navStatus-${i}"></small>`,`id="nav-${i}" data-action="ring" data-i="${i}" data-mark="nav-${i}"`)).join('');
+  const references=`<div class="refs">
+    <figure class="inset"><figcaption><strong>fig-08-01 · 色环读序</strong> <span class="tag blue">色相</span></figcaption>${wheel()}<p class="small blue">按红→橙→黄→黄绿→绿→青→蓝→紫读。按标签读侧别，不用位置或示意填色计算明度。</p></figure>
+    <div class="inset stack"><h3>先分清两条轴</h3><p>冷暖描述色相倾向；灰阶检查明暗结构。「暖」不等于「浅」。</p><div class="small"><div class="inklist"><span><i class="swatch" style="background:${grayFill(2)}"></i>浅灰</span><span><i class="swatch" style="background:${grayFill(3)}"></i>中灰</span><span><i class="swatch" style="background:${grayFill(4)}"></i>深灰</span></div><div class="inklist"><span><i class="swatch" style="background:${rgb(V.C.rgb[2])}"></i>暖木</span><span><i class="swatch" style="background:${rgb(V.C.rgb[4])}"></i>灰青</span><span><i class="swatch" style="background:${rgb(V.C.rgb[5])}"></i>暖黄</span></div><span class="muted">三灰／三主色${COMMON}；影子压冷一档属光影，不另计点缀物件。</span></div></div>
+  </div>`;
+  const r1=section(0,`${heading(0,'先问对象、用途、已有材料。选了调子之后，卡池才接受归位。')}
+    <div class="inset" data-mark="tone">${field('tone','在纸角写一句调子：我给周总的是……',`<select id="tone" data-field="tone">${options(TONES,'待选调子')}</select>`)}</div>
+    ${references}
+    <div><h3>物件卡池 <span class="tag">案例分工 (教学假设)</span></h3><p class="small blue">选卡后点角色篮，或拖入篮；已放入的卡可以移篮。</p></div>
+    <div class="pool inset" id="pool" aria-label="待归位物件"></div>
+    <div class="baskets">${ROLES.map((k,i)=>`<div class="basket" data-basket="${k}" data-mark="basket-${k}">${btn(`${ROLE[k]} <span class="num good">${REF[i]}%</span>`,`data-action="assign" data-key="${k}" id="basket-${k}"`)}<div id="pile-${k}"></div></div>`).join('')}</div>
+    <p class="small">篮口比例是起始参考${COMMON}。唯一归位仅针对本案例，不是某色永远只能做某角色。</p>
+    ${footer(0,'先定调，再把七张卡放入三篮。')}`);
+  const r2=section(1,`${heading(1,`画面主区 <span class="num">104,000 mm²</span>${MARK}，不是房间净面积。先写 60%／30%／10%${COMMON}，核对后逐项乘主画区面积。`)}
+    <div class="tablewrap"><table class="calc"><thead><tr><th scope="col">角色</th><th scope="col">比例（%）</th><th scope="col">复算面积（mm²）</th></tr></thead><tbody>
+    ${ROLES.map((k,i)=>`<tr><th scope="row">${ROLE[k]}</th><td><input aria-label="${ROLE[k]}比例（百分比）" id="ratio-${i}" data-field="ratio" data-i="${i}" data-mark="ratio-${i}" inputmode="numeric" autocomplete="off"></td><td><input aria-label="${ROLE[k]}面积（平方毫米）" id="area-${i}" data-field="area" data-i="${i}" data-mark="area-${i}" inputmode="numeric" autocomplete="off" readonly></td></tr>`).join('')}
+    <tr><th scope="row">合计</th><td id="sum-ratio" class="num"></td><td id="sum-area" class="num"></td></tr></tbody></table></div>
+    <div class="row" data-mark="ratio-check">${btn('核对比例','id="ratioCheck" data-action="ratio-check"')}<span id="areaGate" class="small blue"></span></div>
+    <p class="small">输入只收不带分隔符和单位的阿拉伯数字串。例如写 <span class="num">10400</span>，不写 <span class="num">10,400</span>。先乘后加，不用近似值作答${MARK}。</p>
+    <figure class="stack"><figcaption><strong>fig-08-02 · 面积账</strong> <span class="tag blue">模拟图版，非实拍</span></figcaption><div id="plot-calc" class="plot"></div>${zoomControls(1)}</figure>
+    ${footer(1,'比例核对与三项复算都要完成。')}`);
+  const r3=section(2,`${heading(2,'手掌与病灶是两件事：这里比较未舍入的面积，不用近似手掌数代替。')}
+    <div class="inset stack"><p>固定点缀 <strong class="num good">10,400 mm²</strong>；一掌 <span class="num">150 × 100 = 15,000 mm²</span>${MARK}。</p><div id="plot-fixed" class="plot"></div>${field('palmChoice','固定算例：点缀面积与一个手掌的比较',`<select id="palmChoice" data-field="palm" data-mark="palm">${options(REL,'待选比较关系')}</select>`)}</div>
+    <figure class="stack"><figcaption><strong>独立试算 · 不反写本题</strong> <span class="tag blue">模拟图版，非实拍</span></figcaption>
+    <div class="slider" data-mark="trial"><input aria-label="试算点缀百分比" id="trial" type="range" min="0" max="40" step="1" value="10" data-field="trial"><output id="trialLabel" for="trial"></output></div>
+    <div id="plot-trial" class="plot"></div>${zoomControls(2)}
+    <p class="small">主体固定 <span class="num">30%</span>，背景取余量；每个百分点为 <span class="num">1,040 mm²</span>${MARK}。</p>
+    <p class="small blue">检查点：<span class="num">10% → 10,400 mm² → 约 0.7 个手掌</span>；<span class="num">20% → 20,800 mm² → 约 1.4 个手掌</span>${MARK}。本题「点缀变主」另按 &gt;30% 判断；30% 只是警戒对照。</p></figure>
+    ${footer(2,'确认的是固定算例，不是滑杆当前位置。')}`);
+  const r4=section(3,`${heading(3,'三版共用几何，不是施工片位。先看用途，再检查灰阶骨架，最后观察点缀怎样分工。')}
+    <div class="row" data-mark="gray">${btn('显示灰阶','id="grayToggle" data-action="gray" aria-pressed="false"')}<strong id="figureVersion" class="small"></strong><span class="tag blue">模拟图版，非实拍</span></div>
+    <p class="small blue">片位从左到右：墙／地与顶／家具／框与影／灰青件／暖黄件。末两片同色时不新增色种。点击片位读档，键盘可用每版的片位列表。</p>
+    <div class="vers">
+    ${AB.map(k=>{
+      const v=V[k];
+      return inset(`<h3>${k} · ${TONES[v.tone]}</h3><p class="small"><strong>用途：</strong>${v.use}</p>
+        <div class="plot" id="plot-${k}"></div>
+        ${field(`piece-${k}`,'读取片位',`<select id="piece-${k}" data-field="piece" data-key="${k}">${options(collect(SLOT.map((_,i)=>String(i)),i=>SLOT[i]),'待选片位')}</select>`)}
+        <p class="small"><strong>背景／主体／点缀：</strong>${v.palette}</p><p class="small" id="zones-${k}"></p>
+        ${field(`decision-${k}`,'去留',`<select id="decision-${k}" data-field="version" data-key="${k}" data-prop="decision" data-mark="decision-${k}">${options(DECISIONS,'待选去留')}</select>`)}
+        ${field(`reason-${k}`,'理由',`<select id="reason-${k}" data-field="version" data-key="${k}" data-prop="reason" data-mark="reason-${k}">${options(REASONS,'待选理由')}</select>`)}`,'class="vcard"'.replace('class="vcard"','data-card="version"'));
+    }).join('')}
+    </div>
+    ${zoomControls(3)}
+    <p class="small">分组为第 <span class="num">1–2</span> 档亮、<span class="num">3</span> 档灰、<span class="num">4–5</span> 档暗${MARK}。第 4 档已有暗区；屏幕填色不用于反推档位。</p>
+    ${footer(3,'看过灰阶，并为每版分别选择去留与理由。')}`);
+  const r5=section(4,`${heading(4,'每个病例只设一个主病灶。先对上病名和修法，再留存一处前后对照。')}
+    <div class="inset stack"><p class="small">通用底数：抢眼色 3 种、冷／暖 20%／80%、点缀 10%、明度片 [1,3,4]，普通透明玻璃用淡灰青提示${MARK}。冷暖以计入冷暖的面积为分母，中性面不硬归类。</p>
+    <div>${KEYS.map((k,i)=>`<div class="case-row" data-mark="case-${k}">
+      ${btn(`${i+1}. ${CASE[k].clue}`,`data-action="case" data-key="${k}" id="case-${k}" aria-pressed="false"`)}
+      ${field(`disease-${k}`,'病名',`<select id="disease-${k}" data-field="diagnosis" data-key="${k}" data-prop="disease" data-mark="disease-${k}">${options(DISEASE,'待选病名')}</select>`)}
+      ${field(`repair-${k}`,'修法',`<select id="repair-${k}" data-field="diagnosis" data-key="${k}" data-prop="repair" data-mark="repair-${k}">${options(REPAIRS,'待选修法')}</select>`)}
+      ${btn('留存对照',`class="proof" data-action="proof" data-key="${k}" id="proof-${k}" aria-label="${CASE[k].clue}：留存前后对照"`)}
+    </div>`).join('')}</div></div>
+    <div class="stack" data-mark="samples" id="specimens"></div>
+    ${footer(4,'五行匹配，并至少留存一处匹配行的对照。')}`);
+  ui.panels.innerHTML=r1+r2+r3+r4+r5;
+  for(const node of ui.panels.querySelectorAll('[data-card="version"]')) node.classList.add('vcard');
+  for(const c of CARDS){
+    const card=document.createElement('button');
+    card.type='button';card.className='card';card.id=`card-${c.key}`;
+    card.dataset.action='card';card.dataset.key=c.key;card.dataset.mark=`card-${c.key}`;
+    card.setAttribute('aria-pressed','false');
+    card.innerHTML=`<strong>${esc(c.label)}</strong><small>${esc(c.note)}</small>`;
+    $('pool').appendChild(card);
+  }
+}
+const setText=(el,text)=>{if(el.textContent!==String(text)) el.textContent=text;};
+const setValue=(id,value)=>{const el=$(id),next=value??'';if(el.value!==String(next)) el.value=next;};
+const attr=(el,name,value)=>{const s=String(value);if(el.getAttribute(name)!==s) el.setAttribute(name,s);};
+const markup=new WeakMap();
+function setHtml(el,html) {
+  if(markup.get(el)===html) return false;
+  el.innerHTML=html;markup.set(el,html);return true;
+}
+function moveCards() {
+  for(const c of CARDS){
+    const node=$(`card-${c.key}`), k=state.roles[c.key];
+    const to=k?$(`pile-${k}`):$('pool');
+    if(node.parentNode!==to){
+      const focused=document.activeElement===node;
+      const ix=CARDS.indexOf(c);
+      const following=Array.from(to.children).find(el=>CARDS.indexOf(CARD[el.dataset.key])>ix);
+      to.insertBefore(node,following||null);
+      if(focused) node.focus({preventScroll:true});
+    }
+    attr(node,'aria-pressed',state.selectedCard===c.key);
+  }
+}
+function chartInfo(key) {
+  if(AB.includes(key)) {
+    const v=V[key];
+    return {edges:EDGE,colors:state.grayOn?v.bands.map(grayFill):v.rgb.map(rgb),labels:['墙','地顶','家具','框影','青','黄'],version:true};
+  }
+  let p=REF;
+  if(key==='calc'){
+    const r=ruleRatio(state.ratioText);
+    if(!r.closed) return null;
+    p=r.values;
+  }
+  if(key==='trial') p=[70-state.trialPct,30,state.trialPct];
+  return {edges:roleEdges(p),colors:[rgb(V.C.rgb[0]),rgb(V.C.rgb[2]),rgb(V.C.rgb[5])],labels:ROLES.map((r,i)=>`${ROLE[r]} ${p[i]}%`),p,version:false};
+}
+function showChart(key,box) {
+  const info=chartInfo(key);
+  const selected=state.view.piece?.chart===key?state.view.piece.index:null;
+  setHtml($(`plot-${key}`),info?barSvg(key,info.edges,info.colors,info.labels,box,selected,info.version):
+    `<svg viewBox="0 0 600 120" role="img" aria-label="比例待闭合，暂不绘制账条"><rect width="600" height="120" fill="${SHELL}"/><rect x="1.5" y="30" width="597" height="60" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="6 4"/><text x="300" y="67" text-anchor="middle" fill="${BLUE}" font-size="16">先使有效比例合计为 100%，再绘制账条</text></svg>`);
+}
+function showSpecimens(e) {
+  const k=state.view.caseKey, c=CASE[k], matched=e.diagnoses.rows.find(r=>r.id===k&&r.ok);
+  const saved=e.diagnoses.proofOk&&state.proofCase===k;
+  setHtml($('specimens'),`<div><p class="kicker blue">fig-08-08 · 模拟图版，非实拍</p><h3>${esc(c.clue)} · 前后对照</h3></div><div class="samples">
+    <figure class="inset sample"><figcaption class="badtitle"><strong>错在哪</strong></figcaption>${specimenSvg(k,c.before,true)}<p class="small">${esc(c.wrong)}${MARK}</p></figure>
+    <figure class="inset sample"><figcaption><strong>修正样</strong></figcaption>${matched?`${specimenSvg(k,c.after,false,true)}<p class="small good">${esc(REPAIRS[c.repair])}；${esc(sampleText(k,c.after))}${MARK}。</p>`:'<p class="small blue">病名与修法都对应后，显示修正样。左侧为原样。</p>'}</figure>
+    </div><p class="small blue">${saved?'已留存本行。GHOST 为修正前轮廓。':matched?'可以留存本行。GHOST 为修正前轮廓。':'尚未留存本行。'}${state.proofCase&&!saved?` 已留存：${CASE[state.proofCase].clue}。`:''}</p>`);
+}
+function showPanel(e) {
+  const facts=[
+    `动作 ${state.events.length} 条；已确认 ${e.pass.filter(Boolean).length} / 5 环。`,
+    `调子：${TONES[state.tone]||'未选'}；已放入角色 ${CARDS.filter(c=>state.roles[c.key]!==null).length} / 7 张。`
+  ];
+  if(state.activeRing===1) facts.push(`当前比例合计：${e.ratio.sum==null?'待填或无效':e.ratio.sum+'%'}；复算合计：${e.area.sum==null?'待填或无效':fmt(e.area.sum)+' mm²'}。`);
+  if(state.activeRing===2) facts.push(`当前试算 ${state.trialPct}% → ${fmt(state.trialPct*SCALE)} mm²；固定题比较：${REL[state.palmChoice]||'待选'}。`);
+  if(state.activeRing===3) facts.push(`${state.grayOn?'正在显示灰阶':'正在显示彩色'}；${state.graySeen?'已看过灰阶':'还未打开过灰阶'}。`);
+  if(state.activeRing===4) facts.push(`已配对 ${e.diagnoses.rows.filter(r=>r.ok).length} / 5 行；留证：${state.proofCase?CASE[state.proofCase].clue:'未留存'}。`);
+  setHtml(ui.facts,facts.map(text=>`<li>${esc(text)}</li>`).join(''));
+  const keys=[['tone','roles'],['ratio','area'],['palm'],['zones','versions'],['diagnoses']][state.activeRing];
+  const checks=checksFor(state,e).filter(c=>keys.includes(c.id));
+  if(state.activeRing===4&&e.diagnoses.rows.some(r=>r.id===state.view.caseKey&&r.ok)){
+    const k=state.view.caseKey;
+    checks.push({ok:false,message:diseaseMessage(k,CASE[k].before,true),basis:BASIS[k]});
+  }
+  setHtml(ui.advice,checks.map(c=>`<li><span${c.ok?' class="good"':''}>${esc(c.id==='area'&&!state.ratioConfirmed?'待核对比例；通过后再填写三项面积':c.message)}</span><small>${esc(c.basis)}</small></li>`).join(''));
+  setHtml(ui.log,state.events.length?state.events.slice(-12).reverse().map(ev=>`<li class="wrap"><span class="tick">#${String(ev.t).padStart(2,'0')}</span> ${esc(ev.payload.note)}</li>`).join(''):'<li>尚无操作记录。</li>');
+}
+function render() {
+  const e=exam(state), count=e.pass.filter(Boolean).length;
+  ui.progress.style.setProperty('--sweep',`${count*72}deg`);
+  attr(ui.progress,'aria-valuenow',count);
+  setText(ui.progressText,`${count}/5`);
+  RINGS.forEach((_,i)=>{
+    const locked=i>0&&!e.pass[i-1], nav=$(`nav-${i}`);
+    attr(nav,'aria-current',state.activeRing===i?'step':'false');attr(nav,'aria-disabled',locked);
+    setText($(`navStatus-${i}`),e.pass[i]?'已确认':locked?'待解锁':state.activeRing===i?'当前':'可进入');
+    $(`ring-${i}`).hidden=state.activeRing!==i;
+  });
+  setValue('studentName',state.identity.name);setValue('studentId',state.identity.student_id);
+  setValue('teacherComment',state.teacher_review.comment);setValue('teacherBy',state.teacher_review.by);
+  const i=state.activeRing, box=windowBox(ZOOM[state.view.zoomIndex],state.view.anchor);
+  if(i===0){setValue('tone',state.tone);moveCards();}
+  if(i===1){
+    for(let j=0;j<3;j++){
+      setValue(`ratio-${j}`,state.ratioText[j]);setValue(`area-${j}`,state.areaText[j]);
+      $(`area-${j}`).readOnly=!state.ratioConfirmed;
+      attr($(`area-${j}`),'aria-disabled',!state.ratioConfirmed);
+    }
+    setText($('sum-ratio'),e.ratio.sum===null?'—':e.ratio.sum+'%');
+    setText($('sum-area'),e.area.sum===null?'—':fmt(e.area.sum)+' mm²');
+    setText($('areaGate'),state.ratioConfirmed?'比例已核对 · 面积栏已开放':'待核对比例 · 面积栏暂未开放');
+    showChart('calc',box);
+  }
+  if(i===2){
+    setValue('palmChoice',state.palmChoice);setValue('trial',state.trialPct);
+    setText($('trialLabel'),`${state.trialPct}% · ${fmt(state.trialPct*SCALE)} mm² · 约 ${palmUnits(state.trialPct*SCALE).toFixed(1)} 掌`);
+    showChart('fixed',box);showChart('trial',box);
+  }
+  if(i===3){
+    attr($('grayToggle'),'aria-pressed',state.grayOn);
+    setText($('grayToggle'),state.grayOn?'返回彩色':'显示灰阶');setText($('figureVersion'),state.grayOn?'fig-08-04 · 灰阶':'fig-08-03 · 彩色');
+    for(const v of e.versions.rows){
+      showChart(v.id,box);setValue(`decision-${v.id}`,v.decision);setValue(`reason-${v.id}`,v.reason);
+      setValue(`piece-${v.id}`,state.view.piece?.chart===v.id?String(state.view.piece.index):'');
+      setText($(`zones-${v.id}`),state.graySeen?`${v.bands.join('／')} 档 · ${zoneText(v.zones)}`:'待看灰阶');
+    }
+  }
+  if(i>=1&&i<=3) setText($(`zoom-${i}`),`${ZOOM[state.view.zoomIndex]}×`);
+  if(i===4){
+    for(const k of KEYS){
+      setValue(`disease-${k}`,state.diagnoses[k].disease);setValue(`repair-${k}`,state.diagnoses[k].repair);
+      attr($(`case-${k}`),'aria-pressed',state.view.caseKey===k);
+      setText($(`proof-${k}`),state.proofCase===k?'已留存':'留存对照');
+    }
+    showSpecimens(e);
+  }
+  showPanel(e);
+}
+
+/* 双通道反馈与事件分发。 */
+let flashTimer=0,drag=null,suppressUntil=0,returnFocus=null;
+const ioCache={submit:null,export:null};
+function hideFlash() {
+  if(flashTimer){clearTimeout(flashTimer);flashTimer=0;}
+  for(const el of ui.stage.querySelectorAll('.flash,.flashrect,.flashline')) el.classList.remove('flash','flashrect','flashline');
+  ui.stage.classList.remove('flash');
+}
+function signal(text,key='frame',type=null,payload={},update=true) {
+  state.view.lastText=text;state.view.lastKey=key;
+  if(type) state.events.push({t:state.events.length,type,payload:{...payload,note:text}});
+  if(update) render();
+  hideFlash();
+  setText(ui.feedback,text);setText(ui.workNote,`蓝注 · ${text}`);
+  let found=false;
+  for(const el of ui.stage.querySelectorAll('[data-mark]')){
+    if(el.dataset.mark!==key||el.closest('[hidden]')) continue;
+    el.classList.add(el.namespaceURI==='http://www.w3.org/2000/svg'?'flashrect':'flash');
+    found=true;
+  }
+  if(!found) (key==='frame'?ui.stage:ui.workNote).classList.add('flash');
+  ui.workNote.classList.add('flashline');
+  flashTimer=setTimeout(hideFlash,450);
+}
+function withdraw(i) {
+  for(let j=i;j<5;j++) state.confirmed[j]=false;
+}
+function blank() {signal('这里不是可操作对象','frame','blank');}
+function ringEntry(i) {
+  const e=exam(state);
+  if(!Number.isInteger(i)||i<0||i>=5) return blank();
+  if(i>0&&!e.pass[i-1]){
+    const required=e.pass.findIndex(x=>!x);
+    signal(`请先确认：${RINGS[required]}`,`nav-${required}`,'locked',{ring:i,required});return;
+  }
+  if(i!==state.activeRing){
+    state.activeRing=i;state.view.zoomIndex=0;state.view.anchor=[300,60];state.view.piece=null;
+  }
+  signal(`已进入：${RINGS[i]}`,`nav-${i}`,'enter',{ring:i});
+}
+function assign(item,role,via) {
+  const allowed=own(CARD,item)&&own(ROLE,role)&&own(TONES,state.tone);
+  const type=via==='drag'?'drop':'assign';
+  if(!allowed){
+    const msg=via==='drag'?'未放入角色，原位不变':!own(TONES,state.tone)?'请先选调子，再归位':'请先选一张物件卡';
+    signal(msg,own(ROLE,role)?`basket-${role}`:'frame',type,{item:item??null,role:role??null,via,ok:false});return;
+  }
+  const changed=state.roles[item]!==role;
+  if(changed){state.roles[item]=role;withdraw(0);}
+  state.selectedCard=null;
+  signal(`${CARD[item].label}已放入${ROLE[role]}`,`basket-${role}`,type,{item,role,via,ok:true,changed});
+}
+function ratioCheck() {
+  const ok=ruleRatio(state.ratioText).ok;
+  if(state.ratioConfirmed&&!ok) withdraw(1);
+  state.ratioConfirmed=ok;
+  signal(ok?'比例已核对，面积输入已开放':'已检查比例，仍有待填或待改项','ratio-check','ratio_check',{ok});
+}
+function confirmRing(i) {
+  if(i!==state.activeRing) return blank();
+  const e=exam(state),ok=e.q[i]&&(i===0||e.pass[i-1]);
+  if(ok) state.confirmed[i]=true;
+  signal(ok?`${RINGS[i]}已确认`:`检查了${RINGS[i]}，还有待改项`,`confirm-${i}`,'confirm',{ring:i,ok});
+}
+function zoomBy(step) {
+  const i=state.view.zoomIndex,index=Math.max(0,Math.min(ZOOM.length-1,i+step));
+  state.view.zoomIndex=index;
+  const edge=i===index?(step>0?'，已到上限':'，已到下限'):'';
+  signal(`缩放 ${ZOOM[index]}×${edge}`,'zoom','zoom',{multiplier:ZOOM[index],edge:i===index});
+}
+function pieceAt(svg,event) {
+  try{
+    const mat=svg.getScreenCTM();
+    if(!mat) return null;
+    const point=svg.createSVGPoint();point.x=event.clientX;point.y=event.clientY;
+    const {x,y}=point.matrixTransform(mat.inverse());
+    const box=svg.viewBox.baseVal;
+    if(x<box.x||x>box.x+box.width||y<box.y||y>box.y+box.height||y<30||y>90||x<0||x>600) return null;
+    const edges=chartInfo(svg.dataset.hit)?.edges;
+    if(!edges) return null;
+    for(let i=0;i<edges.length-1;i++){
+      if(edges[i+1]>edges[i]&&x>=edges[i]&&(x<edges[i+1]||(i===edges.length-2&&x===edges[i+1]))) return i;
+    }
+    return null;
+  }catch(_){return null;}
+}
+function pickPiece(key,i) {
+  const chart=chartInfo(key);
+  if(!chart||i<0||i>=chart.edges.length-1||chart.edges[i]===chart.edges[i+1]) return blank();
+  state.view.anchor=[(chart.edges[i]+chart.edges[i+1])/2,60];
+  state.view.piece={chart:key,index:i};
+  const text=chart.version?`${key} · ${SLOT[i]}：第 ${V[key].bands[i]} 档`:
+    `${{calc:'面积账',fixed:'固定算例',trial:'试算'}[key]} · ${ROLE[ROLES[i]]} ${chart.p[i]}%`;
+  signal(text,`${key}-${i}`,'piece',{chart:key,index:i});
+}
+function setProof(key) {
+  state.view.caseKey=key;
+  const ok=ruleDiagnoses(state.diagnoses,state.proofCase).rows.some(r=>r.id===key&&r.ok);
+  if(!ok){
+    signal(`未留存${CASE[key].clue}：先对上本行病名和修法`,'samples','proof',{case:key,ok:false});return;
+  }
+  if(state.proofCase!==key){state.proofCase=key;withdraw(4);}
+  signal(`已留存${CASE[key].clue}前后对照`,'samples','proof',{case:key,ok:true});
+}
+function fieldMark(el) {
+  return el.dataset.mark||({tone:'tone',identity:'frame',teacher:'frame',trial:'trial',palm:'palm',piece:`${el.dataset.key}-0`})[el.dataset.field]||'frame';
+}
+function inputHandler(event) {
+  const el=event.target,{field,key,i}=el.dataset;
+  const val=el.value;
+  if(field==='identity'||field==='teacher'){
+    if(!own(KEY_NAMES,key)) return;
+    const obj=field==='identity'?state.identity:state.teacher_review;
+    const value=val.slice(0,KEY_CAPS[key]);
+    if(obj[key]===value) return;
+    obj[key]=value;
+    signal(`已更新${KEY_NAMES[key]}`,'frame',field,{field:key});
+  }else if((field==='ratio'||field==='area')&&state.activeRing===1){
+    const isRatio=field==='ratio', index=Number(i), text=state[isRatio?'ratioText':'areaText'];
+    if(!isRatio&&!state.ratioConfirmed){
+      setValue(`area-${index}`,text[index]);
+      signal('请先核对比例，面积栏暂未开放',`area-${index}`,'area_locked',{role:ROLES[index]});
+      return;
+    }
+    if(text[index]===val) return;
+    text[index]=val;
+    if(isRatio) state.ratioConfirmed=false;
+    withdraw(1);
+    signal(`已更新${ROLE[ROLES[index]]}的${isRatio?'比例':'面积'}`,`${field}-${index}`,field,{role:ROLES[index],text:val});
+  }else if(field==='trial'&&state.activeRing===2){
+    const next=Number(val);
+    if(!Number.isInteger(next)||next<0||next>40||next===state.trialPct) return;
+    state.trialPct=next;
+    signal(`试算点缀 ${next}%：${fmt(next*SCALE)} mm²，不改本题`,'trial','trial',{pct:next,mm2:next*SCALE});
+  }
+}
+function selectHandler(event) {
+  const el=event.target,{field,key,prop}=el.dataset;
+  if(el.tagName!=='SELECT') return;
+  const val=el.value||null;
+  if(field==='tone'&&state.activeRing===0){
+    if(state.tone!==val){state.tone=val;withdraw(0);}
+    signal(val?`已写下调子：${TONES[val]}`:'已清空调子，待选','tone','tone',{choice:val});
+  }else if(field==='palm'&&state.activeRing===2){
+    if(state.palmChoice!==val){state.palmChoice=val;withdraw(2);}
+    signal(val?`已选择${REL[val]}`:'已清空比较，待选','palm','palm',{choice:val});
+  }else if(field==='piece'&&state.activeRing===3){
+    if(val!==null) pickPiece(key,Number(val));
+    else {
+      state.view.piece=null;state.view.anchor=[300,60];
+      signal(`${key} 版片位已取消选择`,'zoom','piece',{chart:key,index:null});
+    }
+  }else if(field==='version'&&state.activeRing===3){
+    if(state.versions[key][prop]!==val){
+      state.versions[key][prop]=val;withdraw(3);
+    }
+    signal(`已更新${key}版的${prop==='decision'?'去留':'理由'}`,`${prop}-${key}`,'version',{version:key,field:prop,choice:val});
+  }else if(field==='diagnosis'&&state.activeRing===4){
+    if(state.diagnoses[key][prop]!==val){
+      state.diagnoses[key][prop]=val;withdraw(4);
+      if(state.proofCase===key) state.proofCase=null;
+    }
+    state.view.caseKey=key;
+    signal(`已更新${CASE[key].clue}的${prop==='disease'?'病名':'修法'}`,`${prop}-${key}`,'diagnosis',{case:key,field:prop,choice:val});
+  }
+}
+function controlClick(e) {
+  if(Date.now()<suppressUntil&&e.detail!==0){e.preventDefault();e.stopPropagation();return;}
+  if(e.target.closest('[data-io-link]')) return;
+  const el=e.target.closest('[data-action]');
+  if(el){
+    const {action,key,i,step}=el.dataset, active=state.activeRing;
+    switch(action){
+      case 'ring':ringEntry(Number(i));return;
+      case 'card':
+        if(active!==0) return blank();
+        state.selectedCard=key;signal(`已选${CARD[key].label}`,`card-${key}`,'card',{item:key});return;
+      case 'assign':if(active===0) assign(state.selectedCard,key,'activate');else blank();return;
+      case 'ratio-check':if(active===1) ratioCheck();else blank();return;
+      case 'confirm':confirmRing(Number(i));return;
+      case 'zoom':if(active>=1&&active<=3) zoomBy(Number(step));else blank();return;
+      case 'gray':
+        if(active!==3) return blank();
+        state.grayOn=!state.grayOn;
+        if(state.grayOn) state.graySeen=true;
+        signal(`已并排显示三版${state.grayOn?'灰阶':'彩色'}`,'gray','gray',{on:state.grayOn});return;
+      case 'case':
+        if(active!==4) return blank();
+        state.view.caseKey=key;signal(`已查看${CASE[key].clue}病例`,`case-${key}`,'case',{case:key});return;
+      case 'proof':if(active===4) setProof(key);else blank();return;
+      case 'export':handleIO('export');return;
+      case 'submit':handleIO('submit');return;
+      case 'inspect':showInspect(el);return;
+      case 'close-inspect':closeInspect();return;
+      default:blank();return;
+    }
+  }
+  if(ui.dialog.open){
+    signal('自检只读；这里不是可操作对象','frame',null,{},false);
+    return;
+  }
+  const field=e.target.closest('[data-field]');
+  if(field){
+    const f=field.dataset.field;
+    const title=KEY_NAMES[field.dataset.key]||field.labels?.[0]?.textContent||field.getAttribute('aria-label')||'当前作答';
+    signal(field.readOnly?'请先核对比例，面积栏暂未开放':`已定位：${title}`,fieldMark(field),null,{},false);return;
+  }
+  const label=e.target.closest('label');
+  if(label?.control?.dataset.field) return;
+  const svg=e.target.closest('svg[data-hit]');
+  if(svg){
+    const index=pieceAt(svg,e);
+    if(index===null) blank();else pickPiece(svg.dataset.hit,index);
+    return;
+  }
+  blank();
+}
+
+/* 拖放与点击共享 assign；鼠标、触控与笔走 Pointer Events。 */
+function basketAt(x,y) {
+  for(const k of ROLES){
+    const r=$(`basket-${k}`).closest('[data-basket]').getBoundingClientRect();
+    if(r.width>0&&r.height>0&&x>=r.left&&x<r.right&&y>=r.top&&y<r.bottom) return k;
+  }
+  return null;
+}
+function pointerDown(e) {
+  if(e.isPrimary&&e.button===0) suppressUntil=0;
+  const card=e.target.closest('[data-action="card"]');
+  if(!card||state.activeRing!==0||!e.isPrimary||e.button!==0||drag||ui.dialog.open) return;
+  drag={id:e.pointerId,card,key:card.dataset.key,x:e.clientX,y:e.clientY,started:false,hover:null};
+  signal(`已选${CARD[drag.key].label}`,`card-${drag.key}`,null,{},false);
+}
+function pointerMove(e) {
+  if(!drag||e.pointerId!==drag.id) return;
+  if(!drag.started){
+    if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6) return;
+    drag.started=true;
+    state.selectedCard=drag.key;
+    try{drag.card.setPointerCapture(e.pointerId);}catch(_){}
+    setText(ui.ghost,`GHOST · ${CARD[drag.key].label}`);
+    ui.ghost.hidden=false;
+    signal(`正在拖动${CARD[drag.key].label}`,`card-${drag.key}`,'drag_start',{item:drag.key});
+  }
+  e.preventDefault();
+  ui.ghost.style.left=`${Math.max(4,Math.min(e.clientX+12,innerWidth-ui.ghost.offsetWidth-4))}px`;
+  ui.ghost.style.top=`${Math.max(4,Math.min(e.clientY+14,innerHeight-ui.ghost.offsetHeight-4))}px`;
+  const target=basketAt(e.clientX,e.clientY);
+  if(target!==drag.hover){
+    drag.hover=target;
+    signal(target?`正在拖向${ROLE[target]}`:'已离开角色篮',target?`basket-${target}`:`card-${drag.key}`,'drag_hover',{item:drag.key,role:target});
+  }
+}
+function clearDrag() {
+  const d=drag;drag=null;ui.ghost.hidden=true;
+  if(d){
+    try{if(d.card.hasPointerCapture(d.id)) d.card.releasePointerCapture(d.id);}catch(_){}
+  }
+  return d;
+}
+function finishPointer(e,cancel) {
+  if(!drag||e.pointerId!==drag.id) return;
+  const d=clearDrag();
+  if(!d.started){
+    if(cancel) signal('未放入角色，原位不变',`card-${d.key}`,'drop',{item:d.key,role:null,via:'drag',cancelled:true,ok:false});
+    return;
+  }
+  e.preventDefault();suppressUntil=Date.now()+550;
+  if(cancel) signal('未放入角色，原位不变',`card-${d.key}`,'drop',{item:d.key,role:null,via:'drag',cancelled:true,ok:false});
+  else assign(d.key,basketAt(e.clientX,e.clientY),'drag');
+}
+
+/* 自检面板、快照与平台提交。 */
+function snapshot() {return build(state,new Date().toISOString());}
+function showInspect(focus) {
+  if(ui.dialog.open){closeInspect();return;}
+  returnFocus=focus instanceof HTMLElement?focus:document.activeElement;
+  state.view.f9=true;
+  signal('已打开自检','frame',null,{},false);
+  const result=selftest();
+  const rows=result.tests.map(t=>`<tr><th scope="row" class="num">${esc(t.name)}</th><td${t.pass?' class="good"':''}>${t.pass?'通过':'失败'}</td><td>${esc(t.detail)}</td></tr>`).join('');
+  ui.selfResults.innerHTML=`<p>自检 <strong class="num">${result.passed} / ${result.total}</strong>；失败 <span class="num">${result.failed}</span> 项。</p>
+    <table class="testgrid"><thead><tr><th>项目</th><th>结果</th><th>覆盖范围</th></tr></thead><tbody>${rows}</tbody></table>
+    <div><h3>当前状态</h3><pre>${esc(JSON.stringify(state,null,2))}</pre></div>
+    <div><h3>导出预览 · 前 400 字符</h3><pre>${esc(JSON.stringify(snapshot().data).slice(0,400))}</pre></div>`;
+  ui.dialog.showModal();
+  $('closeDiag').focus();
+}
+function closeInspect() {
+  if(!ui.dialog.open) return;
+  state.view.f9=false;ui.dialog.close();
+  signal('已关闭自检','frame',null,{},false);
+  if(returnFocus?.isConnected) returnFocus.focus({preventScroll:true});
+  returnFocus=null;
+}
+function download(content,mime,filename) {
+  const url=URL.createObjectURL(new Blob([content],{type:mime}));
+  const link=document.createElement('a');
+  link.href=url;link.download=filename;link.dataset.ioLink='1';link.hidden=true;
+  try{document.body.appendChild(link);link.click();}
+  finally{link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+}
+function submitToParent(resultHtml) {
+  try{
+    if(window.parent===window) return;
+    const raw=new URL(window.location.href).searchParams.get('parentOrigin');
+    if(!raw||!/^https?:\/\/[^/?#\\\s@*%]+\/?$/i.test(raw)) return;
+    const u=new URL(raw);
+    if(!['http:','https:'].includes(u.protocol)||!u.hostname||u.username||u.password||u.pathname!=='/'||u.search||u.hash) return;
+    window.parent.postMessage({type:'COURSE_PRACTICE_SUBMIT',resultHtml},u.origin);
+  }catch(_){}
+}
+function handleIO(kind) {
+  const submitting=kind==='submit';
+  signal(submitting?'已生成当前练习报告快照；未确认项仍标未完成':'已生成当前练习快照','frame',kind,{format:submitting?'html':'json'});
+  const built=snapshot();
+  ioCache[kind]=built;
+  if(window.__DSB_QA__) return;
+  if(submitting){
+    try{download(built.resultHtml,'text/html;charset=utf-8',`${ID}-CP4-report.html`);}catch(_){}
+    submitToParent(built.resultHtml);
+  }else{
+    try{download(JSON.stringify(built.data,null,2),'application/json;charset=utf-8',`${ID}-CP4.json`);}catch(_){}
+  }
+}
+function reset() {
+  hideFlash();clearDrag();suppressUntil=0;returnFocus=null;
+  if(ui.dialog.open) ui.dialog.close();
+  ioCache.submit=null;ioCache.export=null;
+  for(const key of Object.keys(state)) delete state[key];
+  Object.assign(state,initial());
+  render();
+  setText(ui.feedback,state.view.lastText);
+  setText(ui.workNote,'蓝注 · 先定调，再给物件分工。');
+}
+function smoke() {
+  const steps={entered:false,blankFeedback:false,selectedTone:false,assigned:false,confirmed:false,unlocked:false,submitted:false,exported:false};
+  const hadQA=own(window,'__DSB_QA__'),previousQA=window.__DSB_QA__;
+  const click=id=>$(id).click();
+  function change(id,value,type='change') {
+    const el=$(id);el.value=value;el.dispatchEvent(new Event(type,{bubbles:true}));
+  }
+  try{
+    window.__DSB_QA__=true;reset();
+    click('nav-0');
+    steps.entered=state.activeRing===0&&state.events.some(e=>e.type==='enter'&&e.payload.ring===0);
+    ui.stage.click();
+    steps.blankFeedback=ui.stage.classList.contains('flash')&&ui.feedback.textContent==='这里不是可操作对象'&&ui.workNote.textContent.includes('这里不是可操作对象')&&state.events.some(e=>e.type==='blank');
+    change('tone','quiet');
+    steps.selectedTone=state.tone==='quiet'&&state.events.some(e=>e.type==='tone');
+    for(const c of CARDS){click(`card-${c.key}`);click(`basket-${c.role}`);}
+    steps.assigned=ruleRoles(state.roles).ok&&state.events.filter(e=>e.type==='assign'&&e.payload.ok).length===7;
+    click('confirm-0');
+    steps.confirmed=exam(state).pass[0]&&state.events.some(e=>e.type==='confirm'&&e.payload.ring===0&&e.payload.ok);
+    click('nav-1');
+    steps.unlocked=state.activeRing===1&&state.events.some(e=>e.type==='enter'&&e.payload.ring===1);
+    REF.forEach((p,i)=>change(`ratio-${i}`,String(p),'input'));
+    click('ratioCheck');
+    EXPECT.forEach((p,i)=>change(`area-${i}`,String(p),'input'));
+    click('confirm-1');click('nav-2');
+    change('trial','20','input');change('palmChoice','lt');
+    click('confirm-2');click('nav-3');click('grayToggle');
+    for(const k of AB){change(`decision-${k}`,V[k].decision);change(`reason-${k}`,V[k].reason);}
+    click('confirm-3');click('nav-4');
+    for(const k of KEYS){change(`disease-${k}`,k);change(`repair-${k}`,CASE[k].repair);}
+    click('proof-flat');click('confirm-4');
+    change('studentName','练习示例','input');change('studentId','XGT-L08-DEMO','input');
+    click('submitBtn');click('exportBtn');
+    const sub=ioCache.submit,exp=ioCache.export;
+    steps.submitted=!!sub&&sub.data.stage_pass.length===5&&sub.data.stage_pass.every(Boolean)&&!!state.identity.name&&!!state.identity.student_id&&
+      sub.data.user==='姓名：练习示例｜学号：XGT-L08-DEMO'&&sub.data.events.at(-1)?.type==='submit'&&sub.data.metrics.report_sha256===sha256(sub.resultHtml);
+    steps.exported=!!exp&&!!sub&&exp.data.events.at(-1)?.type==='export'&&exp.data.stage_pass.every(Boolean)&&
+      exp.data.events.every((e,i)=>e.t===i)&&exp.data.metrics.report_sha256===sub.data.metrics.report_sha256&&exp.resultHtml===sub.resultHtml;
+  }catch(_){
+    /* 保留各步骤的实际结果。 */
+  }finally{
+    if(hadQA) window.__DSB_QA__=previousQA;else delete window.__DSB_QA__;
+  }
+  return {ok:Object.values(steps).every(Boolean),steps};
+}
+
+renderShell();
+document.addEventListener('click',controlClick);
+document.addEventListener('input',inputHandler);
+document.addEventListener('change',selectHandler);
+document.addEventListener('pointerdown',pointerDown);
+document.addEventListener('pointermove',pointerMove,{passive:false});
+document.addEventListener('pointerup',e=>finishPointer(e,false));
+document.addEventListener('pointercancel',e=>finishPointer(e,true));
+document.addEventListener('lostpointercapture',e=>finishPointer(e,true));
+ui.dialog.addEventListener('cancel',e=>{e.preventDefault();closeInspect();});
+document.addEventListener('keydown',e=>{
+  if(e.key==='F9'&&!e.repeat){
+    e.preventDefault();
+    if(ui.dialog.open) closeInspect();else showInspect(document.activeElement);
+  }else if(e.key==='Escape'&&ui.dialog.open){
+    e.preventDefault();closeInspect();
+  }else if(e.key==='Escape'&&drag){
+    e.preventDefault();finishPointer({pointerId:drag.id,preventDefault(){}},true);
+  }
+});
+render();
+window.__LAB={
+  id:ID,ver:VER,state,selftest,
+  export:()=>snapshot().data,
+  debug:{reset,smoke,extra,ruleTone,ruleRoles,ruleRatio,ruleArea,comparePalm,grayZones,ruleVersions,detectDiseases,ruleDiagnoses}
+};
+})();
+</script>
+</body>
+</html>

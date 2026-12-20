@@ -1,0 +1,69 @@
+{
+ "pass": true,
+ "checks": {
+  "static": true,
+  "ready": true,
+  "lab_id": true,
+  "consoleErrors": true,
+  "selftest": true,
+  "export_fields": true,
+  "determinism": true,
+  "smoke": true,
+  "smoke_state": true,
+  "extra": true,
+  "screenshot": true,
+  "visual": true
+ },
+ "errs": [],
+ "diag": {
+  "id": "XGT-L10",
+  "selftest": {
+   "ok": true,
+   "passed": 13,
+   "total": 13,
+   "failed": []
+  },
+  "exportKeys": [
+   "lab",
+   "ver",
+   "user",
+   "ts",
+   "stage_pass",
+   "metrics",
+   "teacher_review",
+   "events",
+   "stroke_rows",
+   "order_rows",
+   "timebox_calc",
+   "white_rule",
+   "checks"
+  ],
+  "stage_pass": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "extra": {
+   "n": 7,
+   "failed": []
+  },
+  "smoke": {
+   "ok": true,
+   "steps": 8,
+   "bad": []
+  },
+  "smoke_export": {
+   "events": 47,
+   "stage_pass": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "fatal": null
+}

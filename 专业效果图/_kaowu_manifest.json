@@ -1,0 +1,56 @@
+{
+ "course": "14731 专业效果图",
+ "batch": "考务件+配图96幅+装配DOCX v1.1（2026-12-20）",
+ "files": [
+  {
+   "path": "/apps/ss2archive/103/专业效果图/配图96幅/专业效果图_配图96幅_v1.0.tar.gz",
+   "bytes": 10679715,
+   "sha256": "ed5503c21ed8b065c270b030bcc39bf996b51cb9af226f398e7c952bd5ebd1f6"
+  },
+  {
+   "path": "/apps/ss2archive/103/专业效果图/配图96幅/专业效果图_配图96幅_v1.0.sha256.txt",
+   "bytes": 107,
+   "sha256": "e345873d9ac495f7c42a5a7685cc43136a565c3deeacd9e8f4d422df8e558c23"
+  },
+  {
+   "path": "/apps/ss2archive/103/专业效果图/装配/专业效果图_教材读本_v1.1_配图96幅.docx",
+   "bytes": 10798065,
+   "sha256": "62c116f486b1ce38a9e32fd3b0def4244b0d803ba7abc1adffb715eae33bc7a6"
+  },
+  {
+   "path": "/apps/ss2archive/103/专业效果图/装配/专业效果图_教材读本_v1.0.docx",
+   "bytes": 272441,
+   "sha256": "678cf38468759392b85aed271cd1660fbb1530db871fd727b6139174af3393a2"
+  },
+  {
+   "path": "/apps/ss2archive/103/专业效果图/考务件/专业效果图_课程教学纲要_v1.md",
+   "bytes": 40822,
+   "sha256": "0dd137263959ca84b157488f86d5ece2543efa12b6dfd68871d35b0856f404f3"
+  },
+  {
+   "path": "/apps/ss2archive/103/专业效果图/考务件/专业效果图_练习题库_v1.md",
+   "bytes": 143735,
+   "sha256": "604984c56ddc45f229f2f22c3e8e5341fb5f0f8c7a8121832f77c37363222623"
+  },
+  {
+   "path": "/apps/ss2archive/103/专业效果图/考务件/专业效果图_练习题库_v1_答案.csv",
+   "bytes": 43463,
+   "sha256": "baccf42e3c735b9297bec8e9a38aad9ad320485caf63357a5a06bb6a71b7e585"
+  },
+  {
+   "path": "/apps/ss2archive/103/专业效果图/考务件/专业效果图_阶段练习卷_v1.md",
+   "bytes": 11218,
+   "sha256": "5efa7625f9afe54029cc2d995a7ac301c91d1d0688446ace52e932c1860856e9"
+  },
+  {
+   "path": "/apps/ss2archive/103/专业效果图/考务件/专业效果图_阶段练习卷_参考答案_v1.md",
+   "bytes": 15527,
+   "sha256": "22677348df4407958fe5d594a8e6135e41089402386283a1d9adc29d02666023"
+  },
+  {
+   "path": "/apps/ss2archive/103/专业效果图/考务件/考务配图_token台账.md",
+   "bytes": 1450,
+   "sha256": "ed4c30d488111a0b168d863c7707d1e10d7916d6c371f8e5a5f133675ce36483"
+  }
+ ]
+}

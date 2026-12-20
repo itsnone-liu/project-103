@@ -1,0 +1,2 @@
+{"doc": "paper", "secs": 125.1, "usage": {"prompt_tokens": 4922, "completion_tokens": 21801, "total_tokens": 26723, "prompt_tokens_details": {"cached_tokens": 0, "cache_creation_tokens": 0}}}
+{"doc": "answer", "secs": 126.7, "usage": {"prompt_tokens": 5973, "completion_tokens": 22385, "total_tokens": 28358, "prompt_tokens_details": {"cached_tokens": 1920, "cache_creation_tokens": 0}}}

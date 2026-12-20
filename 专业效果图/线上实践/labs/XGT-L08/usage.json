@@ -1,0 +1,41 @@
+{
+ "calls": [
+  {
+   "purpose": "design spec",
+   "model": "gpt-6.1-sol",
+   "effort": "high",
+   "secs": 257.3,
+   "usage": {
+    "prompt_tokens": 23244,
+    "completion_tokens": 12734,
+    "total_tokens": 35978,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3403
+    }
+   },
+   "chars": 14225
+  },
+  {
+   "purpose": "codegen gen",
+   "model": "gpt-6.1-sol",
+   "effort": "high",
+   "secs": 618.7,
+   "usage": {
+    "prompt_tokens": 12367,
+    "completion_tokens": 30826,
+    "total_tokens": 43193,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 2387
+    }
+   },
+   "finish": "stop",
+   "chars": 81264
+  }
+ ]
+}
