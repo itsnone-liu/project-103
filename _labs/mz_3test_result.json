@@ -1,0 +1,182 @@
+{
+ "MZ-L01": {
+  "card": "biaoda_lab.html",
+  "s1_embed_origin": {
+   "mode": "with",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 1,
+   "firstLen": 12024,
+   "firstOrigin": "http://127.0.0.1:55443",
+   "errors": 0,
+   "errList": []
+  },
+  "s2_embed_plain": {
+   "mode": "without",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 0,
+   "firstLen": 0,
+   "firstOrigin": "",
+   "errors": 0,
+   "errList": []
+  },
+  "s3_file": {
+   "rc": 0,
+   "title_ok": true
+  },
+  "pass": true
+ },
+ "MZ-L02": {
+  "card": "leixing_lab.html",
+  "s1_embed_origin": {
+   "mode": "with",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 1,
+   "firstLen": 11008,
+   "firstOrigin": "http://127.0.0.1:55443",
+   "errors": 0,
+   "errList": []
+  },
+  "s2_embed_plain": {
+   "mode": "without",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 0,
+   "firstLen": 0,
+   "firstOrigin": "",
+   "errors": 0,
+   "errList": []
+  },
+  "s3_file": {
+   "rc": 0,
+   "title_ok": true
+  },
+  "pass": true
+ },
+ "MZ-L03": {
+  "card": "bilv_lab.html",
+  "s1_embed_origin": {
+   "mode": "with",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 1,
+   "firstLen": 7562,
+   "firstOrigin": "http://127.0.0.1:55443",
+   "errors": 0,
+   "errList": []
+  },
+  "s2_embed_plain": {
+   "mode": "without",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 0,
+   "firstLen": 0,
+   "firstOrigin": "",
+   "errors": 0,
+   "errList": []
+  },
+  "s3_file": {
+   "rc": 0,
+   "title_ok": true
+  },
+  "pass": true
+ },
+ "MZ-L04": {
+  "card": "kailiao_lab.html",
+  "s1_embed_origin": {
+   "mode": "with",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 1,
+   "firstLen": 14141,
+   "firstOrigin": "http://127.0.0.1:55443",
+   "errors": 0,
+   "errList": []
+  },
+  "s2_embed_plain": {
+   "mode": "without",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 0,
+   "firstLen": 0,
+   "firstOrigin": "",
+   "errors": 0,
+   "errList": []
+  },
+  "s3_file": {
+   "rc": 0,
+   "title_ok": true
+  },
+  "pass": true
+ },
+ "MZ-L05": {
+  "card": "gongwei_lab.html",
+  "s1_embed_origin": {
+   "mode": "with",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 1,
+   "firstLen": 8758,
+   "firstOrigin": "http://127.0.0.1:55443",
+   "errors": 0,
+   "errList": []
+  },
+  "s2_embed_plain": {
+   "mode": "without",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 0,
+   "firstLen": 0,
+   "firstOrigin": "",
+   "errors": 0,
+   "errList": []
+  },
+  "s3_file": {
+   "rc": 0,
+   "title_ok": true
+  },
+  "pass": true
+ },
+ "MZ-L06": {
+  "card": "cailiao_lab.html",
+  "s1_embed_origin": {
+   "mode": "with",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 1,
+   "firstLen": 16759,
+   "firstOrigin": "http://127.0.0.1:55443",
+   "errors": 0,
+   "errList": []
+  },
+  "s2_embed_plain": {
+   "mode": "without",
+   "labOk": true,
+   "smokeOk": true,
+   "clicked": true,
+   "messages": 0,
+   "firstLen": 0,
+   "firstOrigin": "",
+   "errors": 0,
+   "errList": []
+  },
+  "s3_file": {
+   "rc": 0,
+   "title_ok": true
+  },
+  "pass": true
+ }
+}

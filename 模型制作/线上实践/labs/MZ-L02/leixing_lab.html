@@ -1,0 +1,1472 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MZ-L02｜类型与深度决策</title>
+<style>
+:root{color-scheme:light;--paper:#E4EFEC;--card:#F1F6F4;--ink:#253736;--mid:#3D5450;--muted:#5B7370;--line:#8AA3A0;--teal:#0E7C6B;--err:#C0392B;--blue:#245F87;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button,input,select,textarea,a{-webkit-tap-highlight-color:transparent}
+button{min-height:44px;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px;line-height:1.35}
+button:hover{border-color:var(--teal)}
+button[aria-disabled="true"]{border-style:dashed;color:var(--muted)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:8px 9px;width:100%;min-width:0;min-height:44px}
+textarea{resize:vertical;min-height:70px}
+input[aria-invalid="true"],select[aria-invalid="true"]{border:2px solid var(--err)}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding-inline-start:1.35em}
+p,li,dd,td,th,label,small,.basis,.brief,.instant,summary{overflow-wrap:anywhere}
+.mono,.kicker,.index,.money,.ratio,.tick,output{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.kicker{font-size:12px;font-weight:750;letter-spacing:.08em;color:var(--teal)}
+.muted,.footnote{color:var(--muted)}
+.footnote,.basis{font-size:12px}
+.basis{color:var(--blue);display:block;margin-top:3px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:1px 8px;color:var(--mid);font-size:12px;white-space:nowrap;background:var(--card)}
+.good{color:var(--teal);font-weight:750}
+.err{color:var(--err);font-weight:750}
+.blue{color:var(--blue)}
+.primary{border:2px solid var(--teal);color:var(--teal);font-weight:750;background:var(--paper)}
+.top{background:var(--card);border-bottom:1px solid var(--line);padding:17px 20px}
+.topline{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.brand{min-width:142px;padding-right:16px;border-right:1px solid var(--line);color:var(--mid);font-weight:700}
+.brand span{display:block}
+.titles{margin-right:auto}
+h1{font-size:clamp(24px,2.25vw,36px);line-height:1.17;letter-spacing:.01em}
+.subtitle{font-size:13px;color:var(--muted);margin-top:3px}
+.progress{--sweep:0deg;display:grid;place-items:center;flex:0 0 60px;width:60px;height:60px;border-radius:50%;background:conic-gradient(var(--teal) var(--sweep),var(--line) 0)}
+.progress b{display:grid;place-items:center;width:50px;height:50px;background:var(--card);border-radius:50%;color:var(--teal);font:700 15px var(--mono)}
+.identity{display:flex;gap:8px}
+.identity label{display:grid;gap:2px;font-size:12px;color:var(--mid);width:108px}
+.identity input{padding-inline:8px}
+.identity input[data-key="student_id"]{font-family:var(--mono)}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+main{display:grid;grid-template-columns:256px minmax(0,1fr) 336px;gap:16px;margin:16px 20px 20px;align-items:start}
+.sheet{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px}
+#task,#panel{padding:15px}
+#stage{min-width:0;position:relative;isolation:isolate;outline-offset:3px}
+.section-head{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;margin-bottom:12px}
+.section-head h2{font-size:19px}
+#task .story{padding-bottom:13px;border-bottom:1px solid var(--line)}
+#task h3{font-size:14px;margin:12px 0 5px}
+.goals{display:grid;gap:5px;padding:0;list-style:none;counter-reset:goal}
+.goals li{display:grid;grid-template-columns:24px 1fr;gap:5px;counter-increment:goal}
+.goals li::before{content:"0" counter(goal);font:700 12px/1.9 var(--mono);color:var(--teal)}
+.qualifications{display:grid;gap:6px;font-size:13px}
+.qualifications dt{font-weight:750}
+.qualifications dd{margin-left:0;color:var(--mid)}
+.cp{padding:10px;background:var(--paper);border:1px solid var(--line);border-radius:8px;margin-top:13px;font-size:13px}
+.stage-top{padding:13px 14px 10px;border-bottom:1px solid var(--line)}
+.stage-top .section-head{margin-bottom:8px}
+.rings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.rings button{text-align:left;padding:6px 7px;display:grid;gap:2px;overflow-wrap:anywhere}
+.rings button[aria-current="step"]{background:var(--paper);border:2px solid var(--teal);padding:5px 6px}
+.rings button[data-result="pass"] .ring-state{color:var(--teal);font-weight:750}
+.ring-state{font-size:11px;color:var(--mid)}
+.stage-signal{background:var(--paper);margin-top:9px;border-left:3px solid var(--blue);padding:5px 9px;min-height:30px;font-size:12px;color:var(--blue);overflow-wrap:anywhere}
+.workspace{padding:14px}
+.brief{padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.brief h3{font-size:20px;margin:3px 0}
+.brief-line,.heading-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:center}
+.brief [data-action="start"]{min-width:108px}
+.prompt{font-size:13px;color:var(--blue);border-left:2px solid var(--blue);padding-left:8px;margin:9px 0}
+.scenes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:10px 0}
+.scenes button{padding:5px 6px;overflow-wrap:anywhere;font-size:12px}
+.scenes button[aria-current="true"]{border:2px solid var(--blue);color:var(--blue);padding:4px 5px}
+.scenes button[data-result="pass"] .scene-mark{color:var(--teal);font-weight:750}
+.scenes button[data-result="fail"] .scene-mark{color:var(--err);font-weight:750}
+.scene-mark{display:block;font-size:11px}
+.heading-row{margin:10px 0 6px}
+.heading-row h3,.ring-body>h3{font-size:18px}
+.matrix,.bill{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0}
+.matrix th,.matrix td,.bill th,.bill td{border-bottom:1px solid var(--line);padding:4px;text-align:left;vertical-align:middle}
+.matrix th[scope="col"]:first-child{width:34%}
+.matrix thead th,.bill thead th{border-top:1px solid var(--line);background:var(--paper)}
+.matrix th[scope="row"]{font-size:14px}
+.ratio{font-size:11px;color:var(--mid);display:block}
+.matrix button{position:relative;width:100%;font-size:13px;padding:4px;line-height:1.25}
+.matrix button[aria-pressed="true"]{border:2px solid var(--blue);background:var(--paper);padding:3px}
+.matrix button[data-result="fail"]{border-color:var(--err)}
+.matrix button[data-result="pass"]{border-color:var(--teal)}
+.cell-mark{display:block;font-size:11px}
+.four{border:1px solid var(--line);border-radius:8px;padding:9px;margin-top:9px}
+.four ol{display:grid;grid-template-columns:1fr 1fr;gap:5px 16px;font-size:13px}
+.four h4{margin-bottom:5px}
+.legend-line{margin-top:8px;font-size:12px;color:var(--mid)}
+.ring-body>p{margin:5px 0 10px}
+.cards{display:grid;gap:9px}
+.study-card,.case-card{border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0}
+.study-card h4,.case-card h4{font-size:16px}
+.study-card header,.case-card header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;align-items:baseline;margin-bottom:6px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fields.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field{display:grid;align-content:start;gap:4px;font-size:13px;min-width:0}
+.field strong{font-size:13px}
+.field small{min-height:1.35em}
+.samples{font-size:13px;margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px}
+summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 4px;font-weight:700}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0;padding:0;list-style:none}
+.slot{border:1px dashed var(--line);border-radius:8px;background:var(--paper);padding:7px;min-width:0;position:relative;display:grid;gap:5px;align-content:start}
+.slot .index{font-size:12px;color:var(--muted)}
+.slot button{width:100%;overflow-wrap:anywhere;padding-inline:4px}
+.slot [data-action="grab"]{touch-action:none;user-select:none;cursor:grab;font-weight:750}
+.slot [data-action="grab"][aria-pressed="true"]{border:2px solid var(--blue);color:var(--blue);cursor:grabbing}
+.slot .card-home{display:grid;min-height:44px}
+.slot[data-target="yes"]{outline:2px solid var(--blue);outline-offset:0}
+.slot[data-result="fail"]{border:2px solid var(--err);padding:6px}
+.slot[data-result="pass"]{border-color:var(--teal);border-style:solid}
+.ghost{z-index:3;border:1px dashed var(--blue);color:var(--blue);background:var(--card);padding:0 4px;font:700 11px/1.4 var(--mono);justify-self:start}
+.bill th[scope="col"]:first-child{width:61%}
+.bill th,.bill td{padding:6px}
+.bill .money{color:var(--teal)}
+.calc-base{margin:10px 0;padding:8px;border-left:3px solid var(--teal);background:var(--paper)}
+.radio-set{margin:12px 0 0;min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.radio-set legend{font-weight:750}
+.radio-set label{display:flex;min-height:44px;gap:8px;align-items:center;border-top:1px solid var(--line);padding:4px;cursor:pointer}
+.radio-set input{min-height:0;width:auto;accent-color:var(--teal)}
+.radio-set label[data-result="fail"]{outline:1px solid var(--err);outline-offset:-1px}
+.radio-set label[data-result="pass"]{outline:1px solid var(--teal);outline-offset:-1px}
+.radio-set p{padding:3px 6px}
+#panel section{border-top:1px solid var(--line);padding:11px 0}
+#panel section:last-child{padding-bottom:0}
+.layer-title{font-size:15px;margin-bottom:5px}
+.layer-title .index{color:var(--teal);margin-right:5px}
+.instant{color:var(--blue);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:6px;background:var(--paper);padding:7px 8px;margin-bottom:11px;min-height:39px}
+#rule-list,#observation{font-size:13px}
+#rule-list{display:grid;gap:6px;max-height:300px;overflow:auto;list-style:none;padding:0 4px 0 0}
+#rule-list li{border-bottom:1px solid var(--line);padding-bottom:5px}
+#observation{list-style:none;padding:0}
+#observation li+li{margin-top:3px}
+#teacher-fields{display:grid;gap:6px;margin-top:8px}
+#events{list-style:none;max-height:176px;overflow:auto;padding:0 4px 0 0;font-size:12px}
+#events li{padding:4px 0;border-bottom:1px solid var(--line)}
+.tick{color:var(--teal);margin-right:6px}
+.flash{outline:2px solid var(--blue);outline-offset:2px}
+.flash[data-flash="err"]{outline-color:var(--err)}
+.flash:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#qa-overlay{position:fixed;inset:0;z-index:4;display:grid;place-items:center;background:var(--paper);padding:16px}
+#qa-dialog{width:min(100%,840px);max-height:calc(100vh - 32px);overflow:auto;padding:14px}
+#qa-dialog table{width:100%;border-collapse:collapse}
+#qa-dialog th,#qa-dialog td{text-align:left;border-bottom:1px solid var(--line);padding:4px 6px;overflow-wrap:anywhere}
+#qa-dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:150px;overflow:auto;background:var(--paper);padding:8px;border:1px solid var(--line);font:12px/1.4 var(--mono)}
+#qa-hint{margin:6px 0;color:var(--blue)}
+@media(max-width:1099px){main{grid-template-columns:minmax(0,1fr)}#rule-list{max-height:280px}}
+@media(max-width:640px){.top{padding:10px}.brand{border:0}.topline{gap:8px}.identity label{width:105px}main{margin:10px;gap:10px}.workspace,.stage-top{padding:9px}.rings{grid-template-columns:repeat(3,minmax(0,1fr))}.scenes{grid-template-columns:repeat(3,minmax(0,1fr))}.four ol,.fields,.fields.two{grid-template-columns:1fr}.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header id="lab-header" class="top">
+ <div class="topline">
+  <div class="brand"><span class="kicker">05420 · MZ-L02</span><span>模型制作</span></div>
+  <div class="titles"><h1>类型与深度决策</h1><p class="subtitle">四问落格，四定成账</p></div>
+  <div id="progress" class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-label="已完成任务环，不是成绩"><b id="progress-text">0 / 5</b></div>
+  <div class="identity">
+   <label>姓名<input id="name" data-action="identity" data-key="name" type="text" autocomplete="off"></label>
+   <label>学号<input id="student-id" data-action="identity" data-key="student_id" type="text" autocomplete="off"></label>
+  </div>
+  <div class="tools">
+   <button type="button" data-action="json">导出 JSON</button>
+   <button type="button" data-action="submit" class="primary" aria-disabled="true">提交</button>
+   <button type="button" data-action="qa" aria-keyshortcuts="F9">F9 自检</button>
+  </div>
+ </div>
+</header>
+<main id="lab-main">
+ <aside id="task" class="sheet" aria-labelledby="task-title">
+  <div class="section-head"><h2 id="task-title">任务卡</h2><span class="kicker">任务单</span></div>
+  <p class="story">你第一次独立做模型选型。高老师交来评图、投标推敲、交底、社区讲解、教具和期末档案的简报。下刀前先说清：给谁看、看完做什么？不是越精越好，而是哪一档已经够用。</p>
+  <h3>本轮目标</h3>
+  <ol class="goals"><li>按用途落格</li><li>分清三档验收</li><li>按顺序记账</li><li>依据症状纠正错配</li></ol>
+  <h3>怎么做</h3>
+  <p class="footnote">开始后在矩阵选格；过环后自主切环。排序可拖动，也可先用 Enter 选卡，再激活目标槽的「移入此槽」。回改会重算解锁，不删除后面的草稿。</p>
+  <h3>口径声明</h3>
+  <dl class="qualifications">
+   <div><dt>已核实</dt><dd>课程代码与名称。</dd></div>
+   <div><dt>教学常用值</dt><dd>比例、时间去向占比和教学余量。</dd></div>
+   <div><dt>教学假设</dt><dd>简报、工时、费用；预算不是市场报价。</dd></div>
+   <div><dt>须核验</dt><dd>查官方课程文件；本卡不推断题型，不作真实工程合规结论。若用于工程，国家标准以正式查核入口为准。</dd></div>
+  </dl>
+  <div class="cp">
+   <strong>CP1 · 回到真实案例</strong>
+   <p>整体定型 → 逐件认材料 → 逆推工序 → 双锚核比例。<span class="mono">A4×2 页</span>；至少 <span class="mono">2</span> 个锚，互验偏差超过 <span class="mono">10%</span> 则重找 (教学常用值)。</p>
+   <p class="footnote">本卡只练定型及依据，不代替实体或照片观察，也不替代图文交付。现场条件变了，先改四问再重选。</p>
+  </div>
+ </aside>
+ <section id="stage" class="sheet" aria-labelledby="stage-title">
+  <header class="stage-top">
+   <div class="section-head"><h2 id="stage-title">决策工作台</h2><span class="tag" id="stage-tag">未开始 · 可预览</span></div>
+   <nav id="rings" class="rings" aria-label="任务环"></nav>
+   <p id="stage-signal" class="stage-signal">蓝注｜读第一份简报；开始后才能落格。</p>
+  </header>
+  <div class="workspace">
+   <section class="ring-body" id="ring-0" aria-label="六情境落格">
+    <article id="brief" class="brief">
+     <div class="brief-line"><div><span id="brief-index" class="kicker"></span> <span class="tag">教学假设</span></div><button type="button" class="primary" data-action="start">开始任务</button></div>
+     <h3 id="brief-title"></h3><p id="brief-text"></p>
+    </article>
+    <nav id="scene-tabs" class="scenes" aria-label="情境题签"></nav>
+    <p id="recite" class="prompt">切题前，不看格名，先复述「给谁看」「看完做什么」。复述只作课堂自查。</p>
+    <div class="heading-row"><h3>对象 × 深度</h3><span class="tag">读本索引 <span class="mono">fig-02-02</span></span></div>
+    <table class="matrix" aria-label="对象与深度选择矩阵"><thead id="matrix-head"></thead><tbody id="matrix-body"></tbody></table>
+    <p class="legend-line">构件与节点只扩展交底，不改读本主四类。蓝标＝已选；对位／ERR＝本题规则结果。</p>
+    <div id="four" class="four" hidden><h4>这次落格的四问</h4><ol id="four-answers"></ol><span id="four-rule" class="basis"></span></div>
+   </section>
+   <section class="ring-body" id="ring-1" aria-labelledby="depth-title" hidden>
+    <div class="heading-row"><h3 id="depth-title">三档各有自己的验收</h3><span class="tag">读本索引 <span class="mono">fig-02-01</span></span></div>
+    <p>每档分别选核心指标、时间去向和验收卡。选项可以重复使用，但三项须分别对位。</p>
+    <div id="depth-cards" class="cards"></div>
+    <details class="samples" id="model-samples"><summary data-action="samples">查阅一案三模的参数 (教学假设)</summary><ul id="sample-list"></ul></details>
+   </section>
+   <section class="ring-body" id="ring-2" aria-labelledby="order-title" hidden>
+    <div class="heading-row"><h3 id="order-title">四定开工单</h3><span class="tag">读本索引 <span class="mono">fig-02-05</span></span></div>
+    <p>拖动卡片或先选卡再移入目标槽。以最终槽位计，其他卡保留相对顺序。Esc 取消。</p>
+    <ol id="slots" class="slots" aria-label="四定固定槽位"></ol>
+    <p id="order-hint" class="prompt"></p>
+    <p class="footnote">倒排时留 <span id="reserve" class="mono"></span> (教学常用值)；此余量不叠加到乙模基准工时答案。</p>
+   </section>
+   <section class="ring-body" id="ring-3" aria-labelledby="calc-title" hidden>
+    <h3 id="calc-title">把外协写回乙模预算行</h3>
+    <p id="b-model"></p>
+    <table class="bill" aria-label="乙模费用明细"><thead><tr><th scope="col">材料与外协</th><th scope="col">金额 (教学假设)</th></tr></thead><tbody id="bill-body"></tbody></table>
+    <p id="calc-base" class="calc-base"></p>
+    <label class="field" for="total"><strong>合计（元）</strong><input id="total" class="mono" data-action="total" inputmode="numeric" type="text" autocomplete="off" aria-describedby="total-result"><small id="total-result"></small></label>
+    <fieldset class="radio-set"><legend>发生冲突时怎么处理？</legend><div id="actions"></div><small id="action-result"></small></fieldset>
+   </section>
+   <section class="ring-body" id="ring-4" aria-labelledby="disease-title" hidden>
+    <h3 id="disease-title">按主症纠正错配</h3>
+    <p>只判本题给出的主症；现实中可以并发。每例的病名和处方分别选择，不作跨题排除。</p>
+    <div id="cases" class="cards"></div>
+   </section>
+  </div>
+ </section>
+ <aside id="panel" class="sheet" aria-labelledby="panel-title">
+  <div class="section-head"><h2 id="panel-title">记录与反馈</h2><span class="kicker">三层分列</span></div>
+  <p id="instant" class="instant" role="status" aria-atomic="true">等你开始：第一份简报已展开。</p>
+  <p id="transfer" class="footnote blue" role="status" hidden></p>
+  <section aria-labelledby="observe-title"><h3 id="observe-title" class="layer-title"><span class="index">01</span>观察层</h3><ul id="observation"></ul></section>
+  <section aria-labelledby="rules-title"><h3 id="rules-title" class="layer-title"><span class="index">02</span>规则建议层</h3><ul id="rule-list" tabindex="0" aria-label="当前环规则建议"></ul></section>
+  <section aria-labelledby="teacher-title">
+   <h3 id="teacher-title" class="layer-title"><span class="index">03</span>教师判断层</h3>
+   <p class="footnote">手填留白。程序不写评语、不打分。</p>
+   <div id="teacher-fields">
+    <label class="field">留言<textarea id="teacher-comment" data-action="teacher" data-key="comment" rows="2"></textarea></label>
+    <label class="field">署名<input id="teacher-by" type="text" data-action="teacher" data-key="by" autocomplete="off"></label>
+   </div>
+  </section>
+  <section aria-labelledby="events-title"><h3 id="events-title" class="layer-title">操作记录 <span id="event-count" class="tag mono">0</span></h3><ol id="events" tabindex="0" aria-label="操作记录，最新在前"></ol></section>
+ </aside>
+</main>
+<div id="qa-overlay" hidden>
+ <section id="qa-dialog" class="sheet" role="dialog" aria-modal="true" aria-labelledby="qa-title">
+  <div class="section-head"><div><span class="kicker">F9 · 只读</span><h2 id="qa-title">实验自检</h2></div><button type="button" data-action="close-qa">关闭（Esc）</button></div>
+  <p id="qa-hint" role="status">只读检查，不改答案与记录。</p>
+  <p id="qa-count" class="mono"></p>
+  <table aria-label="自检结果"><thead><tr><th scope="col">测试组</th><th scope="col">结果</th><th scope="col">断言明细</th></tr></thead><tbody id="qa-rows"></tbody></table>
+  <h3>当前状态快照</h3><pre id="qa-state" tabindex="0"></pre>
+  <h3>导出预览（前 <span class="mono">400</span> 个字符）</h3><pre id="qa-preview" tabindex="0"></pre>
+ </section>
+</div>
+<script>
+(() => {
+"use strict";
+const ID="MZ-L02", VER="1.0";
+function freeze(x){
+ if(x && typeof x==="object" && !Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x);}
+ return x;
+}
+const objects=freeze([
+ {id:"building",name:"建筑",ratio:"1:300—1:50"},
+ {id:"interior",name:"室内",ratio:"1:50—1:25"},
+ {id:"landscape",name:"景观",ratio:"1:500—1:100"},
+ {id:"planning",name:"规划",ratio:"1:1000—1:2000"},
+ {id:"component",name:"构件与节点",ratio:"1:10，也可用 1:5"}
+]);
+const depths=freeze([
+ {id:"sketch",name:"草模",short:"草模",hours:4,yuan:40,share:"约 70%",core:"可改性",time:"改：摆、拆、重摆",check:"比例对不对、改起来快不快、摆位记录留没留"},
+ {id:"study",name:"研究模型",short:"研究",hours:16,yuan:60,share:"约 60%",core:"准确度",time:"准：对尺寸、核构造、修基准",check:"关键构造是否分层、基准面是否准确、毛坯面有没有假装完成"},
+ {id:"present",name:"表现模型",short:"表现",hours:40,yuan:120,share:"50% 以上",core:"完成度",time:"收：打磨、涂装、除尘、配景",check:"远看轮廓是否清楚、中看色彩是否稳定、近看接缝是否干净"}
+]);
+const qNames=freeze(["给谁看","看完做什么","在哪看","看多久"]);
+const scenes=freeze([
+ {id:"review",name:"乙模评图",tab:"乙模评图",brief:"老师要在桌上比较沿巷体量和窗的比例，还要翻开屋顶核对内部框架。课程内拍照留档，但不验涂装。",q:["评图老师及设计评议者","判断沿巷体量、窗的比例，翻开屋顶核内部框架；不验涂装","评图桌面，拍照留档","一个课程周期"],expected:{object:"building",depth:"study"},yes:"体量与框架都能核；不要求涂装。",no:"这次既看总体又核框架，重选对象或深度。",basis:"依据：ch2 §2.2、§2.5"},
+ {id:"bid",name:"投标推敲",tab:"投标推敲",brief:"方案组要在投标工作评审桌先定街区总格局。本轮要反复换位，现场重摆成组体块，不交最终展示件。",q:["投标评审中的方案组","先选街区总格局，现场重摆成组体块；不是最终展示件","工作评审桌","本轮评审内反复换位"],expected:{object:"planning",depth:"sketch"},yes:"评审先推敲片区格局，体块能快摆快改。",no:"别把本轮推敲按最终汇报做；对象是片区。",basis:"依据：ch2 §2.2—2.3"},
+ {id:"handover",name:"楼梯交底",tab:"楼梯交底",brief:"郑师傅与交底班组要在工坊近看一段楼梯，核净高与关键构造层次，不看饰面。本次问题核完即归档。",q:["郑师傅与交底班组","核对一段楼梯的净高和关键构造层次；不看饰面","工坊交底台，可近看","核完本次问题即归档"],expected:{object:"component",depth:"study"},yes:"局部构造与净高都能核。",no:"要交底的是楼梯构造，不是单体外观。",basis:"依据：ch2 §2.2—2.3"},
+ {id:"community",name:"社区讲解",tab:"社区讲解",brief:"街坊在活动室围看，听你讲一次咖啡店单体的体量变化。可以口头补充，不核构造、不作正式展陈；选最低够用档。",q:["社区活动室里的街坊","看懂咖啡店单体的体量变化；允许口头补充，不核构造、不作正式展陈，选最低够用档","活动室，围看","一次讲解"],expected:{object:"building",depth:"sketch"},yes:"体量草模加口头讲解已够用。",no:"按本题一次、非正式、只讲体量的条件，取最低够用档。",basis:"依据：ch2 §2.1、§想一想第 3 题"},
+ {id:"teaching",name:"地形教具",tab:"地形教具",brief:"教师与多届学生要在工坊传阅教具，对照可靠的高程基准，反复验证地形和种植关系。",q:["多届学生与任课教师","对照可靠的高程基准，反复验证地形与种植关系","工坊教具桌，传阅，树可插接","跨年重复使用，按上表"],expected:{object:"landscape",depth:"study"},yes:"可反复验证高程，插接支持反复使用。",no:"本题是地形验证教具：仅快摆不足，重涂装也不回答高程问题。",basis:"依据：ch2 §2.1—2.3"},
+ {id:"archive",name:"丙模期末档案",tab:"丙模档案",brief:"期末评图老师和档案读者要从桌面模型和布光照片读出室内空间、家具与光。要留下能反复翻拍的正式交付证据。",q:["期末评图老师和档案读者","读出室内空间、家具和光，形成可存档的交付证据","桌面和布光拍摄台","存档期，可反复翻拍"],expected:{object:"interior",depth:"present"},yes:"室内空间、家具与光进入可见交付。",no:"要正式交付的是室内空间与观感，不只提供推敲关系。",basis:"依据：ch2 §2.1、§2.5"}
+]);
+const criteria=freeze([
+ {id:"core",name:"核心指标",basis:"依据：ch2 §2.2 三档指标"},
+ {id:"time",name:"时间去向",basis:"依据：ch2 §2.2 工时去向"},
+ {id:"check",name:"验收三查",basis:"依据：ch2 §2.2 分档验收"}
+]);
+const sequence=freeze(["purpose","scale","hours","budget"]);
+const initialOrder=freeze(["budget","purpose","hours","scale"]);
+const orderNames=freeze({purpose:"用途",scale:"比例",hours:"工时",budget:"预算"});
+const expenses=freeze([
+ {id:"pvc",label:"PVC 板五张（合价）",yuan:30,qualification:"教学假设"},
+ {id:"card",label:"卡纸",yuan:10,qualification:"教学假设"},
+ {id:"glue",label:"胶",yuan:10,qualification:"教学假设"},
+ {id:"laser",label:"激光外协窗棂件",yuan:40,qualification:"教学假设"}
+]);
+const models=freeze([
+ {id:"a",label:"甲模",ratio:"1:100",size:[400,240],measure:"底盘",note:"景观，草模起步；按触发条件进研究模型。"},
+ {id:"b",label:"乙模",ratio:"1:50",size:[120,298],measure:"建筑外包",note:"研究模型，剖切屋顶可开合。"},
+ {id:"c",label:"丙模",ratio:"1:25",size:[240,300],measure:"底盘",note:"室内剖切模型，表现档。"}
+]);
+const facts=freeze({course:"05420",name:"模型制作",exam:"笔试课",credits:6,reserve:20,aidRatio:"1:100",aidYears:3,tree:"树每学期重插",cpPages:2,anchors:2,deviation:10});
+const actions=freeze([
+ {id:"cut_quality",name:"砍掉必要窗棂压回基准线"},
+ {id:"raise_keep",name:"公开调预算，列明外协，工时不动"},
+ {id:"hide_cost",name:"外协另藏，不进预算行"},
+ {id:"change_hours",name:"把差额改记为工时"}
+]);
+const diseases=freeze([
+ {id:"overfinish",name:"表现病",case:"课堂只选入口退让，却上漆等工",remedy:"重写四问，用可拆墙条快摆并留记录",yes:"表现病：恢复可改的推敲件。",no:"错在推敲用途投入了表现深度；不是让漆干得更快。",basis:"依据：ch2 §2.6 表现病"},
+ {id:"underfinish",name:"草模病",case:"正式期末档案只交泡沫块，别人读不懂",remedy:"按交付可读性重定表现档，补必要涂装、配景与布光",yes:"草模病：让正式观众读得懂。",no:"错在正式交付只做到自己看懂；处方要补交付所需完成度。",basis:"依据：ch2 §2.6 草模病"},
+ {id:"scale",name:"比例病",case:"用途深度对，指定要读砖缝却把细节缩没了",remedy:"回到对象比例档，按用途和观看距离重定",yes:"比例病：先恢复细节的可读性。",no:"错在尺档与可见细节不匹配；不是一律加深模型。",basis:"依据：ch2 §2.3、§2.6 比例病"},
+ {id:"budget",name:"预算病",case:"工时、费用未定就开工，做到一半两账都爆",remedy:"补齐四定，列材料现价和工时折算，若资源不够先重定范围和计划",yes:"预算病：把两本账和用途放回开工单。",no:"只换材料不够；先重排工时和费用，再决定是否重定范围。",basis:"依据：ch2 §2.4、§2.6 预算病"}
+]);
+const upgrades=freeze([
+ {id:"terrain_done_plant_next",name:"竖向问题答完，下一步研究种植层次"},
+ {id:"now_for_finish",name:"竖向未定，先做表面"},
+ {id:"start_of_term",name:"到某个日程节点就升级"},
+ {id:"paint_back",name:"已上漆件直接退回可改草模"}
+]);
+const rings=freeze(["六情境落格","三档指标归位","四定顺序拖放","乙模预算算式","错配四病诊断"]);
+const obasis="依据：ch2 §2.4 深度四定";
+const totalBasis="依据：ch2 §算给你看·一案三模的选型账";
+const actionBasis="依据：ch2 §2.4、§算给你看·一案三模的选型账";
+const upgradeBasis="依据：ch2 §2.2、§2.5 深度线";
+const base=depths[1], sum=expenses.reduce((n,row)=>n+row.yuan,0);
+const delta=sum-base.yuan;
+const actionYes=`公开把预算行改为 ${sum} 元（含外协 ${expenses[3].yuan} 元），研究模型工时保持 ${base.hours} h，不偷偷降质量 (教学假设)。`;
+const missing="待作答", absent="该卡未提供";
+const find=(list,id)=>list.find(row=>row.id===id);
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const empty=v=>v===null||v===undefined||v==="";
+const own=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
+const count=items=>items.filter(Boolean).length;
+const slotName=i=>`第 ${i+1} 槽`;
+const ringName=i=>`R${i+1} ${rings[i]}`;
+const optKey=(field,id)=>`${field}_${id}`;
+const optionText=(field,d)=>field==="time"?`${d.time}；${d.share} (教学常用值)` : d[field];
+const orderedName=id=>own(orderNames,id)?orderNames[id]:"未作答";
+const gridName=selected=>selected?`${find(objects,selected.object)?.name||"未作答"}×${find(depths,selected.depth)?.name||"未作答"}`:"未作答";
+const labelOf=(list,id,key="name")=>find(list,id)?.[key]||"未作答";
+const optText=(field,key)=>{
+ const d=depths.find(item=>optKey(field,item.id)===key);
+ return d?optionText(field,d):"未作答";
+};
+function result(pass,code,basis,message){
+ return {pass:Boolean(pass),code,basis,message};
+}
+function compare(value,target){
+ return value===target?"pass":empty(value)?"pending":"wrong";
+}
+function judgeScene(id,object,depth){
+ const s=find(scenes,id);
+ if(!s)return {...result(false,"unknown","依据：ch2 §2.1—2.3","未知情境。"),checks:{object:false,depth:false},wrong_axes:[]};
+ const o=compare(object,s.expected.object),d=compare(depth,s.expected.depth);
+ const wrong_axes=[...(o==="wrong"?["object"]:[]),...(d==="wrong"?["depth"]:[])];
+ const pass=o==="pass"&&d==="pass";
+ const axis=wrong_axes.map(key=>key==="object"?"对象":"深度").join("、");
+ return {...result(pass,pass?"pass":axis?"wrong":"pending",s.basis,pass?s.yes:axis?`${s.no} 错轴：${axis}。`:missing),checks:{object:o==="pass",depth:d==="pass"},wrong_axes};
+}
+function judgeDepth(id,answers){
+ const d=find(depths,id);
+ const items=Object.fromEntries(criteria.map(c=>{
+  const mark=d?compare(answers?.[c.id],optKey(c.id,id)):"unknown";
+  let yes="",no="";
+  if(d){
+   if(c.id==="core"){yes=`${d.name}的核心指标是${d.core}。`;no=`档位没有高低，只有对位；${d.name}看的是${d.core}。`;}
+   if(c.id==="time"){yes=`本档时间主要花在${d.time}。`;no="档位没有高低，只有对位；别把工时花在别档的主要工序。";}
+   if(c.id==="check"){yes="本档用自己的三查验收。";no=`档位没有高低，只有对位；${d.name}应查：${d.check}。`;}
+  }
+  return [c.id,result(mark==="pass",mark,c.basis,mark==="pass"?yes:mark==="wrong"?no:mark==="pending"?missing:"未知档键。")];
+ }));
+ const checks=Object.fromEntries(criteria.map(c=>[c.id,items[c.id].pass]));
+ const pass=Object.values(checks).every(Boolean);
+ const bad=Object.values(items).find(r=>r.code==="wrong");
+ return {...result(pass,!d?"unknown":pass?"pass":bad?"wrong":"pending","依据：ch2 §2.2 三档指标、工时去向与分档验收",!d?"未知档键。":pass?"三项均已对位。":bad?.message||missing),checks,items};
+}
+function moveOrder(order,from,to){
+ if(!Array.isArray(order))return [];
+ const copy=order.slice();
+ if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<0||from>=copy.length||to>=copy.length||from===to||!own(copy,from))return copy;
+ const piece=copy.splice(from,1)[0];
+ copy.splice(to,0,piece);
+ return copy;
+}
+function judgeOrder(order,touched){
+ const list=Array.isArray(order)?order:[];
+ const valid=list.length===sequence.length&&sequence.every(key=>list.includes(key));
+ let first=sequence.findIndex((key,i)=>list[i]!==key);
+ if(first===-1&&!valid)first=sequence.length;
+ if(touched!==true)return {...result(false,"pending",obasis,"待作答：尚未提交有效移位。"),first_wrong_slot:null,valid};
+ if(!valid||first!==-1){
+  const fix=first<sequence.length?`${slotName(first)}应是${orderedName(sequence[first])}`:`${slotName(first)}是多余项，应移除`;
+  return {...result(false,"wrong",obasis,`先买鞋再量脚：${fix}；后续锁定。`),first_wrong_slot:first,valid};
+ }
+ return {...result(true,"pass",obasis,"先用途，再比例，再工时，最后预算。"),first_wrong_slot:null,valid};
+}
+function judgeCalc(totalText,action){
+ const text=typeof totalText==="string"?totalText.trim():"";
+ const t=/^[1-9][0-9]*$/.test(text)&&text===String(sum)?"pass":text===""&&empty(totalText)||text===""&&typeof totalText==="string"?"pending":"wrong";
+ const a=compare(action,"raise_keep");
+ const total=result(t==="pass",t,totalBasis,t==="pass"?`${expenses.map(row=>row.yuan).join("＋")}＝${sum} 元 (教学假设)。`:t==="pending"?missing:"重加四项：外协窗棂件也计入；只填整数金额。");
+ const decision=result(a==="pass",a,actionBasis,a==="pass"?actionYes:a==="pending"?missing:`不能砍质量压回 ${base.yuan} 元，也不能隐藏外协或改工时。先把冲突公开记在预算行 (教学假设)。`);
+ const pass=total.pass&&decision.pass;
+ const bad=[total,decision].find(r=>r.code==="wrong");
+ return {...result(pass,pass?"pass":bad?"wrong":"pending",bad?.basis||actionBasis,pass?actionYes:bad?.message||missing),total,action:decision,checks:{total:total.pass,action:decision.pass}};
+}
+function judgeDisease(id,disease,remedy){
+ const x=find(diseases,id);
+ if(!x)return {...result(false,"unknown","依据：ch2 §2.6 错配诊断","未知病例。"),checks:{disease:false,remedy:false}};
+ const a=compare(disease,id),b=compare(remedy,id);
+ const wrong=a==="wrong"||b==="wrong",pass=a==="pass"&&b==="pass";
+ return {...result(pass,pass?"pass":wrong?"wrong":"pending",x.basis,pass?x.yes:wrong?x.no:missing),checks:{disease:a==="pass",remedy:b==="pass"}};
+}
+function judgeUpgrade(key){
+ const mark=compare(key,"terrain_done_plant_next");
+ return result(mark==="pass",mark,upgradeBasis,mark==="pass"?"竖向问题答完、要研究种植层次，再升级。":mark==="pending"?missing:"先确认上一站的问题已答完；已上漆件不能原样退回可拆草模。");
+}
+function assess(d){
+ return {
+  scene:scenes.map(s=>judgeScene(s.id,d?.scene?.[s.id]?.object,d?.scene?.[s.id]?.depth)),
+  depth:depths.map(x=>judgeDepth(x.id,d?.depth?.[x.id])),
+  order:judgeOrder(d?.order,d?.order_touched),
+  calc:judgeCalc(d?.calc?.total_text,d?.calc?.action),
+  disease:diseases.map(x=>judgeDisease(x.id,d?.disease?.[x.id]?.disease,d?.disease?.[x.id]?.remedy)),
+  upgrade:judgeUpgrade(d?.upgrade)
+ };
+}
+function stagesFrom(started,j){
+ const local_ok=[j.scene.every(r=>r.pass),j.depth.every(r=>r.pass),j.order.pass,j.calc.pass,j.disease.every(r=>r.pass)&&j.upgrade.pass];
+ const unlocked=local_ok.map((_,i)=>started===true&&local_ok.slice(0,i).every(Boolean));
+ return {local_ok,unlocked,stage_pass:local_ok.map((v,i)=>v&&unlocked[i])};
+}
+function deriveStages(draft){return stagesFrom(draft?.started,assess(draft));}
+function initial(){
+ return {started:false,active_ring:0,active_scene:0,
+  scene:Object.fromEntries(scenes.map(s=>[s.id,null])),
+  depth:Object.fromEntries(depths.map(d=>[d.id,{core:null,time:null,check:null}])),
+  order:initialOrder.slice(),order_touched:false,calc:{total_text:"",action:null},
+  disease:Object.fromEntries(diseases.map(x=>[x.id,{disease:null,remedy:null}])),upgrade:null,
+  identity:{name:"",student_id:""},teacher_review:{comment:"",score:null,by:""},
+  local_ok:rings.map(()=>false),stage_pass:rings.map(()=>false),events:[]};
+}
+const state=initial();
+
+const $=id=>document.getElementById(id);
+const q=(s,root=document)=>root.querySelector(s);
+const qa=(s,root=document)=>Array.from(root.querySelectorAll(s));
+const stage=$("stage");
+const h=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const numeric=v=>`<span class="mono">${h(v)}</span>`;
+const option=(id,label)=>`<option value="${h(id)}">${h(label)}</option>`;
+const allOptions=items=>option("","请选择")+items.map(item=>option(item[0],item[1])).join("");
+const selectedButton=(key,i)=>q(`[data-action="${key}"][data-i="${i}"]`);
+const ringButton=i=>selectedButton("ring",i);
+const sceneButton=i=>selectedButton("scene",i);
+const marker=(r,wait="待作答")=>r.pass?"✓ 对位":r.code==="pending"?wait:"ERR 错配";
+const cssResult=r=>r.pass?"pass":r.code==="pending"?"pending":"fail";
+function ruleHtml(label,r){
+ const style=r.pass?"good":r.code==="pending"?"muted":"err";
+ return `<strong>${h(label)}</strong> · <span class="${style}">${h(marker(r))}</span>　${h(r.message)}<span class="basis">${h(r.basis)}</span>`;
+}
+function modelText(model){
+ return `${model.label}：${model.ratio}；${model.measure} ${model.size.join("×")} mm (教学假设)。${model.note}`;
+}
+function aidText(){
+ return `比例 ${facts.aidRatio}；反复使用 ${facts.aidYears} 年；${facts.tree} (教学假设)。`;
+}
+function rowFacts(s){
+ return s.id==="teaching"?` ${aidText()}`:"";
+}
+function mount(){
+ $("rings").innerHTML=rings.map((r,i)=>`<button type="button" data-action="ring" data-i="${i}"><span class="kicker">R${i+1}</span><strong>${h(r)}</strong><span class="ring-state"></span></button>`).join("");
+ $("scene-tabs").innerHTML=scenes.map((s,i)=>`<button type="button" data-action="scene" data-i="${i}" aria-label="${h(s.name)}"><span>${h(s.tab)}</span><span class="scene-mark"></span></button>`).join("");
+ $("matrix-head").innerHTML=`<tr><th scope="col">对象与比例</th>${depths.map(d=>`<th scope="col" aria-label="${h(d.name)}">${h(d.short)}</th>`).join("")}</tr>`;
+ $("matrix-body").innerHTML=objects.map(o=>`<tr><th scope="row">${h(o.name)}<span class="ratio">${h(o.ratio)} (教学常用值)</span></th>${depths.map(d=>`<td><button type="button" data-action="cell" data-object="${o.id}" data-depth="${d.id}" aria-label="${h(o.name)} × ${h(d.name)}" aria-describedby="cell-${o.id}-${d.id}">${h(d.short)}<span id="cell-${o.id}-${d.id}" class="cell-mark"></span></button></td>`).join("")}</tr>`).join("");
+ $("depth-cards").innerHTML=depths.map((d,i)=>`<article class="study-card"><header><h4><span class="kicker">0${i+1}</span> ${h(d.name)}</h4><span class="tag">${numeric(`${d.hours} h／${d.yuan} 元`)} (教学假设)</span></header><div class="fields">${criteria.map(c=>`<label class="field"><strong>${h(c.name)}</strong><select id="depth-${d.id}-${c.id}" data-action="depth" data-key="${d.id}" data-field="${c.id}" aria-label="${h(d.name)}：${h(c.name)}" aria-describedby="d-${d.id}-${c.id}">${allOptions(depths.map(opt=>[optKey(c.id,opt.id),optionText(c.id,opt)]))}</select><small id="d-${d.id}-${c.id}"></small></label>`).join("")}</div></article>`).join("");
+ $("sample-list").innerHTML=models.map(m=>`<li>${h(m.label)}：${numeric(m.ratio)}；${h(m.measure)} ${numeric(`${m.size.join("×")} mm`)} (教学假设)。${h(m.note)}</li>`).join("");
+ $("slots").innerHTML=sequence.map((_,i)=>`<li class="slot" data-slot="${i}"><span class="index">${slotName(i)}</span><div class="card-home" id="home-${i}"></div><span class="ghost" hidden>GHOST · 原位</span><button type="button" data-action="put" data-i="${i}" aria-label="移入${slotName(i)}">移入此槽</button></li>`).join("");
+ $("reserve").textContent=`${facts.reserve}%`;
+ $("b-model").innerHTML=`${h(models[1].label)}：${numeric(models[1].ratio)}；${h(models[1].measure)} ${numeric(`${models[1].size.join("×")} mm`)} (教学假设)。${h(models[1].note)}`;
+ $("bill-body").innerHTML=expenses.map(row=>`<tr><th scope="row">${h(row.label)}</th><td class="money">${row.yuan} 元</td></tr>`).join("");
+ $("calc-base").innerHTML=`研究模型基准线：${numeric(`${base.yuan} 元`)}／${numeric(`${base.hours} h`)} (教学假设)。基准预算不是实算；PVC 为五张合价。`;
+ $("actions").innerHTML=actions.map(x=>`<label id="action-label-${x.id}"><input type="radio" name="budget-action" data-action="action" data-key="${x.id}" value="${x.id}"><span>${h(x.name)}</span></label>${x.id==="raise_keep"?`<p class="footnote">${h(actionYes)}</p>`:""}`).join("");
+ $("cases").innerHTML=diseases.map((x,i)=>`<article class="case-card"><header><h4><span class="kicker">病例 0${i+1}</span> ${h(x.case)}</h4><span class="tag">教学假设</span></header><div class="fields two">${["disease","remedy"].map(k=>`<label class="field"><strong>${k==="disease"?"病名":"处方"}</strong><select id="case-${x.id}-${k}" data-action="disease" data-key="${x.id}" data-field="${k}" aria-label="病例 ${i+1}：${k==="disease"?"病名":"处方"}" aria-describedby="x-${x.id}">${allOptions(diseases.map(row=>[row.id,row[k==="disease"?"name":"remedy"]]))}</select></label>`).join("")}</div><small id="x-${x.id}"></small></article>`).join("")+
+ `<article class="case-card"><header><h4><span class="kicker">升级题</span> 甲模什么时候升级？</h4><span class="tag">教学假设</span></header><p>${h(models[0].label)}：${numeric(models[0].ratio)}；${h(models[0].measure)} ${numeric(`${models[0].size.join("×")} mm`)} (教学假设)。景观，草模起步。</p><label class="field"><strong>升级条件</strong><select id="upgrade" data-action="upgrade" aria-describedby="upgrade-result">${allOptions(upgrades.map(x=>[x.id,x.name]))}</select><small id="upgrade-result"></small></label></article>`;
+}
+mount();
+const slotNodes=qa("[data-slot]");
+const handles=new Map(sequence.map(id=>{
+ const button=document.createElement("button");
+ button.type="button";button.dataset.action="grab";button.dataset.key=id;
+ button.textContent=`↔ ${orderNames[id]}`;
+ button.setAttribute("aria-label",`拿起${orderNames[id]}`);
+ return [id,button];
+}));
+const cells=qa('[data-action="cell"]');
+const phases=ringNameList();
+function ringNameList(){return rings.map((_,i)=>$(`ring-${i}`));}
+const qOverlay=$("qa-overlay");
+const composing=new Set();
+let lastFlash=null,flashTimer=null,gesture=null,carried=null,hoverSlot=null,suppressPointerClick=false;
+let unlocked=rings.map(()=>false),previousFocus=null,cache=null,jsonReceipt=null,submitReceipt=null,downloadCount=0,sendCount=0;
+const pendingUrls=new Set();
+function dropUrl(url){
+ if(pendingUrls.delete(url))URL.revokeObjectURL(url);
+}
+function log(type,payload={}){
+ state.events.push({t:state.events.length,type,payload});
+}
+function feedback(text,el=stage,bad=false){
+ if(flashTimer!==null)clearTimeout(flashTimer);
+ if(lastFlash){lastFlash.classList.remove("flash");delete lastFlash.dataset.flash;}
+ lastFlash=el instanceof HTMLElement&&!el.closest("[hidden]")?el:stage;
+ lastFlash.classList.remove("flash");
+ void lastFlash.offsetWidth;
+ lastFlash.classList.add("flash");
+ lastFlash.dataset.flash=bad?"err":"blue";
+ $("stage-signal").textContent=`${bad?"ERR":"蓝注"}｜${text}`;
+ $("instant").textContent=text;
+ if(!qOverlay.hidden)$("qa-hint").textContent=text;
+ flashTimer=setTimeout(()=>{
+  if(lastFlash){lastFlash.classList.remove("flash");delete lastFlash.dataset.flash;}
+  lastFlash=null;flashTimer=null;
+  $("stage-signal").textContent="蓝注｜即时说明保留在右栏。";
+ },650);
+}
+function transfer(text=""){
+ $("transfer").textContent=text;$("transfer").hidden=!text;
+}
+function firstGap(){return state.stage_pass.indexOf(false);}
+function blocked(el,type){
+ const i=firstGap(),ring=i<0?0:i;
+ const text=`先完成：${ringName(ring)}。`;
+ log("blocked",{action:type,ring,result:"locked"});
+ renderRecords();feedback(text,el);
+}
+function updatePaths(){
+ const j=assess(state),g=stagesFrom(state.started,j);
+ state.local_ok=g.local_ok;state.stage_pass=g.stage_pass;unlocked=g.unlocked;
+ let diverted=null;
+ const active=document.activeElement;
+ const lockedFocus=active?.matches('[data-action="ring"]')&&!unlocked[Number(active.dataset.i)];
+ if(state.started&&(!unlocked[state.active_ring]||lockedFocus&&g.stage_pass.some(Boolean)&&active.getAttribute("aria-current")==="step")){
+  diverted=firstGap();state.active_ring=diverted;
+ }
+ return {j,diverted};
+}
+function draw(){
+ const {j,diverted}=updatePaths();
+ const n=count(state.stage_pass);
+ $("progress").style.setProperty("--sweep",`${360*n/rings.length}deg`);
+ $("progress").setAttribute("aria-valuenow",String(n));
+ $("progress").setAttribute("aria-valuetext",`已通过 ${n} 个任务环，共 ${rings.length} 个，不是成绩`);
+ $("progress-text").textContent=`${n} / ${rings.length}`;
+ q('[data-action="submit"]').setAttribute("aria-disabled",String(n!==rings.length));
+ $("stage-tag").textContent=!state.started?"未开始 · 可预览":state.stage_pass[state.active_ring]?"当前环 · 已对位":"当前环 · 作答中";
+ rings.forEach((_,i)=>{
+  const b=ringButton(i);
+  b.setAttribute("aria-disabled",String(!unlocked[i]));
+  b.dataset.result=state.stage_pass[i]?"pass":"pending";
+  if(i===state.active_ring)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");
+  q(".ring-state",b).textContent=state.stage_pass[i]?"✓ 已通过":unlocked[i]?"可作答":i===0&&!state.started?"预览 · 先开始":"锁定";
+  phases[i].hidden=i!==state.active_ring;
+ });
+ drawScene(j);drawDepth(j);drawOrder(j);drawCalc(j);drawCases(j);
+ renderPanel(j);renderRecords();
+ if(diverted!==null){
+  const b=ringButton(diverted);
+  b.focus();feedback(`先完成：${ringName(diverted)}。`,b);
+ }
+ return j;
+}
+function drawScene(j){
+ const i=state.active_scene,s=scenes[i],selected=state.scene[s.id],r=j.scene[i];
+ $("brief-title").textContent=s.name;
+ $("brief-index").textContent=`简报 ${String(i+1).padStart(2,"0")} / ${String(scenes.length).padStart(2,"0")}`;
+ $("brief-text").textContent=s.brief+rowFacts(s);
+ const start=q('[data-action="start"]');
+ if(state.started){start.textContent="已开始";start.setAttribute("aria-disabled","true");}
+ else{start.textContent="开始任务";start.removeAttribute("aria-disabled");}
+ scenes.forEach((row,k)=>{
+  const b=sceneButton(k),jr=j.scene[k];
+  b.setAttribute("aria-current",String(k===i));b.setAttribute("aria-disabled",String(!unlocked[0]));
+  b.dataset.result=cssResult(jr);
+  q(".scene-mark",b).textContent=state.scene[row.id]?marker(jr):"待看简报";
+ });
+ cells.forEach(b=>{
+  const on=selected?.object===b.dataset.object&&selected?.depth===b.dataset.depth;
+  b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-disabled",String(!unlocked[0]));
+  b.dataset.result=on?cssResult(r):"pending";
+  const m=q(".cell-mark",b);
+  m.className=`cell-mark${on?r.pass?" good":" err":""}`;
+  m.textContent=on?`蓝标 · ${marker(r)}`:"";
+ });
+ $("four").hidden=!selected;
+ if(selected){
+  $("four-answers").innerHTML=s.q.map((v,k)=>`<li><strong>${qNames[k]}：</strong>${h(v)}</li>`).join("");
+  $("four-rule").textContent=`${r.message} ${r.basis}`;
+ }
+}
+function markField(el,small,r,invalid=r.code==="wrong"){
+ el.setAttribute("aria-invalid",String(invalid));
+ if(small){
+  small.className=r.pass?"good":r.code==="pending"?"muted":"err";
+  small.textContent=marker(r);
+ }
+}
+function setVal(el,value){if(el.value!==value)el.value=value;}
+function drawDepth(j){
+ depths.forEach((d,i)=>criteria.forEach(c=>{
+  const el=$(`depth-${d.id}-${c.id}`),r=j.depth[i].items[c.id];
+  setVal(el,state.depth[d.id][c.id]||"");
+  markField(el,$(`d-${d.id}-${c.id}`),r);
+ }));
+}
+function paintCarry(){
+ slotNodes.forEach((slot,i)=>{
+  slot.dataset.target=hoverSlot===i?"yes":"no";
+  q(".ghost",slot).hidden=carried===null||state.order[i]!==carried;
+  if(carried!==null&&state.order[i]===carried)q(".ghost",slot).textContent=`GHOST · ${orderedName(carried)}原位`;
+ });
+ handles.forEach((node,id)=>node.setAttribute("aria-pressed",String(id===carried)));
+}
+function drawOrder(j){
+ const focus=document.activeElement;
+ state.order.forEach((id,i)=>{
+  const target=$(`home-${i}`),node=handles.get(id);
+  if(node&&node.parentNode!==target)target.appendChild(node);
+  const wrong=j.order.code==="wrong"&&j.order.first_wrong_slot===i;
+  slotNodes[i].dataset.result=wrong?"fail":j.order.pass?"pass":"pending";
+ });
+ if(focus&&Array.from(handles.values()).includes(focus)&&focus!==document.activeElement&&!phases[2].hidden)focus.focus({preventScroll:true});
+ const hint=$("order-hint");
+ hint.className=`prompt${j.order.code==="wrong"?" err":""}`;
+ hint.textContent=`${marker(j.order,"待排序")}｜${j.order.message} ${j.order.basis}`;
+ paintCarry();
+}
+function drawCalc(j){
+ setVal($("total"),state.calc.total_text);
+ markField($("total"),$("total-result"),j.calc.total);
+ actions.forEach(x=>{
+  const el=$(`action-label-${x.id}`),b=q("input",el);
+  const on=state.calc.action===x.id;
+  b.checked=on;el.dataset.result=on?cssResult(j.calc.action):"pending";
+  b.setAttribute("aria-invalid",String(on&&j.calc.action.code==="wrong"));
+ });
+ $("action-result").className=j.calc.action.pass?"good":j.calc.action.code==="pending"?"muted":"err";
+ $("action-result").textContent=marker(j.calc.action);
+}
+function drawCases(j){
+ diseases.forEach((x,i)=>{
+  const r=j.disease[i];
+  ["disease","remedy"].forEach(k=>{
+   const el=$(`case-${x.id}-${k}`),value=state.disease[x.id][k];
+   setVal(el,value||"");markField(el,null,r,!empty(value)&&!r.checks[k]);
+  });
+  const s=$(`x-${x.id}`);
+  s.className=r.pass?"good":r.code==="pending"?"muted":"err";s.textContent=marker(r);
+ });
+ setVal($("upgrade"),state.upgrade||"");
+ markField($("upgrade"),$("upgrade-result"),j.upgrade);
+}
+function renderPanel(j){
+ const i=state.active_ring,s=scenes[state.active_scene];
+ let factsNow=[state.started?`已进入：${ringName(i)}。`:"未开始；当前展示第一份简报。"];
+ let list=[];
+ if(i===0){
+  factsNow.push(`当前题签：${s.name}。已落格 ${count(scenes.map(row=>state.scene[row.id]))}／${scenes.length} 题。`,`当前所选：${gridName(state.scene[s.id])}。`);
+  list=[[s.name,j.scene[state.active_scene]]];
+ }else if(i===1){
+  factsNow.push(...depths.map(d=>`${d.name}：已选 ${count(Object.values(state.depth[d.id]))}／${criteria.length} 项。`));
+  list=depths.flatMap((d,k)=>criteria.map(c=>[`${d.name} · ${c.name}`,j.depth[k].items[c.id]]));
+ }else if(i===2){
+  factsNow.push(`当前排列：${state.order.map(orderedName).join(" → ")}。`,state.order_touched?"已提交移位。":"尚未提交有效移位。");
+  list=[["四定顺序",j.order]];
+ }else if(i===3){
+  factsNow.push(`合计原文：${state.calc.total_text===""?"未作答":`「${state.calc.total_text}」`}。`,`已选处置：${labelOf(actions,state.calc.action)}。`);
+  list=[["合计",j.calc.total],["处置",j.calc.action]];
+ }else{
+  factsNow.push(`已同时选病名与处方 ${diseases.filter(x=>state.disease[x.id].disease&&state.disease[x.id].remedy).length}／${diseases.length} 例。`,`升级题：${labelOf(upgrades,state.upgrade)}。`);
+  list=diseases.map((_,k)=>[`病例 ${k+1}`,j.disease[k]]).concat([["甲模升级",j.upgrade]]);
+ }
+ $("observation").innerHTML=factsNow.map(text=>`<li>${h(text)}</li>`).join("");
+ $("rule-list").innerHTML=list.map(([label,r])=>`<li>${ruleHtml(label,r)}</li>`).join("");
+}
+function eventLine(e){
+ const p=e.payload;
+ switch(e.type){
+  case "start":return `进入 ${ringName(p.ring)}`;
+  case "ring":return `切到 ${ringName(p.ring)}`;
+  case "scene":return `查看 ${labelOf(scenes,p.id)}`;
+  case "cell":return `${labelOf(scenes,p.id)}：选 ${gridName(p)}`;
+  case "depth":return `${labelOf(depths,p.id)} · ${labelOf(criteria,p.field)}：${optText(p.field,p.key)}`;
+  case "grab":return `选中排序卡：${orderedName(p.key)}`;
+  case "move":return p.result==="moved"?`${orderedName(p.key)}从${slotName(p.from)}移到${slotName(p.to)}`:`未移位：${({outside:"槽外",same:"原位",cancel:"已取消",no_card:"未选卡片"})[p.result]||"无效槽位"}`;
+  case "total":return `编辑合计：原文长度 ${p.length}`;
+  case "action":return `预算处置：${labelOf(actions,p.key)}`;
+  case "disease":return `病例 ${diseases.findIndex(x=>x.id===p.id)+1} · ${p.field==="disease"?"病名":"处方"}：${labelOf(diseases,p.key,p.field==="disease"?"name":"remedy")}`;
+  case "upgrade":return `甲模升级：${labelOf(upgrades,p.key)}`;
+  case "identity":
+  case "teacher":return `${({name:"姓名",student_id:"学号",comment:"教师留言",by:"教师署名"})[p.field]}已编辑（${p.empty?"空":"非空"}）`;
+  case "blocked":return `入口拦截：先完成 ${ringName(p.ring)}`;
+  case "blank":return "点击非操作区域";
+  default:return "操作";
+ }
+}
+function renderRecords(){
+ $("event-count").textContent=String(state.events.length);
+ $("events").innerHTML=state.events.length?state.events.slice().reverse().map(e=>`<li><span class="tick">${e.t}</span>${h(eventLine(e))}</li>`).join(""):`<li class="muted">还没有操作记录。</li>`;
+}
+function sayRule(label,r,el){
+ feedback(`已选：${label}。${r.message} ${r.basis}`,el,r.code==="wrong");
+}
+
+function utf8(text){return new TextEncoder().encode(text);}
+const hashK=freeze([
+ 0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+ 0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+ 0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+ 0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+ 0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+ 0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+ 0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+ 0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+]);
+const rotr=(x,n)=>(x>>>n)|(x<<(32-n));
+function sha256(text){
+ const bytes=utf8(text), padded=new Uint8Array(Math.ceil((bytes.length+9)/64)*64);
+ padded.set(bytes);padded[bytes.length]=128;
+ const view=new DataView(padded.buffer);
+ view.setUint32(padded.length-8,Math.floor(bytes.length/0x20000000));
+ view.setUint32(padded.length-4,(bytes.length*8)>>>0);
+ const digest=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+ const w=new Uint32Array(64);
+ for(let off=0;off<padded.length;off+=64){
+  for(let i=0;i<16;i++)w[i]=view.getUint32(off+4*i);
+  for(let i=16;i<64;i++){
+   const x=w[i-15], y=w[i-2];
+   w[i]=w[i-16]+(rotr(x,7)^rotr(x,18)^(x>>>3))+w[i-7]+(rotr(y,17)^rotr(y,19)^(y>>>10));
+  }
+  let [a,b,c,d,e,f,g,z]=digest;
+  for(let i=0;i<64;i++){
+   const t1=(z+(rotr(e,6)^rotr(e,11)^rotr(e,25))+((e&f)^(~e&g))+hashK[i]+w[i])>>>0;
+   const t2=((rotr(a,2)^rotr(a,13)^rotr(a,22))+((a&b)^(a&c)^(b&c)))>>>0;
+   z=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+  }
+  [a,b,c,d,e,f,g,z].forEach((v,i)=>{digest[i]+=v;});
+ }
+ return Array.from(digest,x=>x.toString(16).padStart(8,"0")).join("");
+}
+function identityOf(d){
+ const name=d.identity.name.trim(),student_id=d.identity.student_id.trim();
+ return {name,student_id,user:name||student_id?`姓名：${name||absent}｜学号：${student_id||absent}`:"匿名"};
+}
+function makeRows(d,j){
+ return {
+  scene_rows:scenes.map((s,i)=>({id:s.id,selected:d.scene[s.id]?{...d.scene[s.id]}:null,expected:{...s.expected},four_questions:s.q.slice(),pass:j.scene[i].pass,basis:j.scene[i].basis})),
+  depth_rows:depths.map((x,i)=>({id:x.id,selected:{...d.depth[x.id]},expected:Object.fromEntries(criteria.map(c=>[c.id,optKey(c.id,x.id)])),checks:{...j.depth[i].checks},pass:j.depth[i].pass,basis:j.depth[i].basis})),
+  order_rows:sequence.map((key,i)=>({slot:i+1,selected:d.order[i]??null,expected:key,pass:d.order_touched&&j.order.valid&&d.order[i]===key,basis:j.order.basis})),
+  calc_rows:expenses.map(row=>({...row})).concat([
+   {id:"total",entered:d.calc.total_text,expected:String(sum),pass:j.calc.total.pass,basis:j.calc.total.basis},
+   {id:"action",entered:d.calc.action,expected:"raise_keep",pass:j.calc.action.pass,basis:j.calc.action.basis}
+  ]),
+  disease_rows:diseases.map((x,i)=>({id:x.id,selected:{...d.disease[x.id]},expected:{disease:x.id,remedy:x.id},pass:j.disease[i].pass,basis:j.disease[i].basis})).concat([
+   {id:"upgrade",selected:d.upgrade,expected:"terrain_done_plant_next",pass:j.upgrade.pass,basis:j.upgrade.basis}
+  ])
+ };
+}
+function reportHtml(v){
+ const {identity,teacher,stages,events,rows,j}=v;
+ const status=stages.every(Boolean)?"五环已完成":"练习快照";
+ const line=(text)=>`<p>${h(text)}</p>`;
+ const actual=(text)=>`<p class="ob">观察｜${h(text)}</p>`;
+ const rule=(title,r)=>`<p class="rule">${ruleHtml(title,r)}</p>`;
+ const qlist=list=>`<ol>${list.map((text,i)=>`<li><b>${qNames[i]}：</b>${h(text)}</li>`).join("")}</ol>`;
+ const scenePart=rows.scene_rows.map((s,i)=>{
+  const x=scenes[i];
+  return `<article><h3>${h(x.name)} <small>(教学假设)</small></h3>${actual(`选择：${gridName(s.selected)}`)}${qlist(s.four_questions)}${rowFacts(x)?line(rowFacts(x).trim()):""}${rule(`局部核对 · 参考格 ${gridName(s.expected)}`,j.scene[i])}</article>`;
+ }).join("");
+ const depthPart=rows.depth_rows.map((row,i)=>{
+  const d=depths[i];
+  return `<article><h3>${h(d.name)}</h3>${line(`${d.hours} h／${d.yuan} 元 (教学假设)`)}`+
+   criteria.map(c=>actual(`${c.name}：${optText(c.id,row.selected[c.id])}`)+rule(c.name,j.depth[i].items[c.id])).join("")+"</article>";
+ }).join("");
+ const orderPart=`<article>${actual(`槽位：${rows.order_rows.map(row=>orderedName(row.selected)).join(" → ")}。`)}
+ <ol>${rows.order_rows.map(row=>`<li>${slotName(row.slot)}：${h(orderedName(row.selected))}；参考：${h(orderedName(row.expected))}；槽位核对：${row.pass?"对位":"未对位"}</li>`).join("")}</ol>${rule("顺序",j.order)}${line(`倒排余量 ${facts.reserve}% (教学常用值)，不计入乙模基准工时答案。`)}</article>`;
+ const entered=rows.calc_rows[expenses.length],decision=rows.calc_rows[expenses.length+1];
+ const billPart=`<article>${line(modelText(models[1]))}<table><thead><tr><th scope="col">材料与外协</th><th scope="col">金额</th></tr></thead><tbody>${rows.calc_rows.slice(0,expenses.length).map(r=>`<tr><th scope="row">${h(r.label)}</th><td>${numeric(`${r.yuan} 元`)} (${h(r.qualification)})</td></tr>`).join("")}</tbody></table>
+ ${line(`基准预算 ${base.yuan} 元，基准工时 ${base.hours} h；与明细相差 ${delta} 元 (教学假设)。基准线不是实算预算。`)}
+ <p class="ob">观察｜合计原文：${entered.entered===""?"未作答":`<span class="raw">${h(entered.entered)}</span>`}；处置：${h(labelOf(actions,decision.entered))}。</p>
+ ${rule("合计",j.calc.total)}${rule("处置",j.calc.action)}</article>`;
+ const casePart=rows.disease_rows.map((r,i)=>{
+  if(r.id==="upgrade"){
+   return `<article><h3>甲模升级 <small>(教学假设)</small></h3>${line(modelText(models[0]))}${actual(`选择：${labelOf(upgrades,r.selected)}`)}${rule("升级触发",j.upgrade)}</article>`;
+  }
+  const x=diseases[i];
+  return `<article><h3>病例 ${i+1}：${h(x.case)} <small>(教学假设)</small></h3>${actual(`病名：${labelOf(diseases,r.selected.disease)}；处方：${labelOf(diseases,r.selected.remedy,"remedy")}。`)}${rule(`参考处方：${x.remedy}`,j.disease[i])}</article>`;
+ }).join("");
+ const observation=`<section><h2>01 观察层</h2>${line(`身份：姓名 ${identity.name||absent}｜学号 ${identity.student_id||absent}。`)}
+ ${line(`记录 ${events.length} 条；按逻辑次序，不含实际操作时间。`)}
+ ${events.length?`<ol>${events.map(e=>`<li>${numeric(e.t)}　${h(eventLine(e))}</li>`).join("")}</ol>`:line("暂无操作记录。")}</section>`;
+ const suggestions=`<section><h2>02 规则建议层</h2><p>各题显示局部核对；后环草稿的局部结果不代表已经解锁。每条旁列所选或输入，便于对读。</p>
+ <h3>R1 六情境落格</h3>${scenePart}<h3>R2 三档指标归位</h3>${depthPart}<h3>R3 四定顺序拖放</h3>${orderPart}
+ <h3>R4 乙模预算算式</h3>${billPart}<h3>R5 错配四病诊断</h3>${casePart}</section>`;
+ const review=`<section><h2>03 教师判断层</h2><p>留言：<span class="raw">${h(teacher.comment)}</span></p><p>署名：<span class="raw">${h(teacher.by)}</span></p><p>仅记录手填内容，程序不评总分。</p></section>`;
+ return `<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${ID} 类型与深度决策 · ${status}</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{background:#E4EFEC;color:#253736;font:15px/1.6 system-ui,sans-serif;margin:0}main{max-width:1040px;margin:auto;padding:20px}header,section,article{background:#F1F6F4;border:1px solid #8AA3A0;border-radius:8px;padding:10px 14px;margin:8px 0;overflow-wrap:anywhere}h1,h2,h3,p{margin:3px 0 7px}.ob,small{color:#3D5450}.good,.mono{color:#0E7C6B}.err{color:#C0392B}.basis{color:#245F87;font-size:13px;display:block}.muted{color:#5B7370}.mono{font-family:ui-monospace,Consolas,monospace}.raw{white-space:pre-wrap}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #8AA3A0;text-align:left;padding:5px}
+</style></head><body><main>
+<header><p class="mono">05420 · ${ID} · 版本 ${VER}</p><h1>类型与深度决策</h1><p>四问落格，四定成账｜${status}</p>
+<p><b>任务环有效通过（stage_pass）</b> <span class="mono">${h(JSON.stringify(stages))}</span>。此处不是成绩。</p>
+<ol>${stages.map((ok,i)=>`<li>${h(ringName(i))}：${ok?"已通过":"未有效通过"}</li>`).join("")}</ol>
+<p>口径：课程代码与名称为已核实；比例、占比与余量为教学常用值；简报、工时与费用为教学假设；考试口径须核验，不入判定。教学预算不是市场报价，本报告不作真实工程合规结论。</p></header>
+${observation}${suggestions}${review}<footer>CP1：整体定型 → 逐件认材料 → 逆推工序 → 双锚核比例。新案例先改四问，再重选。</footer></main></body></html>`;
+}
+function buildArtifact(view,store){
+ const key=JSON.stringify(view);
+ if(store&&cache?.key===key)return cache.artifact;
+ const resultHtml=reportHtml(view);
+ const artifact=freeze({resultHtml,digest:sha256(resultHtml)});
+ if(store)cache={key,artifact};
+ return artifact;
+}
+function makeExport(d,ts,store=false){
+ const j=assess(d),stage_pass=stagesFrom(d.started,j).stage_pass;
+ const identity=identityOf(d),rows=makeRows(d,j);
+ const teacher_review={comment:d.teacher_review.comment,score:null,by:d.teacher_review.by};
+ const events=d.events.map(e=>({t:e.t,type:e.type,payload:{...e.payload}}));
+ const artifact=buildArtifact({identity:{name:identity.name,student_id:identity.student_id},teacher:{comment:teacher_review.comment,by:teacher_review.by},stages:stage_pass,events,rows,j},store);
+ const metrics={
+  completed_rings:count(stage_pass),scene_correct:count(j.scene.map(r=>r.pass)),
+  depth_matches:j.depth.reduce((n,r)=>n+count(Object.values(r.checks)),0),
+  order_moves:events.filter(e=>e.type==="move"&&e.payload.result==="moved").length,
+  calc_total_yuan:j.calc.total.pass?sum:null,budget_delta_yuan:delta,
+  disease_correct:count(j.disease.map(r=>r.pass)),report_sha256:artifact.digest
+ };
+ return {data:{lab:ID,ver:VER,user:identity.user,ts,stage_pass,metrics,teacher_review,events,...rows},artifact};
+}
+function readExport(){return makeExport(state,new Date().toISOString(),true).data;}
+function download(text,type,name){
+ const url=URL.createObjectURL(new Blob([text],{type}));
+ pendingUrls.add(url);downloadCount++;
+ const a=document.createElement("a");
+ a.href=url;a.download=name;a.hidden=true;a.dataset.download="yes";
+ document.body.appendChild(a);
+ try{a.click();}
+ finally{a.remove();setTimeout(()=>dropUrl(url),1200);}
+}
+function jsonAction(button){
+ const data=readExport(),text=JSON.stringify(data,null,2);
+ jsonReceipt=freeze({text,quiet:Boolean(window.__DSB_QA__)});
+ feedback("已准备 JSON。",button);
+ if(window.__DSB_QA__)return;
+ try{download(text,"application/json;charset=utf-8",`${ID}-练习记录.json`);}
+ catch(_){transfer("JSON 下载未能发起；可在自检中查看导出预览。");}
+}
+function submitAction(button){
+ if(firstGap()!==-1){blocked(button,"submit");return;}
+ const {data,artifact}=makeExport(state,new Date().toISOString(),true);
+ const {resultHtml,digest}=artifact;
+ transfer();
+ submitReceipt=freeze({resultHtml,digest,jsonDigest:data.metrics.report_sha256,quiet:Boolean(window.__DSB_QA__)});
+ feedback("已准备本地报告。",button);
+ if(window.__DSB_QA__)return;
+ const notices=[];
+ try{download(resultHtml,"text/html;charset=utf-8",`${ID}-类型与深度决策报告.html`);}
+ catch(_){notices.push("本地报告下载未能发起。");}
+ try{
+  if(window.parent!==window){
+   const raw=new URLSearchParams(window.location.search).get("parentOrigin");
+   if(raw!==null){
+    const target=new URL(raw);
+    if(target.protocol==="http:"||target.protocol==="https:"){
+     window.parent.postMessage({type:"COURSE_PRACTICE_SUBMIT",resultHtml},target.origin);
+     sendCount++;
+     notices.push("已尝试回传；未确认平台接收。");
+    }else notices.push("平台来源无效，未回传。");
+   }
+  }
+ }catch(_){notices.push("平台来源无效或回传失败；不影响本地报告。");}
+ transfer(notices.join(" "));
+}
+
+function pressStart(el){
+ if(state.started){feedback(`已查看：${ringName(0)}。`,el);return;}
+ state.started=true;state.active_ring=0;
+ log("start",{ring:0});draw();feedback(`已进入：${ringName(0)}。`, $("brief"));
+}
+function navigate(el){
+ const i=Number(el.dataset.i),kind=el.dataset.action;
+ if(kind==="ring"){
+  if(!Number.isInteger(i)||!unlocked[i]){blocked(el,kind);return;}
+  clearCarry();
+  state.active_ring=i;log("ring",{ring:i});
+  draw();feedback(`已进入：${ringName(i)}。`,el);return;
+ }
+ if(!unlocked[0]||!scenes[i]){blocked(el,kind);return;}
+ state.active_scene=i;log("scene",{id:scenes[i].id});
+ draw();feedback(`已查看：${scenes[i].name}。先复述「给谁看」「看完做什么」。`,$("brief"));
+}
+function chooseCell(el){
+ if(!unlocked[0]){blocked(el,"cell");return;}
+ const i=state.active_scene,s=scenes[i],{object,depth}=el.dataset;
+ if(!find(objects,object)||!find(depths,depth))return;
+ state.scene[s.id]={object,depth};log("cell",{id:s.id,object,depth});
+ const r=draw().scene[i];
+ feedback(`已选：${gridName(state.scene[s.id])}。${r.message} 给谁看：${s.q[0]}；看完做什么：${s.q[1]}。${r.basis}`,el,r.code==="wrong");
+}
+function applyChange(el){
+ const {action,key,field}=el.dataset;
+ if(action==="depth"){
+  if(!unlocked[1]){draw();blocked(el,action);return;}
+  const i=depths.findIndex(d=>d.id===key);
+  if(i<0||!find(criteria,field))return;
+  const value=el.value||null;
+  if(value&&!depths.some(d=>optKey(field,d.id)===value)){draw();return;}
+  state.depth[key][field]=value;
+  log("depth",{id:key,field,key:value});sayRule(optText(field,value),draw().depth[i].items[field],el);
+ }else if(action==="action"){
+  if(!el.checked)return;
+  if(!unlocked[3]){draw();blocked(el,action);return;}
+  if(!find(actions,key))return;
+  state.calc.action=key;log("action",{key});
+  const r=draw().calc.action;
+  feedback(`已记本次输入。${r.message} ${r.basis}`,$(`action-label-${key}`),r.code==="wrong");
+ }else if(action==="disease"){
+  if(!unlocked[4]){draw();blocked(el,action);return;}
+  const i=diseases.findIndex(x=>x.id===key),value=el.value||null;
+  if(i<0||!["disease","remedy"].includes(field)||value&&!find(diseases,value))return;
+  state.disease[key][field]=value;log("disease",{id:key,field,key:value});
+  sayRule(labelOf(diseases,value,field==="disease"?"name":"remedy"),draw().disease[i],el);
+ }else if(action==="upgrade"){
+  if(!unlocked[4]){draw();blocked(el,action);return;}
+  const value=el.value||null;
+  if(value&&!find(upgrades,value)){draw();return;}
+  state.upgrade=value;log("upgrade",{key:value});sayRule(labelOf(upgrades,value),draw().upgrade,el);
+ }
+}
+function applyInput(el){
+ const {action,key}=el.dataset;
+ if(action==="identity"||action==="teacher"){
+  const group=action==="identity"?state.identity:state.teacher_review;
+  if(!own(group,key)||key==="score"||group[key]===el.value)return;
+  group[key]=el.value;
+  log(action,{field:key,empty:el.value.trim()===""});
+  renderRecords();feedback(action==="teacher"?"教师手填记录已更新。":key==="name"?"姓名已更新。":"学号已更新。",el);
+ }else if(action==="total"){
+  if(!unlocked[3]){draw();blocked(el,action);return;}
+  if(state.calc.total_text===el.value)return;
+  state.calc.total_text=el.value;log("total",{length:el.value.length});
+  const r=draw().calc.total;
+  feedback(`已记本次输入。${r.message} ${r.basis}`,el,r.code==="wrong");
+ }
+}
+
+function hitSlot(slots,x,y){
+ for(let i=0;i<slots.length;i++){
+  const rect=slots[i].getBoundingClientRect();
+  if(x>=rect.left&&x<rect.right&&y>=rect.top&&y<rect.bottom)return i;
+ }
+ return null;
+}
+function clearCarry(){
+ const g=gesture;
+ gesture=null;carried=null;hoverSlot=null;
+ if(g&&g.node.hasPointerCapture?.(g.pointer)){
+  try{g.node.releasePointerCapture(g.pointer);}catch(_){}
+ }
+ paintCarry();
+}
+function endMove(key,target,reason){
+ const from=state.order.indexOf(key);
+ const valid=Number.isInteger(target)&&target>=0&&target<state.order.length;
+ const outcome=reason||(!valid?"outside":target===from?"same":"moved");
+ clearCarry();
+ if(from<0){
+  log("move",{from:null,to:valid?target:null,result:"no_card"});
+  renderRecords();feedback("未移位：请先拿起一张卡片。",valid?slotNodes[target]:stage);return;
+ }
+ if(outcome!=="moved"){
+  log("move",{key,from,to:valid?target:null,result:outcome});
+  renderRecords();feedback(`未移位：${outcome==="same"?"原位":outcome==="cancel"?"已取消":"槽外"}。`,slotNodes[from]);return;
+ }
+ state.order=moveOrder(state.order,from,target);
+ state.order_touched=true;log("move",{key,from,to:target,result:"moved"});
+ const r=draw().order;
+ feedback(`已移到：${slotName(target)}。${r.message} ${r.basis}`,slotNodes[target],r.code==="wrong");
+}
+function grabByButton(el){
+ if(!unlocked[2]){blocked(el,"grab");return;}
+ const key=el.dataset.key;if(!state.order.includes(key))return;
+ carried=key;hoverSlot=null;paintCarry();
+ log("grab",{key});renderRecords();
+ feedback(`已拿起：${orderedName(key)}。`,slotNodes[state.order.indexOf(key)]);
+}
+function pointerTrack(e){
+ if(!gesture||e.pointerId!==gesture.pointer)return;
+ const g=gesture;
+ if(!g.moving){
+  if(Math.hypot(e.clientX-g.x,e.clientY-g.y)<8)return;
+  g.moving=true;carried=g.key;paintCarry();
+  log("grab",{key:g.key});renderRecords();
+  feedback(`已拿起：${orderedName(g.key)}。`,slotNodes[state.order.indexOf(g.key)]);
+ }
+ const next=hitSlot(slotNodes,e.clientX,e.clientY);
+ if(next!==hoverSlot){
+  hoverSlot=next;paintCarry();
+  feedback(`目标：${next===null?"槽外":slotName(next)}。`,next===null?stage:slotNodes[next]);
+ }
+}
+document.addEventListener("pointerdown",e=>{
+ suppressPointerClick=false;
+ const el=e.target.closest?.('[data-action="grab"]');
+ if(!el||!unlocked[2]||gesture||e.button!==0||!e.isPrimary||!qOverlay.hidden)return;
+ gesture={pointer:e.pointerId,key:el.dataset.key,node:el,x:e.clientX,y:e.clientY,moving:false};
+ try{el.setPointerCapture(e.pointerId);}catch(_){}
+});
+document.addEventListener("pointermove",pointerTrack);
+document.addEventListener("pointerup",e=>{
+ if(!gesture||e.pointerId!==gesture.pointer)return;
+ if(!gesture.moving&&Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>=8)pointerTrack(e);
+ const g=gesture;
+ if(!g.moving){
+  gesture=null;
+  return;
+ }
+ suppressPointerClick=true;endMove(g.key,hitSlot(slotNodes,e.clientX,e.clientY));
+});
+function cancelPointer(e){
+ if(gesture&&gesture.pointer===e.pointerId){
+  suppressPointerClick=true;endMove(gesture.key,null,"cancel");
+ }
+}
+document.addEventListener("pointercancel",cancelPointer);
+document.addEventListener("lostpointercapture",cancelPointer);
+document.addEventListener("compositionstart",e=>{if(e.target.dataset?.action)composing.add(e.target);});
+document.addEventListener("compositionend",e=>{composing.delete(e.target);applyInput(e.target);});
+document.addEventListener("input",e=>{if(!e.isComposing&&!composing.has(e.target))applyInput(e.target);});
+document.addEventListener("change",e=>{if(!e.isComposing&&!composing.has(e.target))applyChange(e.target);});
+
+function openQa(){
+ if(!qOverlay.hidden){feedback("正在查看只读自检。",q('[data-action="close-qa"]'));return;}
+ previousFocus=document.activeElement;
+ const out=selftest();
+ $("qa-count").textContent=`通过 ${out.passed}／${out.total} 组；失败 ${out.failed} 组`;
+ $("qa-rows").innerHTML=out.tests.map(t=>`<tr><th scope="row">${h(t.name)}</th><td class="${t.pass?"good":"err"}">${t.pass?"通过":"失败"}</td><td>${h(t.detail)}</td></tr>`).join("");
+ $("qa-state").textContent=JSON.stringify(state,null,2);
+ $("qa-preview").textContent=Array.from(JSON.stringify(readExport())).slice(0,400).join("");
+ qOverlay.hidden=false;
+ $("lab-header").inert=true;$("lab-main").inert=true;
+ const close=q('[data-action="close-qa"]');
+ close.focus();
+ feedback("正在查看只读自检。",q('[data-action="qa"]'));
+}
+function closeQa(notify=true){
+ if(qOverlay.hidden)return;
+ qOverlay.hidden=true;
+ $("lab-header").inert=false;$("lab-main").inert=false;
+ const fallback=q('[data-action="qa"]');
+ const focus=previousFocus&&previousFocus!==document.body&&previousFocus.isConnected&&!previousFocus.closest("[hidden]")?previousFocus:fallback;
+ previousFocus=null;
+ if(notify){focus.focus({preventScroll:true});feedback("已关闭只读自检。",fallback);}
+}
+document.addEventListener("keydown",e=>{
+ if(e.key==="F9"){
+  e.preventDefault();openQa();return;
+ }
+ if(!qOverlay.hidden){
+  if(e.key==="Escape"){e.preventDefault();closeQa();}
+  else if(e.key==="Tab"){
+   const nodes=qa("button,[tabindex='0']",qOverlay);
+   const first=nodes[0],last=nodes[nodes.length-1];
+   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+  return;
+ }
+ if(e.key==="Escape"&&(gesture||carried!==null)){
+  e.preventDefault();
+  if(gesture)suppressPointerClick=true;
+  endMove(gesture?.key||carried,null,"cancel");
+ }
+});
+document.addEventListener("click",e=>{
+ if(e.target.closest?.('[data-download="yes"]'))return;
+ if(suppressPointerClick&&e.detail!==0){
+  suppressPointerClick=false;e.preventDefault();e.stopImmediatePropagation();return;
+ }
+ const el=e.target.closest?.("[data-action]");
+ if(!qOverlay.hidden){
+  if(el?.dataset.action==="close-qa"){closeQa();return;}
+  feedback("这里不是可操作对象。自检内容只读。",$("stage"));return;
+ }
+ if(!el){
+  if(e.target.closest?.("label")?.control?.dataset.action)return;
+  log("blank");renderRecords();feedback("这里不是可操作对象。");return;
+ }
+ const kind=el.dataset.action;
+ switch(kind){
+  case "start":pressStart(el);break;
+  case "ring":
+  case "scene":navigate(el);break;
+  case "cell":chooseCell(el);break;
+  case "grab":grabByButton(el);break;
+  case "put":
+   if(!unlocked[2])blocked(el,kind);
+   else endMove(carried,Number(el.dataset.i));
+   break;
+  case "json":jsonAction(el);break;
+  case "submit":submitAction(el);break;
+  case "qa":openQa();break;
+  case "samples":feedback($("model-samples").open?"已收起：一案三模参数。":"已查看：一案三模参数。",el);break;
+  case "identity":feedback(el.dataset.key==="name"?"可编辑姓名。":"可编辑学号。",el);break;
+  case "teacher":feedback("可编辑教师手填记录。",el);break;
+  case "total":feedback("可编辑乙模合计（元）。",el);break;
+  case "action":feedback("可选择预算处置。",el.closest("label"));break;
+  case "depth":feedback(`可选择：${labelOf(criteria,el.dataset.field)}。`,el);break;
+  case "disease":feedback(el.dataset.field==="disease"?"可选择病名。":"可选择处方。",el);break;
+  case "upgrade":feedback("可选择甲模升级条件。",el);break;
+ }
+});
+
+function correctDraft(){
+ const d=initial();d.started=true;
+ for(const s of scenes)d.scene[s.id]={...s.expected};
+ for(const x of depths)for(const c of criteria)d.depth[x.id][c.id]=optKey(c.id,x.id);
+ d.order=sequence.slice();d.order_touched=true;
+ d.calc={total_text:String(sum),action:"raise_keep"};
+ for(const x of diseases)d.disease[x.id]={disease:x.id,remedy:x.id};
+ d.upgrade="terrain_done_plant_next";
+ return d;
+}
+function sceneAssertions(eq){
+ scenes.forEach(s=>{
+  let unique=0;
+  objects.forEach(o=>depths.forEach(d=>{
+   const wanted=s.expected.object===o.id&&s.expected.depth===d.id;
+   const r=judgeScene(s.id,o.id,d.id);
+   if(r.pass)unique++;
+   eq(`S.${s.id}/${o.id}/${d.id}`,r.pass,wanted);
+   eq(`S.${s.id}/${o.id}/${d.id} 错轴`,r.wrong_axes,[...(o.id!==s.expected.object?["object"]:[]),...(d.id!==s.expected.depth?["depth"]:[])]);
+  }));
+  eq(`S.${s.id} 唯一格`,unique,1);
+  eq(`S.${s.id} 空输入`,judgeScene(s.id,null,null).pass,false);
+  eq(`S.${s.id} 错轴优先`,judgeScene(s.id,"unknown",null).code,"wrong");
+ });
+ eq("S.community 建筑研究",judgeScene("community","building","study").pass,false);
+ eq("S.unknown",judgeScene("constructor","building","study").pass,false);
+}
+function depthAssertions(field,eq){
+ depths.forEach(d=>{
+  depths.forEach(x=>{
+   const r=judgeDepth(d.id,{[field]:optKey(field,x.id)});
+   eq(`D.${field}/${d.id}/${x.id}`,r.checks[field],d.id===x.id);
+  });
+  eq(`D.${field}/${d.id} 空`,judgeDepth(d.id,null).items[field].code,"pending");
+  eq(`D.${field}/${d.id} 无效键`,judgeDepth(d.id,{[field]:"unknown"}).items[field].code,"wrong");
+ });
+ if(field==="check")eq("D.check 研究贴表现",judgeDepth("study",{core:"core_study",time:"time_study",check:"check_present"}).pass,false);
+}
+function diseaseAssertions(eq){
+ for(const x of diseases){
+  let unique=0;
+  for(const a of diseases)for(const b of diseases){
+   const got=judgeDisease(x.id,a.id,b.id).pass;
+   if(got)unique++;
+   eq(`X.${x.id}/${a.id}/${b.id}`,got,a.id===x.id&&b.id===x.id);
+  }
+  eq(`X.${x.id} 唯一处方`,unique,1);
+  eq(`X.${x.id} 部分待答`,judgeDisease(x.id,x.id,null).code,"pending");
+  eq(`X.${x.id} 优先错项`,judgeDisease(x.id,null,"unknown").code,"wrong");
+ }
+ eq("X.unknown",judgeDisease("unknown","unknown","unknown").pass,false);
+}
+function permutations(xs){
+ return xs.length?xs.flatMap((key,i)=>permutations(xs.filter((_,k)=>i!==k)).map(t=>[key,...t])):[[]];
+}
+function selftest(){
+ const tests=[];
+ function run(name,work){
+  let n=0;const failures=[];
+  function eq(label,actual,expected){
+   n++;
+   if(!same(actual,expected))failures.push(`${label}：实得 ${JSON.stringify(actual)}，期望 ${JSON.stringify(expected)}`);
+  }
+  try{work(eq);}catch(error){failures.push(`测试组 ${name} 执行异常：${String(error)}`);}
+  tests.push({name,pass:failures.length===0,detail:failures.length?failures.join("；"):`${n} 条断言均通过`});
+ }
+ run("tables",eq=>{
+  eq("对象与比例",objects.map(x=>[x.id,x.name,x.ratio]),[
+   ["building","建筑","1:300—1:50"],["interior","室内","1:50—1:25"],["landscape","景观","1:500—1:100"],["planning","规划","1:1000—1:2000"],["component","构件与节点","1:10，也可用 1:5"]
+  ]);
+  eq("深度档与数值",depths.map(x=>[x.id,x.name,x.hours,x.yuan,x.share]),[
+   ["sketch","草模",4,40,"约 70%"],["study","研究模型",16,60,"约 60%"],["present","表现模型",40,120,"50% 以上"]
+  ]);
+  eq("三档文本",depths.map(x=>[x.core,x.time,x.check]),[
+   ["可改性","改：摆、拆、重摆","比例对不对、改起来快不快、摆位记录留没留"],
+   ["准确度","准：对尺寸、核构造、修基准","关键构造是否分层、基准面是否准确、毛坯面有没有假装完成"],
+   ["完成度","收：打磨、涂装、除尘、配景","远看轮廓是否清楚、中看色彩是否稳定、近看接缝是否干净"]
+  ]);
+  eq("场景冻结顺序",scenes.map(x=>[x.id,x.expected.object,x.expected.depth]),[
+   ["review","building","study"],["bid","planning","sketch"],["handover","component","study"],["community","building","sketch"],["teaching","landscape","study"],["archive","interior","present"]
+  ]);
+  eq("四问顺序",qNames,["给谁看","看完做什么","在哪看","看多久"]);
+  eq("场景四问",scenes.map(x=>x.q),[
+   ["评图老师及设计评议者","判断沿巷体量、窗的比例，翻开屋顶核内部框架；不验涂装","评图桌面，拍照留档","一个课程周期"],
+   ["投标评审中的方案组","先选街区总格局，现场重摆成组体块；不是最终展示件","工作评审桌","本轮评审内反复换位"],
+   ["郑师傅与交底班组","核对一段楼梯的净高和关键构造层次；不看饰面","工坊交底台，可近看","核完本次问题即归档"],
+   ["社区活动室里的街坊","看懂咖啡店单体的体量变化；允许口头补充，不核构造、不作正式展陈，选最低够用档","活动室，围看","一次讲解"],
+   ["多届学生与任课教师","对照可靠的高程基准，反复验证地形与种植关系","工坊教具桌，传阅，树可插接","跨年重复使用，按上表"],
+   ["期末评图老师和档案读者","读出室内空间、家具和光，形成可存档的交付证据","桌面和布光拍摄台","存档期，可反复翻拍"]
+  ]);
+  for(const s of scenes){
+   eq(`S.${s.id} 冻结引用`,[!!find(objects,s.expected.object),!!find(depths,s.expected.depth)], [true,true]);
+   eq(`S.${s.id} 冻结文案`,[s.name,s.brief,s.basis,s.yes,s.no].every(Boolean),true);
+  }
+  eq("材料明细",expenses.map(x=>[x.id,x.yuan,x.qualification]),[
+   ["pvc",30,"教学假设"],["card",10,"教学假设"],["glue",10,"教学假设"],["laser",40,"教学假设"]
+  ]);
+  eq("甲乙丙参数",models.map(x=>[x.id,x.ratio,x.size,x.measure]),[
+   ["a","1:100",[400,240],"底盘"],["b","1:50",[120,298],"建筑外包"],["c","1:25",[240,300],"底盘"]
+  ]);
+  eq("课程、余量、教具、CP1",Object.values(facts),["05420","模型制作","笔试课",6,20,"1:100",3,"树每学期重插",2,2,10]);
+  eq("矩阵规模",[objects.length,depths.length], [5,3]);
+  eq("病例",diseases.map(x=>[x.id,x.name,x.remedy]),[
+   ["overfinish","表现病","重写四问，用可拆墙条快摆并留记录"],
+   ["underfinish","草模病","按交付可读性重定表现档，补必要涂装、配景与布光"],
+   ["scale","比例病","回到对象比例档，按用途和观看距离重定"],
+   ["budget","预算病","补齐四定，列材料现价和工时折算，若资源不够先重定范围和计划"]
+  ]);
+  eq("处置键顺序",actions.map(x=>x.id),["cut_quality","raise_keep","hide_cost","change_hours"]);
+  eq("升级键顺序",upgrades.map(x=>x.id),["terrain_done_plant_next","now_for_finish","start_of_term","paint_back"]);
+  eq("默认排列",initialOrder,["budget","purpose","hours","scale"]);
+  eq("任务环数",rings.length,5);
+  for(const [key,list] of Object.entries({objects,depths,scenes,criteria,expenses,models,actions,diseases,upgrades})){
+   eq(`${key} 键唯一`,new Set(list.map(row=>row.id)).size,list.length);
+   eq(`${key} 冻结表`,Object.isFrozen(list)&&list.every(Object.isFrozen),true);
+  }
+ });
+ run("scenes",sceneAssertions);
+ run("core",eq=>depthAssertions("core",eq));
+ run("time",eq=>depthAssertions("time",eq));
+ run("checks",eq=>depthAssertions("check",eq));
+ run("order",eq=>{
+  for(const row of permutations(sequence))eq(`O.sequence ${row.join("/")}`,judgeOrder(row,true).pass,same(row,["purpose","scale","hours","budget"]));
+  eq("O.sequence 未触达",judgeOrder(sequence,false).pass,false);
+  eq("O.sequence 预算前置",judgeOrder(initialOrder,true).first_wrong_slot,0);
+  eq("O.sequence 缺项",judgeOrder(["purpose","scale","hours"],true).pass,false);
+  eq("O.sequence 重复",judgeOrder(["purpose","scale","hours","hours"],true).pass,false);
+  eq("O.sequence 多余项",judgeOrder([...sequence,"budget"],true).pass,false);
+  eq("O.sequence 异常输入",judgeOrder(null,true).pass,false);
+ });
+ run("move",eq=>{
+  const input=Object.freeze(["purpose","scale","hours","budget"]);
+  eq("M 首到尾",moveOrder(input,0,3),["scale","hours","budget","purpose"]);
+  eq("M 尾到首",moveOrder(input,3,0),["budget","purpose","scale","hours"]);
+  eq("M 相邻",moveOrder(input,1,2),["purpose","hours","scale","budget"]);
+  eq("M 原位",moveOrder(input,0,0),input);
+  eq("M 原位返回副本",moveOrder(input,0,0)===input,false);
+  eq("M 越界起点",moveOrder(input,-1,0),input);
+  eq("M 越界终点",moveOrder(input,0,4),input);
+  eq("M 非整数槽位",moveOrder(input,0,1.5),input);
+  eq("M 输入未变",input,["purpose","scale","hours","budget"]);
+  const slots=[{getBoundingClientRect:()=>({left:10,top:20,right:30,bottom:40})},{getBoundingClientRect:()=>({left:31,top:20,right:51,bottom:40})}];
+  eq("槽位半开：左上命中",hitSlot(slots,10,20),0);
+  eq("槽位半开：右边槽隙",hitSlot(slots,30,20),null);
+  eq("槽位半开：下边界",hitSlot(slots,32,40),null);
+  eq("槽位半开：次槽",hitSlot(slots,31,20),1);
+ });
+ run("sum",eq=>{
+  eq("C.total 明细合计",sum,90);eq("C.total 预算差",delta,30);
+  for(const value of ["90"," \t90 \n","　90　"])eq(`C.total ${JSON.stringify(value)}`,judgeCalc(value,null).total.pass,true);
+  for(const value of ["89","91","60","90元","090","90.0","+90","9 0","0","９０","9e1","",null,90]){
+   eq(`C.total ${JSON.stringify(value)}`,judgeCalc(value,"raise_keep").total.pass,false);
+  }
+  eq("C.total 空白待答",judgeCalc(" ",null).total.code,"pending");
+  eq("C.total 空白但处置错",judgeCalc(" ","hide_cost").code,"wrong");
+ });
+ run("action",eq=>{
+  for(const x of actions)eq(`C.action ${x.id}`,judgeCalc("90",x.id).pass,x.id==="raise_keep");
+  eq("C.action 只对合计",judgeCalc("90",null).pass,false);
+  eq("C.action 只对处置",judgeCalc("", "raise_keep").pass,false);
+  eq("C.action 合计错却处置对",judgeCalc("60","raise_keep").checks,{total:false,action:true});
+  eq("C.action 处置错却合计对",judgeCalc("90","hide_cost").checks,{total:true,action:false});
+ });
+ run("disease",diseaseAssertions);
+ run("upgrade",eq=>{
+  for(const x of upgrades)eq(`X.upgrade ${x.id}`,judgeUpgrade(x.id).pass,x.id==="terrain_done_plant_next");
+  eq("X.upgrade 缺答",judgeUpgrade(null).pass,false);
+  eq("X.upgrade 未知",judgeUpgrade("unknown").pass,false);
+ });
+ run("chain",eq=>{
+  const no=[false,false,false,false,false],yes=[true,true,true,true,true];
+  eq("未开始初态",deriveStages(initial()),{local_ok:no,unlocked:no,stage_pass:no});
+  const d=correctDraft();
+  d.started=false;
+  eq("未开始即使全对仍锁",deriveStages(d),{local_ok:yes,unlocked:no,stage_pass:no});
+  d.started=true;
+  eq("全对",deriveStages(d),{local_ok:yes,unlocked:yes,stage_pass:yes});
+  const prev=JSON.stringify({depth:d.depth,order:d.order,calc:d.calc,disease:d.disease,upgrade:d.upgrade});
+  d.scene.review={object:"building",depth:"present"};
+  eq("回改后环保留局部对位但撤销有效通过",deriveStages(d),{local_ok:[false,true,true,true,true],unlocked:[true,false,false,false,false],stage_pass:no});
+  d.scene.review={object:"building",depth:"study"};
+  eq("修复保留草稿",deriveStages(d),{local_ok:yes,unlocked:yes,stage_pass:yes});
+  eq("草稿保持",JSON.stringify({depth:d.depth,order:d.order,calc:d.calc,disease:d.disease,upgrade:d.upgrade}),prev);
+  d.order=initialOrder.slice();
+  eq("预算前置锁后两环",deriveStages(d).unlocked,[true,true,true,false,false]);
+ });
+ run("export",eq=>{
+  const d=initial(),t1="2000-01-01T00:00:00.000Z",t2="2000-01-01T00:00:01.000Z";
+  const a=makeExport(d,t1).data,b=makeExport(d,t2).data;
+  eq("顶层键集合",Object.keys(a).sort(),["lab","ver","user","ts","stage_pass","metrics","teacher_review","events","scene_rows","depth_rows","order_rows","calc_rows","disease_rows"].sort());
+  eq("指标键集合",Object.keys(a.metrics).sort(),["completed_rings","scene_correct","depth_matches","order_moves","calc_total_yuan","budget_delta_yuan","disease_correct","report_sha256"].sort());
+  eq("公共字段",[a.lab,a.ver,a.user,a.ts,a.stage_pass,a.events,a.teacher_review],[ID,VER,"匿名",t1,[false,false,false,false,false],[],{comment:"",score:null,by:""}]);
+  eq("场景行顺序",a.scene_rows.map(r=>r.id),["review","bid","handover","community","teaching","archive"]);
+  eq("深度行顺序",a.depth_rows.map(r=>r.id),["sketch","study","present"]);
+  eq("槽位行顺序",a.order_rows.map(r=>[r.slot,r.pass]),[[1,false],[2,false],[3,false],[4,false]]);
+  eq("算式行顺序",a.calc_rows.map(r=>r.id),["pvc","card","glue","laser","total","action"]);
+  eq("病例行顺序",a.disease_rows.map(r=>r.id),["overfinish","underfinish","scale","budget","upgrade"]);
+  const keys=[
+   ["scene_rows",0,["id","selected","expected","four_questions","pass","basis"]],
+   ["depth_rows",0,["id","selected","expected","checks","pass","basis"]],
+   ["order_rows",0,["slot","selected","expected","pass","basis"]],
+   ["calc_rows",0,["id","label","yuan","qualification"]],
+   ["calc_rows",4,["id","entered","expected","pass","basis"]],
+   ["disease_rows",4,["id","selected","expected","pass","basis"]]
+  ];
+  for(const [list,i,k] of keys)eq(`${list}/${i} 行结构`,Object.keys(a[list][i]).sort(),k.sort());
+  const {ts:ignoredA,...left}=a,{ts:ignoredB,...right}=b;
+  eq("空态除 ts 相同",JSON.stringify(left),JSON.stringify(right));
+  const sample=correctDraft();
+  sample.identity.name="  <林&>  ";
+  sample.teacher_review.comment=`<试>&"'`;
+  sample.teacher_review.by="<批注人>";
+  sample.events.push({t:0,type:"start",payload:{ring:0}});
+  const p=makeExport(sample,t1), html=p.artifact.resultHtml;
+  eq("仅姓名",p.data.user,"姓名：<林&>｜学号：该卡未提供");
+  eq("仅学号",identityOf({identity:{name:" ",student_id:" 0012 "}}).user,"姓名：该卡未提供｜学号：0012");
+  sample.identity.student_id=" 0008 ";
+  const filled=makeExport(sample,t2);
+  eq("两项齐全",filled.data.user,"姓名：<林&>｜学号：0008");
+  eq("姓名留言署名 HTML 转义",[html.includes("&lt;林&amp;&gt;"),html.includes("&lt;试&gt;&amp;&quot;&#39;"),html.includes("&lt;批注人&gt;"),html.includes("<试>")],[true,true,true,false]);
+  eq("HTML 无日期与自摘要",[html.includes(t1),html.includes(p.artifact.digest)],[false,false]);
+  eq("报告同一摘要",p.data.metrics.report_sha256,sha256(html));
+  const {ts:filledTs,...filledData}=filled.data,{ts:againTs,...againData}=makeExport(sample,t1).data;
+  eq("答题后除 ts 相同",JSON.stringify(filledData),JSON.stringify(againData));
+  filled.data.events[0].payload.ring=4;filled.data.scene_rows[0].selected.depth="present";
+  eq("导出独立副本",[sample.events[0].payload.ring,sample.scene.review.depth],[0,"study"]);
+  eq("SHA-256 空串",sha256(""),"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
+  eq("SHA-256 abc",sha256("abc"),"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+  eq("SHA-256 标准跨块样例",sha256("abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"),"248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1");
+  eq("SHA-256 中文 UTF-8",sha256("中文"),"72726d8818f693066ceb69afa364218b692e62ea92b385782363780f47529c21");
+ });
+ const passed=count(tests.map(t=>t.pass));
+ return {ok:passed===tests.length,passed,failed:tests.length-passed,total:tests.length,tests};
+}
+function assertionsPass(fn){
+ let ok=true;fn((_,actual,expected)=>{if(!same(actual,expected))ok=false;});return ok;
+}
+function extra(){
+ const draft=correctDraft();draft.order=initialOrder.slice();
+ const orderChecks=permutations(sequence).map(p=>judgeOrder(p,true).pass);
+ return {
+  sceneUnique:assertionsPass(sceneAssertions),
+  depthNoSwap:!judgeDepth("study",{core:"core_study",time:"time_study",check:"check_present"}).pass&&judgeDepth("study",{core:"core_study",time:"time_study",check:"check_study"}).pass,
+  purposeFirst:count(orderChecks)===1&&judgeOrder(sequence,true).pass&&!judgeOrder(initialOrder,true).pass&&same(deriveStages(draft).unlocked,[true,true,true,false,false]),
+  budgetPublic:expenses.reduce((n,x)=>n+x.yuan,0)===90&&delta===30&&judgeCalc("90","raise_keep").pass&&!judgeCalc("60","cut_quality").pass&&!judgeCalc("90","cut_quality").action.pass,
+  diseaseUnique:assertionsPass(diseaseAssertions),
+  upgradeNotReverse:judgeUpgrade("terrain_done_plant_next").pass&&!judgeUpgrade("paint_back").pass
+ };
+}
+function reset(){
+ closeQa(false);clearCarry();suppressPointerClick=false;composing.clear();
+ if(flashTimer!==null)clearTimeout(flashTimer);
+ if(lastFlash){lastFlash.classList.remove("flash");delete lastFlash.dataset.flash;}
+ lastFlash=null;flashTimer=null;
+ cache=null;jsonReceipt=null;submitReceipt=null;downloadCount=0;sendCount=0;
+ for(const url of pendingUrls)dropUrl(url);
+ Object.assign(state,initial());
+ ["name","student-id","teacher-comment","teacher-by","total"].forEach(id=>setVal($(id),""));
+ $("model-samples").open=false;transfer();draw();
+ $("stage-signal").textContent="蓝注｜读第一份简报；开始后才能落格。";
+ $("instant").textContent="等你开始：第一份简报已展开。";
+ $("events").scrollTop=0;$("rule-list").scrollTop=0;
+}
+function smoke(){
+ const steps={started:false,scenes:false,depths:false,order:false,calc:false,diseases:false,json:false,submit:false};
+ const had=own(window,"__DSB_QA__"),old=window.__DSB_QA__;
+ function change(el,value){
+  el.value=value;el.dispatchEvent(new Event("change",{bubbles:true}));
+ }
+ function input(el,value){
+  el.value=value;el.dispatchEvent(new Event("input",{bubbles:true}));
+ }
+ function buttonMove(key,target){
+  handles.get(key).click();selectedButton("put",target).click();
+ }
+ try{
+  window.__DSB_QA__=true;reset();
+  q('[data-action="start"]').click();
+  steps.started=state.started&&state.events[0]?.type==="start"&&state.events[0]?.t===0;
+  for(let i=0;i<scenes.length;i++){
+   sceneButton(i).click();
+   const s=scenes[i],x=s.expected;
+   q(`[data-action="cell"][data-object="${x.object}"][data-depth="${x.depth}"]`).click();
+  }
+  steps.scenes=state.stage_pass[0]&&state.events.filter(e=>e.type==="cell").length===6&&!$("four").hidden;
+  ringButton(1).click();
+  for(const d of depths)for(const c of criteria)change($(`depth-${d.id}-${c.id}`),optKey(c.id,d.id));
+  steps.depths=state.active_ring===1&&state.stage_pass[1]&&state.events.filter(e=>e.type==="depth").length===9;
+  ringButton(2).click();
+  buttonMove("budget",1);
+  const wrong=state.order_touched&&!state.stage_pass[2]&&$("instant").textContent.includes("先买鞋再量脚")&&!unlocked[3];
+  buttonMove("scale",1);buttonMove("budget",3);
+  steps.order=wrong&&state.stage_pass[2]&&same(state.order,sequence)&&state.events.filter(e=>e.type==="move"&&e.payload.result==="moved").length===3;
+  ringButton(3).click();
+  input($("total"),String(sum));
+  const independent=!state.stage_pass[3]&&state.calc.action===null;
+  q('[data-action="action"][data-key="raise_keep"]').click();
+  steps.calc=independent&&state.stage_pass[3]&&state.calc.action==="raise_keep";
+  ringButton(4).click();
+  for(const x of diseases){
+   change($(`case-${x.id}-disease`),x.id);
+   change($(`case-${x.id}-remedy`),x.id);
+  }
+  change($("upgrade"),"terrain_done_plant_next");
+  steps.diseases=state.stage_pass[4]&&state.stage_pass.every(Boolean)&&$("upgrade-result").textContent.includes("对位");
+  input($("name"),"烟测学生");input($("student-id"),"0001");
+  const before=state.events.length;
+  q('[data-action="json"]').click();
+  const data=jsonReceipt?JSON.parse(jsonReceipt.text):null;
+  steps.json=Boolean(jsonReceipt?.quiet&&data?.user==="姓名：烟测学生｜学号：0001"&&data?.metrics.completed_rings===5&&state.events.length===before&&downloadCount===0);
+  q('[data-action="submit"]').click();
+  steps.submit=Boolean(submitReceipt?.quiet&&submitReceipt.resultHtml.includes("姓名 烟测学生｜学号 0001")&&sha256(submitReceipt.resultHtml)===submitReceipt.digest&&submitReceipt.jsonDigest===data?.metrics.report_sha256&&submitReceipt.digest===submitReceipt.jsonDigest&&downloadCount===0&&sendCount===0&&pendingUrls.size===0&&state.events.length===before&&q('[data-action="submit"]').getAttribute("aria-disabled")==="false");
+ }catch(_){
+  // 未到达的步骤保持为假，便于门禁定位。
+ }finally{
+  if(had)window.__DSB_QA__=old;else delete window.__DSB_QA__;
+ }
+ return {ok:Object.values(steps).every(Boolean),steps};
+}
+
+window.__LAB={
+ id:ID,ver:VER,state,selftest,export:readExport,
+ debug:{reset,smoke,extra,judgeScene,judgeDepth,moveOrder,judgeOrder,judgeCalc,judgeDisease,judgeUpgrade,deriveStages}
+};
+draw();
+})();
+</script>
+</body>
+</html>

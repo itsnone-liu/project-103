@@ -1,0 +1,67 @@
+{
+ "pass": true,
+ "checks": {
+  "static": true,
+  "ready": true,
+  "lab_id": true,
+  "consoleErrors": true,
+  "selftest": true,
+  "export_fields": true,
+  "determinism": true,
+  "smoke": true,
+  "smoke_state": true,
+  "extra": true,
+  "screenshot": true,
+  "visual": true
+ },
+ "errs": [],
+ "diag": {
+  "id": "MZ-L01",
+  "selftest": {
+   "ok": true,
+   "passed": 15,
+   "total": 15,
+   "failed": []
+  },
+  "exportKeys": [
+   "lab",
+   "ver",
+   "user",
+   "ts",
+   "stage_pass",
+   "metrics",
+   "teacher_review",
+   "events",
+   "scene_choices",
+   "account_drops",
+   "hour_calc",
+   "boundary_rows",
+   "checks"
+  ],
+  "stage_pass": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "extra": {
+   "n": 7,
+   "failed": []
+  },
+  "smoke": {
+   "ok": true,
+   "steps": 6,
+   "bad": []
+  },
+  "smoke_export": {
+   "events": 38,
+   "stage_pass": [
+    true,
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "fatal": null
+}

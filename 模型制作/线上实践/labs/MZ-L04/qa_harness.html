@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><title>MZ-L04 QA harness</title>
+<style>body{font:13px/1.6 monospace;padding:12px}pre{white-space:pre-wrap}</style></head><body>
+<div id="log">loading lab…</div><pre id="out">QA_RESULT_JSON: none</pre>
+<iframe id="f" src="kailiao_lab.html" style="width:1600px;height:1000px;border:0"></iframe>
+<script>
+const LABID="MZ-L04", REQ=["lab", "ver", "user", "ts", "stage_pass", "metrics", "teacher_review", "events", "cutlist_rows", "layout_rows", "utilization_calc", "loss_budget", "budget_checks"], MIN_EXTRA=4;
+const errors=[], steps={}, diag={};
+const log=s=>{document.getElementById('log').textContent=s};
+const step=(n,ok)=>{steps[n]=!!ok;return !!ok};
+window.addEventListener('error',e=>errors.push('harness-js: '+e.message));
+async function main(){
+  const ifr=document.getElementById('f');
+  await new Promise(r=>{ifr.onload=()=>setTimeout(r,2500)});
+  const w=ifr.contentWindow, D=ifr.contentDocument;
+  const c=w.__LAB;
+  step('ready', !!(c&&c.state));
+  steps.consoleErrors=[];
+  try{ w.addEventListener('error',e=>steps.consoleErrors.push(String(e.message))); }catch(e){}
+  if(!c){ step('selftest',false);step('export_fields',false);step('determinism',false);step('smoke',false);step('extra',false); }
+  else{
+    step('lab_id', c.id===LABID); diag.id=c.id;
+    // selftest
+    try{
+      const t=c.selftest()||{};
+      const failed=(t.tests||[]).filter(x=>!x.pass);
+      diag.selftest={ok:t.ok,passed:t.passed,total:t.total,failed:failed.map(f=>f.name||f.detail||'?').slice(0,8)};
+      step('selftest', t.ok===true && Number(t.passed)>=12 && Number(t.failed||failed.length)===0);
+    }catch(e){ errors.push('selftest: '+e); step('selftest',false) }
+    // export + determinism
+    try{
+      const e1=c.export(); diag.exportKeys=Object.keys(e1||{});
+      const canon=o=>{const x=JSON.parse(JSON.stringify(o));delete x.ts;return JSON.stringify(x)};
+      const j1=canon(e1), j2=canon(c.export());
+      step('export_fields', REQ.every(f=>e1 && (f in e1)) && Array.isArray(e1.stage_pass) && e1.stage_pass.length>0);
+      step('determinism', j1===j2);
+      diag.stage_pass=e1&&e1.stage_pass;
+    }catch(e){ errors.push('export: '+e); step('export_fields',false); step('determinism',false) }
+    // extra（本实验专属确定性断言）
+    try{
+      c.debug.reset();
+      const x=c.debug.extra()||{}; const ks=Object.keys(x);
+      diag.extra={n:ks.length,failed:ks.filter(k=>!x[k]).slice(0,8)};
+      step('extra', ks.length>=MIN_EXTRA && ks.every(k=>x[k]===true));
+    }catch(e){ errors.push('extra: '+e); step('extra',false) }
+    // smoke（真实 UI 路径）
+    try{
+      c.debug.reset();
+      const s=c.debug.smoke()||{}; const ss=s.steps||{};
+      const bad=Object.keys(ss).filter(k=>!ss[k]);
+      diag.smoke={ok:s.ok,steps:Object.keys(ss).length,bad:bad.slice(0,8)};
+      step('smoke', s.ok===true && Object.keys(ss).length>0 && bad.length===0);
+      // smoke 之后再验一次导出（证明流程真的留下了数据）
+      const e2=c.export();
+      diag.smoke_export={events:(e2.events||[]).length,stage_pass:e2.stage_pass};
+      step('smoke_state', (e2.events||[]).length>0);
+    }catch(e){ errors.push('smoke: '+e); step('smoke',false); step('smoke_state',false) }
+  }
+  const result={lab:LABID,steps,errors,diag};
+  document.getElementById('out').textContent='QA_RESULT_JSON:'+JSON.stringify(result)+' QAEND';
+  try{ ifr.remove(); }catch(e){}
+  log('done');
+}
+main().catch(e=>{document.getElementById('out').textContent='QA_RESULT_JSON:'+JSON.stringify({lab:LABID,fatal:String(e),steps,errors,diag})+' QAEND'});
+</script></body></html>

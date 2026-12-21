@@ -1,0 +1,1486 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MZ-L01 表达工具决策｜05420 模型制作</title>
+<style>
+:root{color-scheme:light;--field:#E4EFEC;--paper:#F1F6F4;--ink:#253736;--secondary:#3D5450;--muted:#5B7370;--line:#8AA3A0;--ok:#0E7C6B;--err:#C0392B;--blue:#245B83;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--field);color:var(--ink);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;max-width:100%;border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:7px 12px;cursor:pointer;font-weight:650;overflow-wrap:anywhere}
+button:hover,summary:hover{background:var(--field);border-color:var(--blue)}
+button[aria-disabled=true]{border-style:dashed;color:var(--secondary)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3,h4,p,ol,ul,dl,figure{margin:0}
+h1{font-size:clamp(26px,3vw,37px);line-height:1.16;letter-spacing:.015em}
+h2{font-size:21px;line-height:1.3}
+h3{font-size:16px;line-height:1.35}
+h4{font-size:15px;line-height:1.35}
+ul,ol{padding-inline-start:1.35em}
+li+li{margin-top:5px}
+small,.small{font-size:13px}
+.num,.raw{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.key{color:var(--ok);font-weight:700}
+.secondary{color:var(--secondary)}
+.quiet{color:var(--muted)}
+.note,.ref{color:var(--blue)}
+.ref{display:block;font-size:12px;margin-top:4px}
+.eyebrow{color:var(--blue);font-size:12px;font-weight:750;letter-spacing:.09em}
+.chip{display:inline-block;padding:1px 6px;border:1px solid var(--line);border-radius:5px;font-size:12px;font-weight:700;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 20px;background:var(--paper);border-bottom:1px solid var(--line)}
+.brand{display:grid;gap:4px}
+.top-actions{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.progress{display:flex;align-items:center;gap:7px;padding-inline-end:6px;font-size:13px}
+.progress svg{width:43px;height:43px}
+.progress .track{fill:none;stroke:var(--line);stroke-width:3}
+.progress .meter{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round}
+.primary{color:var(--blue);border-color:var(--blue)}
+.shell{display:grid;grid-template-columns:280px minmax(0,1fr) 320px;gap:16px;margin:16px 20px 24px;align-items:start}
+.card{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow-wrap:anywhere}
+#task,#panel{padding:14px}
+#stage{padding:16px}
+.stack{display:grid;gap:11px}
+.part{padding-top:10px;border-top:1px solid var(--line)}
+.task-head,.panel-head{display:grid;gap:4px}
+.task-goals{display:grid;gap:5px;font-size:14px}
+.task-goals li+li{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}
+.fields{display:grid;gap:7px}
+label{display:grid;gap:3px;font-size:13px;font-weight:680}
+input,textarea{min-width:0;width:100%;border:1px solid var(--line);border-radius:7px;background:var(--paper);padding:7px 9px}
+input{min-height:44px}
+input:hover,textarea:hover,input:focus,textarea:focus{border-color:var(--blue)}
+textarea{min-height:62px;resize:vertical;line-height:1.45}
+.footer-note{font-size:12px;color:var(--secondary)}
+.ring-nav,.scene-nav{display:grid;gap:6px}
+.ring-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+.scene-nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+.ring-nav button,.scene-nav button{display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap;padding-inline:5px;font-size:13px}
+.ring-nav button .tab-state{font-size:11px}
+[aria-current=step]{border-color:var(--blue);box-shadow:inset 0 -2px var(--blue);color:var(--blue)}
+.stage-msg{border-left:3px solid var(--blue);padding:6px 9px;margin:10px 0;background:var(--field);color:var(--blue);min-height:36px;font-size:13px}
+.stage-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ring-body{display:grid;gap:10px;margin-top:8px}
+.figure{min-width:0;padding:5px;border:1px solid var(--line);border-radius:10px;background:var(--field)}
+.figure svg{display:block;width:100%;height:auto}
+.figcap{padding:2px 6px 4px;font-size:12px;color:var(--secondary)}
+.art .sheet{fill:var(--paper)}
+.art .wash{fill:var(--field)}
+.art .ink,.art .dim,.art .ghost,.art .blue-line{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.art .heavy{stroke-width:3}
+.art .dim,.art .thin{stroke-width:1}
+.art .dim{stroke:var(--muted)}
+.art .ghost{stroke:var(--line);stroke-dasharray:5 4;stroke-width:1}
+.art .blue-line{stroke:var(--blue);stroke-width:1}
+.art text{fill:var(--ink);font:13px system-ui,"Microsoft YaHei",sans-serif}
+.art .blue-text{fill:var(--blue);font-size:12px}
+.art .ghost-text{fill:var(--secondary);font-size:11px}
+.art .svg-num{fill:var(--ok);font:700 14px var(--mono)}
+.sheet-box,.hour-row,.boundary-row,.zone,.wait-zone,.case-strip,.compare,.migration{border:1px solid var(--line);border-radius:9px;padding:9px 11px;min-width:0}
+.sheet-box{display:grid;gap:8px}
+.question{font-size:17px;font-weight:680}
+.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tool-grid button{display:grid;justify-items:start;align-content:center;text-align:left;gap:2px;min-height:60px}
+.tool-grid small{font-weight:500;color:var(--secondary)}
+button.good,.good-cell{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+button.err,.err-cell,.exercise-input[aria-invalid=true]{border-color:var(--err);box-shadow:inset 0 0 0 1px var(--err)}
+.mark{font-size:12px;font-weight:750;white-space:nowrap}
+.mark.bad,.err-text{color:var(--err)}
+.err-chip{border:1px solid var(--err);border-radius:50%;padding:0 4px;margin-inline-end:3px}
+.inline-status{font-size:13px;min-width:0}
+.board-head,.stage-controls,.row-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.stage-controls{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.stage-controls .small{flex:1 1 190px}
+.board{display:grid;gap:8px}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wait-zone,.zone{background:var(--field)}
+.zone{min-height:140px}
+.zone h4 button{width:100%;display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:5px}
+.zone-icon{width:22px;height:22px;flex:none}
+.wait-list,.zone-list{display:grid;gap:6px;margin-top:7px}
+.wait-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.zone-list .empty,.wait-list .empty{font-size:12px;color:var(--secondary);padding:4px}
+.drag-card{width:100%;text-align:left;display:block;padding:7px 8px;line-height:1.4;font-size:13px;cursor:grab}
+.drag-card .card-id{display:block;margin-bottom:2px}
+.drag-card.held{border:2px dashed var(--line);cursor:grabbing}
+.drag-card .ghost-label{color:var(--blue);font-size:11px;margin-left:5px}
+.zone.candidate{outline:2px solid var(--blue);outline-offset:-2px}
+.hour-row,.boundary-row{display:grid;gap:6px}
+.hour-row label{font-size:15px}
+.input-unit{display:flex;gap:8px;align-items:center}
+.input-unit input{max-width:250px}
+.exercise-input{font-family:var(--mono)}
+.judge{display:flex;gap:7px;flex-wrap:wrap}
+.judge button{min-width:95px}
+.compare,.migration,.case-strip{display:grid;gap:6px}
+.compare{background:var(--field)}
+.compare-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.compare-grid>div{padding:7px;border:1px solid var(--line);border-radius:7px;background:var(--paper)}
+details{min-width:0}
+summary{min-height:44px;align-content:center;cursor:pointer;color:var(--blue);font-weight:680;padding:5px 8px;border:1px solid var(--line);border-radius:8px}
+details[open]>summary{margin-bottom:8px}
+.case-list{display:grid;gap:7px}
+.case-list>div{border-bottom:1px solid var(--line);padding-bottom:5px}
+.case-list>div:last-child{border:0;padding-bottom:0}
+.case-list dd{margin:1px 0 0;font-size:13px}
+.live{padding:7px 8px;background:var(--field);border-left:3px solid var(--blue);color:var(--blue);min-height:42px;font-size:13px}
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 7px;margin-block:6px}
+.stat-grid>div{display:flex;gap:4px;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);font-size:12px}
+.stat-grid dd{margin:0;color:var(--ink);white-space:nowrap;font-weight:700}
+.panel-heading{display:flex;align-items:baseline;gap:6px;margin-bottom:5px}
+.rules,.events{min-width:0;max-height:190px;overflow:auto;scrollbar-color:var(--line) var(--paper)}
+.rules{display:grid;gap:6px}
+.rule{font-size:13px;padding:3px 5px 4px 7px;border-left:2px solid var(--line)}
+.rule.correct{border-color:var(--ok)}
+.rule.wrong{border-color:var(--err)}
+.rule p+p{margin-top:3px}
+.events{max-height:116px;padding-left:0;list-style:none;font-size:12px;overscroll-behavior:contain}
+.events li{border-bottom:1px solid var(--line);padding:3px 2px;overflow-wrap:anywhere}
+#gate-note{font-size:13px;margin-top:5px}
+.flash{outline:2px solid var(--blue)!important;outline-offset:2px}
+.overlay{position:fixed;inset:0;z-index:10;background:var(--field);display:grid;place-items:center;padding:16px}
+.dialog{width:min(1020px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:15px}
+.dialog table{width:100%;text-align:left;border-collapse:collapse;font-size:13px}
+.dialog th,.dialog td{padding:4px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+.dialog pre{margin:4px 0 0;padding:8px;background:var(--field);border:1px solid var(--line);max-height:235px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 var(--mono)}
+@media(max-width:1099px){.shell{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:610px){.shell{margin:10px;gap:10px}.top{padding:10px}.zones,.compare-grid{grid-template-columns:1fr}.zone{min-height:0}.wait-list{grid-template-columns:1fr}.ring-nav button{font-size:12px}.top-actions button{padding-inline:7px}}
+@media(max-width:380px){.tool-grid{grid-template-columns:1fr}.ring-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <p class="eyebrow">05420《模型制作》 · 认知篇前置热身</p>
+    <h1>表达工具决策 <small class="num note">MZ-L01</small></h1>
+  </div>
+  <div class="top-actions">
+    <div class="progress" id="progress" role="progressbar" aria-label="已通过任务环" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
+      <svg aria-hidden="true" viewBox="0 0 44 44"><circle class="track" cx="22" cy="22" r="17"></circle><circle id="meter" class="meter" cx="22" cy="22" r="17" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 22 22)" visibility="hidden"></circle></svg>
+      <span>已过 <b id="progress-count" class="num">0／4</b> 环</span>
+    </div>
+    <button type="button" data-action="json" id="export-btn">导出 JSON</button>
+    <button type="button" data-action="submit" id="submit-btn" class="primary" aria-disabled="true">提交</button>
+    <button type="button" data-action="diagnostic" id="f9-btn" aria-haspopup="dialog"><span class="num">F9</span> 自检</button>
+  </div>
+</header>
+<main class="shell" id="layout">
+  <aside id="task" class="card stack" aria-labelledby="task-title">
+    <div class="task-head"><p class="eyebrow">任务卡 · 青禾巷</p><h2 id="task-title">先问什么，再拿什么</h2></div>
+    <p>程野已经把社区咖啡店的雨棚渲染图发给周慧兰，但她还不能判断实物会弯成什么样。请准备下一轮沟通：先说清对方要问的问题，再选图纸、效果图或模型，并说明别的工具为什么不能优先回答它。</p>
+    <section class="part stack">
+      <h3>本轮目标</h3>
+      <ol class="task-goals">
+        <li>按主问题选首选工具，留下判据。</li>
+        <li>把同一批情境归账，不按人物、地点或阶段分类。</li>
+        <li>分开复算制作工时和拍板用时。</li>
+        <li>分清体验判断、尺寸核对和工程审查。</li>
+      </ol>
+    </section>
+    <section class="part">
+      <h3>操作提示</h3>
+      <p class="small secondary">可回题改答。归账可拖放，也可点取卡片后点账栏；键盘用 Enter／空格操作，Esc 取消。改错前环会锁住后环，原作答保留。</p>
+    </section>
+    <section class="part">
+      <h3>口径声明</h3>
+      <div class="tags"><span class="chip">已核实</span><span class="chip">教学常用值</span><span class="chip">教学假设</span><span class="chip">须核验</span></div>
+      <p class="small secondary">教学尺寸不是工程限值，屏幕示意不模拟触感或检查通行。国标只给查核入口，不作真实工程合规判断。本卡是 CP 前置热身，不另设 CP，不收照片，报告不替代作品。</p>
+    </section>
+    <section class="part fields" aria-label="学生身份">
+      <h3>学生身份</h3>
+      <label>姓名 <input id="student-name" data-field="name" maxlength="40" type="text" autocomplete="off"></label>
+      <label>学号 <input id="student-number" data-field="number" maxlength="32" type="text" autocomplete="off" spellcheck="false"></label>
+    </section>
+    <p class="part footer-note"><span class="chip">已核实</span> <span class="num">05420</span>《模型制作》；<span class="num">6</span> 学分；理论笔试；中国美术学院主考。读本冻结包 §0。<br><span class="chip">须核验</span> 题型、能力层次、难度配比及开考节奏须查浙江省教育考试院公开信息；不据课程代码推定题型。冻结包 §0、§7。</p>
+  </aside>
+  <section id="stage" class="card" aria-labelledby="work-title">
+    <nav class="ring-nav" id="ring-nav" aria-label="任务环"></nav>
+    <p class="stage-msg" id="stage-msg">从第一环开始：选一个最能回答主问题的工具。</p>
+    <div class="stage-top"><h2 id="work-title" tabindex="-1"></h2><span class="num small quiet" id="ring-count"></span></div>
+    <div id="work" class="ring-body"></div>
+    <div class="stage-controls"><p id="stage-guide" class="small secondary"></p><button type="button" class="primary" id="next-btn" data-action="next">下一环</button></div>
+  </section>
+  <aside id="panel" class="card stack" aria-labelledby="panel-title">
+    <div class="panel-head"><p class="eyebrow">记录与反馈</p><h2 id="panel-title">证据记录</h2></div>
+    <p id="live" class="live" aria-live="polite" aria-atomic="true">尚未操作。</p>
+    <section class="part" aria-labelledby="obs-title">
+      <h3 class="panel-heading" id="obs-title"><span class="num quiet">01</span> 观察层</h3>
+      <dl id="observation" class="stat-grid"></dl>
+      <p id="last-observation" class="small secondary">尚无学习记录。</p>
+    </section>
+    <section class="part" aria-labelledby="rules-title">
+      <h3 class="panel-heading" id="rules-title"><span class="num quiet">02</span> 规则建议层</h3>
+      <div id="rules" class="rules" tabindex="0" aria-label="当前环逐条判据"></div>
+      <div id="gate-note"></div>
+    </section>
+    <section class="part fields" aria-labelledby="teacher-title">
+      <h3 class="panel-heading" id="teacher-title"><span class="num quiet">03</span> 教师判断层</h3>
+      <p class="small secondary">仅手填：可评复述或证据选择，不设总分。</p>
+      <label>评语 <textarea id="review-comment" data-field="comment" maxlength="1000" rows="2"></textarea></label>
+      <label>评阅人 <input id="review-by" data-field="by" maxlength="40" type="text" autocomplete="off"></label>
+    </section>
+    <section class="part" aria-labelledby="events-title">
+      <h3 class="panel-heading" id="events-title">操作记录</h3>
+      <ol id="events" class="events" tabindex="0" aria-label="完整操作记录，最近在前"></ol>
+    </section>
+  </aside>
+</main>
+<div id="overlay" class="overlay" hidden>
+  <section id="dialog" class="dialog stack" role="dialog" aria-modal="true" aria-labelledby="diagnostic-title">
+    <div class="row-head"><h2 id="diagnostic-title" tabindex="-1">F9 本地自检</h2><button type="button" data-action="diagnostic-close" id="diagnostic-close">关闭（Esc）</button></div>
+    <p class="small secondary" id="diagnostic-summary"></p>
+    <table aria-label="自检结果"><thead><tr><th scope="col">自检组</th><th scope="col">结果</th><th scope="col">覆盖内容</th></tr></thead><tbody id="diagnostic-tests"></tbody></table>
+    <section><h3>状态快照</h3><pre tabindex="0" id="diagnostic-state"></pre></section>
+    <section><h3>报告 HTML 预览 · 前 <span class="num">400</span> 字符</h3><pre tabindex="0" id="diagnostic-report"></pre></section>
+  </section>
+</div>
+<script>
+(function () {
+'use strict';
+
+const ID = 'MZ-L01';
+const VER = '1.0';
+const BASIS = Object.freeze({
+  A:'依据：第 1 章 §1.1 三类工具的答题边界；§1.5 交互先判后做',
+  B:'依据：第 1 章 §1.1 先给问题归账',
+  C:'依据：第 1 章 §1.4 先问用途再开预算；「算给你看：同一问题，三种工具的工时账」(教学假设)',
+  D:'依据：第 1 章 §1.1「错在哪：把效果图当验证」与边界',
+  E:'依据：第 1 章「算给你看：什么时候不该做模型」(教学假设)',
+  SCALE:'依据：第 1 章 §1.1 雨棚比例示例',
+  PLAN:'依据：第 1 章 §1.3「模型不替代施工图」'
+});
+const STD = '通过国家标准公开查阅渠道检索现行适用标准，再由项目人员核对适用范围、版本、图纸和计算书。';
+const DATA = Object.freeze({
+  canopy:Object.freeze({width:3000,rise:600,unit:'mm',scale:50,modelWidth:60}),
+  path:Object.freeze({width:1100,unit:'mm',scale:25,modelWidth:44}),
+  a:Object.freeze({area:960,areaUnit:'㎡',size:Object.freeze([40,24]),rise:1.2,unit:'m',scale:100,base:Object.freeze([400,240]),modelUnit:'mm'}),
+  b:Object.freeze({size:Object.freeze([6000,14900]),entry:1500,unit:'mm',scale:50}),
+  c:Object.freeze({scale:25,base:Object.freeze([240,300]),height:3200,modelHeight:128,unit:'mm'}),
+  depth:Object.freeze([4,16,40]), material:Object.freeze([40,60,120]), tools:Object.freeze([60,150]),
+  windowText:'半小时', quick:Object.freeze([5,10]),
+  render:Object.freeze({build:1,shade:0.5,one:1.5,versions:3,total:4.5,unit:'h'}),
+  paper:Object.freeze({parts:Object.freeze([10,10,15,5]),total:40,minutesPerHour:60,hour:'0.67',decision:3,unit:'min'}),
+  green:Object.freeze({percent:35,ratio:0.35,required:336,unit:'㎡',chart:10,chartUnit:'min',model:3,modelUnit:'h'}),
+  portfolio:Object.freeze({steps:6,ledger:1})
+});
+const TOOLS = Object.freeze([
+  Object.freeze({key:'drawing',label:'图纸',sub:'可配尺寸与表格'}),
+  Object.freeze({key:'render',label:'效果图',sub:'用指定视角沟通光影'}),
+  Object.freeze({key:'model',label:'模型',sub:'可绕看，实体可持拿'})
+]);
+const ACCOUNTS = Object.freeze([
+  Object.freeze({key:'shape',label:'形状·体量·空间关系账归模',icon:'<path d="M3 18l8-5 9 4 8-5v8l-8 6-9-4-8 5zM11 13v9m9-5v9m-9-13 8-6 9 5"/>'}),
+  Object.freeze({key:'light',label:'光影账归图',icon:'<rect x="3" y="6" width="26" height="20" rx="2"/><circle cx="21" cy="12" r="3"/><path d="M3 22l8-8 7 7 5-4 6 5"/>'}),
+  Object.freeze({key:'number',label:'数字账归表',icon:'<rect x="4" y="5" width="24" height="22" rx="1"/><path d="M4 12h24M4 19h24M13 12v15M21 12v15"/>'})
+]);
+const SCENES = Object.freeze([
+  Object.freeze({id:'S1',text:'向物业解释入口雨棚弧度做出来是什么样，只有半小时，先拿什么证据？',tool:'model',account:'shape',note:'半小时沟通窗口 (教学假设)。',why:'局部卡纸弧能换角度看，也能拿在手里比；此刻要解释的是形状，不是光泽。'}),
+  Object.freeze({id:'S2',text:'业主想看夜景亮起来是什么感觉，优先用什么？',tool:'render',account:'light',why:'要沟通的是指定机位下的光影预期；效果图可演示氛围，不验证实际照度。'}),
+  Object.freeze({id:'S3',text:`三角地口袋公园按案例给定的 ${DATA.green.percent}% 计算，绿地够不够应拿什么来核对？`,tool:'drawing',account:'number',note:`${DATA.green.percent}% 是案例给定比例 (教学假设)，不是工程限值。`,why:'用图上绿地投影面积和表格比较所需量；缺现状面积时不能给够不够的结论。'}),
+  Object.freeze({id:'S4',text:'想感受楼梯走起来陡不陡，先用什么推敲？',tool:'model',account:'shape',why:'草模帮助看坡势和尺度关系；踏步规格与规范要求仍须另查图和条文。'}),
+  Object.freeze({id:'S5',text:'两间房谁大谁小、走过去顺不顺？本轮看相对体量和动线体验，先用什么？',tool:'model',account:'shape',why:'模型便于绕看和比较空间关系；若改问精确面积，则转用图纸和表格。'}),
+  Object.freeze({id:'S6',text:'造价超不超、疏散宽度够不够，应依据什么展开核对？',tool:'drawing',account:'number',why:'从图纸取量、列表核对，并查适用的现行规范；效果图和模型不能给合规结论。'})
+]);
+const HOURS = Object.freeze([
+  Object.freeze({id:'render_one_h',label:'每版渲染制作',question:`${DATA.render.build}＋${DATA.render.shade}＝？`,unit:'h／版',answer:String(DATA.render.one),yes:'每版工时正确。',no:'先把建模与材质渲染相加；这格不是三版工时。'}),
+  Object.freeze({id:'render_total_h',label:'三版渲染制作',question:`${DATA.render.one}×${DATA.render.versions}＝？`,unit:DATA.render.unit,answer:String(DATA.render.total),yes:'三版合计正确。',no:'用每版工时乘版数，不把版数当工时相加。'}),
+  Object.freeze({id:'paper_total_min',label:'卡纸制作分钟数',question:`${DATA.paper.parts.join('＋')}＝？`,unit:DATA.paper.unit,answer:String(DATA.paper.total),yes:'卡纸流程分钟数正确。',no:'相加画线、裁切、试比、拍照；不要加拍板时间。'}),
+  Object.freeze({id:'paper_total_h',label:'卡纸制作换算',question:`${DATA.paper.total}÷${DATA.paper.minutesPerHour}≈？保留两位小数`,unit:'h',answer:DATA.paper.hour,yes:'小时换算及两位小数正确。',no:'先用总分钟除以每小时分钟数，再按题目保留两位小数。'}),
+  Object.freeze({id:'decision_min',label:'拍板用时',question:'周慧兰拿到实物后几分钟拍板？',unit:DATA.paper.unit,answer:String(DATA.paper.decision),yes:'拍板用时正确，已单列。',no:'这里问拿到实物后多久拍板，不是制作多久。'})
+]);
+const BOUNDARIES = Object.freeze([
+  Object.freeze({id:'B1',text:'效果图越多，越容易拍板。',answer:false,yes:'辨析正确：多版不等于补强证据。',no:'错在把选项数量当成形状证据。',why:'若悬着的是弧线形状，增加渲染选项仍没补上可绕看、可触摸的证据。',refs:Object.freeze([BASIS.D,BASIS.C])}),
+  Object.freeze({id:'B2',text:'问夜景的光影感受，也优先做本章无照明的草模验证。',answer:false,yes:'辨析正确：本题先用效果图谈光影。',no:'错在用无照明草模回答夜景光影。',why:'本题优先用效果图沟通光影预期，不是断言所有带灯模型都无用。',refs:Object.freeze([BASIS.D])}),
+  Object.freeze({id:'B3',text:'做模型量绿化够不够，比图纸和表格更合适。',answer:false,yes:'辨析正确：绿地用图纸与表格算。',no:'错在把数字账转成有制作误差的模型量算。',why:'这是面积账；模型增加制作和换算误差，先用图表。',refs:Object.freeze([BASIS.E])}),
+  Object.freeze({id:'B4',text:`1:${DATA.canopy.scale} 的雨棚，实物宽 ${DATA.canopy.width} ${DATA.canopy.unit}，模型上是 ${DATA.canopy.modelWidth} ${DATA.canopy.unit}。`,note:'原型尺寸 (教学常用值)；比例与模型尺寸 (教学假设)。',answer:true,yes:'判断正确：此处比例换算成立。',no:'按实物宽度除以比例分母重核。',why:'模型尺寸＝实物尺寸÷比例分母；这个宽度关系不证明材料或构造可行。',refs:Object.freeze([BASIS.SCALE])})
+]);
+const RINGS = Object.freeze([
+  Object.freeze({title:'选首选工具',short:'选工具',ordinal:'一',size:6,noun:'已核对',ref:BASIS.A}),
+  Object.freeze({title:'给问题归账',short:'归账',ordinal:'二',size:6,noun:'已核对',ref:BASIS.B}),
+  Object.freeze({title:'复算工时',short:'复算工时',ordinal:'三',size:5,noun:'已核对',ref:BASIS.C}),
+  Object.freeze({title:'辨析边界',short:'辨析边界',ordinal:'四',size:4,noun:'已核对',ref:BASIS.D})
+]);
+const MIGRATION = Object.freeze([
+  'CP1 观察拆解要说明「凭什么判断」，不能只描述外观。',
+  'CP6 用制作档案呈现证据，不设线上答辩。线下剪折热身与正式 CP 档案分开。'
+]);
+const EXPECT = Object.freeze({
+  scenes:Object.freeze(['S1','S2','S3','S4','S5','S6']),
+  tools:Object.freeze(['model','render','drawing','model','model','drawing']),
+  accounts:Object.freeze(['shape','light','number','shape','shape','number']),
+  hourKeys:Object.freeze(['render_one_h','render_total_h','paper_total_min','paper_total_h','decision_min']),
+  hours:Object.freeze(['1.5','4.5','40','0.67','3']),
+  boundaryKeys:Object.freeze(['B1','B2','B3','B4']),
+  boundary:Object.freeze([false,false,false,true]),
+  top:Object.freeze(['lab','ver','user','ts','stage_pass','metrics','teacher_review','events','scene_choices','account_drops','hour_calc','boundary_rows','checks']),
+  metric:Object.freeze(['choice_answered','drop_placed','hour_filled','boundary_answered','rings_passed','report_sha256'])
+});
+
+const byId = id => document.getElementById(id);
+const q = (s, root=document) => root.querySelector(s);
+const qa = (s, root=document) => Array.from(root.querySelectorAll(s));
+const esc = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+const refHTML = refs => refs.map(ref=>`<span class="ref">${esc(ref)}</span>`).join('');
+const num = value => `<span class="num">${esc(value)}</span>`;
+const checkedCount = list => list.filter(v=>v===true).length;
+const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+const copy = value => JSON.parse(JSON.stringify(value));
+const hit = (table,key) => table.find(row=>row.id===key);
+const tag = (table,key) => table.find(row=>row.key===key)?.label ?? '待记录';
+const judgment = v => v===true?'对':v===false?'错':'待判断';
+const decimal = /^[0-9]+(?:\.[0-9]+)?$/;
+const hourFilled = raw => typeof raw==='string' && raw.trim()!=='';
+
+function normalizeDecimal(trimmed) {
+  const [integral,fraction=''] = trimmed.split('.');
+  const i = integral.replace(/^0+(?=[0-9])/,'');
+  const f = fraction.replace(/0+$/,'');
+  return i+(f?'.'+f:'');
+}
+function ruleChoice(sceneId,tool) {
+  const row=hit(SCENES,sceneId);
+  return !!row && row.tool===tool;
+}
+function ruleDrop(sceneId,account) {
+  const row=hit(SCENES,sceneId);
+  return !!row && row.account===account;
+}
+function ruleHour(key,raw) {
+  const row=hit(HOURS,key);
+  if (!row || typeof raw!=='string') return false;
+  const clean=raw.trim();
+  if (!decimal.test(clean)) return false;
+  return (key==='paper_total_h' ? clean : normalizeDecimal(clean))===row.answer;
+}
+function ruleBoundary(rowId,value) {
+  const row=hit(BOUNDARIES,rowId);
+  return !!row && row.answer===value;
+}
+function evaluate(snapshot) {
+  const choice=SCENES.map((row,i)=>ruleChoice(row.id,snapshot?.scene_choices?.[i]));
+  const drop=SCENES.map((row,i)=>ruleDrop(row.id,snapshot?.account_drops?.[i]));
+  const hour=HOURS.map(row=>ruleHour(row.id,snapshot?.hour_calc?.[row.id]));
+  const boundary=BOUNDARIES.map((row,i)=>ruleBoundary(row.id,snapshot?.boundary_rows?.[i]));
+  const local=[choice,drop,hour,boundary].map(list=>list.every(v=>v===true));
+  let prior=true;
+  const stage_pass=local.map(ok=>{
+    prior=prior&&ok;
+    return prior;
+  });
+  return {checks:{choice,drop,hour,boundary,local},stage_pass};
+}
+function canEnter(i,s) {
+  return Number.isInteger(i)&&i>=0&&i<RINGS.length&&s.stage_pass.slice(0,i).every(v=>v===true);
+}
+function blankState() {
+  const initial={
+    active_ring:0,active_scene:0,student:{name:'',number:''},
+    scene_choices:SCENES.map(()=>null),account_drops:SCENES.map(()=>null),
+    hour_calc:Object.fromEntries(HOURS.map(row=>[row.id,''])),boundary_rows:BOUNDARIES.map(()=>null),
+    checks:null,stage_pass:null,teacher_review:{comment:'',score:null,by:''},events:[]
+  };
+  return Object.assign(initial,evaluate(initial));
+}
+const state=blankState();
+
+function choiceFeedback(row,value,ok) {
+  if (value===null) return null;
+  const refs=[BASIS.A];
+  if (row.id==='S3') refs.push(BASIS.E);
+  if (row.id==='S6') refs.push(BASIS.PLAN);
+  return {ok,brief:ok?'首选工具匹配。':'所选工具没有优先回答本题主问题。',
+    why:row.why,reference:'首选工具：'+tag(TOOLS,row.tool)+'。',
+    extra:row.id==='S6'?'查核入口（须核验）：'+STD:'',refs};
+}
+function dropFeedback(row,value,ok) {
+  if (value===null) return null;
+  return {ok,brief:ok?'归账匹配：'+tag(ACCOUNTS,row.account)+'。':'错投：你投到'+tag(ACCOUNTS,value)+'，先问这题要确认什么。',
+    why:row.why,reference:'对应账栏：'+tag(ACCOUNTS,row.account)+'。',
+    refs:row.id==='S3'?[BASIS.B,BASIS.E]:[BASIS.B]};
+}
+function hourFeedback(row,raw,ok) {
+  if (!hourFilled(raw)) return null;
+  if (!decimal.test(raw.trim())) return {ok:false,brief:'请只填十进制数字，单位已在格外。',refs:[BASIS.C]};
+  return {ok,brief:ok?row.yes:row.no,reference:`参考：${row.answer} ${row.unit} (教学假设)。`,refs:[BASIS.C]};
+}
+function boundaryFeedback(row,value,ok) {
+  if (value===null) return null;
+  return {ok,brief:ok?row.yes:row.no,why:row.why,reference:'本条应判：'+judgment(row.answer)+'。',refs:row.refs};
+}
+function gateFeedback(i,s) {
+  let brief;
+  if (s.stage_pass[i]) brief=i===3?'四环完成，可提交。':'本环完成，下一环可进入。';
+  else if (!canEnter(i,s)) brief='前置环尚未完成；本环原作答保留，暂不计通过。';
+  else brief='尚有未填或未匹配项，下一环锁定。';
+  return {brief,refs:[RINGS[i].ref,'依据：第 1 章线上任务卡判定要求']};
+}
+function mark(f) {
+  if (!f) return '';
+  return f.ok?'<span class="mark key">正确</span>':'<span class="mark bad"><span class="err-chip num">ERR</span>未匹配</span>';
+}
+function feedbackHTML(f) {
+  if (!f) return '';
+  return `<p>${mark(f)} ${esc(f.brief)}${f.why?' '+esc(f.why):''}</p>${f.reference?`<p class="raw">${esc(f.reference)}</p>`:''}${f.extra?`<p class="note">${esc(f.extra)}</p>`:''}${refHTML(f.refs)}`;
+}
+function lessonMetrics(s) {
+  return {
+    choice_answered:s.scene_choices.filter(v=>v!==null).length,
+    drop_placed:s.account_drops.filter(v=>v!==null).length,
+    hour_filled:HOURS.filter(row=>hourFilled(s.hour_calc[row.id])).length,
+    boundary_answered:s.boundary_rows.filter(v=>v!==null).length,
+    rings_passed:checkedCount(s.stage_pass)
+  };
+}
+const FIELD_INFO=Object.freeze({
+  name:Object.freeze({id:'student-name',group:'student',label:'姓名',max:40}),
+  number:Object.freeze({id:'student-number',group:'student',label:'学号',max:32}),
+  comment:Object.freeze({id:'review-comment',group:'teacher_review',label:'评语',max:1000}),
+  by:Object.freeze({id:'review-by',group:'teacher_review',label:'评阅人',max:40})
+});
+function eventText(e) {
+  const p=e.payload;
+  const result=pass=>pass?'本次匹配':'本次未匹配';
+  switch(e.type) {
+    case 'ring':return '打开环：'+RINGS[p.index].title+'。';
+    case 'scene':return '打开题目 '+p.id+'。';
+    case 'choice':return `${p.id} 选择${tag(TOOLS,p.tool)}；${result(p.pass)}。`;
+    case 'drop':return `${p.id} 投入${tag(ACCOUNTS,p.account)}；${result(p.pass)}。`;
+    case 'hour':return `${hit(HOURS,p.key).label}：${hourFilled(p.raw)?`${p.raw} ${hit(HOURS,p.key).unit}；${result(p.pass)}。`:'已清空。'}`;
+    case 'boundary':return `${p.id} 判断「${judgment(p.value)}」；${result(p.pass)}。`;
+    case 'field':return FIELD_INFO[p.field].label+'已更新。';
+    case 'cancel':return `取消 ${p.id} 的投放，原落点不变。`;
+    case 'locked':return '尝试进入锁定环：'+RINGS[p.index].title+'。';
+    default:return '操作已记录。';
+  }
+}
+
+function svgArt(id,body,caption) {
+  return `<figure class="figure" id="${id}"><svg class="art" viewBox="0 0 720 160" aria-hidden="true" focusable="false">
+    <rect class="sheet" x="1" y="1" width="238" height="158" rx="8"/><rect class="sheet" x="241" y="1" width="238" height="158" rx="8"/><rect class="sheet" x="481" y="1" width="238" height="158" rx="8"/>
+    ${body}</svg><figcaption class="figcap"><span class="num">${id}</span> · ${caption} · 示意非量测图</figcaption></figure>`;
+}
+function canopyArt() {
+  return svgArt('fig-01-07',`
+    <g class="wash">
+      <path d="M44 90Q120 16 196 90v7H44z"/>
+      <path d="M271 94Q324 31 418 64l32 18Q357 47 303 111z"/>
+      <path d="M504 88Q582 9 678 72l12 8Q597 30 522 103z"/>
+    </g>
+    <g class="ink">
+      <path class="heavy" d="M44 90Q120 16 196 90M271 94Q324 31 418 64l32 18Q357 47 303 111zM504 88Q582 9 678 72l12 8Q597 30 522 103z"/>
+      <path d="M59 81v28m123-28v28M44 97h152m132-9v24m96-40v21m-145 20h164M505 88l17 15m41-62 14 14m46-8 14 13"/>
+    </g>
+    <g class="dim"><path d="M44 103v12m152-12v12M44 111h152M120 53v46m-4-46h8m-8 46h8M279 106l34 16m96-25 32 7m-128 18 128-18M504 105l18 12m0 0 167-23"/></g>
+    <g class="ghost"><path d="M502 96Q585 29 681 86"/></g>
+    <g class="blue-line"><path d="M127 42l23-14h32M368 55l26-28h32M601 46l18-23h34"/></g>
+    <g class="blue-text"><text x="153" y="23">轮廓</text><text x="395" y="22">机位</text><text x="626" y="19">局部</text></g>
+    <text class="ghost-text" x="536" y="126">GHOST · 对照残影</text>
+    <g text-anchor="middle"><text x="120" y="145">图纸 · 轮廓与标注</text><text x="360" y="145">效果图 · 视角与光影</text><text x="600" y="145">模型 · 局部与视点</text></g>`,
+    '雨棚视角对照：轮廓、机位、局部是不同的表示方式，屏幕不代替实物证据');
+}
+function accountArt() {
+  const labels=['形状 · 体量 · 空间关系','光影','数字'];
+  const body=ACCOUNTS.map((row,i)=>`<g class="ink" transform="translate(${80+240*i},15) scale(2.5)" style="stroke-width:.8">${row.icon}</g>`).join('')+
+    '<g class="dim"><path d="M48 103h144m96 0h144m96 0h144"/></g>'+
+    labels.map((label,i)=>`<text text-anchor="middle" x="${120+240*i}" y="128">${esc(label)}</text>`).join('');
+  return svgArt('fig-01-01',body,'三类工具范围：按本轮主问题归账');
+}
+function timeArt() {
+  const r=DATA.render,p=DATA.paper;
+  return svgArt('fig-01-05',`
+    <g class="ink"><path class="heavy" d="M40 78h160m80 0h160m80 0h160"/><path d="M40 70v16m160-16v16m80-16v16m160-16v16m80-16v16m160-16v16"/></g>
+    <g class="dim"><path d="M40 109h160m80 0h160m80 0h160"/></g>
+    <g class="blue-text" text-anchor="middle"><text x="120" y="28">效果图制作</text><text x="360" y="28">卡纸制作</text><text x="600" y="28">拿到实物后拍板</text></g>
+    <g class="svg-num" text-anchor="middle"><text x="120" y="62">${esc(r.total+' '+r.unit)}</text><text x="360" y="62">${esc(p.total+' '+p.unit+' ≈ '+p.hour+' h')}</text><text x="600" y="62">${esc(p.decision+' '+p.unit)}</text></g>
+    <g text-anchor="middle"><text x="120" y="133">仍不敢签</text><text x="360" y="133">补上局部实物证据</text><text x="600" y="133">另记，不计入制作</text></g>`,
+    '工时证据对照：三栏等宽，不用线长表示用时 (教学假设)');
+}
+function caseMaterials() {
+  const a=DATA.a,b=DATA.b,c=DATA.c,p=DATA.path,k=DATA.canopy,g=DATA.green;
+  return `<details class="case-strip" id="case-details"><summary>案例资料条 · 用于理解场景，不作工程判定</summary>
+    <dl class="case-list">
+      <div><dt>雨棚与通道</dt><dd>雨棚宽 ${num(k.width+' '+k.unit)}、起拱 ${num(k.rise+' '+k.unit)}；主通道净宽 ${num(p.width+' '+p.unit)} (教学常用值)。雨棚模型 ${num('1:'+k.scale)}、通道模型 ${num('1:'+p.scale)}，通道 ${num(p.width+' '+p.unit+' → '+p.modelWidth+' '+p.unit)} (教学假设)。来源：第 1 章 §1.1、冻结包 §4；雨棚模型宽度在比例题核对后回显。</dd></div>
+      <div><dt>甲模 · 场地</dt><dd>场地 ${num(a.area+' '+a.areaUnit)}、外包 ${num(a.size.join(' × ')+' '+a.unit)}、高差 ${num(a.rise+' '+a.unit)} (教学常用值)。甲模 ${num('1:'+a.scale)}、底盘 ${num(a.base.join(' × ')+' '+a.modelUnit)} (教学假设)。外包尺寸不是三角形面积计算式。来源：冻结包 §4。</dd></div>
+      <div><dt>乙模 · 铺面</dt><dd>铺面 ${num(b.size.join(' × ')+' '+b.unit)}、主入口 ${num(b.entry+' '+b.unit)} (教学常用值)。乙模 ${num('1:'+b.scale)}、剖切屋顶可开合 (教学假设)。来源：冻结包 §4。</dd></div>
+      <div><dt>丙模 · 局部</dt><dd>原型净高 ${num(c.height+' '+c.unit)}、通道 ${num(p.width+' '+p.unit)} (教学常用值)。丙模 ${num('1:'+c.scale)}、加边框前底盘 ${num(c.base.join(' × ')+' '+c.unit)}、净高 ${num(c.modelHeight+' '+c.unit)}、通道 ${num(p.modelWidth+' '+p.unit)} (教学假设)。来源：冻结包 §4。</dd></div>
+      <div><dt>深度、材料与工具</dt><dd>草模／研究模型／表现模型分别 ${num(DATA.depth.join('／')+' h')}；甲／乙／丙材料 ${num(DATA.material.join('／')+' 元')}；入门／进阶工具 ${num(DATA.tools.join('／')+' 元')} (教学假设)。只作资料，不代入雨棚工时题。来源：第 1 章 §1.4、冻结包 §4。</dd></div>
+      <div><dt>雨棚沟通窗口</dt><dd>向物业说明有${esc(DATA.windowText)}，剪弯局部实物约 ${num(DATA.quick.join('–')+' min')} (教学假设)。窗口内只要求解释形状，不要求完成工时题的全流程。来源：第 1 章「想一想」第 ${num(3)} 题。</dd></div>
+      <div><dt>绿地对照账</dt><dd>${num(a.area+' '+a.areaUnit+' × '+g.ratio+' ＝ '+g.required+' '+g.unit)}；图表约 ${num(g.chart+' '+g.chartUnit)}，模型 ${num(g.model+' '+g.modelUnit)} 起步 (教学假设)。未给现状绿地面积，只能算所需量。${refHTML([BASIS.E])}</dd></div>
+      <div><dt>正式制作档案 · 教学提交要求</dt><dd>成品照＋至少 ${num(DATA.portfolio.steps)} 张工序照＋${num(DATA.portfolio.ledger)} 页材料工时账。工序照含手、工具、在制品；本卡不录入。来源：冻结包 §5、第 1 章 §1.5。</dd></div>
+    </dl></details>`;
+}
+function comparisonHTML(withArt) {
+  const r=DATA.render,p=DATA.paper;
+  return `<section class="compare" aria-label="制作工时和证据结果"><h3>制作工时／证据结果 <small class="secondary">(教学假设)</small></h3>
+    ${withArt?timeArt():''}
+    <div class="compare-grid">
+      <div><h4>效果图 · 制作</h4><p class="raw key">${esc(r.one+' h／版 × '+r.versions+' 版＝'+r.total+' h')}</p><p>周慧兰仍不敢签。</p></div>
+      <div><h4>卡纸 · 制作</h4><p class="raw key">${esc(p.parts.join('＋')+'＝'+p.total+' min ≈ '+p.hour+' h')}</p><p>画线、裁切、弯折试比、拍照；局部可拿在手里比。</p></div>
+      <div><h4>拍板 · 单列</h4><p class="raw key">${esc(p.decision+' min')}</p><p>拿到实物后拍板；不加入制作时间换算。</p></div>
+    </div><p>口头描述用时半小时，无验收物，不纳入有效证据工时比较；不计不等于零。耗时短不等于工具对，耗时长也不等于证据强。</p>
+    ${refHTML([BASIS.C])}</section>`;
+}
+function migrationHTML() {
+  return `<section class="migration"><h3>把判断带到正式任务</h3><ul>${MIGRATION.map(txt=>`<li>${esc(txt)}</li>`).join('')}</ul>
+    <p class="small secondary">本卡只记录可观察的作答、归账和复算，不验证口头复述，也不替代作品。</p>
+    ${refHTML(['依据：第 1 章 §1.2 推敲／验证／表达；§1.3 模型不替代施工图；§1.5 与冻结包 §5 制作档案'])}</section>`;
+}
+
+function identity(student) {
+  const name=student.name, number=student.number;
+  const hasName=name.trim()!=='',hasNumber=number.trim()!=='';
+  const shownName=hasName?name:'该卡未提供';
+  const shownNumber=hasNumber?number:'该卡未提供';
+  return {name:shownName,number:shownNumber,user:hasName||hasNumber?`姓名：${shownName}；学号：${shownNumber}`:'匿名'};
+}
+function reportHTML(s) {
+  const who=identity(s.student),m=lessonMetrics(s);
+  const sections=[
+    SCENES.map((row,i)=>[row.id,row.text,row.note,s.scene_choices[i]===null?'未选择':tag(TOOLS,s.scene_choices[i]),choiceFeedback(row,s.scene_choices[i],s.checks.choice[i])]),
+    SCENES.map((row,i)=>[row.id,row.text,row.note,s.account_drops[i]===null?'未投放':tag(ACCOUNTS,s.account_drops[i]),dropFeedback(row,s.account_drops[i],s.checks.drop[i])]),
+    HOURS.map((row,i)=>[row.id,row.label+'：'+row.question,'(教学假设)',hourFilled(s.hour_calc[row.id])?s.hour_calc[row.id]+' '+row.unit:'待填',hourFeedback(row,s.hour_calc[row.id],s.checks.hour[i])]),
+    BOUNDARIES.map((row,i)=>[row.id,row.text,row.note,judgment(s.boundary_rows[i]),boundaryFeedback(row,s.boundary_rows[i],s.checks.boundary[i])])
+  ];
+  return `<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${ID} 表达工具决策报告</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{background:#E4EFEC;color:#253736;font:15px/1.6 system-ui,sans-serif;margin:0}main{max-width:980px;margin:auto;padding:18px}header,section{background:#F1F6F4;border:1px solid #8AA3A0;border-radius:10px;padding:12px;margin:0 0 12px;overflow-wrap:anywhere}h1,h2,h3,h4,p,ul,ol{margin:0 0 6px}h1{font-size:24px}h2{font-size:19px}h3{font-size:16px}.raw,.num{font-family:monospace;white-space:pre-wrap}.ref,.note{color:#245B83}.ref{display:block;font-size:13px}.key{color:#0E7C6B}.bad{color:#C0392B}.mark{font-weight:700}.err-chip{border:1px solid #C0392B;border-radius:50%;padding:0 4px}.entry{padding-top:7px;margin-top:7px;border-top:1px solid #8AA3A0}.identity,.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:8px}.identity div,.compare-grid div{padding:7px;border:1px solid #8AA3A0;border-radius:8px}.identity dd{white-space:pre-wrap;margin:0}.secondary{color:#3D5450}.small{font-size:13px}.comment{white-space:pre-wrap}section section{margin:8px 0}
+</style>
+<main><header><p>05420《模型制作》 · ${ID} · v${VER}</p><h1>表达工具决策 · 学习报告</h1>
+<dl class="identity"><div><dt>姓名</dt><dd>${esc(who.name)}</dd></div><div><dt>学号</dt><dd>${esc(who.number)}</dd></div></dl>
+<p>${m.rings_passed===4?'四环完成':'未完成 · 学习草稿'}｜已过 ${num(m.rings_passed+'／4')} 环；不设总分。</p>
+<p>已核实：课程代码及课程信息见读本冻结包 §0。教学尺寸和假设只用于本卡；真实工程、适用规范及未确认考务须核验。</p></header>
+<section><h2>观察层</h2><p>工具已答 ${num(m.choice_answered+'／6')}；已投卡 ${num(m.drop_placed+'／6')}；工时已填 ${num(m.hour_filled+'／5')}；边界已答 ${num(m.boundary_answered+'／4')}。学习记录 ${num(s.events.length)} 条。</p>
+<h3>操作记录</h3>${s.events.length?`<ol>${s.events.map(e=>`<li><span class="num">${e.t}</span> ${esc(eventText(e))}</li>`).join('')}</ol>`:'<p>尚无操作记录。</p>'}</section>
+<section><h2>规则建议层</h2>${sections.map((rows,i)=>{
+  const g=gateFeedback(i,s);
+  return `<section><h3>环 ${RINGS[i].ordinal} · ${RINGS[i].title}｜${s.stage_pass[i]?'已过环':'未过环'}</h3><p>${esc(g.brief)}</p>${refHTML(g.refs)}
+    ${rows.map(([id,question,note,answer,f])=>`<div class="entry"><h4><span class="num">${esc(id)}</span> · ${esc(question)}</h4>${note?`<p class="secondary">${esc(note)}</p>`:''}<p class="raw">作答：${esc(answer)}</p>${feedbackHTML(f)}</div>`).join('')}
+    ${i===2&&s.stage_pass[2]?comparisonHTML(false):''}${i===3&&s.stage_pass[3]?migrationHTML():''}</section>`;
+}).join('')}</section>
+<section><h2>教师判断层</h2><p>仅手填，不设总分。</p><p class="comment">评阅人：${esc(s.teacher_review.by)}</p><p class="comment">评语：${esc(s.teacher_review.comment)}</p></section>
+</main></html>`;
+}
+
+const SHA_K=Object.freeze([
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+]);
+const rotr=(x,n)=>(x>>>n)|(x<<(32-n));
+function reportDigest(html) {
+  const bytes=new TextEncoder().encode(html);
+  const n=bytes.length;
+  const padded=new Uint8Array(Math.ceil((n+9)/64)*64);
+  padded.set(bytes);
+  padded[n]=128;
+  const view=new DataView(padded.buffer);
+  view.setUint32(padded.length-8,Math.floor(n/0x20000000));
+  view.setUint32(padded.length-4,(n*8)>>>0);
+  const h=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+  const w=new Uint32Array(64);
+  for (let offset=0;offset<padded.length;offset+=64) {
+    for (let i=0;i<16;i++) w[i]=view.getUint32(offset+4*i);
+    for (let i=16;i<64;i++) {
+      const x=w[i-15],y=w[i-2];
+      w[i]=w[i-16]+(rotr(x,7)^rotr(x,18)^(x>>>3))+w[i-7]+(rotr(y,17)^rotr(y,19)^(y>>>10));
+    }
+    let [a,b,c,d,e,f,g,z]=h;
+    for (let i=0;i<64;i++) {
+      const t1=(z+(rotr(e,6)^rotr(e,11)^rotr(e,25))+((e&f)^((~e)&g))+SHA_K[i]+w[i])>>>0;
+      const t2=((rotr(a,2)^rotr(a,13)^rotr(a,22))+((a&b)^(a&c)^(b&c)))>>>0;
+      z=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+    }
+    h[0]+=a;h[1]+=b;h[2]+=c;h[3]+=d;h[4]+=e;h[5]+=f;h[6]+=g;h[7]+=z;
+  }
+  return Array.from(h,n32=>n32.toString(16).padStart(8,'0')).join('');
+}
+function targetOrigin(search) {
+  if (typeof search!=='string') return null;
+  try {
+    const all=new URLSearchParams(search).getAll('parentOrigin');
+    if (all.length!==1 || !/^https?:\/\/[^/?#\\@\s\u0000-\u001f\u007f]+\/?$/i.test(all[0])) return null;
+    const url=new URL(all[0]);
+    if ((url.protocol!=='http:'&&url.protocol!=='https:') || url.username || url.password || url.pathname!=='/' || url.search || url.hash) return null;
+    return url.origin;
+  } catch (_) {
+    return null;
+  }
+}
+function makeExport(s,digest,ts) {
+  return {
+    lab:ID,ver:VER,user:identity(s.student).user,ts,stage_pass:s.stage_pass.slice(),
+    metrics:{...lessonMetrics(s),report_sha256:digest},teacher_review:{...s.teacher_review},events:copy(s.events),
+    scene_choices:s.scene_choices.slice(),account_drops:s.account_drops.slice(),hour_calc:{...s.hour_calc},
+    boundary_rows:s.boundary_rows.slice(),checks:copy(s.checks)
+  };
+}
+let reportCache=null;
+function projection() {
+  const key=JSON.stringify(state);
+  if (!reportCache || reportCache.key!==key) {
+    const snapshot=JSON.parse(key);
+    const resultHtml=reportHTML(snapshot);
+    reportCache={key,snapshot,resultHtml,digest:reportDigest(resultHtml)};
+  }
+  return reportCache;
+}
+function exportLab() {
+  const frozen=projection();
+  return makeExport(frozen.snapshot,frozen.digest,new Date().toISOString());
+}
+
+let held=null,candidate=null,flashTimer=0,flashNodes=[],noticeSeq=0,restoreFocus=null;
+let suppressOutput=false,lastSubmission=null,lastJson=null,downloadCalls=0,messageCalls=0;
+
+function noteFlash(text,targets=[]) {
+  for (const node of flashNodes) node.classList.remove('flash');
+  clearTimeout(flashTimer);
+  const status=byId('stage-msg');
+  status.textContent=text;
+  flashNodes=Array.from(new Set([status,...targets.filter(node=>node instanceof Element&&node.isConnected)]));
+  for (const node of flashNodes) node.classList.add('flash');
+  const sr=document.createElement('span');
+  sr.className='sr';
+  sr.textContent=' 提示 '+(++noticeSeq);
+  byId('live').replaceChildren(document.createTextNode(text),sr);
+  flashTimer=setTimeout(()=>{
+    for (const node of flashNodes) node.classList.remove('flash');
+    flashNodes=[];
+    flashTimer=0;
+  },650);
+}
+function log(type,payload) {
+  state.events.push({t:state.events.length,type,payload});
+}
+function recalc() {
+  Object.assign(state,evaluate(state));
+}
+function focusNode(node) {
+  if (node) node.focus({preventScroll:true});
+}
+const attrCurrent = on => on?' aria-current="step"':'';
+function countFor(i,s) {
+  return checkedCount([s.checks.choice,s.checks.drop,s.checks.hour,s.checks.boundary][i]);
+}
+function buildNav() {
+  byId('ring-nav').innerHTML=RINGS.map((r,i)=>`<button type="button" data-action="ring" data-index="${i}"><span class="num">0${i+1}</span><span>${r.short}</span><span class="tab-state"></span></button>`).join('');
+}
+function paintTop() {
+  const passed=checkedCount(state.stage_pass);
+  byId('progress').setAttribute('aria-valuenow',String(passed));
+  byId('progress').setAttribute('aria-valuetext',`已过 ${passed}／4 环`);
+  byId('progress-count').textContent=passed+'／4';
+  byId('progress-count').classList.toggle('key',passed>0);
+  byId('meter').setAttribute('stroke-dasharray',`${passed*25} ${100-passed*25}`);
+  byId('meter').setAttribute('visibility',passed?'visible':'hidden');
+  byId('submit-btn').setAttribute('aria-disabled',String(!state.stage_pass.every(Boolean)));
+  qa('[data-action=ring]',byId('ring-nav')).forEach((btn,i)=>{
+    const open=canEnter(i,state),active=i===state.active_ring;
+    btn.setAttribute('aria-disabled',String(!open));
+    if (active) btn.setAttribute('aria-current','step');
+    else btn.removeAttribute('aria-current');
+    const label=q('.tab-state',btn);
+    label.textContent=state.stage_pass[i]?'已过':active?'当前':open?'开放':'锁定';
+    label.classList.toggle('key',state.stage_pass[i]);
+  });
+  paintRingFooter();
+}
+function paintRingFooter() {
+  const i=state.active_ring, r=RINGS[i],n=countFor(i,state),next=byId('next-btn');
+  byId('ring-count').textContent=`${r.noun} ${n}／${r.size}`;
+  byId('ring-count').classList.toggle('key',state.stage_pass[i]);
+  byId('stage-guide').textContent=gateFeedback(i,state).brief;
+  next.hidden=i===3;
+  next.setAttribute('aria-disabled',String(i>=3||!canEnter(i+1,state)));
+  next.textContent=i<3?'下一环 · '+RINGS[i+1].short:'下一环';
+}
+function currentRows(i,s) {
+  if (i===0) return SCENES.map((r,j)=>[r.id,choiceFeedback(r,s.scene_choices[j],s.checks.choice[j])]);
+  if (i===1) return SCENES.map((r,j)=>[r.id,dropFeedback(r,s.account_drops[j],s.checks.drop[j])]);
+  if (i===2) return HOURS.map((r,j)=>[r.label,hourFeedback(r,s.hour_calc[r.id],s.checks.hour[j])]);
+  return BOUNDARIES.map((r,j)=>[r.id,boundaryFeedback(r,s.boundary_rows[j],s.checks.boundary[j])]);
+}
+function paintPanel() {
+  const m=lessonMetrics(state);
+  const fields=[
+    ['工具已答',m.choice_answered+'／6'],['已投卡',m.drop_placed+'／6'],['工时已填',m.hour_filled+'／5'],
+    ['边界已答',m.boundary_answered+'／4'],['作答及编辑',state.events.filter(e=>['choice','drop','hour','boundary'].includes(e.type)).length+' 次'],
+    ['学习记录',state.events.length+' 条']
+  ];
+  byId('observation').innerHTML=fields.map(([k,v])=>`<div><dt>${k}</dt><dd class="num">${esc(v)}</dd></div>`).join('');
+  const last=state.events[state.events.length-1];
+  byId('last-observation').textContent=last?'最近：'+eventText(last):'尚无学习记录。';
+  const i=state.active_ring,rules=byId('rules'),gate=gateFeedback(i,state);
+  const results=currentRows(i,state).filter(([,f])=>f!==null);
+  rules.innerHTML=results.length?results.map(([label,f])=>`<article class="rule ${f.ok?'correct':'wrong'}"><h4>${esc(label)}</h4>${feedbackHTML(f)}</article>`).join(''):
+    '<p class="small secondary">本环尚无判据回显；首次有效作答后，逐条显示判定与出处。</p>';
+  byId('gate-note').innerHTML=`<p class="${state.stage_pass[i]?'key':'secondary'}">${esc(gate.brief)}</p>${refHTML(gate.refs)}`;
+  byId('events').innerHTML=state.events.length?state.events.slice().reverse().map(e=>
+    `<li><span class="num quiet">#${e.t}</span> ${esc(eventText(e))}</li>`).join(''):'<li class="quiet">还没有操作记录。</li>';
+}
+function paintStage() {
+  const i=state.active_ring;
+  byId('work-title').textContent=`环${RINGS[i].ordinal} · ${RINGS[i].title}`;
+  if (i===0) {
+    byId('work').innerHTML=`${canopyArt()}
+      <nav class="scene-nav" id="scene-nav" aria-label="六题导航">${SCENES.map((row,j)=>`<button type="button" data-action="scene" data-index="${j}" class="num">${row.id}<span class="scene-mark"></span></button>`).join('')}</nav>
+      <section class="sheet-box" id="choice-sheet" aria-labelledby="scene-question">
+        <div class="row-head"><p id="scene-label" class="eyebrow"></p><span id="scene-state" class="chip"></span></div>
+        <h3 id="scene-question" class="question"></h3><p id="scene-note" class="small note"></p>
+        <div class="tool-grid" role="group" aria-label="首选工具">${TOOLS.map(row=>`<button type="button" data-action="tool" data-key="${row.key}"><strong>${row.label}</strong><small>${row.sub}</small><span class="pick-mark"></span></button>`).join('')}</div>
+        <div class="inline-status" id="choice-result"></div>
+      </section>${caseMaterials()}`;
+    paintChoice();
+  } else if (i===1) {
+    byId('work').innerHTML=`<div class="board-head"><p class="small secondary">按主问题归账。可拖放，也可先拿卡再按账栏标题。</p><button type="button" data-action="cancel">取消拿卡</button></div>
+      ${accountArt()}<div id="board" class="board"></div>`;
+    paintBoard();
+  } else if (i===2) {
+    byId('work').innerHTML=`<p class="small secondary">每格用自己的题面计算，不沿用上一格的输入。拍板另记；这些数值不与全书概要工时混算。${refHTML([BASIS.C])}</p>
+      <p class="small note">效果图分建模、材质渲染；卡纸分画线、裁切、弯折试比、拍照。(教学假设)</p>
+      ${HOURS.map(row=>`<section class="hour-row" id="hour-row-${row.id}">
+        <label for="hour-${row.id}">${row.label} · <span><span class="num">${esc(row.question)}</span> <small class="secondary">(教学假设)</small></span></label>
+        <div class="input-unit"><input class="exercise-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="24" id="hour-${row.id}" data-hour="${row.id}" aria-describedby="hour-result-${row.id}"><span class="num">${row.unit}</span></div>
+        <div class="inline-status" id="hour-result-${row.id}"></div></section>`).join('')}
+      <div id="time-comparison"></div>`;
+    HOURS.forEach((r,j)=>{
+      byId('hour-'+r.id).value=state.hour_calc[r.id];
+      paintHourRow(r,j);
+    });
+    paintComparison();
+  } else {
+    byId('work').innerHTML=`<p class="small secondary">判断的是陈述在本题语境下是否成立，不对真实项目作合规结论。</p>
+      ${BOUNDARIES.map((r,j)=>`<section class="boundary-row" id="boundary-row-${r.id}">
+        <h3><span class="num note">${r.id}</span> · ${esc(r.text)}</h3>${r.note?`<p class="small note">${esc(r.note)}</p>`:''}
+        <div class="judge" role="group" aria-label="${r.id} 对错判断">${[true,false].map(v=>`<button type="button" data-action="judge" data-index="${j}" data-key="${v}">${judgment(v)} <span class="pick-mark"></span></button>`).join('')}</div>
+        <div class="inline-status" id="boundary-result-${r.id}"></div></section>`).join('')}
+      <div id="migration-slot"></div>`;
+    BOUNDARIES.forEach((r,j)=>paintBoundaryRow(r,j));
+    paintMigration();
+  }
+}
+function paintOption(btn,selected,f) {
+  btn.setAttribute('aria-pressed',String(selected));
+  btn.classList.toggle('good',selected&&f?.ok===true);
+  btn.classList.toggle('err',selected&&f?.ok===false);
+  q('.pick-mark',btn).innerHTML=selected?mark(f):'';
+}
+function paintChoice() {
+  const i=state.active_scene,row=SCENES[i],value=state.scene_choices[i],f=choiceFeedback(row,value,state.checks.choice[i]);
+  qa('[data-action=scene]',byId('scene-nav')).forEach((btn,j)=>{
+    if (i===j) btn.setAttribute('aria-current','step');
+    else btn.removeAttribute('aria-current');
+    const markEl=q('.scene-mark',btn);
+    const status=state.scene_choices[j]===null?'':state.checks.choice[j]?'已核对':'ERR';
+    markEl.textContent=status;
+    markEl.className='scene-mark small '+(status==='ERR'?'err-text':status?'key':'quiet');
+  });
+  byId('scene-label').textContent='当前题 · '+row.id;
+  byId('scene-state').textContent=f?(f.ok?'已核对':'待改答'):'待选择';
+  byId('scene-question').textContent=row.text;
+  byId('scene-note').hidden=!row.note;
+  byId('scene-note').textContent=row.note||'';
+  qa('[data-action=tool]',byId('choice-sheet')).forEach(btn=>paintOption(btn,btn.dataset.key===value,f));
+  byId('choice-result').innerHTML=f?feedbackHTML(f):'<p class="quiet">选择本轮首选工具，不否定其他工具的辅助价值。</p>';
+}
+function zoneIcon(row) {
+  return `<svg class="art zone-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g class="ink">${row.icon}</g></svg>`;
+}
+function cardHTML(row,i) {
+  const v=state.account_drops[i],ok=state.checks.drop[i],carry=held?.id===row.id;
+  const status=v===null?'':ok?' <span class="key mark">已核对</span>':' <span class="mark bad"><span class="err-chip num">ERR</span>错投</span>';
+  return `<button type="button" class="drag-card${v!==null?(ok?' good':' err'):''}${carry?' held':''}" draggable="true" data-action="take" data-id="${row.id}" aria-pressed="${carry}">
+    <span class="card-id"><span class="num note">${row.id}</span>${status}<span class="ghost-label"${carry?'':' hidden'}>GHOST · 已拿起</span></span>${esc(row.text)}${row.note?` <span class="small note">${esc(row.note)}</span>`:''}</button>`;
+}
+function paintBoard() {
+  const board=byId('board');
+  const list=value=>SCENES.map((row,i)=>state.account_drops[i]===value?cardHTML(row,i):'').join('');
+  board.innerHTML=`<section class="wait-zone"><h3>待放区</h3><div class="wait-list">${list(null)||'<p class="empty">六张卡均已投放，可重投。</p>'}</div></section>
+    <div class="zones">${ACCOUNTS.map(row=>`<section class="zone${candidate===row.key?' candidate':''}" data-zone="${row.key}" aria-labelledby="zone-${row.key}">
+      <h4><button type="button" data-action="place" data-key="${row.key}" id="zone-${row.key}">${zoneIcon(row)}<span>${row.label}</span></button></h4>
+      <div class="zone-list">${list(row.key)||'<p class="empty">还没有卡片。</p>'}</div></section>`).join('')}</div>`;
+}
+function paintCarry() {
+  const board=byId('board');
+  if (!board) return;
+  qa('[data-action=take]',board).forEach(btn=>{
+    const on=held?.id===btn.dataset.id;
+    btn.setAttribute('aria-pressed',String(on));
+    btn.classList.toggle('held',on);
+    q('.ghost-label',btn).hidden=!on;
+  });
+  qa('[data-zone]',board).forEach(node=>node.classList.toggle('candidate',node.dataset.zone===candidate));
+}
+function paintHourRow(row,i) {
+  const raw=state.hour_calc[row.id],f=hourFeedback(row,raw,state.checks.hour[i]);
+  const box=byId('hour-row-'+row.id),input=byId('hour-'+row.id);
+  box.classList.toggle('err-cell',f?.ok===false);
+  box.classList.toggle('good-cell',f?.ok===true);
+  input.setAttribute('aria-invalid',String(f?.ok===false));
+  byId('hour-result-'+row.id).innerHTML=f?feedbackHTML(f):'<p class="quiet">待填</p>';
+}
+function paintComparison() {
+  const slot=byId('time-comparison');
+  if (state.stage_pass[2]) {
+    if (!slot.firstElementChild) slot.innerHTML=comparisonHTML(true);
+  } else if (slot.firstElementChild) slot.replaceChildren();
+}
+function paintBoundaryRow(row,i) {
+  const value=state.boundary_rows[i],f=boundaryFeedback(row,value,state.checks.boundary[i]);
+  qa('[data-action=judge]',byId('boundary-row-'+row.id)).forEach(btn=>paintOption(btn,value===(btn.dataset.key==='true'),f));
+  byId('boundary-result-'+row.id).innerHTML=f?feedbackHTML(f):'<p class="quiet">待判断</p>';
+}
+function paintMigration() {
+  const slot=byId('migration-slot');
+  if (state.stage_pass[3]) {
+    if (!slot.firstElementChild) slot.innerHTML=migrationHTML();
+  } else if (slot.firstElementChild) slot.replaceChildren();
+}
+
+function goRing(index) {
+  if (!RINGS[index]) return;
+  if (!canEnter(index,state)) {
+    const blocker=state.stage_pass.slice(0,index).findIndex(v=>!v);
+    log('locked',{index});
+    paintPanel();
+    noteFlash(`请先完成${RINGS[blocker].title}。`);
+    return;
+  }
+  if (index!==state.active_ring) {
+    held=null;
+    candidate=null;
+    state.active_ring=index;
+    paintStage();
+  }
+  log('ring',{index});
+  paintTop();
+  paintPanel();
+  const title=byId('work-title');
+  focusNode(title);
+  noteFlash(`已打开：${RINGS[index].title}。已有记录保留。`,[title,q(`[data-action=ring][data-index="${index}"]`)]);
+}
+function goScene(index,btn) {
+  if (state.active_ring!==0||!SCENES[index]) return;
+  state.active_scene=index;
+  log('scene',{id:SCENES[index].id});
+  paintChoice();
+  paintPanel();
+  noteFlash(`已打开：${SCENES[index].id}。已有记录保留。`,[btn,byId('scene-label')]);
+}
+function choose(tool,btn) {
+  if (state.active_ring!==0||!TOOLS.some(row=>row.key===tool)) return;
+  const i=state.active_scene,row=SCENES[i],repeat=state.scene_choices[i]===tool;
+  state.scene_choices[i]=tool;
+  recalc();
+  const f=choiceFeedback(row,tool,state.checks.choice[i]);
+  log('choice',{id:row.id,tool,pass:f.ok});
+  paintChoice();
+  paintTop();
+  paintPanel();
+  focusNode(btn);
+  noteFlash(repeat?'已保留原选择，判定不变。':`${row.id}：你选了${tag(TOOLS,tool)}；${f.brief}`,[btn]);
+}
+function judge(index,value,btn) {
+  if (state.active_ring!==3||!BOUNDARIES[index]||typeof value!=='boolean') return;
+  const row=BOUNDARIES[index],repeat=state.boundary_rows[index]===value;
+  state.boundary_rows[index]=value;
+  recalc();
+  const f=boundaryFeedback(row,value,state.checks.boundary[index]);
+  log('boundary',{id:row.id,value,pass:f.ok});
+  paintBoundaryRow(row,index);
+  paintMigration();
+  paintTop();
+  paintPanel();
+  focusNode(btn);
+  noteFlash(repeat?'已保留原选择，判定不变。':`${row.id}：你选了${judgment(value)}；${f.brief}`,[btn]);
+}
+function takeClaim(id,mode,btn) {
+  if (state.active_ring!==1||!hit(SCENES,id)) return false;
+  held={id,mode};
+  candidate=null;
+  paintCarry();
+  noteFlash(`已拿起${id}，请选择账栏。`,[btn]);
+  return true;
+}
+function cancelClaim() {
+  if (!held) {
+    noteFlash('当前没有拿起卡片，原落点不变。');
+    return;
+  }
+  const id=held.id;
+  const card=q(`[data-action=take][data-id="${id}"]`);
+  held=null;
+  candidate=null;
+  log('cancel',{id});
+  paintCarry();
+  paintPanel();
+  noteFlash('已取消，原落点不变。',[card]);
+}
+function placeClaim(key,fromKeyboard) {
+  if (state.active_ring!==1||!ACCOUNTS.some(row=>row.key===key)) return;
+  const zone=()=>q(`[data-zone="${key}"]`);
+  if (!held) {
+    noteFlash('请先拿起一张情境卡。',[zone()]);
+    return;
+  }
+  const id=held.id,i=SCENES.findIndex(row=>row.id===id);
+  if (i<0) {
+    cancelClaim();
+    return;
+  }
+  const repeat=state.account_drops[i]===key;
+  held=null;
+  candidate=null;
+  state.account_drops[i]=key;
+  recalc();
+  const f=dropFeedback(SCENES[i],key,state.checks.drop[i]);
+  log('drop',{id,account:key,pass:f.ok});
+  paintBoard();
+  paintTop();
+  paintPanel();
+  if (fromKeyboard) focusNode(byId('zone-'+key));
+  const prefix=repeat?'已保留原落点，判定不变。':'';
+  noteFlash(`${prefix}${id}已放入${tag(ACCOUNTS,key)}；${f.brief}`,[zone(),q(`[data-action=take][data-id="${id}"]`)]);
+}
+function setCandidate(key) {
+  if (!held||candidate===key) return;
+  candidate=key;
+  paintCarry();
+  if (key) noteFlash(`候选栏：${tag(ACCOUNTS,key)}，松开才记录。`,[q(`[data-zone="${key}"]`)]);
+  else noteFlash('已离开候选栏，尚未记录落点。',[q(`[data-action=take][data-id="${held.id}"]`)]);
+}
+function inputEdit(input) {
+  const k=input.dataset.hour;
+  if (k && state.active_ring===2 && input.id==='hour-'+k) {
+    const i=HOURS.findIndex(row=>row.id===k);
+    if (i<0) return;
+    const row=HOURS[i],raw=input.value.slice(0,24);
+    if (input.value!==raw) input.value=raw;
+    const changed=state.hour_calc[k]!==raw;
+    state.hour_calc[k]=raw;
+    recalc();
+    const ok=state.checks.hour[i],f=hourFeedback(row,raw,ok);
+    if (changed) log('hour',{key:k,raw,pass:ok});
+    paintHourRow(row,i);
+    paintComparison();
+    paintTop();
+    paintPanel();
+    noteFlash(f?`${row.label}已记录：${raw} ${row.unit}；${f.brief}`:'该格已清空，仍待填。',[input]);
+    return;
+  }
+  const field=input.dataset.field;
+  if (!Object.prototype.hasOwnProperty.call(FIELD_INFO,field)) return;
+  const info=FIELD_INFO[field];
+  if (input.id!==info.id) return;
+  const value=input.value.slice(0,info.max);
+  if (input.value!==value) input.value=value;
+  if (state[info.group][field]!==value) {
+    state[info.group][field]=value;
+    log('field',{field});
+    paintPanel();
+  }
+  noteFlash(`${info.label}已更新。`,[input]);
+}
+
+function quietMode() {
+  return suppressOutput||Boolean(window.__DSB_QA__);
+}
+function downloadFile(text,mime,name) {
+  downloadCalls++;
+  const blob=new Blob([text],{type:mime});
+  const objectURL=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.hidden=true;
+  a.dataset.fileLink='1';
+  a.href=objectURL;
+  a.download=name;
+  try {
+    document.body.append(a);
+    a.click();
+  } finally {
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(objectURL),1000);
+  }
+}
+function jsonAction() {
+  const data=exportLab();
+  lastJson=data;
+  if (quietMode()) {
+    noteFlash('已生成 JSON。静默模式：未下载、未回传。',[byId('export-btn')]);
+    return;
+  }
+  try {
+    downloadFile(JSON.stringify(data,null,2),'application/json;charset=utf-8',`${ID}-学习记录.json`);
+    noteFlash('已生成 JSON，已发起本地下载。',[byId('export-btn')]);
+  } catch (_) {
+    noteFlash('已生成 JSON，但未能发起本地下载。',[byId('export-btn')]);
+  }
+}
+function submitAction() {
+  if (!state.stage_pass.every(v=>v===true)) {
+    lastSubmission=null;
+    noteFlash('尚有任务环未完成。可先导出 JSON 草稿。',[byId('submit-btn')]);
+    return;
+  }
+  const frozen=projection();
+  const resultHtml=frozen.resultHtml;
+  const data=makeExport(frozen.snapshot,frozen.digest,new Date().toISOString());
+  lastSubmission={resultHtml,data};
+  if (quietMode()) {
+    noteFlash('已生成报告。静默模式：未下载、未回传。',[byId('submit-btn')]);
+    return;
+  }
+  let local='已发起本地下载',delivery='未回传';
+  try {
+    downloadFile(resultHtml,'text/html;charset=utf-8',`${ID}-表达工具决策报告.html`);
+  } catch (_) {
+    local='未能发起本地下载';
+  }
+  try {
+    if (window.parent!==window) {
+      const origin=targetOrigin(window.location.search);
+      if (origin!==null) {
+        messageCalls++;
+        window.parent.postMessage({type:'COURSE_PRACTICE_SUBMIT',resultHtml},origin);
+        delivery='已尝试回传';
+      }
+    }
+  } catch (_) {
+    delivery='尝试回传时发生错误';
+  }
+  noteFlash(`已生成报告。${local}；${delivery}。`,[byId('submit-btn')]);
+}
+
+function dataComplete() {
+  const a=DATA.a,b=DATA.b,c=DATA.c,k=DATA.canopy,p=DATA.path,r=DATA.render,t=DATA.paper,g=DATA.green;
+  return same(SCENES.map(x=>x.id),EXPECT.scenes)&&same(HOURS.map(x=>x.id),EXPECT.hourKeys)&&same(BOUNDARIES.map(x=>x.id),EXPECT.boundaryKeys)&&
+    [SCENES,HOURS,BOUNDARIES].every(table=>new Set(table.map(x=>x.id)).size===table.length)&&
+    same(TOOLS.map(x=>x.key),['drawing','render','model'])&&same(ACCOUNTS.map(x=>x.key),['shape','light','number'])&&
+    TOOLS[0].sub==='可配尺寸与表格'&&SCENES.every(x=>x.text.trim()&&x.why.trim()&&TOOLS.some(t0=>t0.key===x.tool)&&ACCOUNTS.some(a0=>a0.key===x.account))&&
+    BOUNDARIES.every(x=>x.text.trim()&&x.why.trim()&&x.refs.length&&typeof x.answer==='boolean')&&
+    HOURS.every(x=>x.question.trim()&&x.yes.trim()&&x.no.trim()&&decimal.test(x.answer))&&
+    same([k.width,k.rise,k.unit,k.scale,k.modelWidth,p.width,p.unit,p.scale,p.modelWidth],[3000,600,'mm',50,60,1100,'mm',25,44])&&
+    same([a.area,a.areaUnit,a.size,a.rise,a.unit,a.scale,a.base,a.modelUnit],[960,'㎡',[40,24],1.2,'m',100,[400,240],'mm'])&&
+    same([b.size,b.entry,b.unit,b.scale,c.scale,c.base,c.height,c.modelHeight,c.unit],[[6000,14900],1500,'mm',50,25,[240,300],3200,128,'mm'])&&
+    same([DATA.depth,DATA.material,DATA.tools,DATA.windowText,DATA.quick,DATA.portfolio.steps,DATA.portfolio.ledger],[[4,16,40],[40,60,120],[60,150],'半小时',[5,10],6,1])&&
+    same([r.build,r.shade,r.one,r.versions,r.total,r.unit,t.parts,t.total,t.minutesPerHour,t.hour,t.decision,t.unit],[1,0.5,1.5,3,4.5,'h',[10,10,15,5],40,60,'0.67',3,'min'])&&
+    same(HOURS.map(x=>x.unit),['h／版','h','min','h','min'])&&
+    same([g.percent,g.ratio,g.required,g.unit,g.chart,g.chartUnit,g.model,g.modelUnit],[35,0.35,336,'㎡',10,'min',3,'h']);
+}
+function solvedFixture() {
+  const s=blankState();
+  s.scene_choices=EXPECT.tools.slice();
+  s.account_drops=EXPECT.accounts.slice();
+  s.hour_calc=Object.fromEntries(EXPECT.hourKeys.map((key,i)=>[key,EXPECT.hours[i]]));
+  s.boundary_rows=EXPECT.boundary.slice();
+  return Object.assign(s,evaluate(s));
+}
+function eachChoiceGood() {
+  return EXPECT.scenes.every((id,i)=>ruleChoice(id,EXPECT.tools[i])===true);
+}
+function eachChoiceBad() {
+  return EXPECT.scenes.every((id,i)=>['drawing','render','model',null,'','alien'].filter(k=>k!==EXPECT.tools[i]).every(v=>ruleChoice(id,v)===false)) &&
+    !ruleChoice('S0','drawing')&&!ruleChoice(null,'model');
+}
+function eachDropGood() {
+  return EXPECT.scenes.every((id,i)=>ruleDrop(id,EXPECT.accounts[i])===true);
+}
+function eachDropBad() {
+  return EXPECT.scenes.every((id,i)=>['shape','light','number',null,'','alien'].filter(k=>k!==EXPECT.accounts[i]).every(v=>ruleDrop(id,v)===false)) &&
+    !ruleDrop('S0','shape');
+}
+function hoursTest(key,good,bad) {
+  return good.every(v=>ruleHour(key,v)===true)&&bad.every(v=>ruleHour(key,v)===false);
+}
+function boundariesTest() {
+  return EXPECT.boundaryKeys.every((id,i)=>[EXPECT.boundary[i],!EXPECT.boundary[i],null,'false','true',0,1].every((v,j)=>ruleBoundary(id,v)===(j===0))) &&
+    !ruleBoundary('B0',false);
+}
+function rollbackTest() {
+  const s=solvedFixture(),initial=evaluate(s),open=[true,true,true,true];
+  if (!same(initial.stage_pass,open)||!RINGS.every((r,i)=>canEnter(i,initial))) return false;
+  const changes=[
+    fixture=>{fixture.scene_choices[0]='drawing';},
+    fixture=>{fixture.account_drops[0]=null;},
+    fixture=>{fixture.hour_calc.paper_total_h='0.670';},
+    fixture=>{fixture.boundary_rows[0]=true;}
+  ];
+  const every=changes.every((change,i)=>{
+    const draft=copy(s);
+    change(draft);
+    const before=JSON.stringify(draft);
+    const computed=evaluate(draft);
+    return before===JSON.stringify(draft)&&same(computed.checks.local,open.map((v,j)=>j!==i))&&
+      same(computed.stage_pass,open.map((v,j)=>j<i))&&RINGS.every((r,j)=>canEnter(j,computed)===(j<=i));
+  });
+  s.scene_choices[0]='drawing';
+  const rolled=evaluate(s);
+  return every&&same(rolled.checks.local,[false,true,true,true])&&same(rolled.stage_pass,[false,false,false,false])&&
+    same(s.stage_pass,open)&&same(evaluate(blankState()).stage_pass,[false,false,false,false]);
+}
+function withoutTime(o) {
+  const {ts,...rest}=o;
+  return rest;
+}
+function exportTest() {
+  const f=solvedFixture(),h=reportDigest(reportHTML(f));
+  const ts='2026-11-05T00:00:00.000Z';
+  const a=makeExport(f,h,ts),b=makeExport(f,h,'2026-11-05T00:00:01.000Z');
+  const anon=makeExport(blankState(),h,ts);
+  if (!same(Object.keys(a),EXPECT.top)||!same(Object.keys(a.metrics),EXPECT.metric)||!same(Object.keys(a.hour_calc),EXPECT.hourKeys)||
+      !same(Object.keys(a.checks),['choice','drop','hour','boundary','local'])||
+      !same(a.scene_choices,EXPECT.tools)||!same(a.account_drops,EXPECT.accounts)||
+      !same(Object.values(a.hour_calc),EXPECT.hours)||!same(a.boundary_rows,EXPECT.boundary)||
+      !same(a.stage_pass,[true,true,true,true])||!same(a.teacher_review,{comment:'',score:null,by:''})||
+      a.lab!==ID||a.ver!==VER||a.ts!==ts||anon.user!=='匿名'||a.user!=='匿名'||!same(withoutTime(a),withoutTime(b))) return false;
+  f.student.name='周同学';
+  const half=makeExport(f,h,ts);
+  f.student={name:'',number:'0002'};
+  const otherHalf=makeExport(f,h,ts);
+  f.events.push({t:0,type:'field',payload:{field:'number'}});
+  const detached=makeExport(f,h,ts);
+  detached.scene_choices[0]='drawing';
+  detached.account_drops[1]='number';
+  detached.hour_calc.render_one_h='2';
+  detached.boundary_rows[0]=true;
+  detached.checks.choice[0]=false;
+  detached.stage_pass[0]=false;
+  detached.teacher_review.comment='副本';
+  detached.events[0].payload.field='name';
+  return half.user==='姓名：周同学；学号：该卡未提供'&&otherHalf.user==='姓名：该卡未提供；学号：0002'&&
+    f.scene_choices[0]==='model'&&f.account_drops[1]==='light'&&f.hour_calc.render_one_h==='1.5'&&f.boundary_rows[0]===false&&
+    f.checks.choice[0]===true&&f.stage_pass[0]===true&&f.teacher_review.comment===''&&f.events[0].payload.field==='number';
+}
+function digestTest() {
+  const sample=blankState();
+  sample.student.name='中<&"\'';
+  sample.teacher_review.comment='<script>试读</'+'script>';
+  sample.hour_calc.render_one_h='<>&';
+  Object.assign(sample,evaluate(sample));
+  const html=reportHTML(sample);
+  return reportDigest('')==='e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'&&
+    reportDigest('abc')==='ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'&&
+    reportDigest('abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq')==='248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1'&&
+    same(Array.from(new TextEncoder().encode('中<&')),[228,184,173,60,38])&&html.includes('中&lt;&amp;&quot;&#39;')&&
+    html.includes('&lt;script&gt;试读&lt;/script&gt;')&&html.includes('&lt;&gt;&amp; h／版')&&!html.includes('<script>')&&
+    /^[0-9a-f]{64}$/.test(reportDigest(html));
+}
+function originTest() {
+  const param=value=>'?parentOrigin='+encodeURIComponent(value);
+  const good=[
+    ['https://school.example','https://school.example'],['http://127.0.0.1:8861/','http://127.0.0.1:8861'],
+    ['HTTPS://SCHOOL.EXAMPLE:443/','https://school.example'],['http://[::1]:8861','http://[::1]:8861']
+  ];
+  const bad=['','*','null','//school.example','ftp://school.example','file:///tmp','https://u@school.example',
+    'https://u:p@school.example/','https://@school.example','https://school.example/child','https://school.example/.',
+    'https://school.example//','https://school.example/?x=1','https://school.example?','https://school.example/#',
+    'https://school.example/#x','https://school.example\\',' https://school.example','http://[','https://school.example:99999'];
+  return good.every(([text,origin])=>targetOrigin(param(text))===origin)&&bad.every(text=>targetOrigin(param(text))===null)&&
+    targetOrigin('?x=http')===null&&targetOrigin('')===null&&targetOrigin(null)===null&&
+    targetOrigin(param(good[0][0])+'&parent%4Frigin='+encodeURIComponent(good[0][0]))===null&&
+    targetOrigin('?x=1&parentOrigin=https%3A%2F%2Fschool.example')==='https://school.example';
+}
+function selftest() {
+  const groups=[
+    ['01 数据完整','冻结行序、唯一键、判据、答案域及案例数值单位',dataComplete],
+    ['02 工具逐题正例','六题分别通过唯一首选工具',eachChoiceGood],
+    ['03 工具逐题反例','逐题拒绝其余两项、空值及未知键',eachChoiceBad],
+    ['04 归账逐卡正例','六卡分别通过冻结落点',eachDropGood],
+    ['05 归账逐卡反例','逐卡拒绝其余两栏、未放及未知栏',eachDropBad],
+    ['06 每版工时','等值写法、前导零、相邻反例和格式',()=>hoursTest('render_one_h',['1.5','1.50',' 001.500 '],['1.49','1.51','.5','1.','1,5','1 .5','1.5 h'])],
+    ['07 三版工时','三版、混用每版值与相邻反例',()=>hoursTest('render_total_h',['4.5','4.500'],['1.5','4.51','4.49',''])],
+    ['08 制作分钟','制作合计、漏算及误加拍板',()=>hoursTest('paper_total_min',['40','040.00'],['35','43','39','41'])],
+    ['09 小时换算格式','两位小数精确写法、舍入边界和空值',()=>hoursTest('paper_total_h',['0.67',' 0.67 '],['0.66','0.670','0.6667','','  ','00.67','0.68'])],
+    ['10 拍板与通用格式','单列时间；拒绝指数、单位、符号、全角、非字符串',()=>hoursTest('decision_min',['3','03.00'],['40','3e0','3min','３','-3','+3',3,null])&&!ruleHour('unknown','3')],
+    ['11 四条边界','逐条对照布尔真值、反例、空值与字符串',boundariesTest],
+    ['12 环锁与回滚','逐环差一题、全过、回滚与无副作用',rollbackTest],
+    ['13 导出字段','精确键序、独立副本、身份回退及确定性',exportTest],
+    ['14 摘要与转义','标准已知摘要、UTF-8 字节、报告转义',digestTest],
+    ['15 回传源','HTTP(S) 白名单、重复参数与 URL 边界',originTest]
+  ];
+  const tests=groups.map(([name,detail,run])=>{
+    try {
+      return {name,pass:run()===true,detail};
+    } catch (_) {
+      return {name,pass:false,detail:detail+'；检查执行异常。'};
+    }
+  });
+  const passed=tests.filter(t=>t.pass).length;
+  return {ok:passed===tests.length,passed,failed:tests.length-passed,total:tests.length,tests};
+}
+function extra() {
+  return {
+    sceneUnique:eachChoiceGood()&&eachChoiceBad(),
+    partitionExact:eachDropGood()&&eachDropBad()&&
+      same(['shape','light','number'].map(k=>EXPECT.scenes.filter(id=>ruleDrop(id,k)).length),[3,1,2]),
+    hoursExact:EXPECT.hourKeys.every((key,i)=>ruleHour(key,EXPECT.hours[i]))&&
+      !ruleHour('render_one_h','4.5')&&!ruleHour('render_total_h','1.5')&&!ruleHour('paper_total_min','43')&&
+      !ruleHour('paper_total_h','0.670')&&!ruleHour('paper_total_h','0.6667')&&!ruleHour('decision_min','40'),
+    boundaryExact:boundariesTest(),
+    rollbackExact:rollbackTest(),
+    greenAreaExact:DATA.a.area===960&&DATA.green.percent===35&&DATA.green.ratio===0.35&&DATA.green.required===336&&
+      DATA.a.area*DATA.green.ratio===336&&DATA.green.unit==='㎡',
+    canopyScaleExact:DATA.canopy.width===3000&&DATA.canopy.scale===50&&DATA.canopy.modelWidth===60&&
+      DATA.canopy.width/DATA.canopy.scale===60&&DATA.canopy.unit==='mm'
+  };
+}
+function toggleDiagnostic() {
+  const o=byId('overlay');
+  if (!o.hidden) {
+    o.hidden=true;
+    byId('f9-btn').setAttribute('aria-expanded','false');
+    focusNode(restoreFocus?.isConnected?restoreFocus:byId('f9-btn'));
+    restoreFocus=null;
+    noteFlash('自检已关闭。',[byId('f9-btn')]);
+    return;
+  }
+  restoreFocus=document.activeElement;
+  const result=selftest();
+  byId('diagnostic-summary').textContent=`${result.total} 组；通过 ${result.passed}，未通过 ${result.failed}。只读，不写学习记录。`;
+  byId('diagnostic-tests').innerHTML=result.tests.map(t=>`<tr><th scope="row">${esc(t.name)}</th><td class="${t.pass?'key':'err-text'}">${t.pass?'通过':'未通过'}</td><td>${esc(t.detail)}</td></tr>`).join('');
+  byId('diagnostic-state').textContent=JSON.stringify(state,null,2);
+  byId('diagnostic-report').textContent=projection().resultHtml.slice(0,400);
+  o.hidden=false;
+  byId('dialog').scrollTop=0;
+  byId('f9-btn').setAttribute('aria-expanded','true');
+  const title=byId('diagnostic-title');
+  focusNode(title);
+  noteFlash('自检已打开。',[title,byId('f9-btn')]);
+}
+
+document.addEventListener('click',e=>{
+  const el=e.target instanceof Element?e.target:null;
+  if (!el||el.closest('[data-file-link]')) return;
+  const cmd=el.closest('button[data-action]');
+  if (!byId('overlay').hidden && !el.closest('#overlay')) return;
+  if (cmd) {
+    const a=cmd.dataset.action;
+    const i=Number(cmd.dataset.index);
+    switch(a) {
+      case 'ring':goRing(i);break;
+      case 'next':goRing(state.active_ring+1);break;
+      case 'scene':goScene(i,cmd);break;
+      case 'tool':choose(cmd.dataset.key,cmd);break;
+      case 'take':takeClaim(cmd.dataset.id,'tap',cmd);break;
+      case 'place':placeClaim(cmd.dataset.key,true);break;
+      case 'cancel':cancelClaim();break;
+      case 'judge':judge(i,cmd.dataset.key==='true',cmd);break;
+      case 'json':jsonAction();break;
+      case 'submit':submitAction();break;
+      case 'diagnostic':
+      case 'diagnostic-close':toggleDiagnostic();break;
+      default:noteFlash('这里不是可操作对象。');
+    }
+    return;
+  }
+  const summary=el.closest('summary');
+  if (summary) {
+    noteFlash(summary.parentElement.open?'案例资料条已收起。':'案例资料条已打开。',[summary]);
+    return;
+  }
+  const field=el.closest('input[data-field],textarea[data-field],input[data-hour]');
+  if (field) {
+    const label=field.dataset.field?FIELD_INFO[field.dataset.field].label:hit(HOURS,field.dataset.hour).label;
+    noteFlash(`当前输入：${label}。`,[field]);
+    return;
+  }
+  if (el.closest('label')) return;
+  if (held?.mode==='tap') cancelClaim();
+  else noteFlash('这里不是可操作对象。',el.closest('#overlay')?[byId('diagnostic-title')]:[]);
+});
+document.addEventListener('input',e=>{
+  if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) inputEdit(e.target);
+});
+document.addEventListener('keydown',e=>{
+  if (e.key==='F9') {
+    e.preventDefault();
+    if (!e.repeat) toggleDiagnostic();
+    return;
+  }
+  const modal=!byId('overlay').hidden;
+  if (e.key==='Escape' && (modal||held)) {
+    e.preventDefault();
+    if (modal) toggleDiagnostic();
+    else cancelClaim();
+    return;
+  }
+  if (e.key==='Tab'&&modal) {
+    const stops=qa('button,[tabindex="0"]',byId('dialog'));
+    const at=stops.indexOf(document.activeElement);
+    if (at<0 || (!e.shiftKey&&at===stops.length-1) || (e.shiftKey&&at===0)) {
+      e.preventDefault();
+      focusNode(stops[e.shiftKey?stops.length-1:0]);
+    }
+  }
+});
+document.addEventListener('dragstart',e=>{
+  const card=e.target instanceof Element?e.target.closest('[data-action=take][draggable=true]'):null;
+  if (!card || !e.dataTransfer || state.active_ring!==1 || !hit(SCENES,card.dataset.id)) return;
+  e.dataTransfer.effectAllowed='move';
+  e.dataTransfer.setData('text/plain',card.dataset.id);
+  takeClaim(card.dataset.id,'native',card);
+});
+function zoneFrom(event) {
+  const zone=event.target instanceof Element?event.target.closest('[data-zone]'):null;
+  return state.active_ring===1&&zone&&byId('board')?.contains(zone)&&ACCOUNTS.some(row=>row.key===zone.dataset.zone)?zone:null;
+}
+document.addEventListener('dragover',e=>{
+  if (held?.mode!=='native') return;
+  const zone=zoneFrom(e);
+  if (!zone) {
+    setCandidate(null);
+    return;
+  }
+  e.preventDefault();
+  if (e.dataTransfer) e.dataTransfer.dropEffect='move';
+  setCandidate(zone.dataset.zone);
+});
+document.addEventListener('drop',e=>{
+  if (held?.mode!=='native') {
+    if (e.target instanceof Element && e.target.closest('#stage')) e.preventDefault();
+    return;
+  }
+  e.preventDefault();
+  const zone=zoneFrom(e);
+  if (zone) placeClaim(zone.dataset.zone,false);
+  else cancelClaim();
+});
+document.addEventListener('dragend',()=>{
+  if (held?.mode==='native') cancelClaim();
+});
+
+function reset() {
+  Object.assign(state,blankState());
+  held=null;
+  candidate=null;
+  reportCache=null;
+  lastSubmission=null;
+  lastJson=null;
+  noticeSeq=0;
+  restoreFocus=null;
+  clearTimeout(flashTimer);
+  flashTimer=0;
+  for (const node of flashNodes) node.classList.remove('flash');
+  flashNodes=[];
+  byId('overlay').hidden=true;
+  byId('f9-btn').setAttribute('aria-expanded','false');
+  byId('diagnostic-state').textContent='';
+  byId('diagnostic-report').textContent='';
+  byId('diagnostic-tests').replaceChildren();
+  byId('stage-msg').textContent='从第一环开始：选一个最能回答主问题的工具。';
+  byId('live').textContent='尚未操作。';
+  for (const info of Object.values(FIELD_INFO)) byId(info.id).value='';
+  paintStage();
+  paintTop();
+  paintPanel();
+  byId('rules').scrollTop=0;
+  byId('events').scrollTop=0;
+}
+function smoke() {
+  reset();
+  const prior=suppressOutput;
+  suppressOutput=true;
+  const baselineDownloads=downloadCalls,baselineMessages=messageCalls;
+  const steps={choice:false,drop:false,hours:false,boundary:false,submit:false,json:false};
+  const click=selector=>{
+    const node=q(selector);
+    if (!node) throw new Error('缺少流程控件');
+    node.click();
+  };
+  const input=(id,value)=>{
+    const node=byId(id);
+    if (!node) throw new Error('缺少输入控件');
+    node.value=value;
+    node.dispatchEvent(new Event('input',{bubbles:true}));
+  };
+  const scene=i=>click(`[data-action=scene][data-index="${i}"]`);
+  const tool=k=>click(`[data-action=tool][data-key="${k}"]`);
+  const ring=i=>click(`[data-action=ring][data-index="${i}"]`);
+  const take=id=>click(`[data-action=take][data-id="${id}"]`);
+  const place=k=>click(`[data-action=place][data-key="${k}"]`);
+  const boundary=(i,v)=>click(`[data-action=judge][data-index="${i}"][data-key="${v}"]`);
+  const feedback=()=>byId('live').textContent;
+  try {
+    scene(0);
+    tool('drawing');
+    const wrong=state.scene_choices[0]==='drawing'&&!state.checks.choice[0]&&
+      !!q('[data-action=tool][data-key=drawing].err')&&feedback().includes('没有优先回答')&&
+      q('[data-action=ring][data-index="1"]').getAttribute('aria-disabled')==='true';
+    ring(1);
+    const locked=state.active_ring===0&&feedback().includes('请先完成选首选工具');
+    EXPECT.tools.forEach((v,i)=>{scene(i);tool(v);});
+    steps.choice=wrong&&locked&&state.stage_pass[0]&&same(state.scene_choices,EXPECT.tools)&&byId('ring-count').textContent.includes('6／6');
+
+    ring(1);
+    take('S1');
+    const carry=!!q('[data-id=S1].held')&&feedback().includes('已拿起S1');
+    place('light');
+    const misdrop=state.account_drops[0]==='light'&&!state.checks.drop[0]&&
+      !!q('[data-zone=light] [data-id=S1].err')&&feedback().includes('错投');
+    EXPECT.accounts.forEach((v,i)=>{take(EXPECT.scenes[i]);place(v);});
+    steps.drop=carry&&misdrop&&state.stage_pass[1]&&same(state.account_drops,EXPECT.accounts)&&
+      qa('[data-id=S1]',byId('board')).length===1&&!!q('[data-zone=shape] [data-id=S1].good');
+
+    ring(2);
+    const hourInput=byId('hour-paper_total_h');
+    focusNode(hourInput);
+    input('hour-paper_total_h','0.670');
+    const precision=hourInput===byId('hour-paper_total_h')&&document.activeElement===hourInput&&
+      hourInput.getAttribute('aria-invalid')==='true'&&!state.checks.hour[3]&&feedback().includes('保留两位小数');
+    EXPECT.hourKeys.forEach((k,i)=>input('hour-'+k,EXPECT.hours[i]));
+    steps.hours=precision&&state.stage_pass[2]&&same(Object.values(state.hour_calc),EXPECT.hours)&&
+      hourInput.getAttribute('aria-invalid')==='false'&&!!byId('fig-01-05');
+
+    ring(3);
+    boundary(0,true);
+    const wrongBoundary=!!q('[data-action=judge][data-index="0"][data-key=true].err')&&!state.stage_pass[3]&&
+      state.boundary_rows[0]===true&&feedback().includes('错在');
+    EXPECT.boundary.forEach((v,i)=>boundary(i,v));
+    steps.boundary=wrongBoundary&&same(state.boundary_rows,EXPECT.boundary)&&same(state.stage_pass,[true,true,true,true])&&
+      byId('submit-btn').getAttribute('aria-disabled')==='false'&&!!q('#migration-slot .migration');
+
+    click('#submit-btn');
+    const fallback=lastSubmission?.data.user==='匿名'&&
+      lastSubmission.resultHtml.includes('<dt>姓名</dt><dd>该卡未提供</dd>')&&
+      lastSubmission.resultHtml.includes('<dt>学号</dt><dd>该卡未提供</dd>');
+    input('student-name','演练学生');
+    input('student-number','0001');
+    click('#submit-btn');
+    const final=lastSubmission;
+    steps.submit=Boolean(fallback&&final?.resultHtml.startsWith('<!doctype html>')&&
+      final.resultHtml.includes('<dt>姓名</dt><dd>演练学生</dd>')&&final.resultHtml.includes('<dt>学号</dt><dd>0001</dd>')&&
+      final.data.user==='姓名：演练学生；学号：0001'&&final.data.metrics.report_sha256===reportDigest(final.resultHtml)&&
+      feedback().includes('静默模式：未下载、未回传')&&downloadCalls===baselineDownloads&&messageCalls===baselineMessages);
+
+    click('#export-btn');
+    steps.json=Boolean(final&&lastJson&&same(Object.keys(lastJson),EXPECT.top)&&
+      same(withoutTime(lastJson),withoutTime(final.data))&&
+      lastJson.metrics.report_sha256===reportDigest(final.resultHtml)&&feedback().includes('已生成 JSON')&&
+      downloadCalls===baselineDownloads&&messageCalls===baselineMessages);
+  } catch (_) {
+    // 步骤保留实际读回值；缺少 DOM 工件的步骤不得记为已通过。
+  } finally {
+    suppressOutput=prior;
+  }
+  return {ok:Object.values(steps).every(v=>v===true),steps};
+}
+buildNav();
+reset();
+window.__LAB={
+  id:ID,ver:VER,state,selftest,export:exportLab,
+  debug:{reset,smoke,extra,ruleChoice,ruleDrop,ruleHour,ruleBoundary,evaluate,reportDigest,targetOrigin}
+};
+}());
+</script>
+</body>
+</html>

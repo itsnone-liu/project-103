@@ -22,7 +22,8 @@ CSV = ROOT / "课程课件完成情况台账_v1.csv"
 
 FIVE = [("设计表达", "DEX"), ("构成", "GC"), ("计算机辅助设计", "CAD"),
         ("设计概论", "GLN"), ("装饰材料与构造", "ZSG"), ("室内环境设计初步", "INE"),
-        ("景观设计基础", "LS"), ("专业制图", "DRW2"), ("专业效果图", "XGT")]
+        ("景观设计基础", "LS"), ("专业制图", "DRW2"), ("专业效果图", "XGT"),
+        ("模型制作", "MZ")]
 
 EXAM_SHORT = {
     "设计制图": "大纲/样卷/答案/题库/随堂",
@@ -58,7 +59,7 @@ LAB_SHORT = {
     "构成（平面、色彩、立体）": "12卡", "装饰材料与构造": "12卡",
     "室内环境设计初步": "12卡",
     "景观设计基础": "12卡",
-    "专业制图": "12卡", "专业效果图": "12卡", "模型制作": "未立项",
+    "专业制图": "12卡", "专业效果图": "12卡", "模型制作": "6/12卡",
 }
 
 STATUS_SHORT = {
@@ -82,7 +83,7 @@ STATUS_SHORT = {
     "室内环境设计初步": "全链齐（读本/考务/随堂/视频62/线上实践12卡）",
     "景观设计基础": "教材/考务/随堂/视频62/线上实践12卡",
     "专业制图": "全链齐（视频 61/61＋随堂 61 题，2026-12-21）",
-    "模型制作": "全链齐（视频 62/62＋随堂 62 题，2026-12-21；缺教师手册／线上实践未立项）",
+    "模型制作": "全链齐（视频 62/62＋随堂 62 题＋线上实践 6/12 卡，2026-12-21；缺教师手册／L07—L12 待产）",
     "专业效果图": "视频线在产 31/61（B1 16＋B2 15，2026-12-21；余 B3 15＋B4 15＝30 段）",
 }
 
@@ -133,6 +134,7 @@ def three_test(course: str) -> str:
     r.update(jload(HERE / "ine_3test_result.json", {}) or {})
     r.update(jload(HERE / "ls_3test_result.json", {}) or {})
     r.update(jload(HERE / "xgt_3test_result.json", {}) or {})
+    r.update(jload(HERE / "mz_3test_result.json", {}) or {})
     for f in ("drw2_3result.json", "drw2_456_3result.json", "drw2_712_3result.json"):
         r.update(jload(HERE / f, {}) or {})
     ids = [s["id"] for s in QUEUE if s.get("course") == course]
@@ -192,6 +194,7 @@ def build() -> str:
             inprog.append(f"{r[0]} {done}/{target}")
     exam_covered = sum(1 for r in rows if r[6].strip())
     lab_count = sum(1 for r in rows if LAB_SHORT.get(r[0]) in ("12卡", "15卡", "16卡"))
+    lab_partial = [f"{r[0]} {LAB_SHORT[r[0]]}" for r in rows if LAB_SHORT.get(r[0]) == "6/12卡"]
     quiz_count = sum(1 for r in rows if LAB_SHORT.get(r[0]) == "章节测验")
     pending_count = sum(1 for r in rows if LAB_SHORT.get(r[0]) == "待立项")
     plan_count = sum(1 for r in rows if r[0] not in ("光与色彩", "环境心理学"))
@@ -201,10 +204,12 @@ def build() -> str:
              f"> 权威源：课程课件完成情况台账（MD/CSV）＋ `queue.json`/`labgen_result.json`＋视觉审计＋网盘 manifest", "",
              f"## 一、总览（{now[:10]} 口径）", "",
              f"- **课程**：{total} 门；**视频成片**：{video_total} 段；**批量成片**：{batch} 门；**分段方案**：{plan_count} 门；**在产**：{len(inprog)} 门" + (f"（{'；'.join(inprog)}）" if inprog else "") + "。",
-             f"- **题库/考核材料**：{exam_covered}/{total} 门；**线上实践**：{lab_count} 门；**章节测验/二选一**：{quiz_count} 门；**待立项**：{pending_count} 门。",
+             f"- **题库/考核材料**：{exam_covered}/{total} 门；**线上实践**：{lab_count} 门"
+             + (f"（＋在产 {'；'.join(lab_partial)}）" if lab_partial else "")
+             + f"；**章节测验/二选一**：{quiz_count} 门；**待立项**：{pending_count} 门。",
              f"- **网盘课程目录**：{total} 门，根路径 `/apps/ss2archive/103/`。",
              "",
-             "## 二、线上实践批次（2026-12-10 五门＋2026-12-19 室内环境设计初步／景观设计基础＋2026-12-20 专业制图／专业效果图，均已收官）", "",
+             "## 二、线上实践批次（2026-12-10 五门＋2026-12-19 室内环境设计初步／景观设计基础＋2026-12-20 专业制图／专业效果图，均已收官；2026-12-21 模型制作首批 L01—L06＝6/12 在产，L07—L12 待产）", "",
              "| 课程 | 门禁 pass | 视觉浅底 | 三场景实测 | 网盘归档 |",
              "|---|---|---|---|---|"]
     for course, _ in FIVE:

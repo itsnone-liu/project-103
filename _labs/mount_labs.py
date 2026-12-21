@@ -148,6 +148,8 @@ def route_of(spec: dict) -> str:
         return f"/drw2lab/{spec['page']}"
     if spec["course"] == "专业效果图":
         return f"/xgtlab/{spec['page']}"
+    if spec["course"] == "模型制作":
+        return f"/mzlab/{spec['page']}"
     return f"/isd-{spec['id'].lower().replace('isd-', '', 1)}.html"
 
 
@@ -258,6 +260,9 @@ def build_block() -> str:
         ("专业效果图", "XGT", "xgtlab", "xgt",
          "《专业效果图》线上实践 · 实验目录",
          "配套读本 v1.0（14731，认知 4＋表现 4＋成图 4，12 章）· 一章一实验 · 青禾巷 17 号冻结包（视高 1500／视距 4200／出图 1:25／60/30/10／40 分钟三重闸 15/15/10／A3 内框 390×267，CP1—CP6 作业链）只引用不另编 · L12 只串不重算 · 白底浅青灰（与课程配图一致）；平台回传 COURSE_PRACTICE_SUBMIT。"),
+        ("模型制作", "MZ", "mzlab", "mz",
+         "《模型制作》线上实践 · 实验目录",
+         "配套读本 v1.0（05420，12 章）· 一章一实验 · 青禾巷一案三模冻结包（甲 1:100 底盘 400×240／乙 1:50 底盘 140×380／丙 1:25 底盘 240×300；草模 4h·研究模 16h·表现模 40h；预算 甲 40／乙 60／丙 120 元，CP1—CP6 作业链）只引用不另编 · 首批 L01—L06 · 白底浅青灰（与课程配图一致）；平台回传 COURSE_PRACTICE_SUBMIT。"),
     ]
 
     def _short(name: str) -> str:
