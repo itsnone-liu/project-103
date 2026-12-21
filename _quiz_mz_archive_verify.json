@@ -1,0 +1,22 @@
+{
+  "remote": "/apps/ss2archive/103/模型制作/随堂",
+  "remote_files": 2,
+  "files": [
+    {
+      "name": "随堂测验题_v1.md",
+      "bytes": 52634,
+      "sha256": "518b3a0e27b4f0e6f795bc13af2e02a392b96ff6bf8038b77373d76e70a70841"
+    },
+    {
+      "name": "manifest_suitang.json",
+      "bytes": 213,
+      "sha256": "eb2ef9a2481f058e1df1fe02c94a440d9b1cd18711ff20bde35a9cd0b9cbfd3d"
+    }
+  ],
+  "verified_files": 2,
+  "expected_files": 2,
+  "verified_bytes": 52847,
+  "expected_bytes": 52847,
+  "sha_match": true,
+  "pass": true
+}

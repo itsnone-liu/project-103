@@ -1,0 +1,31 @@
+{
+  "course": "模型制作",
+  "segments": 62,
+  "questions": 62,
+  "dan": 38,
+  "jian": 24,
+  "md_bytes": 52634,
+  "md_sha256": "518b3a0e27b4f0e6f795bc13af2e02a392b96ff6bf8038b77373d76e70a70841",
+  "time_ratio_min": 0.4002,
+  "time_ratio_max": 0.6984,
+  "sent_min": 21,
+  "sent_max": 41,
+  "sections": 62,
+  "index_rows": 62,
+  "banned": [],
+  "software": [],
+  "english_tokens": [
+    "CNC",
+    "CP",
+    "MM",
+    "SS",
+    "audio",
+    "json",
+    "mz",
+    "texts",
+    "timing",
+    "topic"
+  ],
+  "problems": [],
+  "pass": true
+}
