@@ -22,7 +22,7 @@ CSV = ROOT / "课程课件完成情况台账_v1.csv"
 
 FIVE = [("设计表达", "DEX"), ("构成", "GC"), ("计算机辅助设计", "CAD"),
         ("设计概论", "GLN"), ("装饰材料与构造", "ZSG"), ("室内环境设计初步", "INE"),
-        ("景观设计基础", "LS")]
+        ("景观设计基础", "LS"), ("专业制图", "DRW2"), ("专业效果图", "XGT")]
 
 EXAM_SHORT = {
     "设计制图": "大纲/样卷/答案/题库/随堂",
@@ -45,6 +45,8 @@ EXAM_SHORT = {
     "室内环境设计初步": "考纲/题库240/样卷A·B/随堂62",
     "景观设计基础": "考纲/样卷/答案/题库360",
     "专业制图": "教学纲要/阶段练习卷/参考答案/练习题库240/随堂61",
+    "模型制作": "考纲/样卷A·B/答案/题库240",
+    "专业效果图": "教学纲要/阶段练习卷/参考答案/题库240/答案CSV",
 }
 
 LAB_SHORT = {
@@ -56,6 +58,7 @@ LAB_SHORT = {
     "构成（平面、色彩、立体）": "12卡", "装饰材料与构造": "12卡",
     "室内环境设计初步": "12卡",
     "景观设计基础": "12卡",
+    "专业制图": "12卡", "专业效果图": "12卡", "模型制作": "未立项",
 }
 
 STATUS_SHORT = {
@@ -79,8 +82,8 @@ STATUS_SHORT = {
     "室内环境设计初步": "全链齐（读本/考务/随堂/视频62/线上实践12卡）",
     "景观设计基础": "教材/考务/随堂/视频62/线上实践12卡",
     "专业制图": "全链齐（视频 61/61＋随堂 61 题，2026-12-21）",
-    "模型制作": "视频线批产中（B1 十七段已出，2026-12-18）",
-    "专业效果图": "视频线一期（种子 1/61 已出，2026-12-20）",
+    "模型制作": "全链齐（视频 62/62，2026-12-19；缺教师手册／线上实践未立项）",
+    "专业效果图": "视频线在产 31/61（B1 16＋B2 15，2026-12-21；余 B3 15＋B4 15＝30 段）",
 }
 
 EXAM_ARCHIVE = [
@@ -129,6 +132,9 @@ def three_test(course: str) -> str:
     r.update(jload(HERE / "next3_3test_result.json", {}) or {})
     r.update(jload(HERE / "ine_3test_result.json", {}) or {})
     r.update(jload(HERE / "ls_3test_result.json", {}) or {})
+    r.update(jload(HERE / "xgt_3test_result.json", {}) or {})
+    for f in ("drw2_3result.json", "drw2_456_3result.json", "drw2_712_3result.json"):
+        r.update(jload(HERE / f, {}) or {})
     ids = [s["id"] for s in QUEUE if s.get("course") == course]
     got = {k for k in ids if isinstance(r.get(k), dict) and r[k].get("pass")}
     if not got:
@@ -137,23 +143,21 @@ def three_test(course: str) -> str:
 
 
 def archive_stat(course: str) -> str:
-    pfx = dict(FIVE)[course][:3].lower()
+    pfx = dict(FIVE)[course].lower()
     mf = jload(HERE / f"_{pfx}_manifest.json", None) or {}
     n = len(mf.get("files", [])) if mf else 0
     return f"{n} 件" if n else "—"
 
 
 def video_nums(row: list[str]) -> str:
-    # 优先用「a/b」显式口径（避免把年份 2026 当段数）
+    # 优先用「a/b」显式口径（避免把年份 2026 当段数）；2026-12-21 起 CSV 视频已出片列统一以「已出/目标」开头
     m = re.match(r"\s*(\d+)\s*/\s*(\d+)", row[4])
     if m:
         return f"{int(m.group(1))}/{int(m.group(2))}"
-    if row[0] == "专业效果图":
-        return "1/61"
     done = re.search(r"(\d+)", row[4])
     done_n = int(done.group(1)) if done else 0
-    if row[0] in ("设计概论", "室内环境设计初步"):
-        target_n = 62
+    if row[0] in ("设计概论", "室内环境设计初步", "专业效果图"):
+        target_n = 61 if row[0] == "专业效果图" else 62
     else:
         target = re.search(r"(\d+)", row[5])
         target_n = int(target.group(1)) if target else 0
@@ -200,7 +204,7 @@ def build() -> str:
              f"- **题库/考核材料**：{exam_covered}/{total} 门；**线上实践**：{lab_count} 门；**章节测验/二选一**：{quiz_count} 门；**待立项**：{pending_count} 门。",
              f"- **网盘课程目录**：{total} 门，根路径 `/apps/ss2archive/103/`。",
              "",
-             "## 二、线上实践批次（2026-12-10 五门＋2026-12-19 室内环境设计初步＋景观设计基础，均已收官）", "",
+             "## 二、线上实践批次（2026-12-10 五门＋2026-12-19 室内环境设计初步／景观设计基础＋2026-12-20 专业制图／专业效果图，均已收官）", "",
              "| 课程 | 门禁 pass | 视觉浅底 | 三场景实测 | 网盘归档 |",
              "|---|---|---|---|---|"]
     for course, _ in FIVE:
