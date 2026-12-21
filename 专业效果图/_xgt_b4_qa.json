@@ -1,0 +1,142 @@
+{
+ "batch": "B4",
+ "ok": 15,
+ "n": 15,
+ "fail": [],
+ "durs": [
+  298.04,
+  299.17,
+  299.46,
+  298.08,
+  297.62,
+  288.96,
+  292.71,
+  306.54,
+  293.58,
+  296.58,
+  286.0,
+  299.5,
+  291.83,
+  294.29,
+  292.25
+ ],
+ "dur_min": 286.0,
+ "dur_max": 306.54,
+ "dur_total": 4434.61,
+ "total_mb": 278.4,
+ "token_by_stage": {
+  "decide_stepA": {
+   "prompt": 91009,
+   "completion": 6095,
+   "total": 97104
+  },
+  "decide_stepB": {
+   "prompt": 20980,
+   "completion": 9941,
+   "total": 30921
+  },
+  "codegen": {
+   "prompt": 138284,
+   "completion": 261280,
+   "total": 399564
+  },
+  "codegen_retry_subtitle_gate": {
+   "prompt": 9326,
+   "completion": 19291,
+   "total": 28617
+  }
+ },
+ "token_total": 556206,
+ "segments": [
+  {
+   "seg": "xgt-10-01",
+   "pass": true,
+   "dur": 298.04,
+   "bytes": 34475534
+  },
+  {
+   "seg": "xgt-10-02",
+   "pass": true,
+   "dur": 299.17,
+   "bytes": 19263356
+  },
+  {
+   "seg": "xgt-10-03",
+   "pass": true,
+   "dur": 299.46,
+   "bytes": 19625505
+  },
+  {
+   "seg": "xgt-10-04",
+   "pass": true,
+   "dur": 298.08,
+   "bytes": 25992205
+  },
+  {
+   "seg": "xgt-10-05",
+   "pass": true,
+   "dur": 297.62,
+   "bytes": 23256447
+  },
+  {
+   "seg": "xgt-11-01",
+   "pass": true,
+   "dur": 288.96,
+   "bytes": 14847414
+  },
+  {
+   "seg": "xgt-11-02",
+   "pass": true,
+   "dur": 292.71,
+   "bytes": 18777005
+  },
+  {
+   "seg": "xgt-11-03",
+   "pass": true,
+   "dur": 306.54,
+   "bytes": 14344339
+  },
+  {
+   "seg": "xgt-11-04",
+   "pass": true,
+   "dur": 293.58,
+   "bytes": 15266615
+  },
+  {
+   "seg": "xgt-11-05",
+   "pass": true,
+   "dur": 296.58,
+   "bytes": 16568994
+  },
+  {
+   "seg": "xgt-12-01",
+   "pass": true,
+   "dur": 286.0,
+   "bytes": 16265563
+  },
+  {
+   "seg": "xgt-12-02",
+   "pass": true,
+   "dur": 299.5,
+   "bytes": 14443316
+  },
+  {
+   "seg": "xgt-12-03",
+   "pass": true,
+   "dur": 291.83,
+   "bytes": 16264377
+  },
+  {
+   "seg": "xgt-12-04",
+   "pass": true,
+   "dur": 294.29,
+   "bytes": 14396467
+  },
+  {
+   "seg": "xgt-12-05",
+   "pass": true,
+   "dur": 292.25,
+   "bytes": 14640753
+  }
+ ]
+}
