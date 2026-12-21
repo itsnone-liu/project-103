@@ -1,0 +1,29 @@
+{
+  "course": "专业制图",
+  "segments": 61,
+  "questions": 61,
+  "dan": 37,
+  "jian": 24,
+  "md_bytes": 41973,
+  "md_sha256": "48b38e8c1f64536f051c15a98274107b744cbbe2dcdf6abf3cd30c5ebcc29164",
+  "time_ratio_min": 0.2327,
+  "time_ratio_max": 0.826,
+  "sent_min": 14,
+  "sent_max": 47,
+  "sections": 61,
+  "index_rows": 61,
+  "banned": [],
+  "software": [],
+  "english_tokens": [
+    "MM",
+    "SS",
+    "audio",
+    "json",
+    "texts",
+    "timing",
+    "topic",
+    "zt"
+  ],
+  "problems": [],
+  "pass": true
+}

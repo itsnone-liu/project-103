@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 """_quiz_validate.py — 用法：
-  python _quiz_validate.py <cad|gc|dex> [seg1 seg2 ...]     # 校验（无 seg 则全量）
+  python _quiz_validate.py <cad|gc|dex|gl> [seg1 seg2 ...]     # 校验（无 seg 则全量）
   python _quiz_validate.py <course> --plan                   # 只打印题型配额分配
 """
 import sys
+
+sys.path.insert(0, r"D:\qjcNetDiskDownload\deepseek-harness\project\103")
 
 from _quiz_lib import qtype_plan, seg_list, validate
 

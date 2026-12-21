@@ -1,0 +1,22 @@
+{
+  "remote": "/apps/ss2archive/103/专业制图/随堂",
+  "remote_files": 2,
+  "files": [
+    {
+      "name": "随堂测验题_v1.md",
+      "bytes": 41973,
+      "sha256": "48b38e8c1f64536f051c15a98274107b744cbbe2dcdf6abf3cd30c5ebcc29164"
+    },
+    {
+      "name": "manifest_suitang.json",
+      "bytes": 213,
+      "sha256": "6ad6dcab6624823ff8c0e23c2688059b1edac423148f3a54348c0a367448c1d0"
+    }
+  ],
+  "verified_files": 2,
+  "expected_files": 2,
+  "verified_bytes": 42186,
+  "expected_bytes": 42186,
+  "sha_match": true,
+  "pass": true
+}
