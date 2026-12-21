@@ -1,0 +1,1381 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MZ-L10 · 组装工序排序</title>
+<style>
+:root{color-scheme:light;--paper:#E4EFEC;--card:#F1F6F4;--ink:#253736;--sub:#3D5450;--muted:#5B7370;--line:#8AA3A0;--jade:#0E7C6B;--blue:#205F8E;--err:#C0392B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%;min-width:0}
+button,input,select,textarea,summary{border-radius:6px}
+button{cursor:pointer;background:var(--card);border:1px solid var(--muted);padding:5px 9px}
+button:hover{border-color:var(--blue);color:var(--blue)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+input,select,textarea{background:var(--card);border:1px solid var(--muted);padding:5px 7px;width:100%}
+textarea{resize:vertical;min-height:64px}
+small,.small{font-size:12px;color:var(--sub)}
+.mono,.slotno,.stamp,pre,.glue-text,output{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.top{background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding:12px clamp(12px,2vw,28px)}
+.top h1{font-size:25px;line-height:1.2;letter-spacing:.04em}
+.eyebrow{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.08em}
+.actions,.progress{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.progress{margin-inline-end:5px;font-size:12px}
+.progress svg{width:38px;height:38px;display:block}
+#meter{stroke:var(--jade);transform:rotate(-90deg);transform-origin:20px 20px}
+.primary{border:2px solid var(--jade);color:var(--jade);font-weight:700}
+main{display:grid;grid-template-columns:260px minmax(0,1fr) 300px;gap:12px;max-width:1760px;margin:auto;padding:12px;align-items:start}
+main>aside,main>section{min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow-wrap:anywhere}
+#task,#panel{padding:13px}
+#task>*+*,#panel>*+*{margin-top:12px}
+h2{font-size:18px}
+h3{font-size:14px}
+.task-list{padding-left:1.5em}
+.task-list li+li{margin-top:3px}
+.note,.preview{border-left:3px solid var(--blue);padding:7px 9px;background:var(--paper);color:var(--sub);border-radius:3px}
+summary{cursor:pointer;color:var(--blue);font-weight:650}
+details p{margin-top:7px}
+#stage{position:relative;padding:12px;container-type:inline-size}
+.rings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-bottom:9px}
+.rings button{text-align:left;line-height:1.3;padding:6px;min-height:55px;display:grid;align-content:start;gap:2px}
+.rings small{font-size:11px}
+.rings [aria-current="step"]{background:var(--paper);border:2px solid var(--blue);padding:5px;color:var(--blue)}
+.rings .done small{color:var(--jade);font-weight:700}
+.rings [aria-disabled="true"]{border-style:dashed}
+#stageNote{border:1px solid var(--line);border-left:3px solid var(--blue);background:var(--paper);color:var(--blue);padding:6px 9px;border-radius:5px;min-height:35px;font-size:13px}
+.stage-head{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:9px 0 7px}
+.stage-head h2{font-size:19px}
+.maprow{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);align-items:center;gap:8px;margin-bottom:8px}
+.maprow svg{width:100%;height:auto;max-height:80px;display:block;background:var(--paper);border-radius:5px}
+.prep{display:flex;gap:4px;flex-wrap:wrap}
+.prep span{border:1px dashed var(--muted);border-radius:4px;background:var(--paper);padding:2px 6px;color:var(--sub);font-size:12px}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;align-items:start}
+.zone{border:1px solid var(--line);padding:7px;border-radius:7px;background:var(--paper);min-width:0}
+.zone h3{margin-bottom:5px}
+.zone>p{margin-bottom:5px}
+.slotlist,.poollist{display:grid;gap:3px}
+.tile{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px;min-height:34px;background:var(--card);border:1px solid var(--muted);border-radius:5px;padding:2px;align-items:stretch}
+.tile.empty{border-style:dashed}
+.tile.slot{grid-template-columns:23px 24px minmax(0,1fr) auto}
+.slotno,.badge{align-self:center;text-align:center;font-size:12px}
+.badge{font-size:11px;padding-right:3px;color:var(--sub)}
+.badge.good{color:var(--jade);font-weight:700}
+.badge.err{color:var(--err);border-bottom:1px solid var(--err)}
+.tile>button{background:transparent;border:0;text-align:left;line-height:1.13;padding:3px 2px;border-radius:3px;font-size:13px;font-weight:650}
+.tile .glue-text{display:block;font-weight:400;font-size:11px;color:var(--sub);margin-top:2px}
+.grip{display:grid;place-items:center;touch-action:none;user-select:none;cursor:grab;color:var(--blue);border-right:1px solid var(--line);border-radius:3px;font-size:16px}
+.grip:active{cursor:grabbing}
+.grip.blank{cursor:default;touch-action:auto}
+.selected,.ghostback{outline:2px dashed var(--blue);outline-offset:-2px;background:var(--paper)}
+.droptarget{outline:2px solid var(--blue);outline-offset:0}
+#dragGhost{position:fixed;z-index:5;pointer-events:none;left:0;top:0;border:2px dashed var(--blue);background:var(--paper);border-radius:6px;padding:5px 8px;max-width:215px;color:var(--blue);font-size:13px}
+.flash{box-shadow:0 0 0 2px var(--blue)}
+#poolReturn{margin-top:6px}
+.order-msg{border-left:3px solid var(--blue);background:var(--paper);border-radius:4px;padding:7px 9px;margin-top:7px;font-size:13px}
+.order-msg.err,.errbox{border-left-color:var(--err)}
+.err-label,.badtext{color:var(--err);font-weight:700}
+.righttext{color:var(--jade);font-weight:700}
+#reasonArea{margin-top:9px}
+.question-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+.question{display:grid;align-content:start;gap:4px;padding:7px;border:1px solid var(--line);border-radius:6px;min-width:0}
+.question label{font-size:13px;font-weight:650}
+.q-feedback{font-size:12px;color:var(--sub)}
+.q-feedback b{display:block}
+.q-feedback small{display:block}
+.fieldline{display:flex;align-items:center;gap:5px}
+.fieldline span{flex:none;font-size:12px;color:var(--sub)}
+.preview{margin-top:8px}
+.preview dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 8px;margin:5px 0 0}
+.preview dd{margin:0}
+#panel section{border-top:1px solid var(--line);padding-top:8px}
+#identityBox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+#identityBox label,#teacher label{font-size:12px;display:block}
+#identityBox input,#teacher input,#teacher textarea{display:block;margin-top:3px}
+#teacher label+label{margin-top:5px}
+#live{margin-top:4px;font-size:13px}
+#rulesText{list-style:none;padding:0;display:grid;gap:5px;margin-top:5px;font-size:13px}
+#rulesText li{border-left:2px solid var(--blue);padding-left:6px}
+#rulesText li.errbox{border-left-color:var(--err)}
+#rulesText small{display:block}
+#eventList{max-height:225px;overflow:auto;margin:5px 0 0;padding:0;list-style:none;font-size:12px}
+#eventList li{border-top:1px solid var(--line);padding:3px 0}
+.stamp{color:var(--blue);display:inline-block;margin-right:6px}
+#inspect{position:absolute;z-index:4;inset:0 auto auto 0;width:100%;min-height:100%;background:var(--paper);border:2px solid var(--blue);border-radius:9px;padding:12px}
+.inspect-head{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap}
+#inspect table{width:100%;border-collapse:collapse;background:var(--card);font-size:12px;margin:7px 0}
+#inspect caption{text-align:left;margin-bottom:3px}
+#inspect td,#inspect th{text-align:left;border:1px solid var(--line);padding:3px 5px}
+#inspect pre{border:1px solid var(--line);background:var(--card);border-radius:5px;font-size:11px;white-space:pre-wrap;overflow:auto;max-height:170px;padding:6px}
+@media(max-width:1099px){main{grid-template-columns:minmax(0,1fr)}#identityBox{max-width:540px}}
+@media(max-width:560px){.rings{grid-template-columns:repeat(2,minmax(0,1fr))}.top h1{font-size:21px}}
+@container(max-width:490px){.board,.question-grid,.maprow{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><div class="eyebrow">模型制作 / <span class="mono">MZ-L10</span> / CP5 前置练习</div><h1>组装工序排序</h1></div>
+  <div class="actions">
+    <div class="progress">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#8AA3A0" stroke-width="3"/><circle id="meter" cx="20" cy="20" r="15" pathLength="5" stroke-dasharray="0 5" stroke-width="3" fill="none"/></svg>
+      <output id="progressText" aria-label="已完成环数">0 / 5 环</output>
+    </div>
+    <button id="jsonBtn" type="button">导出 JSON</button>
+    <button id="submitBtn" class="primary" type="button">提交 HTML</button>
+    <button id="resetBtn" type="button">重置</button>
+    <button id="inspectBtn" type="button" aria-controls="inspect" aria-expanded="false">F9 自检</button>
+  </div>
+</header>
+<main>
+  <aside id="task" aria-labelledby="taskTitle">
+    <p class="eyebrow">任务卡 · 第10章</p>
+    <h2 id="taskTitle">接手闻笛的组装台</h2>
+    <p>青禾巷咖啡店乙模的墙组、地形和园路单看都做完了，合起来却接不上。你第一次负责合拢：先定谁能落位，再写清基准，把备料与安装分开，最后选证据和处置。</p>
+    <div><h3>本轮交付</h3><ol class="task-list"><li>排一条唯一的安装链。</li><li>说明基准与先后。</li><li>区分等胶和离台备料。</li><li>为验收选择相应证据与处置。</li></ol></div>
+    <div class="note"><h3>如何操作</h3><p>点卡再点槽，或用 <span class="mono">⠿</span> 手柄拖放。Tab 移动焦点，Enter 或空格选放，Esc 取消。每环可点「核对本环」定位首错；通过后手动点下一环。</p></div>
+    <div><h3>口径声明</h3><p class="small">读本：第10章《建筑与外环境模型：底盘、地形与组装》。十步唯一序只适用于本章乙模算例，不套作甲模安装流程。本卡不引用国标作判定，不给真实工程验收结论或总分。</p><p class="small">胶种、工艺时窗和工艺阈值：教学常用值。案例、算例及模拟读数：教学假设。产品实测、官方未确认事项与工艺适用性：须核验；查厂家资料并现场试做。</p></div>
+    <details id="refDrawer"><summary>案例与 CP5 参考抽屉</summary>
+      <p><b>乙模：</b><span class="mono">1:50</span>，底盘 <span class="mono">140×380 mm</span>，建筑外包 <span class="mono">120×298 mm</span>，墙板 <span class="mono">5 mm PVC</span>，剖切屋顶可开合，以地台为基准件（教学假设；bible §4）。</p>
+      <p><b>甲模：</b><span class="mono">1:100</span>，底盘 <span class="mono">400×240 mm</span>，EPS <span class="mono">5 mm×3 层</span>。削平的第一层为先落位件；建筑坐第二层削平面，第二层只是标高接口，不是另一个零点（教学假设；bible §4、第10章 §10.1、§10.4）。</p>
+      <p><b>园路：</b>冻结主园路宽 <span class="mono">24 mm</span>；§10.4 独立示例实宽 <span class="mono">3 m</span> 对应模型宽 <span class="mono">30 mm</span>，两者不互换（教学假设）；示例卡纸厚 <span class="mono">2 mm</span> (教学常用值)。</p>
+      <p><b>核尺：</b>模型人 <span class="mono">17 mm</span>、路灯 <span class="mono">40 mm</span>、座凳 <span class="mono">4.5 mm</span>、围栏立柱 <span class="mono">12 mm</span>、香樟树冠 <span class="mono">80 mm</span> (教学假设)。</p>
+      <p><b>种植账：</b><span class="mono">960 ㎡÷64 ㎡/棵＝15 棵</span>乔木，灌木 <span class="mono">40 丛</span>、人 <span class="mono">6 名</span>、车 <span class="mono">2 辆</span> (教学假设)。这是图面数量，不是研究档采购单。</p>
+      <p><b>线下：</b>CP5 任选 A 乙模单体或 B 甲模种植配景。提交成品照远、中、近，工序照 <span class="mono">≥6 张</span>，材料工时账 <span class="mono">1 页</span>；本章另需组装检查单 <span class="mono">10 行</span>（教学任务要求）。线上报告不替代这些材料，可随 CP6 制作档案归档。</p>
+    </details>
+    <p class="small">课程身份：<span class="mono">05420</span>《模型制作》，<span class="mono">6 学分</span>、笔试（已核实）。</p>
+  </aside>
+  <section id="stage" aria-labelledby="ringTitle">
+    <nav class="rings" id="rings" aria-label="任务环"></nav>
+    <div id="stageNote" aria-hidden="true">蓝注 · 从卡池取卡，先核最前面的安装依赖。</div>
+    <div class="stage-head"><h2 id="ringTitle" tabindex="-1"></h2><button id="checkBtn" type="button">核对本环</button></div>
+    <div id="work"></div>
+    <section id="inspect" aria-labelledby="inspectTitle" hidden>
+      <div class="inspect-head"><h2 id="inspectTitle">F9 · 只读自检</h2><button id="closeInspect" type="button">关闭自检</button></div>
+      <table><caption id="testCaption"></caption><thead><tr><th>检查项</th><th>结果</th><th>子用例</th></tr></thead><tbody id="testRows"></tbody></table>
+      <h3>当前状态</h3><pre id="statePreview" tabindex="0"></pre>
+      <h3>导出预览（前 400 字符）</h3><pre id="exportPreview" tabindex="0"></pre>
+    </section>
+  </section>
+  <aside id="panel" aria-label="记录与反馈">
+    <div id="identityBox">
+      <label>姓名<input id="studentName" type="text" autocomplete="name" spellcheck="false" maxlength="80"></label>
+      <label>学号<input id="studentId" type="text" autocomplete="off" spellcheck="false" maxlength="80"></label>
+    </div>
+    <section aria-labelledby="observeTitle"><h2 id="observeTitle">01 · 观察层</h2><p id="observations" class="small"></p><p id="live" role="status" aria-live="polite" aria-atomic="true">等待操作。卡池已就绪，安装槽尚空。</p></section>
+    <section aria-labelledby="rulesTitle"><h2 id="rulesTitle">02 · 规则建议层</h2><ul id="rulesText"></ul></section>
+    <section id="teacher" aria-labelledby="teacherTitle"><h2 id="teacherTitle">03 · 教师判断层</h2><p class="small">留待手填，程序不评分。</p>
+      <label>评语<textarea id="teacherComment" rows="2" maxlength="3000"></textarea></label>
+      <label>署名<input id="teacherBy" type="text" autocomplete="off" maxlength="80"></label>
+    </section>
+    <section aria-labelledby="logTitle"><h2 id="logTitle">记录列表</h2><p class="small">最近 12 条；导出保留全部。</p><ol id="eventList"></ol></section>
+  </aside>
+</main>
+<div id="dragGhost" aria-hidden="true" hidden></div>
+<script>
+(() => {
+'use strict';
+const ID='MZ-L10', VER='1.0';
+const $=id=>document.getElementById(id);
+const all=(sel,root=document)=>Array.from(root.querySelectorAll(sel));
+const own=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
+const copy=x=>JSON.parse(JSON.stringify(x));
+const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const map=(keys,fn)=>Object.fromEntries(keys.map(k=>[k,fn(k)]));
+const freeze=x=>{
+  if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x);}
+  return x;
+};
+const CARDS=freeze([
+  ['S01','底盘画基准线','—','—','从同一厂边搬线，十字线双端可见','无线不落','§10.1、§10.2'],
+  ['S02','地台落位','PVA','30 分钟／过夜档','底盘轴线与地坪线','重件先落·基准件','§10.1、§10.2'],
+  ['S03','墙组立位','UHU','15 分钟','地台已对线落位，提供统一落位基准','结构先于表皮','§10.2、§10.3'],
+  ['S04','直角与对角线检','—','—','墙组可检；L 形内外角已即检，合围后查方正','即检','§10.2、§10.3'],
+  ['S05','窗带门窗入位','UHU','15 分钟','墙组直角、方正有检查记录','表皮层','§10.2、§10.3'],
+  ['S06','销顶合盖','无胶','—','本表主体门窗工序完成，销顶可试合','可拆件','§10.2、§10.3'],
+  ['S07','地形接缝','PVA','30 分钟','本表主体完成，回地坪基准检查外环境接缝','外环境骨架','§10.2、§10.4'],
+  ['S08','园路铺设','PVA','30 分钟','地形接口与道路标高可对接','标高对基准','§10.2、§10.4'],
+  ['S09','配景种植','PVA／热熔','15 分钟','重件和园路已就位，进入怕碰件工序','怕碰的最后','§10.2、§10.4'],
+  ['S10','验收记录','—','—','配景按图落位，可完成三表与基准复测','当天过表','§10.2、§10.6']
+].map(([id,title,adhesive,wait,dependency,law,section])=>({id,title,adhesive,wait,dependency,law,section})));
+const SEQ=freeze(CARDS.map(c=>c.id));
+const CARD=freeze(Object.fromEntries(CARDS.map(c=>[c.id,c])));
+const SHUFFLE=freeze(['S07','S03','S09','S01','S06','S10','S04','S08','S02','S05']);
+const LAW_MENU=freeze([...new Set(CARDS.map(c=>c.law))].map(s=>[s,s]));
+const KINDS=[['plane','基准面'],['line','基准线'],['piece','基准件']];
+const PIECES=[['platform',CARD.S02.title.replace('落位','')],['eps_first','削平的第一层 EPS 面'],['eps_second','建筑所坐第二层削平面']];
+const TOLS=[['0.3','0.3 mm'],['1','1 mm'],['2','2 mm']];
+const MODES=[['pre','前置'],['parallel','可并行'],['no','不可提前']];
+const TABLES=[['vertical','垂直表'],['square','方正表'],['seam','通缝表']];
+const ACTIONS=[['hide','可藏且记录'],['fix','可修：轻掰回位、补夹 15 分钟'],['dismantle','必须拆']];
+const SUB_BASIS=freeze({A:'第10章 §10.3，L 形内外角即检后才立第三面',B:'第10章 §10.1、§10.2，基准件先落且怕碰件后装'});
+const makeQ=(id,prompt,options,yes,no,good,bad,basis)=>({id,prompt,options,yes,no,good,bad,basis});
+const WHY=freeze([
+  makeQ('W1',`${CARD.S02.title}为什么先于${CARD.S03.title}？`,[['datum','基准件锁定零点，错位会带动墙组返工'],['fast','因为胶干得快'],['sight','墙可先凭目测找齐']], 'datum','fast','说清了基准件先行与返工代价。','胶快或目测不能提供统一落位基准。','第10章 §10.1、§10.2'),
+  makeQ('W2',`${CARD.S09.title}为什么收尾？`,[['fragile','给立墙和铺路留出操作面，防碰损'],['ready','谁做完谁先粘'],['pretty','先种树方便选入口']], 'fragile','ready','说清了怕碰件后装的原因。','先做完可进待装区，不能因此先占底盘。','第10章 §10.2 从重到轻、怕碰的最后')
+]);
+const BASE=freeze([
+  makeQ('B01','建筑±0 与地形标高用哪一类基准？',KINDS,'plane','piece','用一个零点面对标高。','先确定零点面，不是先选零件。','第10章 §10.1'),
+  makeQ('B02','从同一厂边量、两端露出的十字轴是什么？',KINDS,'line','plane','十字线是对位地图。','面管标高；这一问找底盘对位线。','第10章 §10.1'),
+  makeQ('B03','第一件落位后不再移动，属于什么？',KINDS,'piece','line','后续件围绕基准件落位。','轴线指位置，不是第一件。','第10章 §10.1'),
+  makeQ('B04','乙模基准件是哪件？',PIECES,'platform','eps_first','乙模先定地台。','EPS 面是甲模选项，不是乙模地台。','第10章 §10.1'),
+  makeQ('B05','甲模基准件是哪件？',PIECES,'eps_first','eps_second','第一层基准件先落。','建筑坐第二层不等于第二层先做基准件。','第10章 §10.1、§10.4'),
+  makeQ('B06','基准栏填的对角线容差？ (教学常用值)',TOLS,'1','0.3','容差栏填 1 mm (教学常用值)。','复量读数界线不是方正容差。','第10章 §10.1、§10.6 (教学常用值)')
+]);
+const PAR=freeze([
+  makeQ('P01','地形接缝先于园路落位',MODES,'pre','parallel','先取得接缝和标高，再铺路。','这是安装依赖，不是等胶备料。','第10章 §10.2、§10.4'),
+  makeQ('P02','地台等胶 30 分钟，离台干拼墙组并直角预检',MODES,'parallel','no','可干拼，不可在湿地台上提前立墙。','把干拼与上胶落位分开。','第10章 §10.2 等胶窗（时长为教学常用值）'),
+  makeQ('P03','墙组等胶 15 分钟，离台备窗带、拼三块查对缝',MODES,'parallel','pre','可备窗带，墙组过检后才上墙。','拼查是备料，不表示窗带先装。','第10章 §10.2、§10.3（时长为教学常用值）'),
+  makeQ('P04','墙组第二批等胶 15 分钟，离台裁园路条',MODES,'parallel','pre','可提前裁条，不可跳过地形接口铺路。','裁条和铺设不是同一个动作。','第10章 §10.2（时长为教学常用值）'),
+  makeQ('P05','窗带等干，离台在废板试钻 2 mm 销孔',MODES,'parallel','no','废板试钻可安排在等胶窗。','试钻可并行；跳过试钻不是同一动作。','第10章 §10.3 定位销法（孔径为教学常用值）'),
+  makeQ('P06','合判 A：L 形未检立第三面；B：地台未落就粘配景',MODES,'no','parallel','A 先做角检；B 先落基准件且怕碰件后装。','A 不是把角检推到合围后；B 不是把做好的树立即粘上。',`A：${SUB_BASIS.A}；B：${SUB_BASIS.B}`)
+]);
+const PIN_ALT=freeze(makeQ('P05_SKIP','不在废板试钻，直接上屋顶板',MODES,'no','parallel','跳过试钻不可提前。','废板试钻与直接上屋顶板不是同一动作。','第10章 §10.3 定位销法'));
+const ACCEPT=freeze([
+  makeQ('A01','检查内外角靠尺、墙顶复核，记哪张表？',TABLES,'vertical','square','墙组垂直逐面记。','对角线不能替代靠尺。','第10章 §10.3、§10.6'),
+  makeQ('A02','两条对角线及交换尺头读数，记哪张表？',TABLES,'square','seam','量法复核后记方正。','看缝不能替代对角线读数。','第10章 §10.6'),
+  makeQ('A03','园路与 EPS 的接缝，记哪张表？',TABLES,'seam','vertical','记接缝及对位证据。','此处沿缝回查基准，不查墙的垂直。','第10章 §10.4、§10.6'),
+  makeQ('A04','不影响对位、基准、结构或通缝的不可见背缝，如何处置？',ACTIONS,'hide','dismantle','记录背缝并留档。','先区分外观瑕疵与基准错位。','第10章 §10.6'),
+  makeQ('A05','建筑坐错基准层，如何处置？',ACTIONS,'dismantle','hide','胶窗内拆，回基准重定位。','基准错位不能靠遮盖补救。','第10章 §10.6'),
+  makeQ('A06','墙偏 1 mm、胶未固化且非基准错位，如何处置？',ACTIONS,'fix','dismantle','胶窗内回位、补夹、复测。','题设未超拆除界线；先修再测。','第10章 §10.6 (教学常用值)'),
+  makeQ('A07','只拍照，不填三表。应怎样订正？',[['tables_first','先三表和基准复测，再拍照'],['photo_only','照片可替代验收']], 'tables_first','photo_only','照片是记录证据。','照片不能替代三表与基准复测。','第10章 §10.6'),
+  makeQ('A08','只说粘得牢，不答是否通缝。应怎样订正？',[['trace','沿缝查零点'],['firm','仅凭牢固可判齐']], 'trace','firm','通缝记录回答零点是否传到各件。','牢固不能证明队伍排齐。','第10章 §10.6')
+]);
+const LEDGER=freeze({
+  waitSteps:6,platform:30,wallPerBatch:15,wallBatches:3,window:15,path:30,
+  waiting:120,hand:30,serialElapsed:150,serialHours:2.5,prepEmbedded:80,parallelElapsed:80,saved:70
+});
+const MEASURE=freeze({nominal:321,round:[321,321.2],diff:0.2,reserve:0.8,tol:1,drift:0.3,tolUm:1000,driftUm:300});
+const BOOK_GLUE='第10章「乙模组装十步等胶账」(教学假设)';
+const NUM=freeze([
+  ['wait_steps','带等胶窗的工序类型数','步',LEDGER.waitSteps,'7','数有胶窗的工序，不数墙组批次。','第10章 §10.2 (教学假设)'],
+  ['serial_min','「陪着等」的等胶时长，不含手活','分钟',LEDGER.waiting,'150','30＋15×3＋15＋30＝120，不含手活。',BOOK_GLUE],
+  ['parallel_elapsed_min','「等胶排队」的墙钟时长','分钟',LEDGER.parallelElapsed,'70','读本给定的并排方案墙钟，不是节省量。',BOOK_GLUE],
+  ['saved_min','「等胶排队」比陪等节省时长','分钟',LEDGER.saved,'80','(120＋30)−80＝70。',BOOK_GLUE],
+  ['serial_h','「陪着等」墙钟时长，换算为小时','小时',LEDGER.serialHours,'2','(120＋30)÷60＝2.5。',BOOK_GLUE],
+  ['diag_nominal_mm','教材理论对角线名义值','mm',MEASURE.nominal,'321.2','取读本名义整数，不拿第二条台账读数替代。','第10章 §10.3 (教学假设)'],
+  ['diag_tol_mm','方正容差','mm',MEASURE.tol,'0.3','方正容差，不是复量界线。','第10章 §10.1、§10.6 (教学常用值)'],
+  ['diag_diff_mm','按教材台账算两条对角线的实差','mm',MEASURE.diff,'1','|321.2−321|＝0.2，低于容差，示例留余 0.8 mm。','第10章 §10.6 (教学假设)'],
+  ['remeasure_mm','交换尺头后，先修量法的读数漂移界线','mm',MEASURE.drift,'0.2','按同一条对角线比两轮，超此值先修量法。','第10章 §10.6 (教学常用值)']
+].map(([id,prompt,unit,yes,no,review,basis])=>({id,prompt,unit,yes:String(yes),no,review,basis})));
+const CHOICE=freeze(Object.fromEntries([...WHY,...BASE,...PAR,...ACCEPT,PIN_ALT].map(q=>[q.id,q])));
+const NUM_BY=freeze(Object.fromEntries(NUM.map(q=>[q.id,q])));
+const RING=freeze([
+  {id:'R1',title:'十步排序'},
+  {id:'R2',title:'基准与三律',field:'base',items:BASE},
+  {id:'R3',title:'前置与并行',field:'parallel',items:PAR},
+  {id:'R4',title:'等胶账',field:'glue',items:NUM},
+  {id:'R5',title:'验收与错在哪',field:'accept',items:ACCEPT}
+]);
+const ORDER_BASIS='第10章 §10.2 十步工序';
+const INV_BASIS='第10章 §10.1、§10.2、§10.3';
+const INV=freeze([
+  {before:'S01',after:'S02',id:'O-D-LINE',text:'无线不落，先画线。'},
+  {before:'S02',after:'S03',id:'O-D-DATUM',text:'墙组依赖已定位的地台。'},
+  {before:'S03',after:'S09',id:'O-D-FRAGILE',text:'树先粘，立墙时容易碰倒。'}
+]);
+const names=rows=>rows.map(q=>q.id);
+function initial(){
+  return {
+    activeRing:'R1',slots:Array(10).fill(null),laws:map(SEQ,()=>null),why:map(names(WHY),()=>null),
+    base:map(names(BASE),()=>null),parallel:map(names(PAR),()=>null),accept:map(names(ACCEPT),()=>null),
+    glue:map(names(NUM),()=>''),identity:{name:'',student_id:''},
+    teacher_review:{comment:'',score:null,by:''},events:[]
+  };
+}
+function orderCheck(input){
+  const slots=Array.isArray(input)?input:[];
+  let prefix=0;
+  while(prefix<SEQ.length&&slots[prefix]===SEQ[prefix])prefix++;
+  if(prefix===SEQ.length&&slots.length===SEQ.length)return {ok:true,prefix,firstStop:null,diagnosis:null};
+  const expected=SEQ[prefix]||null;
+  const val=slots[prefix], placed=typeof val==='string'&&own(CARD,val)?val:null;
+  const missing=val==null&&prefix<SEQ.length;
+  const inv=placed&&expected?INV.find(x=>{
+    const i=slots.indexOf(x.before),j=slots.indexOf(x.after);
+    return i>=0&&j>=0&&i>j&&(j===prefix||(i===prefix&&x.after===expected));
+  }):null;
+  const ruleId=inv?inv.id:'O';
+  const reason=missing?'本槽未放，后段待核。':!expected?'安装板只接受十个槽。':!placed?'本槽不是合法工序卡，后段待核。':
+    `这里应先完成「${CARD[expected].title}」；「${CARD[placed].title}」需要：${CARD[placed].dependency}。`;
+  return {
+    ok:false,prefix,
+    firstStop:{slot:prefix+1,rule_id:ruleId,expected,placed,kind:missing?'empty':!expected?'length':!placed?'invalid':'wrong'},
+    diagnosis:{rule_id:ruleId,reason:inv?inv.text:reason,basis:inv?INV_BASIS:ORDER_BASIS}
+  };
+}
+function ruleCheck(qid,answer){
+  if(typeof qid==='string'&&own(CARD,qid)){
+    const c=CARD[qid],ok=answer===c.law;
+    return {ok,reason:ok?`「${c.title}」对应「${c.law}」。`:answer==null||answer===''?
+      '条款待选；先看前置提供了什么。':`当前条款不能解释这一步；请从「${c.dependency}」找依据。`,
+      basis:`第10章 ${c.section}`};
+  }
+  if(typeof qid!=='string'||!own(CHOICE,qid))return {ok:false,reason:'unknown_rule',basis:''};
+  const q=CHOICE[qid],ok=answer===q.yes;
+  const named=answer===q.no||(qid==='W1'&&answer==='sight')||(qid==='W2'&&answer==='pretty');
+  return {ok,reason:ok?q.good:answer==null||answer===''?'尚未作答。':named?q.bad:`所选不符合本条；先查：${q.bad}`,basis:q.basis};
+}
+function parseNumber(raw){
+  if(typeof raw!=='string')return {ok:false,canonical:null};
+  const s=raw.normalize('NFKC').trim();
+  if(!/^[0-9]+(?:\.[0-9]+)?$/.test(s))return {ok:false,canonical:null};
+  const [whole,frac='']=s.split('.');
+  const left=whole.replace(/^0+(?=[0-9])/,'');
+  const right=frac.replace(/0+$/,'');
+  return {ok:true,canonical:right?left+'.'+right:left};
+}
+function glueCheck(answers){
+  const items=map(names(NUM),id=>{
+    const q=NUM_BY[id],raw=answers&&typeof answers[id]==='string'?answers[id]:'';
+    const p=parseNumber(raw),ok=p.ok&&p.canonical===q.yes;
+    const empty=raw.normalize('NFKC').trim()==='';
+    const prefix=empty?'待填。':!p.ok?'格式无效：只填非负十进制数字，不带单位。':'';
+    return {raw,canonical:p.canonical,ok,reason:ok?`已对上：${q.yes} ${q.unit}。`:`${prefix}未对上：${q.review}`,basis:q.basis};
+  });
+  return {ok:Object.values(items).every(x=>x.ok),items};
+}
+function auditMeasure(roundA,roundB){
+  const invalid={ok:false,repeatOk:false,diffMm:null,maxDriftMm:null,action:'invalid'};
+  if(!Array.isArray(roundA)||roundA.length!==2||!Array.isArray(roundB)||roundB.length!==2)return invalid;
+  const val=[roundA[0],roundA[1],roundB[0],roundB[1]].map(x=>{
+    if(typeof x==='number'&&!Number.isFinite(x))return null;
+    const p=parseNumber(typeof x==='number'?String(x):x);
+    if(!p.ok)return null;
+    const [left,frac='']=p.canonical.split('.');
+    if(frac.length>3||left.length>13)return null;
+    const um=Number(left+frac.padEnd(3,'0'));
+    return Number.isSafeInteger(um)?um:null;
+  });
+  if(val.some(x=>x===null))return invalid;
+  const [a1,a2,b1,b2]=val,drift=Math.max(Math.abs(a1-b1),Math.abs(a2-b2)),diff=Math.abs(b1-b2);
+  const repeatOk=drift<=MEASURE.driftUm,ok=repeatOk&&diff<=MEASURE.tolUm;
+  return {ok,repeatOk,diffMm:diff/1000,maxDriftMm:drift/1000,action:!repeatOk?'remeasure':ok?'within_tolerance':'check_square'};
+}
+function poolOf(slots){return SHUFFLE.filter(id=>!slots.includes(id));}
+function evidence(snapshot){
+  const s=snapshot||{};
+  const group=(items,field)=>map(names(items),id=>ruleCheck(id,s[field]&&s[field][id]));
+  return {
+    order:orderCheck(s.slots),laws:map(SEQ,id=>ruleCheck(id,s.laws&&s.laws[id])),
+    why:group(WHY,'why'),base:group(BASE,'base'),parallel:group(PAR,'parallel'),
+    glue:glueCheck(s.glue).items,accept:group(ACCEPT,'accept')
+  };
+}
+function statusFrom(e){
+  const pass=g=>Object.values(g).every(x=>x.ok);
+  const local_pass=[e.order.ok&&pass(e.laws)&&pass(e.why),pass(e.base),pass(e.parallel),pass(e.glue),pass(e.accept)];
+  let prefix=true;
+  const unlocked=[],stage_pass=[];
+  local_pass.forEach(ok=>{unlocked.push(prefix);prefix=prefix&&ok;stage_pass.push(prefix);});
+  return {local_pass,stage_pass,unlocked};
+}
+function stageStatus(snapshot){return statusFrom(evidence(snapshot));}
+function firstFor(index,e){
+  if(index===0){
+    if(!e.order.ok)return {focus:`slot${e.order.firstStop.slot}`,label:`第 ${e.order.firstStop.slot} 槽`,...e.order.diagnosis};
+    for(const c of CARDS)if(!e.laws[c.id].ok)return {focus:`q_${c.id}`,label:`${c.title}的条款`,...e.laws[c.id]};
+    for(const q of WHY)if(!e.why[q.id].ok)return {focus:`q_${q.id}`,label:q.prompt,...e.why[q.id]};
+    return null;
+  }
+  const ring=RING[index],g=e[ring.field];
+  for(const q of ring.items)if(!g[q.id].ok)return {focus:`q_${q.id}`,label:`${q.id==='wait_steps'||index===3?'':q.id+' · '}${q.prompt}`,...g[q.id]};
+  return null;
+}
+function orderText(o){
+  return o.ok?'十个槽与本章安装序一致。':`停在第 ${o.firstStop.slot} 槽：${o.diagnosis.reason}`;
+}
+function hasRetained(s,ring){
+  return s.events.some(e=>e.type==='ring'&&e.payload.ring===ring.id)||Object.values(s[ring.field]||{}).some(x=>x!==null&&x!=='');
+}
+const encoder=new TextEncoder();
+const SHA_K=new Uint32Array([
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+]);
+function shaBytes(bytes){
+  const size=Math.ceil((bytes.length+9)/64)*64;
+  const buf=new Uint8Array(size);
+  buf.set(bytes);buf[bytes.length]=128;
+  const view=new DataView(buf.buffer),bits=bytes.length*8;
+  view.setUint32(size-8,Math.floor(bits/4294967296));
+  view.setUint32(size-4,bits>>>0);
+  const h=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+  const w=new Uint32Array(64);
+  const r=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let p=0;p<size;p+=64){
+    for(let i=0;i<16;i++)w[i]=view.getUint32(p+4*i);
+    for(let i=16;i<64;i++){
+      const a=w[i-15],b=w[i-2];
+      w[i]=w[i-16]+(r(a,7)^r(a,18)^(a>>>3))+w[i-7]+(r(b,17)^r(b,19)^(b>>>10));
+    }
+    let [a,b,c,d,e,f,g,j]=h;
+    for(let i=0;i<64;i++){
+      const t1=(j+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+SHA_K[i]+w[i])>>>0;
+      const t2=((r(a,2)^r(a,13)^r(a,22))+((a&b)^(a&c)^(b&c)))>>>0;
+      j=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+    }
+    h[0]+=a;h[1]+=b;h[2]+=c;h[3]+=d;h[4]+=e;h[5]+=f;h[6]+=g;h[7]+=j;
+  }
+  return Array.from(h,n=>n.toString(16).padStart(8,'0')).join('');
+}
+const sha256=text=>shaBytes(encoder.encode(text));
+const EVENT_LABEL=freeze({
+  pick:'拾取工序卡',drag:'拖动工序卡',place:'调整位置',cancel:'取消放置',invalid:'无效操作',blank:'点到空白',
+  answer:'提交作答',ring:'进入任务环',locked:'尝试进入锁项',check:'核对本环',identity:'更新身份栏',
+  teacher:'教师手填',export:'导出 JSON',submit:'提交 HTML',reference:'查看参考抽屉'
+});
+function cardName(id){return typeof id==='string'&&own(CARD,id)?CARD[id].title:'未放';}
+function answerText(id,val){
+  if(val==null||val==='')return '未填';
+  if(own(CARD,id))return LAW_MENU.some(x=>x[0]===val)?val:'未识别选项';
+  const q=CHOICE[id];
+  const row=q&&q.options.find(x=>x[0]===val);
+  return row?row[1]:'未识别选项';
+}
+function eventText(event){
+  const p=event.payload;
+  switch(event.type){
+    case 'pick':case 'drag':return `${EVENT_LABEL[event.type]}：${cardName(p.card)}`;
+    case 'place':return `${cardName(p.card)}：${p.from?'第 '+p.from+' 槽':'卡池'} → ${p.to?'第 '+p.to+' 槽':'卡池'}${p.other?'；涉及 '+cardName(p.other):''}`;
+    case 'cancel':return p.card?`取消放置：${cardName(p.card)}`:'取消操作；没有待放的工序卡';
+    case 'answer':return `记录${own(CARD,p.id)?cardName(p.id)+'的条款':p.id}；${p.filled?'已填':'清空'}`;
+    case 'ring':case 'check':case 'locked':return `${EVENT_LABEL[event.type]}：${p.ring}`;
+    case 'reference':return p.open?'展开参考抽屉':'收起参考抽屉';
+    default:return EVENT_LABEL[event.type]||'操作';
+  }
+}
+function sampleExport(){
+  return {
+    label:'教材单轮方正示例 (教学假设)，非学生实测',nominal_mm:MEASURE.nominal,
+    readings_mm:MEASURE.round.slice(),diff_mm:MEASURE.diff,reserve_mm:MEASURE.reserve,
+    tolerance_mm:MEASURE.tol,remeasure_limit_mm:MEASURE.drift,threshold_label:'教学常用值',
+    repeat_readings_mm:null,repeat_verified:false
+  };
+}
+function build(snapshot,ts){
+  const s=copy(snapshot),e=evidence(s),status=statusFrom(e);
+  const name=s.identity.name.trim(),student=s.identity.student_id.trim();
+  const correction_counts={
+    R1:(SEQ.length-e.order.prefix)+Object.values(e.laws).filter(x=>!x.ok).length+Object.values(e.why).filter(x=>!x.ok).length,
+    R2:Object.values(e.base).filter(x=>!x.ok).length,R3:Object.values(e.parallel).filter(x=>!x.ok).length,
+    R4:Object.values(e.glue).filter(x=>!x.ok).length,R5:Object.values(e.accept).filter(x=>!x.ok).length
+  };
+  const bools=g=>map(Object.keys(g),k=>g[k].ok);
+  const audit={
+    lab:ID,ver:VER,user:name&&student?`${name} / ${student}`:name?`姓名：${name}`:student?`学号：${student}`:'匿名',
+    ts,stage_pass:status.stage_pass,
+    metrics:{event_count:s.events.length,placed_count:s.slots.filter(Boolean).length,correct_prefix:e.order.prefix,correction_counts,report_sha256:''},
+    teacher_review:s.teacher_review,events:s.events,
+    step_order:{slots:s.slots,pool:poolOf(s.slots),first_stop:e.order.firstStop,laws:s.laws,followups:s.why},
+    base_rules:{answers:s.base,results:bools(e.base),local_pass:status.local_pass[1]},
+    prereq_parallel:{answers:s.parallel,results:bools(e.parallel),local_pass:status.local_pass[2],P06:{A:SUB_BASIS.A,B:SUB_BASIS.B}},
+    glue_account:{raw:s.glue,canonical:map(names(NUM),k=>e.glue[k].canonical),results:bools(e.glue),local_pass:status.local_pass[3],
+      textbook_assumption:{wait_steps:LEDGER.waitSteps,serial_min:LEDGER.waiting,hand_work_min:LEDGER.hand,serial_elapsed_min:LEDGER.serialElapsed,
+        serial_h:LEDGER.serialHours,parallel_elapsed_min:LEDGER.parallelElapsed,prep_embedded_min:LEDGER.prepEmbedded,saved_min:LEDGER.saved}},
+    accept_audit:{answers:s.accept,results:bools(e.accept),local_pass:status.local_pass[4],textbook_example:sampleExport()}
+  };
+  const resultHtml=report(s,e,status,audit,name,student);
+  audit.metrics.report_sha256=sha256(resultHtml);
+  return {audit,resultHtml};
+}
+function report(s,e,status,audit,name,student){
+  const table=(heads,rows)=>`<table><thead><tr>${heads.map(x=>`<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const review=(result,filled)=>result.ok?'本题对上':filled?'待订正':'待填写';
+  const rows=(items,group,answers)=>items.map(q=>[q.prompt,answerText(q.id,answers[q.id]),review(group[q.id],answers[q.id]),group[q.id].reason,group[q.id].basis]);
+  const choiceTable=(items,group,answers)=>table(['题目','实际作答','练习记录','规则建议','依据'],rows(items,group,answers));
+  const firstIndex=status.stage_pass.indexOf(false);
+  const first=firstIndex<0?null:firstFor(firstIndex,e);
+  const active=RING.find(r=>r.id===s.activeRing);
+  const ringText=RING.map((r,i)=>`<li>${r.id} · ${r.title}：${status.stage_pass[i]?'已完成':status.unlocked[i]?'开放，待订正':hasRetained(s,r)?'已留存，待重新解锁':'未解锁'}</li>`).join('');
+  const slotRows=s.slots.map((id,i)=>{
+    const c=id&&CARD[id];
+    const badge=i<e.order.prefix?'连续对上':i===e.order.prefix?'首停点':'待核';
+    return [String(i+1).padStart(2,'0'),c?c.title:'未放',c?`${c.adhesive} / ${c.wait}`:'—',badge];
+  });
+  const lawNote=e.order.ok?'':'<p>当前排序未全对，条款区待重新解锁。以下仅列留存作答，暂不核条款与追问。</p>';
+  const lawRows=CARDS.map(c=>[
+    c.title,answerText(c.id,s.laws[c.id]),e.order.ok?review(e.laws[c.id],s.laws[c.id]):'待核',
+    e.order.ok?e.laws[c.id].reason:'',e.laws[c.id].basis
+  ]);
+  const whyTable=e.order.ok?choiceTable(WHY,e.why,s.why):table(['追问','留存作答'],WHY.map(q=>[q.prompt,answerText(q.id,s.why[q.id])]));
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${ID} 练习报告</title>
+<style>body{margin:auto;max-width:1050px;padding:18px;background:#E4EFEC;color:#253736;font:15px/1.55 system-ui,sans-serif}section,header{background:#F1F6F4;border:1px solid #8AA3A0;border-radius:8px;padding:12px;margin-bottom:10px;overflow-wrap:anywhere}h1,h2,h3,p{margin:0 0 7px}table{border-collapse:collapse;width:100%;table-layout:fixed;margin:8px 0;font-size:13px}th,td{border:1px solid #8AA3A0;padding:5px;text-align:left;vertical-align:top;white-space:pre-wrap}.mono{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}.blue{color:#205F8E}.manual{white-space:pre-wrap;min-height:1.5em}.events{padding-left:1.5em}dt{font-weight:bold}dd{margin:0 0 6px}</style></head><body>
+<header><p class="mono">模型制作 · ${ID} · v${VER}</p><h1>组装工序排序 · 练习报告</h1>
+<p>姓名：${esc(name||'该卡未提供')}　学号：<span class="mono">${esc(student||'该卡未提供')}</span></p>
+<p><b>${first?'练习未完成':'五环练习已完成'}</b> · 当前环 ${esc(active?active.id+' '+active.title:'—')}</p>
+${first?`<p class="blue">当前停点：${RING[firstIndex].id} · ${esc(first.label)}。${esc(first.reason)} 依据：${esc(first.basis)}</p>`:''}
+<ul>${ringText}</ul></header>
+<section><h2>观察层 · 实际记录</h2><p class="mono">已放 ${audit.metrics.placed_count} / 10 张 · 连续对上 ${audit.metrics.correct_prefix} 槽 · ${audit.metrics.event_count} 条操作</p>
+${table(['槽号','实际放置','胶／等胶窗（教学常用值）','逐位记录'],slotRows)}
+<p>剩余卡池：${esc(audit.step_order.pool.map(cardName).join('、')||'空')}</p></section>
+<section><h2>规则建议层 · 依据与订正</h2><h3>R1 · 十步排序</h3><p>${esc(orderText(e.order))} 依据：${esc(e.order.ok?ORDER_BASIS:e.order.diagnosis.basis)}</p>
+<p>墙组立位内做 L 形即检，未检不立第三面；下一检查节点回核即检记录并在合围后量对角线。依据：第10章 §10.3。</p>
+${lawNote}${table(['工序','条款作答','练习记录','规则建议','依据'],lawRows)}${whyTable}
+<h3>R2 · 基准与三律</h3>${choiceTable(BASE,e.base,s.base)}<p>开工确认人应自签并请同伴核对；本报告不代签。</p>
+<h3>R3 · 前置与并行</h3>${choiceTable(PAR,e.parallel,s.parallel)}
+<p>并行是离湿胶工位备料，不是在底盘提前安装。依据：第10章 §10.2。</p>
+<h3>R4 · 等胶账</h3>
+${table(['字段','原输入','规范值','练习记录与回查','依据'],NUM.map(q=>{
+    const r=e.glue[q.id];return [`${q.prompt} / ${q.unit}`,r.raw||'未填',r.canonical??'—',r.reason,r.basis];
+  }))}
+<p>教材例账 (教学假设)：有等胶窗的工序共 ${LEDGER.waitSteps} 步；「陪着等」按 ${LEDGER.platform}＋${LEDGER.wallPerBatch}×${LEDGER.wallBatches}＋${LEDGER.window}＋${LEDGER.path}＝${LEDGER.waiting} 分钟，另加手活 ${LEDGER.hand} 分钟；墙钟约 ${LEDGER.serialElapsed} 分钟＝${LEDGER.serialHours} 小时。不累计十步表所有胶窗。“等胶排队”的嵌入备料量约 ${LEDGER.prepEmbedded} 分钟、墙钟约 ${LEDGER.parallelElapsed} 分钟，都是教材给定。较陪等省 ${LEDGER.serialElapsed}−${LEDGER.parallelElapsed}＝${LEDGER.saved} 分钟；不由备料量推墙钟，不暗补批次工时。</p>
+<h3>R5 · 验收与错在哪</h3>${choiceTable(ACCEPT,e.accept,s.accept)}
+<p>教材单轮方正示例 (教学假设)：名义 ${MEASURE.nominal} mm，台账 ${MEASURE.round.join('／')} mm，差 ${MEASURE.diff} mm，留余 ${MEASURE.reserve} mm。示例不是学生实测，无第二轮，不出复量结论。交换尺头的同名边读数漂移超 ${MEASURE.drift} mm 先修量法；否则用复量轮的对角线差与 ${MEASURE.tol} mm 比较 (教学常用值)。依据：第10章 §10.6。</p>
+<p>通缝：演示接缝差超 2 mm 回查基准；验收样表接缝高差 1 mm 内 (教学常用值)，用途不同。树位示例移 5 mm (教学假设)。可藏仅限不影响基准、结构或通缝的不可见瑕疵，并须记录。依据：第10章 §10.4、§10.6。</p>
+</section>
+<section><h2>教师判断层 · 手填留白</h2><dl><dt>评语</dt><dd class="manual">${esc(audit.teacher_review.comment)}</dd><dt>署名</dt><dd class="manual">${esc(audit.teacher_review.by)}</dd></dl><p>程序不评分。</p></section>
+<section><h2>完整操作记录</h2>${s.events.length?`<ol class="events">${s.events.map(x=>`<li><span class="mono">#${x.t}</span> ${esc(eventText(x))}</li>`).join('')}</ol>`:'<p>暂无操作。</p>'}</section>
+<section><h2>口径说明</h2>
+<p>已核实：05420《模型制作》，6 学分、笔试。读本第10章《建筑与外环境模型：底盘、地形与组装》。</p>
+<p>教学常用值：卡片的胶种、等胶窗与工艺界线。教学假设：青禾巷乙模 1:50、甲模 1:100、教材墙钟算例和模拟读数；十步唯一序只用于乙模算例。须核验：产品实测、官方未确认事项及实际工艺适用性；查厂家资料与现场试做。</p>
+<p>本报告只记录 CP5 前置练习，无国标判定，不给工程验收结论或总分。线下任选 A 乙模单体或 B 甲模种植配景，仍提交成品照远中近、工序照 ≥6 张、材料工时账 1 页；本章另需组装检查单 10 行（教学任务要求）。可随 CP6 制作档案归档。</p></section></body></html>`;
+}
+const PUBLIC_KEYS=freeze(['lab','ver','user','ts','stage_pass','metrics','teacher_review','events']);
+const SPECIAL_KEYS=freeze(['step_order','base_rules','prereq_parallel','glue_account','accept_audit']);
+function validOrigin(raw){
+  if(typeof raw!=='string'||!/^https?:\/\/[^/?#\\@*\s]+\/?$/i.test(raw)||/%/.test(raw))return null;
+  try{
+    const url=new URL(raw);
+    if(!['http:','https:'].includes(url.protocol)||url.username||url.password||url.pathname!=='/'||url.search||url.hash||url.origin==='null')return null;
+    return url.origin;
+  }catch(_){return null;}
+}
+function resolveTarget(framed,raw){return framed?validOrigin(raw):null;}
+function deliver(kind,text,io){
+  const trace={silent:false,downloadCalls:0,messageCalls:0,downloaded:false,sent:false};
+  if(io.quiet()){trace.silent=true;return trace;}
+  try{trace.downloadCalls++;io.download(kind,text);trace.downloaded=true;}catch(_){}
+  if(kind==='html'){
+    try{
+      const target=resolveTarget(io.framed(),io.parentParam());
+      if(target){
+        trace.messageCalls++;
+        io.send({type:'COURSE_PRACTICE_SUBMIT',resultHtml:text},target);
+        trace.sent=true;
+      }
+    }catch(_){}
+  }
+  return trace;
+}
+const deliveryIO={
+  quiet:()=>!!window.__DSB_QA__,
+  framed:()=>window.parent!==window,
+  parentParam:()=>new URL(window.location.href).searchParams.get('parentOrigin'),
+  send:(data,origin)=>window.parent.postMessage(data,origin),
+  download:(kind,text)=>{
+    const link=document.createElement('a');
+    const url=URL.createObjectURL(new Blob([text],{type:kind==='html'?'text/html;charset=utf-8':'application/json;charset=utf-8'}));
+    link.href=url;link.download=`${ID}-组装工序排序.${kind}`;
+    try{link.click();}finally{setTimeout(()=>URL.revokeObjectURL(url),1500);}
+  }
+};
+const X=initial();
+const ui={
+  selected:null,drag:null,hover:null,ghost:null,timer:null,suppress:false,suppressTimer:null,
+  ringShown:null,reasonOpen:null,inspect:false,lastJson:null,lastHtml:null,driving:false
+};
+const GUIDE='蓝注 · 从卡池取卡，先核最前面的安装依赖。';
+function noteEvent(type,payload={}){X.events.push({t:X.events.length,type,payload});}
+function byAttr(key,value,root=$('stage')){
+  return all(`[data-${key}]`,root).find(n=>n.getAttribute(`data-${key}`)===String(value))||null;
+}
+function mark(message,target,ghost=null){
+  $('live').textContent=message;
+  $('stageNote').textContent='蓝注 · '+message;
+  clearTimeout(ui.timer);
+  all('.flash').forEach(n=>n.classList.remove('flash'));
+  ui.ghost=ghost;
+  const item=target&&target.isConnected?target:$('stageNote');
+  item.classList.add('flash');
+  paintPick();
+  ui.timer=setTimeout(()=>{
+    all('.flash').forEach(n=>n.classList.remove('flash'));
+    ui.ghost=null;paintPick();
+  },650);
+}
+function safeFocus(target,scroll=false){
+  if(!target)return;
+  target.focus({preventScroll:true});
+  if(scroll&&!ui.driving)target.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+const MAP_HTML=`<div class="maprow">
+<svg viewBox="0 0 320 80" role="img" aria-label="底盘十字基准线双端可见，地台对线，配件暂不落位">
+<rect x="11" y="12" width="184" height="55" rx="3" fill="none" stroke="#253736" stroke-width="3"/>
+<path d="M18 39H187 M101 17V62" stroke="#205F8E" stroke-width="1" stroke-dasharray="5 3"/>
+<rect x="56" y="23" width="90" height="32" fill="none" stroke="#253736" stroke-width="2"/>
+<path d="M146 24L162 16H185" fill="none" stroke="#205F8E" stroke-width="1"/>
+<text x="158" y="12" fill="#205F8E" font-size="10">地台对线</text>
+<text x="20" y="61" fill="#205F8E" font-size="10">同一厂边</text>
+<rect x="209" y="13" width="96" height="53" rx="4" fill="#F1F6F4" stroke="#5B7370" stroke-dasharray="4 3"/>
+<path d="M220 37H294 M250 28V51 M270 28V51" stroke="#5B7370" stroke-width="1"/>
+<text x="220" y="26" fill="#205F8E" font-size="10">GHOST · 待装</text>
+</svg>
+<div><div class="prep" aria-label="待装备料示意"><span>结构</span><span>表皮</span><span>怕碰</span></div><p class="small">待装区只是备料示意，不分流工序卡。底盘关系图不按比例绘制 (教学假设)。</p></div>
+</div>`;
+function sortingFrame(){
+  return `${MAP_HTML}<div class="board">
+    <div class="zone" id="poolZone" data-pool="true"><h3>盲排卡池 · <span id="poolCount" class="mono"></span></h3><p class="small">胶与等胶窗 (教学常用值)</p><div class="poollist" id="poolList"></div>
+    <button id="poolReturn" type="button">退回所选卡</button></div>
+    <div class="zone"><h3>安装槽板</h3><p class="small">从首槽逐位核；停点之后只显示「待核」。</p><div class="slotlist" id="slotList"></div></div>
+  </div><div id="orderMessage" class="order-msg"></div><div id="reasonArea"></div>`;
+}
+function grip(id,from){
+  return id?`<span class="grip" data-grip="${id}" data-from="${from}" title="拖放手柄" aria-hidden="true">⠿</span>`:'<span class="grip blank" aria-hidden="true">·</span>';
+}
+function tileLabel(c){
+  return `${esc(c.title)}<span class="glue-text">${esc(c.adhesive)} · ${esc(c.wait)}</span>`;
+}
+function paintArrangement(o){
+  const pool=poolOf(X.slots);
+  $('poolCount').textContent=`${pool.length} 张`;
+  $('poolList').innerHTML=pool.map(id=>`<div class="tile" data-tile="${id}">${grip(id,0)}<button type="button" data-pick="${id}" aria-pressed="false">${tileLabel(CARD[id])}</button></div>`).join('')||
+    '<p class="small">卡池已空。可将槽中卡退回此处。</p>';
+  $('slotList').innerHTML=X.slots.map((id,i)=>{
+    const slot=i+1,here=o.firstStop&&o.firstStop.slot===slot,wrong=here&&o.firstStop.kind!=='empty';
+    const badge=i<o.prefix?'对上':wrong?'ERR':here?'停点':'待核';
+    return `<div class="tile slot${id?'':' empty'}" data-slot="${slot}"${id?` data-tile="${id}"`:''}>
+      <span class="slotno" aria-hidden="true">${String(slot).padStart(2,'0')}</span>${grip(id,slot)}
+      <button id="slot${slot}" type="button" data-slot-btn="${slot}"><span class="small">第 ${slot} 槽 · </span>${id?tileLabel(CARD[id]):'空槽'}</button>
+      <span class="badge${wrong?' err':i<o.prefix?' good':''}">${badge}</span>
+    </div>`;
+  }).join('');
+}
+function selectHTML(id,prompt,options,value){
+  return `<div class="question" data-question="${id}"><label for="q_${id}">${esc(prompt)}</label>
+<select id="q_${id}" data-answer="${id}" aria-describedby="fb_${id}"><option value="">— 待选 —</option>${options.map(([key,label])=>`<option value="${esc(key)}"${value===key?' selected':''}>${esc(label)}</option>`).join('')}</select>
+<div class="q-feedback" id="fb_${id}"></div></div>`;
+}
+function numberHTML(q){
+  return `<div class="question" data-question="${q.id}"><label for="q_${q.id}">${esc(q.prompt)}</label>
+<div class="fieldline"><input id="q_${q.id}" class="mono" data-number="${q.id}" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="120" value="${esc(X.glue[q.id])}" aria-describedby="unit_${q.id} fb_${q.id}"><span id="unit_${q.id}">${esc(q.unit)}</span></div>
+<div class="q-feedback" id="fb_${q.id}"></div></div>`;
+}
+function reasons(open){
+  if(ui.reasonOpen===open)return;
+  ui.reasonOpen=open;
+  $('reasonArea').innerHTML=open?`<h3>条款配对与两道追问</h3><p class="small">每张卡的条款随工序留存；改变槽位不会把条款转给另一张卡。</p><div class="question-grid">
+  ${CARDS.map(c=>selectHTML(c.id,c.title,LAW_MENU,X.laws[c.id])).join('')}
+  ${WHY.map(q=>selectHTML(q.id,q.prompt,q.options,X.why[q.id])).join('')}</div>`:
+  '<div class="note"><b>条款与追问锁定。</b> 先把十张卡逐位排对；以前作答如有会留存。依据：第10章 §10.2 十步工序。</div>';
+}
+function ringFrame(index){
+  const r=RING[index];
+  if(index===0)return sortingFrame();
+  let intro='',tail='';
+  if(index===1){
+    intro='<p class="note">先交代面、线、件；再用「无线不落」「重件先行」「怕碰件后装」解释安装先后。甲模先落位件与建筑标高接口不是同一个概念。依据：第10章 §10.1、§10.2、§10.4。</p>';
+    tail='<div class="preview"><h3>班组开工单预览</h3><dl id="basePreview"></dl></div>';
+  }else if(index===2){
+    intro='<p class="note"><b>把「做」和「装」分开。</b> 可并行只指离湿胶工位做备料，不在底盘提前安装。L 形角检发生在立墙过程中，未检不立第三面；合围复核不是首次校角。依据：第10章 §10.2、§10.3。</p>';
+    tail='<p class="small">换动作核对：废板试钻可并行；如果改成「不试钻，直接上屋顶板」，就不可提前。依据：第10章 §10.3 定位销法；试钻销孔 2 mm (教学常用值)。</p>';
+  }else if(index===3){
+    intro=`<div class="note"><b>按教材示例填。</b> 陪等的例账范围是地台、墙组、窗带和园路；墙组计 ${LEDGER.wallBatches} 批，另外做手活 ${LEDGER.hand} 分钟 (教学假设)。它与十步表按工序类型数胶窗是两回事。嵌入备料量与并排墙钟都是教材给定量，前者不能推出后者。没有完整批次表，不作为实际完工承诺。</div>
+    <p class="small">方正台账：两条对角线读数 <span class="mono">${MEASURE.round.join('／')} mm</span> (教学假设)。本环只做单轮例题；交换尺头的量法另查 §10.6。输入框外已给单位。</p>`;
+  }else{
+    intro='<p class="note">先选表、再判断是否复测、修或拆。三表是垂直、方正、通缝。可藏只限不影响基准、结构或通缝的不可见瑕疵，且须记录。依据：第10章 §10.6。</p>';
+    tail=`<div class="preview"><h3>三表归位 · 方正单轮样例</h3><dl id="acceptPreview"></dl>
+    <p><span class="mono">${MEASURE.round.join('／')} mm → 差 ${MEASURE.diff} mm</span> (教学假设)，不是学生实测，没有交换尺头的第二轮数据。先查同名对角线的漂移是否超 <span class="mono">${MEASURE.drift} mm</span>，不超才看复量轮两线差是否在 <span class="mono">${MEASURE.tol} mm</span> 内 (教学常用值)。</p></div>
+    <div class="preview"><h3>通缝与处置口径</h3><p>演示接缝差超 <span class="mono">2 mm</span> 回查基准；验收样表的接缝高差取 <span class="mono">1 mm</span> 内 (教学常用值)。两数用途不同。树位例移 <span class="mono">5 mm</span> (教学假设)。</p>
+    <p>倾斜超 <span class="mono">1 mm</span> 为必须拆情形；题设可修的补夹窗是 <span class="mono">15 分钟</span> (教学常用值)。错误存活时间例：立即回位 <span class="mono">2 分钟</span>／两小时后重立 <span class="mono">20 分钟</span>／隔夜换板 <span class="mono">＋40 分钟</span> (教学假设)。补夹不是手上回位耗时。依据：第10章 §10.4、§10.6。</p></div>`;
+  }
+  return `${intro}<div class="question-grid">${r.items.map(q=>index===3?numberHTML(q):selectHTML(q.id,`${q.id} · ${q.prompt}`,q.options,X[r.field][q.id])).join('')}</div>${tail}`;
+}
+function paintPick(){
+  if(ui.ringShown!=='R1')return;
+  all('[data-tile]', $('work')).forEach(n=>{
+    const selected=!!ui.selected&&n.dataset.tile===ui.selected.id;
+    n.classList.toggle('selected',selected);
+    n.classList.toggle('ghostback',n.dataset.tile===ui.ghost);
+    const b=n.querySelector('[data-pick]');
+    if(b)b.setAttribute('aria-pressed',String(selected));
+  });
+  all('[data-slot],[data-pool]', $('work')).forEach(n=>{
+    const key=n.hasAttribute('data-slot')?`slot${n.dataset.slot}`:'pool';
+    n.classList.toggle('droptarget',ui.hover===key);
+  });
+}
+function paintQuestion(qid,result,value){
+  const n=$('fb_'+qid);
+  if(!n)return;
+  const filled=value!==null&&value!==undefined&&String(value).trim()!=='';
+  n.innerHTML=`<b class="${result.ok?'righttext':filled?'badtext':''}">${result.ok?'已对上':filled?'错在哪':'待填'}</b>${esc(result.reason)}<small>依据：${esc(result.basis)}</small>`;
+  $('q_'+qid).setAttribute('aria-invalid',String(filled&&!result.ok));
+}
+function refreshInspect(){
+  if(!ui.inspect)return;
+  const result=selftest();
+  $('testCaption').textContent=`${result.passed} / ${result.total} 项通过 · ${result.failed} 项待查`;
+  $('testRows').innerHTML=result.tests.map(t=>`<tr><th scope="row">${esc(t.name)}</th><td class="${t.pass?'righttext':'badtext'}">${t.pass?'通过':'未通过'}</td><td>${esc(t.detail)}</td></tr>`).join('');
+  $('statePreview').textContent=JSON.stringify(X,null,2);
+  $('exportPreview').textContent=JSON.stringify(exportNow()).slice(0,400);
+}
+function paintPanel(e,status,index){
+  const placed=X.slots.filter(Boolean).length;
+  const movements=X.events.filter(x=>x.type==='place').length;
+  $('observations').textContent=`已放 ${placed} / 10 张，连续对上 ${e.order.prefix} 槽，移动 ${movements} 次，累计记录 ${X.events.length} 条。`;
+  const stop=firstFor(index,e);
+  const next=RING[index+1];
+  const basis=index===0?ORDER_BASIS:index===1?'第10章 §10.1、§10.4、§10.6':index===2?'第10章 §10.2、§10.3、§10.4':index===3?BOOK_GLUE:'第10章 §10.3、§10.4、§10.6';
+  let current=stop?`${stop.label}：${stop.reason}`:
+    `本环作答已对上。${next?'可手动进入 '+next.id+'「'+next.title+'」。':'这是练习完成，不是实物验收。'}`;
+  if(index===0&&!e.order.ok)current=orderText(e.order);
+  let wrong=false;
+  if(stop){
+    const id=stop.focus.slice(2);
+    const val=X.laws[id]??X.why[id]??X.base[id]??X.parallel[id]??X.glue[id]??X.accept[id];
+    wrong=index===0&&!e.order.ok?e.order.firstStop.kind!=='empty':val!=null&&String(val).trim()!=='';
+  }
+  const items=[{text:current,basis:stop?stop.basis:basis,wrong}];
+  if(index===0)items.push({text:'L 形角检在墙组立位中进行，未检不立第三面；合围后再复核对角线。',basis:'第10章 §10.3'});
+  if(index===1)items.push({text:'第一层 EPS 面是甲模先落位件；建筑所坐第二层只是标高接口。',basis:'第10章 §10.1、§10.4 (教学假设)'});
+  if(index===2)items.push({text:'离台干拼、裁条、废板试钻是「做」，不是在底盘提前「装」。',basis:'第10章 §10.2、§10.3'});
+  if(index===3)items.push({text:'嵌入备料约 80 分钟，教材并排墙钟约 80 分钟，是两个不同的给定量。',basis:BOOK_GLUE});
+  if(index===4)items.push({text:'先排除量法漂移，再看方正；拍照和牢固都不能替代三表。',basis:'第10章 §10.6'});
+  $('rulesText').innerHTML=items.map(x=>`<li${x.wrong?' class="errbox"':''}>${x.wrong?'<span class="err-label">ERR · </span>':''}${esc(x.text)}<small>依据：${esc(x.basis)}</small></li>`).join('');
+  $('eventList').innerHTML=X.events.length?X.events.slice(-12).reverse().map(v=>`<li><span class="stamp">#${v.t}</span>${esc(eventText(v))}</li>`).join(''):'<li>暂无操作记录。</li>';
+}
+function paint({arrangement=false,force=false}={}){
+  const e=evidence(X),status=statusFrom(e);
+  const index=RING.findIndex(r=>r.id===X.activeRing),r=RING[index];
+  const completed=status.stage_pass.filter(Boolean).length;
+  $('progressText').textContent=`${completed} / 5 环`;
+  $('meter').setAttribute('stroke-dasharray',`${completed} 5`);
+  RING.forEach((ring,i)=>{
+    const b=$('tab_'+ring.id);
+    b.classList.toggle('done',status.stage_pass[i]);
+    if(i===index)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+    b.setAttribute('aria-disabled',String(!status.unlocked[i]));
+    b.querySelector('small').textContent=status.stage_pass[i]?'已完成':status.unlocked[i]?'可操作':hasRetained(X,ring)?'已留存，待重新解锁':'锁定';
+  });
+  const changed=force||ui.ringShown!==r.id;
+  if(changed){
+    ui.ringShown=r.id;ui.reasonOpen=null;
+    $('ringTitle').textContent=`${r.id} · ${r.title}`;
+    $('work').innerHTML=ringFrame(index);
+  }
+  if(index===0){
+    if(changed||arrangement)paintArrangement(e.order);
+    const wrong=e.order.firstStop&&e.order.firstStop.kind!=='empty';
+    $('orderMessage').classList.toggle('err',!!wrong);
+    const flag=e.order.ok?'已对上':wrong?'ERR · 错在哪':'待排';
+    $('orderMessage').innerHTML=`<b class="${e.order.ok?'righttext':wrong?'err-label':''}">${flag}：</b>${esc(orderText(e.order))} <span class="small">依据：${esc(e.order.ok?ORDER_BASIS:e.order.diagnosis.basis)}</span>`;
+    reasons(e.order.ok);
+    if(e.order.ok){
+      SEQ.forEach(k=>paintQuestion(k,e.laws[k],X.laws[k]));
+      WHY.forEach(q=>paintQuestion(q.id,e.why[q.id],X.why[q.id]));
+    }
+  }else{
+    r.items.forEach(q=>paintQuestion(q.id,e[r.field][q.id],X[r.field][q.id]));
+    if(index===1){
+      const fields=[['面','B01'],['线','B02'],['件','B03'],['容差','B06']];
+      $('basePreview').innerHTML=fields.map(([label,qid])=>`<dt>${label}</dt><dd>${esc(answerText(qid,X.base[qid]))}</dd>`).join('')+
+        '<dt>确认人</dt><dd>留白：本人自签＋同伴核查。</dd>';
+    }
+    if(index===4){
+      $('acceptPreview').innerHTML=[['靠尺／墙顶','A01'],['对角线／复量','A02'],['园路／EPS 接口','A03']].map(([label,qid])=>
+        `<dt>${label}</dt><dd>${esc(answerText(qid,X.accept[qid]))}${e.accept[qid].ok?' · 已归位':''}</dd>`).join('');
+    }
+  }
+  paintPick();
+  paintPanel(e,status,index);
+  refreshInspect();
+}
+function observed(type,payload,message,target,ghost){
+  noteEvent(type,payload);
+  paint();
+  mark(message,target,ghost);
+}
+function pick(id,from,kind='pick'){
+  if(X.activeRing!=='R1'||!own(CARD,id))return;
+  ui.selected={id,from};ui.hover=null;
+  observed(kind,{card:id,slot:from},`已选中${cardName(id)}，放到编号槽或退回卡池。`,byAttr('tile',id));
+}
+function cancelPlacement(reason='cancel',message='放置已取消，顺序未变。',source=ui.selected){
+  ui.selected=null;ui.hover=null;
+  observed('cancel',source?{card:source.id,slot:source.from,reason}:{reason},message,source?byAttr('tile',source.id):null,source?source.id:null);
+}
+function place(target){
+  const src=ui.selected;
+  if(!src){
+    observed('invalid',{action:'target',slot:target},target?'先点卡取件，再确认安装槽。':'没有待退回的卡。',target?$('slot'+target):$('poolZone'));
+    return;
+  }
+  if(target===null){cancelPlacement('miss');return;}
+  if(target===src.from){
+    cancelPlacement('same',target?'仍是原槽，顺序未变。':'这张卡已在卡池，顺序未变。');
+    safeFocus(target?$('slot'+target):byAttr('pick',src.id));
+    return;
+  }
+  const other=target?X.slots[target-1]:null;
+  if(src.from)X.slots[src.from-1]=other;
+  if(target)X.slots[target-1]=src.id;
+  ui.selected=null;ui.hover=null;
+  noteEvent('place',{card:src.id,from:src.from,to:target,other});
+  paint({arrangement:true});
+  const order=orderCheck(X.slots);
+  const action=target?(other?(src.from?`与${cardName(other)}交换`:`放入第 ${target} 槽，${cardName(other)}退回卡池`):`放入第 ${target} 槽`):'已退回卡池';
+  mark(`${cardName(src.id)}${action}；${orderText(order)} 依据：${order.ok?ORDER_BASIS:order.diagnosis.basis}`,
+    target?byAttr('slot',target):byAttr('tile',src.id));
+  safeFocus(target?$('slot'+target):byAttr('pick',src.id));
+}
+function enterRing(id){
+  const index=RING.findIndex(r=>r.id===id),status=stageStatus(X);
+  if(index<0)return;
+  if(!status.unlocked[index]){
+    const prior=status.stage_pass.indexOf(false);
+    observed('locked',{ring:id},`前一环仍有待订正项：${RING[prior].id}「${RING[prior].title}」，本环未解锁。`,$('tab_'+id));
+    return;
+  }
+  clearDrag();
+  ui.selected=null;ui.ghost=null;
+  X.activeRing=id;
+  observed('ring',{ring:id},`已进入 ${id}「${RING[index].title}」。`,$('tab_'+id));
+  safeFocus($('tab_'+id));
+}
+function checkRing(){
+  const e=evidence(X),status=statusFrom(e),index=RING.findIndex(r=>r.id===X.activeRing);
+  const stop=firstFor(index,e);
+  noteEvent('check',{ring:X.activeRing,done:status.local_pass[index],point:stop?stop.focus:null});
+  paint();
+  if(stop){
+    const target=$(stop.focus);
+    mark(`已核对本环，首处待处理：${stop.label}。${stop.reason} 依据：${stop.basis}`,target);
+    safeFocus(target,true);
+  }else{
+    mark(index===4?'已核对本环：各项对上，五环练习已完成；不作实物验收。':`已核对本环：各项对上，可点 ${RING[index+1].id} 继续。`,$('tab_'+X.activeRing));
+  }
+}
+function fieldGroup(id){return own(CARD,id)?'laws':id[0]==='W'?'why':id[0]==='B'?'base':id[0]==='P'?'parallel':'accept';}
+function answerChanged(node){
+  const id=node.dataset.answer;
+  if(!id||(!own(CARD,id)&&!own(CHOICE,id)))return;
+  const group=fieldGroup(id),answer=node.value||null;
+  X[group][id]=answer;
+  const r=ruleCheck(id,answer);
+  observed('answer',{id,filled:answer!==null},`${answer===null?'已清空作答':'已记录作答'}。${r.reason} 依据：${r.basis}`,byAttr('question',id));
+}
+function numberChanged(node,commit){
+  const id=node.dataset.number;
+  if(!id||!own(NUM_BY,id))return;
+  X.glue[id]=node.value;
+  const r=glueCheck(X.glue).items[id],q=NUM_BY[id];
+  if(commit)noteEvent('answer',{id,filled:r.raw.trim()!==''});
+  paint();
+  mark(`${q.prompt}已记录。${r.reason} 依据：${r.basis}`,byAttr('question',id));
+}
+const manual={
+  studentName:['identity','name'],studentId:['identity','student_id'],
+  teacherComment:['teacher_review','comment'],teacherBy:['teacher_review','by']
+};
+function manualChanged(node,commit){
+  const [section,key]=manual[node.id];
+  const identity=section==='identity';
+  X[section][key]=node.value;
+  if(commit)noteEvent(identity?'identity':'teacher',{field:key});
+  paint();
+  mark(identity?'身份栏已更新。':'教师手填内容已保存到本次记录。',null);
+}
+function exportNow(){return build(X,new Date().toISOString()).audit;}
+function artifactButton(kind){
+  const html=kind==='html';
+  noteEvent(html?'submit':'export',{ring:X.activeRing});
+  const built=build(X,new Date().toISOString());
+  const payload=html?built.resultHtml:JSON.stringify(built.audit,null,2);
+  const trace=deliver(kind,payload,deliveryIO);
+  if(html)ui.lastHtml={...built,trace};
+  else ui.lastJson={...built,trace};
+  paint();
+  const message=html?(trace.silent?'报告已构建；静默模式未下载、未发出回传。':
+    `${trace.downloaded?'本地报告已生成并请求下载':'本地报告已生成，未能请求下载'}；${trace.sent?'已发出回传':'未发出回传'}。`):
+    trace.silent?'已生成 JSON；静默模式未下载。':trace.downloaded?'已生成 JSON 并请求下载。':'已生成 JSON，未能请求下载。';
+  mark(message);
+}
+function setInspect(open){
+  ui.inspect=open;
+  $('inspect').hidden=!open;
+  $('work').inert=open;
+  $('rings').inert=open;
+  $('checkBtn').inert=open;
+  $('inspectBtn').setAttribute('aria-expanded',String(open));
+  if(open){refreshInspect();safeFocus($('closeInspect'),true);}
+  else safeFocus($('inspectBtn'));
+  mark(open?'自检已打开，只读。':'自检已关闭，返回练习。',open?$('inspectTitle'):$('stageNote'));
+}
+function clearDrag(){
+  const d=ui.drag;
+  ui.drag=null;ui.hover=null;
+  $('dragGhost').hidden=true;
+  if(d&&d.handle.hasPointerCapture(d.pointer))d.handle.releasePointerCapture(d.pointer);
+}
+function reset(){
+  clearDrag();
+  clearTimeout(ui.timer);clearTimeout(ui.suppressTimer);
+  all('.flash,.ghostback,.droptarget').forEach(n=>n.classList.remove('flash','ghostback','droptarget'));
+  Object.assign(X,initial());
+  Object.assign(ui,{selected:null,ghost:null,timer:null,suppress:false,suppressTimer:null,ringShown:null,reasonOpen:null,inspect:false,lastJson:null,lastHtml:null});
+  $('inspect').hidden=true;
+  $('work').inert=false;$('rings').inert=false;$('checkBtn').inert=false;
+  $('inspectBtn').setAttribute('aria-expanded','false');
+  Object.keys(manual).forEach(id=>{$(id).value='';});
+  paint({force:true});
+  mark('已恢复初始卡池。');
+}
+function pointerTarget(event){
+  const hit=document.elementFromPoint(event.clientX,event.clientY);
+  const n=hit&&hit.closest('[data-slot],[data-pool]');
+  if(!n||!$('work').contains(n))return null;
+  return n.hasAttribute('data-slot')?Number(n.dataset.slot):0;
+}
+function showDrag(event){
+  const ghost=$('dragGhost');
+  ghost.hidden=false;
+  ghost.style.transform=`translate(${Math.max(0,Math.min(event.clientX+10,innerWidth-220))}px,${Math.max(0,Math.min(event.clientY+12,innerHeight-45))}px)`;
+}
+function suppressClick(){
+  clearTimeout(ui.suppressTimer);
+  ui.suppress=true;
+  ui.suppressTimer=setTimeout(()=>{ui.suppress=false;},450);
+}
+function wire(){
+  $('rings').innerHTML=RING.map(r=>`<button type="button" id="tab_${r.id}" data-ring="${r.id}"><span><b class="mono">${r.id}</b> ${r.title}</span><small></small></button>`).join('');
+  document.addEventListener('click',event=>{
+    if(ui.suppress&&event.detail!==0){ui.suppress=false;clearTimeout(ui.suppressTimer);event.preventDefault();return;}
+    const t=event.target;
+    if(!(t instanceof Element))return;
+    const button=t.closest('button');
+    if(button){
+      const id=button.id;
+      if(button.dataset.ring){enterRing(button.dataset.ring);return;}
+      if(button.dataset.pick){pick(button.dataset.pick,0);return;}
+      if(button.hasAttribute('data-slot-btn')){
+        const slot=Number(button.dataset.slotBtn),card=X.slots[slot-1];
+        if(ui.selected)place(slot);
+        else if(card)pick(card,slot);
+        else place(slot);
+        return;
+      }
+      if(id==='poolReturn'){place(0);return;}
+      if(id==='checkBtn'){checkRing();return;}
+      if(id==='jsonBtn'){artifactButton('json');return;}
+      if(id==='submitBtn'){artifactButton('html');return;}
+      if(id==='resetBtn'){reset();return;}
+      if(id==='inspectBtn'||id==='closeInspect'){setInspect(!ui.inspect);return;}
+    }
+    const handle=t.closest('[data-grip]');
+    if(handle){pick(handle.dataset.grip,Number(handle.dataset.from));return;}
+    const summary=t.closest('summary');
+    if(summary){
+      const open=!summary.parentElement.open;
+      observed('reference',{open},open?'已展开案例与 CP5 参考抽屉。':'已收起参考抽屉。');
+      return;
+    }
+    const input=t.closest('input,textarea,select');
+    if(input){
+      if(own(manual,input.id)){
+        mark(manual[input.id][0]==='identity'?'身份栏可编辑；学号按文本保存。':'教师留白可编辑；程序不评分。');
+      }else if(input.dataset.answer||input.dataset.number){
+        mark('已定位作答字段；更改后即时核对。',input.closest('.question'));
+      }
+      return;
+    }
+    if(t.closest('label')){mark('已定位对应输入栏。');return;}
+    if(t.closest('#inspect')){mark('这里是只读自检内容，不改变练习记录。',$('inspectTitle'));return;}
+    if(t.closest('[data-pool]')&&ui.selected){place(0);return;}
+    if(t.closest('main,header,body'))observed('blank',{area:t.closest('#stage')?'stage':'page'},'这里不是可操作对象。');
+  });
+  document.addEventListener('input',e=>{
+    const t=e.target;
+    if(t.dataset.number)numberChanged(t,false);
+    else if(own(manual,t.id))manualChanged(t,false);
+  });
+  document.addEventListener('change',e=>{
+    const t=e.target;
+    if(t.dataset.answer)answerChanged(t);
+    else if(t.dataset.number)numberChanged(t,true);
+    else if(own(manual,t.id))manualChanged(t,true);
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='F9'){
+      e.preventDefault();
+      if(!e.repeat)setInspect(!ui.inspect);
+    }else if(e.key==='Escape'){
+      if(ui.inspect){e.preventDefault();setInspect(false);return;}
+      if(ui.drag||ui.selected){
+        e.preventDefault();
+        const d=ui.drag,source=ui.selected||(d?{id:d.id,from:d.from}:null);
+        if(d)suppressClick();
+        clearDrag();
+        cancelPlacement('escape','已取消拾取，顺序未变。',source);
+        if(source)safeFocus(source.from?$('slot'+source.from):byAttr('pick',source.id));
+      }else observed('cancel',{reason:'nothing'},'没有待取消的拾取。');
+    }
+  });
+  document.addEventListener('pointerdown',e=>{
+    if(ui.suppress){ui.suppress=false;clearTimeout(ui.suppressTimer);}
+    const handle=e.target.closest('[data-grip]');
+    if(!handle||!e.isPrimary||e.button!==0||ui.inspect)return;
+    if(ui.drag)clearDrag();
+    ui.drag={pointer:e.pointerId,handle,id:handle.dataset.grip,from:Number(handle.dataset.from),x:e.clientX,y:e.clientY,moved:false};
+    try{handle.setPointerCapture(e.pointerId);}catch(_){}
+  });
+  document.addEventListener('pointermove',e=>{
+    const d=ui.drag;
+    if(!d||d.pointer!==e.pointerId)return;
+    if(!d.moved&&Math.max(Math.abs(e.clientX-d.x),Math.abs(e.clientY-d.y))<5)return;
+    if(!d.moved){
+      d.moved=true;$('dragGhost').textContent=`GHOST · ${cardName(d.id)}`;
+      pick(d.id,d.from,'drag');
+    }
+    showDrag(e);
+    const target=pointerTarget(e),key=target===null?null:target?`slot${target}`:'pool';
+    if(ui.hover!==key){
+      ui.hover=key;
+      mark(target===null?'拖动中：释放在非放置区将取消。':target?`拖动中：指向第 ${target} 槽。`:'拖动中：指向卡池。',target===null?null:target?byAttr('slot',target):$('poolZone'));
+    }
+  });
+  document.addEventListener('pointerup',e=>{
+    const d=ui.drag;
+    if(!d||d.pointer!==e.pointerId)return;
+    const to=d.moved?pointerTarget(e):null;
+    clearDrag();
+    if(d.moved){suppressClick();place(to);}
+  });
+  const dragInterrupted=e=>{
+    const d=ui.drag;
+    if(!d||d.pointer!==e.pointerId)return;
+    clearDrag();
+    if(d.moved)suppressClick();
+    cancelPlacement('pointer_cancel','拖放已取消，顺序未变。',{id:d.id,from:d.from});
+  };
+  document.addEventListener('pointercancel',dragInterrupted);
+  document.addEventListener('lostpointercapture',dragInterrupted);
+  window.addEventListener('blur',()=>{
+    if(!ui.drag)return;
+    const d=ui.drag;clearDrag();
+    cancelPlacement('blur','拖放已取消，顺序未变。',{id:d.id,from:d.from});
+  });
+}
+function correctFixture(){
+  const s=initial();
+  s.slots=SEQ.slice();
+  s.laws=map(SEQ,k=>CARD[k].law);
+  for(const [field,rows] of [['why',WHY],['base',BASE],['parallel',PAR],['glue',NUM],['accept',ACCEPT]]){
+    s[field]=map(names(rows),k=>(own(NUM_BY,k)?NUM_BY[k]:CHOICE[k]).yes);
+  }
+  return s;
+}
+const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const chosenFixture=rows=>rows.flatMap(q=>[
+  [`${q.id} 正例`,ruleCheck(q.id,q.yes).ok&&ruleCheck(q.id,q.yes).reason===q.good],
+  [`${q.id} 反例`,!ruleCheck(q.id,q.no).ok&&ruleCheck(q.id,q.no).reason===q.bad],
+  [`${q.id} 待答`,!ruleCheck(q.id,null).ok&&ruleCheck(q.id,null).reason==='尚未作答。'],
+  [`${q.id} 依据`,ruleCheck(q.id,q.yes).basis===q.basis]
+]);
+function orderFixture(){
+  const missing=SEQ.slice();missing[0]=null;
+  const end=SEQ.slice();end[9]='S01';
+  const double=SEQ.slice();double[4]='S04';
+  const illegal=SEQ.slice();illegal[0]='S99';
+  const checks=[[missing,0,1,'empty'],[end,9,10,'wrong'],[double,4,5,'wrong'],[illegal,0,1,'invalid']];
+  const yes=orderCheck(SEQ);
+  return [['正序前缀十槽',yes.ok&&yes.prefix===10&&yes.firstStop===null&&yes.diagnosis===null],
+    ...checks.map(([seq,n,pos,kind])=>{
+      const result=orderCheck(seq);
+      return [`${kind} 首停 ${pos}`,!result.ok&&result.prefix===n&&result.firstStop.slot===pos&&result.firstStop.kind===kind];
+    }),
+    ['多余槽',!orderCheck([...SEQ,'S01']).ok],
+    ['无副作用',Object.isFrozen(SEQ)&&equal(orderCheck(SEQ),yes)]
+  ];
+}
+function inversionFixture(){
+  const pairs=[
+    [[0,1],1,'O-D-LINE'],[[1,2],2,'O-D-DATUM'],[[2,8],3,'O-D-FRAGILE']
+  ];
+  const out=pairs.flatMap(([[a,b],slot,id])=>{
+    const bad=SEQ.slice();
+    [bad[a],bad[b]]=[bad[b],bad[a]];
+    const r=orderCheck(bad);
+    [bad[a],bad[b]]=[bad[b],bad[a]];
+    return [[`${id} 反例`,r.firstStop.slot===slot&&r.diagnosis.rule_id===id&&r.diagnosis.basis===INV_BASIS],
+      [`${id} 正例`,orderCheck(bad).ok&&orderCheck(bad).diagnosis===null]];
+  });
+  const late=SEQ.slice();late[0]=null;[late[2],late[8]]=[late[8],late[2]];
+  out.push(['后段冲突不跳过首槽',orderCheck(late).firstStop.rule_id==='O'&&orderCheck(late).firstStop.slot===1]);
+  return out;
+}
+function lawFixture(){
+  return CARDS.flatMap(c=>{
+    const bad=c.id==='S06'?CARD.S05.law:LAW_MENU.find(x=>x[0]!==c.law)[0];
+    return [[`${c.id} 正例`,ruleCheck(c.id,c.law).ok&&ruleCheck(c.id,c.law).basis.includes(c.section)],
+      [`${c.id} 反例`,!ruleCheck(c.id,bad).ok&&ruleCheck(c.id,bad).reason.includes(c.dependency)],
+      [`${c.id} 未填`,!ruleCheck(c.id,null).ok]];
+  }).concat([['未知 ID',ruleCheck('unknown',null).reason==='unknown_rule']]);
+}
+function baseFixture(){
+  return chosenFixture(BASE).concat([['第一层与建筑所坐层不同',ruleCheck('B05','eps_first').ok&&!ruleCheck('B05','eps_second').ok&&!ruleCheck('B04','eps_first').ok]]);
+}
+function parFixture(){
+  const p=ruleCheck('P06','parallel');
+  return chosenFixture(PAR).concat([
+    ['合判同时列 A 与 B',p.basis.includes(SUB_BASIS.A)&&p.basis.includes(SUB_BASIS.B)&&p.reason.includes('A')&&p.reason.includes('B')],
+    ['换动作相反',ruleCheck('P05','parallel').ok&&!ruleCheck('P05','no').ok&&ruleCheck('P05_SKIP','no').ok&&!ruleCheck('P05_SKIP','parallel').ok]
+  ]);
+}
+function parseFixture(){
+  const yes=[['0.20','0.2'],[' ００．２０　','0.2'],['000','0'],['０２．５０','2.5']];
+  const no=['','　','0.2 mm','2e1','1 2','1.2.3','-0.2','+1','12/2','Infinity'];
+  return [
+    ...yes.map(([raw,want])=>[raw,parseNumber(raw).ok&&parseNumber(raw).canonical===want]),
+    ...no.map(raw=>[`拒绝 ${JSON.stringify(raw)}`,!parseNumber(raw).ok&&parseNumber(raw).canonical===null]),
+    ['超出正确值的小数不截断',!glueCheck({diag_diff_mm:'0.2001'}).items.diag_diff_mm.ok&&parseNumber('0.2001').canonical==='0.2001'],
+    ['尾零可等值',glueCheck({diag_diff_mm:'0.20'}).items.diag_diff_mm.ok]
+  ];
+}
+function glueFixture(){
+  const right=correctFixture().glue;
+  const waiting=CARDS.filter(c=>c.wait!=='—').map(c=>c.id);
+  const result=glueCheck(right);
+  return [
+    ['九个正值',result.ok&&Object.keys(result.items).length===9],
+    ...NUM.flatMap(q=>[
+      [`${q.id} 正值`,result.items[q.id].ok&&result.items[q.id].canonical===q.yes],
+      [`${q.id} 逐键反例`,!glueCheck({...right,[q.id]:q.no}).ok&&!glueCheck({...right,[q.id]:q.no}).items[q.id].ok]
+    ]),
+    ['等胶类型不是批次',equal(waiting,['S02','S03','S05','S07','S08','S09'])&&waiting.length===LEDGER.waitSteps],
+    ['陪等范围算式',LEDGER.platform+LEDGER.wallPerBatch*LEDGER.wallBatches+LEDGER.window+LEDGER.path===LEDGER.waiting&&
+      LEDGER.waiting+LEDGER.hand===LEDGER.serialElapsed&&LEDGER.serialElapsed/60===LEDGER.serialHours],
+    ['区分墙钟与节省',LEDGER.serialElapsed-LEDGER.parallelElapsed===LEDGER.saved&&!glueCheck({...right,parallel_elapsed_min:'70'}).ok]
+  ];
+}
+function measureFixture(){
+  const demo=auditMeasure(MEASURE.round,MEASURE.round),
+    tol=auditMeasure([321,322],[321,322]),outside=auditMeasure([321,322.001],[321,322.001]),
+    edge=auditMeasure([321,321.2],[321.3,321.2]),over=auditMeasure([321,321.2],[321.301,321.2]),
+    overlap=auditMeasure([321,323],[321.301,323]);
+  const sample=sampleExport();
+  return [
+    ['夹具示例差 0.2 mm',demo.ok&&demo.diffMm===0.2],
+    ['方正等界 1 mm',tol.ok&&tol.diffMm===1&&tol.repeatOk],
+    ['方正刚超 1.001 mm',!outside.ok&&outside.repeatOk&&outside.diffMm===1.001&&outside.action==='check_square'],
+    ['复量等界 0.3 mm',edge.ok&&edge.maxDriftMm===0.3],
+    ['复量刚超 0.301 mm',!over.ok&&!over.repeatOk&&over.maxDriftMm===0.301&&over.action==='remeasure'],
+    ['复量超界优先',!over.ok&&over.diffMm<1&&overlap.action==='remeasure'&&overlap.diffMm>1],
+    ['无两轮或非法数据',auditMeasure([321,321.2],null).action==='invalid'&&auditMeasure([321,NaN],[321,322]).action==='invalid'&&auditMeasure(['321mm',322],[321,322]).action==='invalid'],
+    ['导出样例不伪造第二轮',sample.repeat_readings_mm===null&&!sample.repeat_verified]
+  ];
+}
+function acceptanceFixture(){
+  return chosenFixture(ACCEPT).concat([
+    ['照片不是三表',!ruleCheck('A07','photo_only').ok&&ruleCheck('A07','tables_first').ok],
+    ['牢固不等于通缝',!ruleCheck('A08','firm').ok&&ruleCheck('A08','trace').ok],
+    ['错基准不能藏',!ruleCheck('A05','hide').ok&&ruleCheck('A05','dismantle').ok]
+  ]);
+}
+function stableExport(data){
+  const x={...data};
+  delete x.ts;
+  return JSON.stringify(x);
+}
+function deliveryFixture(){
+  const bytes='<!doctype html><p>报告：姓名与学号</p>';
+  const downloaded=[],sent=[];
+  let checkedLocation=0;
+  const io={
+    quiet:()=>false,framed:()=>true,parentParam:()=>{checkedLocation++;return 'https://Example.TEST:443/';},
+    download:(kind,text)=>{downloaded.push([kind,text]);},
+    send:(data,target)=>{sent.push([data,target]);}
+  };
+  const good=deliver('html',bytes,io);
+  const standalone=deliver('html',bytes,{...io,framed:()=>false});
+  const rejected=deliver('html',bytes,{...io,parentParam:()=>'*'});
+  const without=deliver('html',bytes,{...io,parentParam:()=>null});
+  const malformed=deliver('html',bytes,{...io,parentParam:()=> 'https://[::1'});
+  const nonHttp=deliver('html',bytes,{...io,parentParam:()=> 'file:///tmp'});
+  const before=downloaded.length,lookups=checkedLocation;
+  const silent=deliver('html',bytes,{...io,quiet:()=>true});
+  const silentJSON=deliver('json','{}',{...io,quiet:()=>true});
+  const silentClean=downloaded.length===before&&checkedLocation===lookups&&sent.length===1;
+  const failure=deliver('html',bytes,{...io,send:()=>{throw new Error('模拟消息投递失败');}});
+  const bad=[
+    null,'','*','https://*','file:///','ftp://site.test','not-an-origin','//site.test','https://[::1',
+    'https://user:pass@site.test','https://@site.test','https://site.test/a','https://site.test/.',
+    'https://site.test/?','https://site.test/#','https://site.test?x=1','https://site.test#x',
+    'https://site.test\\other',' https://site.test','https://%65xample.test','https://site.test:99999'
+  ];
+  const a=build(X,'2026-01-01T00:00:00.000Z'),b=build(X,'2026-01-02T00:00:00.000Z');
+  return [
+    ['去时间后相等',stableExport(a.audit)===stableExport(b.audit)&&a.resultHtml===b.resultHtml],
+    ['HTTP(S) 源规范化',validOrigin('https://Example.TEST:443/')==='https://example.test'&&validOrigin('http://host.test:8861')==='http://host.test:8861'],
+    ...bad.map(x=>[`拒绝 ${String(x)}`,validOrigin(x)===null]),
+    ['跨源发送与下载同字节',good.sent&&good.downloaded&&good.messageCalls===1&&equal(downloaded[0],['html',bytes])&&equal(sent[0],[{type:'COURSE_PRACTICE_SUBMIT',resultHtml:bytes},'https://example.test'])],
+    ['独立及坏参数只下载',[standalone,rejected,without,malformed,nonHttp].every(t=>t.downloadCalls===1&&t.downloaded&&!t.sent&&t.messageCalls===0)],
+    ['静默入口零投递',silent.silent&&silentJSON.silent&&silentClean&&[silent,silentJSON].every(t=>t.downloadCalls===0&&t.messageCalls===0)],
+    ['回传失败与下载隔离',!failure.sent&&failure.messageCalls===1&&failure.downloaded]
+  ];
+}
+function dataFixture(){
+  const keys=[...SEQ,...names(WHY),...names(BASE),...names(PAR),...names(NUM),...names(ACCEPT),PIN_ALT.id];
+  const s=initial();
+  return [
+    ['十行七字段',CARDS.length===10&&CARDS.every(c=>equal(Object.keys(c),['id','title','adhesive','wait','dependency','law','section'])&&Object.values(c).every(Boolean))],
+    ['冻结卡池不重漏',equal(SHUFFLE,['S07','S03','S09','S01','S06','S10','S04','S08','S02','S05'])&&equal(SHUFFLE.slice().sort(),SEQ)],
+    ['工序引用完整',SEQ.every(id=>own(CARD,id))&&INV.every(pair=>own(CARD,pair.before)&&own(CARD,pair.after))],
+    ['条款无重复且同表',LAW_MENU.length===10&&equal(LAW_MENU.map(x=>x[0]),CARDS.map(c=>c.law))],
+    ['十个初始空槽',s.slots.length===10&&s.slots.every(x=>x===null)&&equal(poolOf(s.slots),SHUFFLE)],
+    ['题库 ID 完整且无重复',keys.length===42&&new Set(keys).size===keys.length&&
+      equal(names(BASE),['B01','B02','B03','B04','B05','B06'])&&equal(names(PAR),['P01','P02','P03','P04','P05','P06'])&&
+      equal(names(WHY),['W1','W2'])&&equal(names(ACCEPT),['A01','A02','A03','A04','A05','A06','A07','A08'])&&
+      equal(names(NUM),['wait_steps','serial_min','parallel_elapsed_min','saved_min','serial_h','diag_nominal_mm','diag_tol_mm','diag_diff_mm','remeasure_mm'])],
+    ['正确与反例选项均存在',[...WHY,...BASE,...PAR,...ACCEPT,PIN_ALT].every(q=>q.yes!==q.no&&
+      new Set(q.options.map(o=>o[0])).size===q.options.length&&q.options.some(x=>x[0]===q.yes)&&q.options.some(x=>x[0]===q.no))]
+  ];
+}
+function unlockFixture(){
+  const full=correctFixture(),later=copy(full.accept);
+  const good=stageStatus(full);
+  full.base.B01='piece';
+  const before=JSON.stringify(full),bad=stageStatus(full),empty=stageStatus(initial());
+  return [
+    ['初态仅开放 R1',equal(empty.unlocked,[true,false,false,false,false])&&empty.stage_pass.every(x=>!x)],
+    ['正例通达 R5',good.stage_pass.every(Boolean)&&good.unlocked.every(Boolean)],
+    ['回退前缀保留后环本地判定',equal(bad.stage_pass,[true,false,false,false,false])&&equal(bad.unlocked,[true,true,false,false,false])&&bad.local_pass[4]],
+    ['后环作答未改动',equal(full.accept,later)&&before===JSON.stringify(full)]
+  ];
+}
+function exportFixture(){
+  const s=initial(),a=build(s,'2026-11-05T00:00:00.000Z').audit;
+  s.identity.student_id='  00123  ';
+  s.events.push({t:0,type:'blank',payload:{area:'stage'}},{t:1,type:'export',payload:{ring:'R1'}});
+  const b=build(s,'2026-11-05T00:00:01.000Z').audit;
+  s.identity.name=' 闻笛 ';
+  const c=build(s,'2026-11-05T00:00:01.000Z').audit;
+  return [
+    ['公共键和恰好五个专属键',equal(Object.keys(a),[...PUBLIC_KEYS,...SPECIAL_KEYS])],
+    ['初态与匿名',a.lab===ID&&a.ver===VER&&a.user==='匿名'&&equal(a.stage_pass,[false,false,false,false,false])],
+    ['学号前导零及双身份',b.user==='学号：00123'&&c.user==='闻笛 / 00123'],
+    ['留白字段',equal(a.teacher_review,{comment:'',score:null,by:''})],
+    ['时间与逻辑 tick',new Date(a.ts).toISOString()===a.ts&&b.events.every((x,i)=>x.t===i)&&b.metrics.event_count===2],
+    ['摘要格式和快照独立',/^[0-9a-f]{64}$/.test(b.metrics.report_sha256)&&a.events.length===0&&b.events!==s.events&&b.teacher_review!==s.teacher_review],
+    ['条款初态与首停点',b.step_order.first_stop.slot===1&&b.step_order.first_stop.rule_id==='O'&&Object.values(b.step_order.laws).every(x=>x===null)],
+    ['两个 80 分钟分键',b.glue_account.textbook_assumption.parallel_elapsed_min===80&&b.glue_account.textbook_assumption.prep_embedded_min===80]
+  ];
+}
+function integrityFixture(){
+  const s=initial();
+  s.identity.name='<试验&姓名>"';
+  s.identity.student_id='0007';
+  s.teacher_review.comment='<b>手填</b>';
+  const a=build(s,'2026-11-05T01:23:45.000Z');
+  const txt=a.resultHtml,hash=a.audit.metrics.report_sha256;
+  return [
+    ['标准空串',sha256('')==='e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'],
+    ['标准 abc',sha256('abc')==='ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'],
+    ['标准双分组',sha256('abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq')==='248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1'],
+    ['中文 UTF-8',sha256('你好')==='670d9743542cae3ea7ebe36af56bd53648b0a1126162e78d81a32934a711302e'&&
+      sha256('你好')===shaBytes(Uint8Array.of(0xe4,0xbd,0xa0,0xe5,0xa5,0xbd))],
+    ['身份与手填文本转义',txt.includes('&lt;试验&amp;姓名&gt;&quot;')&&!txt.includes('<试验&姓名>')&&txt.includes('0007')&&txt.includes('&lt;b&gt;手填&lt;/b&gt;')&&a.audit.teacher_review.comment==='<b>手填</b>'],
+    ['实报告摘要对准且无自引用',sha256(txt)===hash&&sha256(txt+'\n')!==hash&&!txt.includes(hash)&&!txt.includes(a.audit.ts)],
+    ['教师层与停点',txt.includes('教师判断层')&&txt.includes('练习未完成')&&txt.includes('第 1 槽')]
+  ];
+}
+function selftest(){
+  const rows=[
+    ['01 数据完整',dataFixture],['02 唯一序',orderFixture],['03 典型倒置',inversionFixture],
+    ['04 条款',lawFixture],['05 追问',()=>chosenFixture(WHY)],['06 基准',baseFixture],['07 并行',parFixture],
+    ['08 数值解析',parseFixture],['09 等胶账',glueFixture],['10 方正与复量',measureFixture],
+    ['11 验收',acceptanceFixture],['12 解锁回退',unlockFixture],['13 导出结构',exportFixture],
+    ['14 报告完整性',integrityFixture],['15 稳定与投递条件',deliveryFixture]
+  ];
+  const tests=rows.map(([name,fn])=>{
+    try{
+      const items=fn(),failed=items.filter(x=>x[1]!==true).map(x=>x[0]);
+      return {name,pass:failed.length===0,detail:failed.length?`未通过：${failed.join('、')}`:`${items.length} 个子用例对上`};
+    }catch(error){return {name,pass:false,detail:`检查执行异常：${error.message}`};}
+  });
+  const passed=tests.filter(t=>t.pass).length,total=tests.length,failed=total-passed;
+  return {ok:failed===0,passed,failed,total,tests};
+}
+function extra(){
+  const green=items=>items.every(x=>x[1]===true);
+  return {
+    orderStopAndInversions:green([...orderFixture(),...inversionFixture()]),
+    lawsAndWhy:green([...lawFixture(),...chosenFixture(WHY)]),
+    basePieceAndPlane:green(baseFixture()),
+    parallelAndNoEarlyInstall:green(parFixture()),
+    glueAccounts:green([...parseFixture(),...glueFixture()]),
+    measureBoundaries:green(measureFixture()),
+    acceptEvidence:green(acceptanceFixture())
+  };
+}
+function smoke(){
+  const steps={entered:false,diagnosed:false,ordered:false,explained:false,unlocked:false,exported:false,submittedSilently:false};
+  const before=window.__DSB_QA__,had=own(window,'__DSB_QA__'),driving=ui.driving;
+  let ok=false;
+  const click=id=>$(id).click();
+  const select=(id,value)=>{
+    const el=$('q_'+id);el.value=value;
+    el.dispatchEvent(new Event('change',{bubbles:true}));
+  };
+  const input=(id,value)=>{
+    const el=$(id);el.value=value;
+    el.dispatchEvent(new Event('input',{bubbles:true}));
+    el.dispatchEvent(new Event('change',{bubbles:true}));
+  };
+  try{
+    window.__DSB_QA__=true;ui.driving=true;
+    reset();
+    click('tab_R1');
+    steps.entered=X.activeRing==='R1'&&$('tab_R1').getAttribute('aria-current')==='step'&&$('live').textContent.includes('已进入 R1');
+    byAttr('pick','S03').click();click('slot1');click('checkBtn');
+    steps.diagnosed=orderCheck(X.slots).firstStop?.slot===1&&$('live').textContent.includes('首处待处理：第 1 槽')&&$('live').textContent.includes('依据：');
+    click('slot1');click('poolReturn');
+    steps.diagnosed=steps.diagnosed&&X.slots.every(x=>x===null);
+    SEQ.forEach((id,i)=>{byAttr('pick',id).click();click('slot'+(i+1));});
+    steps.ordered=orderCheck(X.slots).ok&&orderCheck(X.slots).prefix===10;
+    CARDS.forEach(c=>select(c.id,c.law));WHY.forEach(q=>select(q.id,q.yes));click('checkBtn');
+    steps.explained=stageStatus(X).stage_pass[0]&&$('live').textContent.includes('已核对本环');
+    click('tab_R2');
+    steps.unlocked=X.activeRing==='R2'&&$('ringTitle').textContent==='R2 · 基准与三律';
+    BASE.forEach(q=>select(q.id,q.yes));click('checkBtn');
+    click('tab_R3');PAR.forEach(q=>select(q.id,q.yes));click('checkBtn');
+    click('tab_R4');NUM.forEach(q=>input('q_'+q.id,q.yes));click('checkBtn');
+    click('tab_R5');ACCEPT.forEach(q=>select(q.id,q.yes));click('checkBtn');
+    input('studentName','演练学生');input('studentId','00005420');
+    const checked=RING.every(r=>X.events.some(e=>e.type==='check'&&e.payload.ring===r.id&&e.payload.done));
+    click('jsonBtn');
+    const json=ui.lastJson;
+    steps.exported=!!json&&json.audit.stage_pass.every(Boolean)&&checked&&json.audit.user==='演练学生 / 00005420'&&
+      SPECIAL_KEYS.every(k=>own(json.audit,k))&&json.trace.silent&&json.trace.downloadCalls===0&&json.trace.messageCalls===0;
+    click('submitBtn');
+    const html=ui.lastHtml;
+    steps.submittedSilently=!!html&&html.audit.stage_pass.every(Boolean)&&html.audit.metrics.report_sha256===sha256(html.resultHtml)&&
+      html.resultHtml.includes('五环练习已完成')&&html.resultHtml.includes('00005420')&&
+      html.trace.silent&&html.trace.downloadCalls===0&&html.trace.messageCalls===0;
+    ok=Object.values(steps).every(Boolean);
+  }catch(_){ok=false;}
+  finally{
+    if(had)window.__DSB_QA__=before;else delete window.__DSB_QA__;
+    ui.driving=driving;
+    if(!ok)reset();
+  }
+  return {ok,steps};
+}
+window.__LAB={
+  id:ID,ver:VER,state:X,selftest,export:exportNow,
+  debug:{orderCheck,ruleCheck,parseNumber,glueCheck,auditMeasure,stageStatus,reset,extra,smoke}
+};
+wire();
+paint({force:true});
+$('stageNote').textContent=GUIDE;
+})();
+</script>
+</body>
+</html>

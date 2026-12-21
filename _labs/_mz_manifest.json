@@ -1,8 +1,8 @@
 {
- "batch": "模型制作线上实践 v1（首批 L01—L06，labgen 产线＋三场景实测）",
- "uploaded_at": "2026-12-21",
+ "batch": "模型制作线上实践 v1（L01—L12，labgen 产线＋三场景实测）",
+ "uploaded_at": "2026-12-22",
  "course": "模型制作",
- "cards": 6,
+ "cards": 12,
  "files": [
   {
    "name": "labs/MZ-L01/biaoda_lab.html",
@@ -155,24 +155,179 @@
    "sha256": "15bb5e83eda878a81fc21c352f7621b5d02b603ab6af2c2321ba3c4988376f8c"
   },
   {
+   "name": "labs/MZ-L07/denggao_lab.html",
+   "bytes": 91916,
+   "sha256": "b64a964fe901fe9d87d73104690fa87c3581a1e7b8cacd51f1a20eb8b2497861"
+  },
+  {
+   "name": "labs/MZ-L07/设计任务书.md",
+   "bytes": 28402,
+   "sha256": "495c3ed253c7eb2f51245afd75df29abcafdefccff0c36927edf155941aaf719"
+  },
+  {
+   "name": "labs/MZ-L07/qa_result.json",
+   "bytes": 1004,
+   "sha256": "8a7fad6bf12220812ec6ada9fcd7e7570d3daa811e2cce8bbcace7001374713b"
+  },
+  {
+   "name": "labs/MZ-L07/labgen_result.json",
+   "bytes": 357,
+   "sha256": "1bed6fa625d3b56020c46a5007c01f3ce0d37f2b0d55b3b38b194056b12a907e"
+  },
+  {
+   "name": "labs/MZ-L07/qa_initial.png",
+   "bytes": 193774,
+   "sha256": "51450dd14e1b6363ee6ecab7a6e0ee4426a7f041fcd0bde4f45751275e3657ae"
+  },
+  {
+   "name": "labs/MZ-L08/waixie_lab.html",
+   "bytes": 102463,
+   "sha256": "8366f0bd157b6e307ac0cdd10adf9ad5c4105453c682594a954747f7b25684d2"
+  },
+  {
+   "name": "labs/MZ-L08/设计任务书.md",
+   "bytes": 30967,
+   "sha256": "a8a554cf2fafd3956770804ef4d0538059d1aabf33f021accfd2a7ce3b7c3ea2"
+  },
+  {
+   "name": "labs/MZ-L08/qa_result.json",
+   "bytes": 1028,
+   "sha256": "dd9ca4b57cd618523fe21d941f68c45e6fd4285fb14773ebc59912b7459b5b81"
+  },
+  {
+   "name": "labs/MZ-L08/labgen_result.json",
+   "bytes": 357,
+   "sha256": "bb8cf9b6e1c2e1ed7234d6b0add68d24137d5dad8cb25d6d4a137f26d779f7fd"
+  },
+  {
+   "name": "labs/MZ-L08/qa_initial.png",
+   "bytes": 187574,
+   "sha256": "141dfec8d546807af3766a0d9740a9ef84be4bd0a0343b6e93e8279e41c50507"
+  },
+  {
+   "name": "labs/MZ-L09/jiaoji_lab.html",
+   "bytes": 100790,
+   "sha256": "13e86e2fbd930ab8abe8d08f7500c22552de54c76c4247186bda1cdc20af8bf1"
+  },
+  {
+   "name": "labs/MZ-L09/设计任务书.md",
+   "bytes": 29901,
+   "sha256": "ad06d116b3cf82feb10853c8175ff6b1b8af71d39602f871d6e325f767aa2aec"
+  },
+  {
+   "name": "labs/MZ-L09/qa_result.json",
+   "bytes": 997,
+   "sha256": "b96862c147f5276ea1018ec04ee3e89350496edf4d57d107e168b099fbfaab3e"
+  },
+  {
+   "name": "labs/MZ-L09/labgen_result.json",
+   "bytes": 357,
+   "sha256": "e66a337964e2b22d16937b7b073058796bb31ad29d5ac8a5d51c59f715051ae6"
+  },
+  {
+   "name": "labs/MZ-L09/qa_initial.png",
+   "bytes": 183669,
+   "sha256": "09346aa413fb7cc09ef9eba9e748404e488c7b11236b2f05a57fff93ea112cba"
+  },
+  {
+   "name": "labs/MZ-L10/zuzhuang_lab.html",
+   "bytes": 95479,
+   "sha256": "bfc95367e940be2f101ffe6192ee5d6763c3b669360f5f87dc5fab708d800eb9"
+  },
+  {
+   "name": "labs/MZ-L10/设计任务书.md",
+   "bytes": 34968,
+   "sha256": "922f65d6fffddeed037f432ec7ce05be9eee648cd944f59581fec80c945d827a"
+  },
+  {
+   "name": "labs/MZ-L10/qa_result.json",
+   "bytes": 1004,
+   "sha256": "9d6d89ad5aa1771b8ee6abf73a5864647a1b7a3d520320afdc88df72cf4bdf37"
+  },
+  {
+   "name": "labs/MZ-L10/labgen_result.json",
+   "bytes": 357,
+   "sha256": "f904a5648493bbfc3589d3cc285ba8b56a2ba0f848945bcc48e0e2cf8768d20b"
+  },
+  {
+   "name": "labs/MZ-L10/qa_initial.png",
+   "bytes": 214639,
+   "sha256": "a6611fa45e27c23b17fb65e6c969773ef9f9f9f07b5b5047199068e5869598f0"
+  },
+  {
+   "name": "labs/MZ-L11/pouqie_lab.html",
+   "bytes": 99336,
+   "sha256": "dd63694a3b02842c835f5525c8ed06ec1e0ac76ee6baffba2c3d280a36bae22e"
+  },
+  {
+   "name": "labs/MZ-L11/设计任务书.md",
+   "bytes": 31692,
+   "sha256": "9fd9d0f9aaf97755d17751438c5d5fb54ca7e91889d891524eea157571bcdccc"
+  },
+  {
+   "name": "labs/MZ-L11/qa_result.json",
+   "bytes": 1038,
+   "sha256": "8e0a25cea688fc3795a2403090090fa32562b48ffcabc02b4b773bc6d3372fbe"
+  },
+  {
+   "name": "labs/MZ-L11/labgen_result.json",
+   "bytes": 357,
+   "sha256": "090309f29fd510cca949dc8ce71839a0f9213d4dd14b9611f0bd2c38dddb3967"
+  },
+  {
+   "name": "labs/MZ-L11/qa_initial.png",
+   "bytes": 201736,
+   "sha256": "097e7cfc608588dc6106b641bb0ec1fe2090d73f7b300b3424ed2b222d11a84e"
+  },
+  {
+   "name": "labs/MZ-L12/buguang_lab.html",
+   "bytes": 91047,
+   "sha256": "d4120541aa4d47da6d36398622336ff4a358b8ea09cb0677da7fc4e74dcffdca"
+  },
+  {
+   "name": "labs/MZ-L12/设计任务书.md",
+   "bytes": 32018,
+   "sha256": "7272fac615afe24345cb1d584ba9343f4d1cfdf17bee8f0b4b532c9cc14e5e6e"
+  },
+  {
+   "name": "labs/MZ-L12/qa_result.json",
+   "bytes": 1009,
+   "sha256": "ced31378bd9084b709af6254152e259fdb4c8faee0b51a316ba9472e382c2d61"
+  },
+  {
+   "name": "labs/MZ-L12/labgen_result.json",
+   "bytes": 357,
+   "sha256": "f9f996d1da4b0bb824ff58daff034a759c67d51d6232b7425ca8e4c006357584"
+  },
+  {
+   "name": "labs/MZ-L12/qa_initial.png",
+   "bytes": 199197,
+   "sha256": "155dfa4e8d4878e389e6edfb1c027ff883136142ef46386e7876a311dadb63f6"
+  },
+  {
    "name": "实验方案_v0.1.md",
    "bytes": 10045,
    "sha256": "3871a5f2dbcdf9a86dad13bd79f37e982cbb165e74448d69a6c8863d513fd1b6"
   },
   {
+   "name": "实验方案_v0.2.md",
+   "bytes": 13555,
+   "sha256": "8d67a8b77197a2a99913938fe5a27ef4531e182604adee91f1f60567e35afcf3"
+  },
+  {
    "name": "线上实践_token台账.md",
-   "bytes": 2827,
-   "sha256": "9693770c435a3be3f8c1d4c68f64e69b5c0243fcaf5b6b6c7ad53f8b06d144b7"
+   "bytes": 4075,
+   "sha256": "72e1c7ebc2418b22ff57d157d43c701ef2d1fc48f938e7cf77d8ace4da946388"
   },
   {
    "name": "mz_labs_index.html",
-   "bytes": 3859,
-   "sha256": "cee2f5f84b8446cf8b578ee600b25ec3acebfcfd5be52f1ea35c8036fb0dfaa1"
+   "bytes": 3940,
+   "sha256": "67202d7f9f3f2e873bc53ce3236cad80ba4e5f6f50452b020a6b25a90c57728f"
   },
   {
    "name": "mz_3test_result.json",
-   "bytes": 3381,
-   "sha256": "5d78fb721f8ba2a2f65c9b7ebe332f204f7ff1c975603bcd4bfb76b90f3468dc"
+   "bytes": 6761,
+   "sha256": "252c8a2bf3b8c8b95c5ce17dfa55a71fadf64fecfa3efbeeb1b741444e363183"
   }
  ]
 }

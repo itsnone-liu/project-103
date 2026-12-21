@@ -42,7 +42,7 @@ for s in SPECS:
         p = d / name
         if p.exists():
             jobs.append((p, f"{REMOTE}/labs/{s['id']}/{name}"))
-for name in ("实验方案_v0.1.md", "线上实践_token台账.md"):
+for name in ("实验方案_v0.1.md", "实验方案_v0.2.md", "线上实践_token台账.md"):
     p = OUT_LOCAL / name
     if p.exists():
         jobs.append((p, f"{REMOTE}/{name}"))
@@ -86,7 +86,7 @@ for local, remote in jobs:
 
 print(f"done: new={n_new} skip={n_skip} fail={n_fail}", flush=True)
 
-manifest = {"batch": f"模型制作线上实践 v1（首批 L01—L0{len(SPECS)}，labgen 产线＋三场景实测）",
+manifest = {"batch": f"模型制作线上实践 v1（L01—L{len(SPECS):02d}，labgen 产线＋三场景实测）",
             "uploaded_at": time.strftime("%Y-%m-%d"),
             "course": "模型制作", "cards": len(SPECS),
             "files": files}

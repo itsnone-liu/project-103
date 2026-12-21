@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MZ-L12 · 拍摄布光模拟与 CP 成长账</title>
+<style>
+:root{color-scheme:light;--page:#E4EFEC;--card:#F1F6F4;--ink:#253736;--sub:#3D5450;--mid:#5B7370;--line:#8AA3A0;--ok:#0E7C6B;--blue:#245A83;--err:#C0392B;font:15px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--page)}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit;color:inherit;max-width:100%}button,input:not([type=range]):not([type=radio]):not([type=checkbox]),select,textarea{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.35rem .55rem}button{cursor:pointer}button:hover,button[aria-current=true],button[aria-pressed=true]{background:var(--page);border-color:var(--ok);color:var(--ok)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}input[type=range],input[type=radio],input[type=checkbox]{accent-color:var(--ok)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}header h1{font-size:1.26rem;margin:0}h2,h3,h4,p{margin:0 0 .55rem}h2{font-size:1.12rem}h3{font-size:1rem}h4{font-size:.95rem}small,.muted{color:var(--sub)}.mono,output,pre,.meter{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}output,.good{color:var(--ok)}.error{color:var(--err)}.blue{color:var(--blue)}.bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.meter{display:grid;place-items:center;border:3px solid var(--line);border-top-color:var(--ok);border-radius:50%;width:45px;height:45px}.identity input{width:8rem}main{display:grid;grid-template-columns:270px minmax(0,1fr) 340px;align-items:start;gap:16px;padding:16px 20px}main>*{min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:14px;overflow-wrap:anywhere}aside section+section{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}ol,ul{margin:.35rem 0 .65rem;padding-left:1.45rem}li+li{margin-top:.23rem}.cap{display:block;font-size:.82rem;letter-spacing:.09em;color:var(--blue);margin-bottom:.3rem}.notice,.row,.fieldset{border:1px solid var(--line);border-radius:7px;padding:8px;margin:.45rem 0}.notice{background:var(--page)}.row h3,.fieldset h3{margin-bottom:4px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}.pair label{display:flex;min-width:0;flex-direction:column;gap:2px}.pair label.inline{display:block}.pair select{width:100%}.pair input[type=range]{width:100%;margin:0}.canvasbox{background:var(--page);height:auto;aspect-ratio:800/420;margin:.55rem 0 .3rem;border:1px solid var(--line);border-radius:7px;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none}.flash{outline:2px solid var(--blue);outline-offset:2px}.slot-target{border-color:var(--blue)}#mark{min-height:1.5em;color:var(--blue)}#live{min-height:2.9em;color:var(--blue)}#rules{max-height:16rem;overflow:auto;padding-right:4px}#history{max-height:15rem;overflow:auto}#teacher textarea,#teacher input{display:block;width:100%;margin-bottom:.4rem}summary{cursor:pointer}#audit{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;width:min(850px,92vw);max-height:86vh;padding:16px}#audit::backdrop{background:var(--page);opacity:.88}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--page);padding:8px}#audit pre{max-height:14rem;overflow:auto}.hot{border-style:dashed}.popupHead{justify-content:space-between}
+@media(max-width:1099px){main{grid-template-columns:minmax(0,1fr)}header,main{padding:12px}#rules{max-height:none}}
+@media(max-width:550px){.pair{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div><span class="cap">05420 · MZ-L12 · 第12章（课程身份：已核实）</span><h1>拍摄布光模拟与 CP 成长账</h1></div>
+ <div class="bar"><span id="meter" class="meter" role="progressbar" aria-label="已完成任务环" aria-valuemin="0" aria-valuemax="5">0/5</span><label class="identity">姓名 <input id="name" autocomplete="name"></label><label class="identity">学号 <input id="student_id" autocomplete="off"></label></div>
+ <div class="bar"><button type="button" id="json" data-act="json">导出 JSON</button><button type="button" id="submit" data-act="submit">提交报告</button><button type="button" data-act="audit">F9 自检</button></div>
+</header>
+<main>
+ <aside id="task"><span class="cap">任务卡 / 交付前复查</span><h2>让照片说清模型的尺度</h2><p>江晓白的咖啡店有吧台砖纹、白切面和吊灯，但第一次上传看不出尺度。不挪模型，先调灯；用模拟试拍检查比例、清晰度与暖光，再查档案，串起前卡证据。</p>
+ <ol><li>调出三种影调</li><li>完成有回放证据的模拟试拍</li><li>逐项核对提交件</li><li>把前卡证据放回成长账</li><li>识别误操作并选对补救</li></ol>
+ <p><button type="button" id="start" data-act="start">开始任务</button></p>
+ <p class="notice">选灯头或调滑杆；看画面变化，再读右栏依据。</p><p><strong>灯动模型不动；本卡不代拍、不鉴真、不重算前卡。</strong></p>
+ <section><h3>四分口径</h3><p><strong>已核实：</strong>课程代码 05420。</p><p><strong>教学常用值：</strong>读本的工艺、用光、拍摄和交付数。</p><p><strong>教学假设：</strong>模拟几何、界面阈值、案例档位、证据夹具。</p><p><strong>须核验：</strong>真实照度、色温、器材及材料热风险、官方大纲题型和层次配比。到课程官方大纲与器材说明查核；不作真实工程合规结论。</p></section>
+ <section><h3>交付边界</h3><p>本卡输出是 CP6 附页，不替代成品照、工序照或工时账。无线上答辩。</p><small>读本第12章 §12.1—12.6；成长账：《教材冻结包》§5。</small></section></aside>
+ <section id="stage"><span class="cap">工作台 / 模型交付演练</span><h2 id="workTitle">三灯位</h2><div id="mark" class="mono">蓝注 · 工作台已就绪</div><nav id="tabs" class="bar" aria-label="任务环"></nav><div id="desk"></div><p><button type="button" id="inspect" data-act="inspect">检查本环</button></p></section>
+ <aside id="panel"><span class="cap">三层反馈 / 不合成总分</span>
+  <section><h2>观察层</h2><p id="live" role="status" aria-live="polite">已就绪，等待开始任务。</p><p id="observed" class="mono"></p><h3>最近操作</h3><ol id="recent"></ol><details><summary>展开完整记录</summary><ol id="history"></ol></details></section>
+  <section><h2>规则建议层</h2><ul id="rules"></ul></section>
+  <section id="teacher"><h2>教师判断层</h2><p class="muted">仅手填；模拟器不评价档案真实性，不填写意见或分数。</p><label>评语<textarea id="comment" rows="3"></textarea></label><label>署名<input id="by"></label><label>可选手填分值<input id="score" type="number" step="any"></label></section>
+ </aside>
+</main>
+<dialog id="audit" aria-labelledby="auditTitle"><div class="bar popupHead"><h2 id="auditTitle">F9 · 只读自检</h2><button type="button" data-act="close-audit">关闭自检</button></div><div id="auditTests"></div><h3>当前状态</h3><pre id="auditState"></pre><h3>导出预览 · 前 400 字符</h3><pre id="auditExport"></pre><p>按 Esc 可返回工作台。</p></dialog>
+<script>
+(() => {
+'use strict';
+const ID='MZ-L12', VER='1.0', $=id=>document.getElementById(id), clone=x=>JSON.parse(JSON.stringify(x)), js=JSON.stringify, same=(a,b)=>js(a)===js(b), own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k), obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), clip=(n,a,b)=>Math.min(b,Math.max(a,n)), within=(v,a,b)=>Number.isFinite(v)&&v>=a&&v<=b, tickRange=(v,a,b)=>Number.isInteger(v)&&within(v,a,b);
+const S=['night','white','detail'], L=['key','fill','rim'], P=['day','night'], RINGS=['三灯位','拍摄执行','十二项核对账','CP 成长账','反例判读'], Z=[100,125,150,175,200];
+const SC={night:['表现模型夜景','丙模','1:25'],white:['研究模型白切面','乙模','1:50'],detail:['剖切特写','丙模','1:25']}, LN={key:'主光',fill:'辅光',rim:'轮廓光'}, PN={day:'白天',night:'夜景'}, HOT=['砖纹','脸位区域','描边线','参照所在边角'];
+const COL={page:'#E4EFEC',card:'#F1F6F4',ink:'#253736',sub:'#3D5450',mid:'#5B7370',line:'#8AA3A0',ok:'#0E7C6B',blue:'#245A83',err:'#C0392B'};
+const DEF={angle:[0,180,'角度','°'],distance:[150,500,'记录距离',' mm'],height:[0,200,'灯高 · 模型顶＋',' mm'],bg:[200,600,'背景距',' mm'],retreat:[0,60,'参照退距',' mm'],distanceTo:[200,600,'手机物距',' mm']};
+const OPT={
+ temp:[[2700,'2700 K'],[6000,'6000 K'],[6500,'6500 K']], paper:[[0,'无纸 · 硬影'],[1,'单层 · 软影'],[2,'双层 · 近无影']],
+ side:[['left','左侧'],['right','右侧']], basis:[['head','灯头'],['base','灯座']],
+ aim:[['edge','照背棱'],['background','照背景']], mode:[['lamp','裸灯灯组'],['card','白卡代辅（约为主光的 30%）']],
+ source:[['warm','仅暖台灯'],['window','仅窗光（对照）'],['mixed','窗光与台灯混用']],
+ bgKind:[['clean','纯净平整'],['clutter','杂乱或起皱']],
+ ref:[['person','比例人（丙模 68 mm；1:100 用 17 mm）'],['hand','手（180 mm）'],['objects','铅笔／硬币（175 mm／25 mm）'],['out','出画']],
+ refModel:[['c','丙模 · 1:25'],['b','乙模 · 1:50'],['other','1:100']],
+ refPlace:[['corner','边角'],['center','中间']], ev:[['auto','自动'],['day','EV−0.3'],['night','EV−0.7']],
+ wb:[['auto','自动'],[2700,'手动锁 2700 K'],[6500,'手动锁 6500 K']], zoomMode:[['digital','数字变焦'],['optical','2 倍光学变焦']],
+ support:[['none','无支撑'],['stand','支架'],['books','书堆卡稳']], delay:[[0,'无延时'],[2,'2 秒延时']],
+ reason:[['square','同出光条件下，照度与距离平方成反比，辅光弱一档须拉远'],['equal','同距等于弱一档'],['linear','距离与照度线性反比']],
+ choice:[['pass','过'],['fail','不过']], judgment:[['right','对'],['wrong','错']]
+};
+const B={A:'第12章 §12.2 三灯定位',B:'第12章 §12.1—12.2 光向与柔光',C:'第12章 §12.2 布光算例；辅光色温为教学假设',D:'第12章 §12.2—12.3；画面代理为教学假设',E:'第12章布光算例',F:'第12章 §12.3；指定取证为教学假设',G:'第12章 §12.4 手机四锁',H:'第12章 §12.1、§12.4；模拟取证为教学假设',I:'第12章 §12.5—12.6、教材冻结包 §5',J:'第12章 §12.1—12.6'};
+const CATS=['立剖正面','立剖端头','俯视','特写一','特写二','夜景','场景'];
+const CP=['CP1','CP2','CP3','CP4','CP5','CP6'], CH=[['ch2','第2章'],['ch3—4','第3—4章'],['ch6','第6章'],['ch7','第7章'],['ch10','第10章'],['ch12','第12章']], KIT=[['report','图文报告 A4×2'],['calc','L03/L04 记录＋手算单拍照'],['trio','成品照＋工序照≥6＋材料工时账'],['final','三灯位成品照＋工序照≥6＋材料工时账一页；无线上答辩']];
+const BOOK=[
+ ['模型观察拆解','ch2','report'],['比例换算＋开料单','ch3—4','calc'],['卡纸房间盒','ch6','trio'],['等高线叠层法','ch7','trio'],['主体＋配景件','ch10','trio'],['三模选一深做＋拍摄＋制作档案','ch12','final']
+];
+const LEDGER={档位:'丙模',支出_元:[60,20,7.5,5,5],合计_元:97.5,预算_元:120,结余_元:22.5,计划_h:40,返工_h:2,实际_h:42,成品_件:78,开料_件:82,返工_件:4};
+const EX=[
+ ['replay','拍完才看照片','每张拍完回放 3 秒，发现问题当场重拍','§12.1'],
+ ['edge','灯光打向背景','轮廓灯改照模型背棱，不照背景','§12.2'],
+ ['space','参照物贴模型','退离至少 20 mm，在边角立住','§12.3'],
+ ['locks','自动模式一按到底','四锁做完才碰快门','§12.4'],
+ ['trio','档案只交成品照','补齐工序照、材料工时账三件套','§12.5'],
+ ['review','把上传当终点','上传后回看缩略图、顺序与线上呈现','§12.6']
+];
+const FILE='05420-240012-丙模-成品01', ORDER=['账','工序','成品'];
+const ROW=[
+ ['成品张数与类别','§12.5','成品清单齐','补齐七张，不以重复照凑数',{items:CATS},{items:CATS.filter((_,i)=>i!==1)},'立剖正／端各 1 张、俯视 1 张、特写 2 张、夜景 1 张、场景 1 张。','立剖缺端头，其余类别在册。'],
+ ['夜景亮边与分离','§12.2—12.3','亮边与分离都在','同时查亮边、背景分离',{edge:true,separated:true},{edge:true,separated:false},'背棱有亮边，背景已分离。','背棱有亮边，投影仍与背景粘连。'],
+ ['参照入画','§12.3','参照立住','入画并退开主体',{visible:true,ownSpace:true},{visible:true,ownSpace:false},'比例人入画，独占边角空间。','比例人入画，贴着吧台。'],
+ ['白切面与暖光','§12.4','白面、暖意均保留','白切面白且暖光保住',{whiteCut:true,warmKept:true},{whiteCut:true,warmKept:false},'白切面仍白，主体保留暖光。','白切面仍白，暖光丢失。'],
+ ['亮面细节','§12.4','亮面有细节','不可死白',{highlightDetail:true},{highlightDetail:false},'白面仍可辨细节。','白面死白，细节不可辨。'],
+ ['故事面清晰度','§12.4','故事件清晰','复查故事面景深',{storyClear:true},{storyClear:false},'吧台砖纹可辨。','吧台砖纹糊。'],
+ ['工序证据数量与三要素','§12.5','工序照数量与要素齐','达到下限且每张三要素齐',{pics:Array.from({length:6},()=>({hand:true,tool:true,work:true}))},{pics:Array.from({length:6},(_,i)=>({hand:i!==2,tool:true,work:true}))},'共 6 张，每张都有手、工具、在制品。','共 6 张，其中一张缺手。'],
+ ['过程线索','§12.5—12.6','模拟过程证据可供复核','补查胶痕、边角料和时间线；真实判断留给教师',{glue:true,offcut:true,restaged:false},{glue:true,offcut:false,restaged:false},'夹具声明胶痕、边角料均在，无补拍迹象。','夹具缺边角料证据，其他声明不变。'],
+ ['材料工时账','§12.5','账页齐','一页三栏且对档位，不要求无超时',{pages:1,money:true,time:true,pieces:true,model:'丙模'},{pages:1,money:true,time:true,pieces:false,model:'丙模'},'丙模账 1 页，钱／时／件三栏全。','丙模账 1 页，缺件栏。'],
+ ['剖切入画','§12.6、第11章剖切位置账','故事件进画','按剖切位置账复查入画',{storyInFrame:true},{storyInFrame:false},'剖口露出吧台。','剖口未露吧台。'],
+ ['命名与尺寸','§12.6','命名、尺寸齐','核对命名段、长边和字节',{file:FILE,px:2000,bytes:5000000},{file:FILE,px:1999,bytes:5000000},'05420-240012-丙模-成品01；长边 2000 px；5,000,000 字节。','名称不变；长边 1999 px；5,000,000 字节。'],
+ ['档案顺序','§12.5—12.6','先账、再证、后果','工时账→工序照→成品照',{order:ORDER},{order:['成品','账','工序']},'工时账→工序照→成品照。','成品照→工时账→工序照。']
+];
+const ROW_IDS=ROW.map((_,i)=>'r'+(i+1)), EX_IDS=EX.map(a=>a[0]);
+const result=(ok,code,msg,basis,facts={})=>({ok:!!ok,code,msg,basis,facts});
+const unknown=(basis,msg='缺少有效输入')=>result(false,'invalid',msg,basis);
+const status=(bad,success,basis,facts={},missing=false)=>result(!bad.length,bad.length?(missing?'missing':'mismatch'):'ok',bad.length?bad.join('；'):success,basis,facts);
+const tg=id=>({key:{angle:45,distance:300,height:100,temp:2700,paper:id==='white'?2:1,side:'left'},fill:{angle:30,distance:420,height:100,temp:2700,paper:0,mode:'lamp'},rim:{angle:135,distance:200,height:100,temp:6000,paper:0,aim:'edge'},basis:'head'});
+const initialLights=()=>{
+ const out=Object.fromEntries(S.map(k=>[k,tg(k)]));
+ out.night.fill.distance=300;out.night.rim.aim='background';
+ out.white.key.paper=0;out.white.key.height=140;
+ out.detail.key.side='right';out.detail.key.paper=2;out.detail.basis='base';
+ return out;
+};
+const initialShot=p=>({bg:p==='day'?200:400,bgKind:'clean',ref:p==='day'?'person':'out',refModel:'c',refPlace:'corner',retreat:0,blocks:false,focus:false,metering:false,exposureLock:false,ev:'auto',source:'warm',wb:'auto',support:'none',delay:0,distanceTo:200,zoomMode:'digital',shot:null});
+const initial=()=>({
+ ring:0,scene:'night',profile:'day',entered:false,identity:{name:'',student_id:''},
+ lights:initialLights(),lightEvidence:{night:null,white:null,detail:null},lightReason:null,
+ shoot:{day:initialShot('day'),night:initialShot('night')},
+ checks:ROW_IDS.map(id=>({id,evidence:'ready',choice:null})),
+ growth:['CP3','CP1','CP5','CP2','CP6','CP4'].map(cp=>({cp,chapter:null,kit:null})),
+ cases:EX_IDS.map(id=>({id,judgment:null,remedy:null})),
+ view:{zoom:100,lamp:'key'},teacher_review:{comment:'',score:null,by:''},events:[]
+});
+const state=initial();
+function lightRules(id,p,bg=400){
+ if(!S.includes(id)||!obj(p)||!L.every(k=>obj(p[k])))return {A:unknown(B.A),B:unknown(B.B),C:unknown(B.C),D:unknown(B.D),rimEdge:false,separated:false,shadowDetail:false,fillRatio:null};
+ const t=tg(id), a=[], b=[], c=[], d=[], {key:k,fill:f,rim:r}=p;
+ if(p.basis!=='head')a.push('量头不量座');
+ L.forEach(x=>{if(p[x].height!==100)a.push(LN[x]+'灯高须对到模型顶＋100 mm');});
+ if(k.angle!==t.key.angle)b.push('主光角度未对到 45°');
+ if(k.distance!==t.key.distance)b.push('主光记录距离未对到 300 mm');
+ if(k.temp!==t.key.temp)b.push('主光色温未对到 2700 K');
+ if(k.paper!==t.key.paper)b.push(id==='detail'&&k.paper===2?'纹理被拍平':'核对本场景主光纸层');
+ if(!['left','right'].includes(k.side)||(id==='detail'&&k.side!=='left'))b.push('核对主光方向；特写须在左剖口同侧');
+ if(f.mode==='card')c.push('有效对照，非本轮裸灯目标');else if(f.mode!=='lamp')c.push('未选辅光方式');
+ if(f.angle!==t.fill.angle)c.push('辅光角度未对到 30°');
+ if(f.distance!==t.fill.distance)c.push(k.distance===f.distance?'同距名义照度相同':'辅光记录距离未对到 420 mm');
+ if(f.paper!==0)c.push('辅光目标为无纸裸灯');
+ if(f.temp!==2700)c.push('裸灯色温目标 2700 K（教学假设）');
+ const ratio=f.mode==='card'?0.3:within(k.distance,150,500)&&within(f.distance,150,500)?(k.distance/f.distance)**2:null;
+ const rimEdge=r.aim==='edge'&&['angle','distance','height','temp','paper'].every(x=>r[x]===t.rim[x]);
+ const separated=rimEdge&&within(bg,300,500);
+ if(r.aim==='background')d.push('轮廓灯照到背景');
+ else if(!rimEdge){d.push('缺背棱亮边');if(r.aim!=='edge')d.push('未选指向');['angle','distance','height','temp','paper'].forEach(x=>{if(r[x]!==t.rim[x])d.push('核对轮廓灯'+(DEF[x]?.[2]??(x==='temp'?'色温':'纸层')));});}
+ if(!within(bg,300,500))d.push('背景距不在 300–500 mm');
+ const miss=(o,fields)=>fields.some(x=>o[x]==null);
+ return {A:status(a,'从灯头量距，三灯高已对位',B.A,{basis:p.basis??null,heights:L.map(x=>p[x].height??null)},p.basis==null||L.some(x=>p[x].height==null)),
+ B:status(b,'故事面受光，面材细部可读',B.B,{},miss(k,['angle','distance','temp','paper','side'])),
+ C:status(c,'补阴影，不抢主光',B.C,{fillRatio:ratio},miss(f,['angle','distance','paper','temp','mode'])),
+ D:status(d,'背棱有亮边，背景分开',B.D,{rimEdge,separated,bg},miss(r,['aim','angle','distance','height','temp','paper'])||bg==null),
+ rimEdge,separated,shadowDetail:ratio!==null&&ratio>=0.3&&ratio<1&&!(id==='detail'&&k.paper===2),fillRatio:ratio};
+}
+function reasonRule(v){
+ return status(v==='square'?[]:['同距未带来这一档差；重看平方反比'],'弱一档，用距离账解释',B.E,{selected:v??null},v==null);
+}
+const settings=x=>Object.fromEntries(Object.keys(initialShot('day')).filter(k=>k!=='shot').map(k=>[k,x[k]??null]));
+const clearedShot=(x,key,value)=>own(initialShot('day'),key)&&key!=='shot'&&x[key]!==value?{...x,[key]:value,shot:null}:x;
+function shootRules(p,x){
+ if(!P.includes(p)||!obj(x))return {F:unknown(B.F),G:unknown(B.G),H:unknown(B.H),canShoot:false,validShot:false,depth:false,locks:{}};
+ const f=[],g=[],h=[];
+ if(!within(x.bg,300,500))f.push(x.bg<300?'背景贴模：拉开到 300–500 mm':'背景距不在 300–500 mm');
+ if(x.bgKind!=='clean')f.push('背景须纯净平整');
+ if(p==='day'){
+  if(x.ref!=='person'||x.refModel!=='c')f.push('未匹配档位：指定丙模 68 mm 比例人');
+  if(!within(x.retreat,20,60))f.push('参照贴模或退距未有效记录');
+  if(x.refPlace!=='corner'||x.blocks!==false)f.push('参照须在边角且不遮挡');
+ }else if(x.ref!=='out')f.push('本轮夜景指定参照出画');
+ const locks={focus:x.focus===true,exposure:x.metering===true&&x.exposureLock===true&&x.ev===p,white_balance:x.source==='warm'&&x.wb===2700,stability:['stand','books'].includes(x.support)&&x.delay===2};
+ if(!locks.focus)g.push('故事面未锁焦');
+ if(x.metering!==true)g.push('未在亮面测光');
+ if(x.exposureLock!==true)g.push('曝光未锁');
+ if(x.ev!==p)g.push('本档用 '+(p==='day'?'EV−0.3':'EV−0.7'));
+ if(x.source==='mixed')g.push('窗光与台灯择一');else if(x.source!=='warm')g.push('本轮指定仅暖台灯，窗光可作单源对照');
+ if(x.wb==='auto')g.push('自动白平衡可能校掉暖意');else if(x.wb!==2700)g.push('未手动锁 2700 K');
+ if(!['stand','books'].includes(x.support))g.push('支架或书堆未就位');
+ if(x.delay!==2)g.push('未设 2 秒延时');
+ const depth=within(x.distanceTo,400,500)&&x.zoomMode==='optical', canShoot=!f.length&&!g.length&&depth;
+ const validShot=canShoot&&obj(x.shot)&&same(x.shot.settings,settings(x));
+ if(!depth)h.push('退后并改用光学档（400–500 mm、2 倍光学）');
+ else if(!validShot)h.push('没有当前有效试拍');
+ else if(x.shot.replay!==3)h.push('未记录每张模拟回放 3 秒');
+ else if(x.shot.magnified!==100)h.push('未放大到 100%');
+ else HOT.forEach((name,i)=>{if(x.shot.points?.[i]!==pointText(p,i))h.push('未查'+name);});
+ return {F:status(f,'背景净，场景读得出尺度',B.F,{background:x.bg??null,reference:x.ref??null},['bg','bgKind','ref',...(p==='day'?['refModel','retreat','blocks','refPlace']:[])].some(k=>x[k]==null)),
+ G:status(g,'四锁已齐，可以试拍',B.G,locks,['focus','metering','exposureLock','ev','source','wb','support','delay'].some(k=>x[k]==null)),
+ H:status(h,'故事面与边角已复查',B.H,{depth,validShot},!validShot||!!h.length&&depth),canShoot,validShot,depth,locks};
+}
+function pointText(p,i){return p==='night'&&(i===1||i===3)?'指定出画，未遮挡':'已定位'+HOT[i];}
+function evidenceRule(i,v){
+ if(!obj(v))return {ok:false,detail:'缺模拟证据'};
+ const n=i+1, yes=(...keys)=>keys.every(k=>v[k]===true);let ok=false,detail='';
+ if(n===1)ok=Array.isArray(v.items)&&v.items.length===CATS.length&&CATS.every(k=>v.items.includes(k));
+ if(n===2)ok=yes('edge','separated');
+ if(n===3)ok=yes('visible','ownSpace');
+ if(n===4)ok=yes('whiteCut','warmKept');
+ if(n===5)ok=yes('highlightDetail');
+ if(n===6)ok=yes('storyClear');
+ if(n===7)ok=Array.isArray(v.pics)&&v.pics.length>=6&&v.pics.every(x=>obj(x)&&x.hand===true&&x.tool===true&&x.work===true);
+ if(n===8)ok=yes('glue','offcut')&&v.restaged===false;
+ if(n===9)ok=v.pages===1&&v.model==='丙模'&&yes('money','time','pieces');
+ if(n===10)ok=yes('storyInFrame');
+ if(n===11){
+  const parts=typeof v.file==='string'?v.file.split('-'):[], expected=FILE.split('-'), labels=['课程号','样例学号','档位','内容序号'], bad=[];
+  expected.forEach((s,j)=>{if(parts[j]!==s)bad.push(labels[j]+'错段');});
+  if(parts.length!==4)bad.push('文件名须为四段');
+  if(!Number.isInteger(v.px)||v.px<2000)bad.push('长边须 ≥2000 px');
+  if(!tickRange(v.bytes,1,5000000))bad.push('单张须 ≤5,000,000 字节且有文件内容');
+  detail=bad.join('；');ok=!bad.length;
+ }
+ if(n===12)ok=same(v.order,ORDER);
+ return {ok,detail:ok?'':detail||ROW[i][3]};
+}
+function rowRule(id,evidence,choice){
+ const i=ROW_IDS.indexOf(id);if(i<0)return unknown('第12章','未知核对行');
+ const row=ROW[i], basis='第12章 '+row[1], plate=evidence==='ready'||evidence==='fault', v=plate?row[evidence==='ready'?4:5]:evidence, e=evidenceRule(i,v), facts={evidenceOk:e.ok,ready:evidence==='ready',choice:choice??null,standard:e.ok?row[2]:e.detail};
+ if(!plate&&!obj(v))return unknown(basis,'缺少有效证据牌');
+ if(choice==null||choice==='')return result(false,'unchecked','第'+(i+1)+'项未核',basis,facts);
+ if(!['pass','fail'].includes(choice))return unknown(basis,'未知核对判断');
+ if(choice!==(e.ok?'pass':'fail'))return result(false,'wrong','第'+(i+1)+'项错判：'+facts.standard,basis,facts);
+ return result(true,e.ok?'confirmed':'found_fault',e.ok?row[2]:'病灶找对，换回修正件再核：'+e.detail,basis,facts);
+}
+function growthRule(slots){
+ if(!Array.isArray(slots))return {...unknown(B.I),items:[]};
+ const items=CP.map((wanted,i)=>{
+  const s=slots[i], cp=s?.cp, v=BOOK[CP.indexOf(cp)], issues=[];
+  if(cp!==wanted)issues.push(cp?'槽序不对（本槽应为 '+wanted+'）':'缺槽');
+  if(cp&&slots.filter(x=>x?.cp===cp).length>1)issues.push('重复卡');
+  if(!v||s?.chapter!==v[1])issues.push(s?.chapter?'落章不对':'未选落章');
+  if(!v||s?.kit!==v[2])issues.push(s?.kit?'提交件不对':'未选提交件');
+  return status(issues.length?[(cp||wanted)+' '+issues.join('、')+'：回对应CP卡']:[],'槽位、落章、提交件匹配',B.I,{cp:cp??null,slot:i+1},!s||s.chapter==null||s.kit==null);
+ });
+ const bad=items.filter(x=>!x.ok).map(x=>x.msg);
+ if(slots.length!==CP.length)bad.push('槽数不对：回对应CP卡');
+ return {...status(bad,'成长账已串接，核对账回收了前课证据',B.I,{},items.some(x=>x.code==='missing')),items};
+}
+function caseRule(answers){
+ if(!Array.isArray(answers))return {...unknown(B.J),items:[]};
+ const items=EX.map(([id,title,,basis])=>{
+  const a=answers.find(v=>v?.id===id), bad=[];
+  if(a?.judgment!=='wrong')bad.push(a?.judgment==null?'未判断原做法':'错判了原做法');
+  if(a?.remedy!==id)bad.push(a?.remedy==null?'未选处置':'处置不对');
+  if(answers.filter(v=>v?.id===id).length>1)bad.push('卡片重复');
+  return status(bad.map(x=>title+'：'+x),'已指出错误并选对处置','第12章 '+basis,{id},a?.judgment==null||a?.remedy==null);
+ });
+ const bad=items.filter(x=>!x.ok).map(x=>x.msg);
+ if(answers.length!==EX.length)bad.push('反例卡数量不对');
+ return {...status(bad,'已指出错误并选对处置',B.J,{},items.some(x=>x.code==='missing')),items};
+}
+const lightOK=r=>['A','B','C','D'].every(k=>r[k].ok);
+const recorded=(s,id)=>obj(s?.lights?.[id])&&obj(s?.lightEvidence?.[id])&&same(s.lights[id],s.lightEvidence[id])&&lightOK(lightRules(id,s.lights[id]));
+function rawPass(s){
+ return [S.every(k=>recorded(s,k))&&reasonRule(s?.lightReason).ok,
+ P.every(k=>{const r=shootRules(k,s?.shoot?.[k]);return r.F.ok&&r.G.ok&&r.H.ok;}),
+ Array.isArray(s?.checks)&&s.checks.length===ROW.length&&ROW_IDS.every((id,i)=>{const v=s.checks[i];return v?.id===id&&v.evidence==='ready'&&v.choice==='pass'&&rowRule(id,v.evidence,v.choice).ok;}),
+ growthRule(s?.growth).ok,caseRule(s?.cases).ok];
+}
+function stagePass(s){let prior=true;return rawPass(s).map(v=>(prior=prior&&v));}
+function lampLayout(p){
+ const sign=p.key.side==='right'?1:-1;
+ return L.map((id,i)=>{const s=[sign,-sign,1][i],r=p[id].angle*Math.PI/180,d=p[id].distance*.24;return {id,x:632+s*Math.sin(r)*d,y:208+Math.cos(r)*d};});
+}
+function hitLamp(x,y,layout){
+ if(!Number.isFinite(x)||!Number.isFinite(y)||(!Array.isArray(layout)&&!obj(layout)))return null;
+ let best=null, dist=145;
+ L.forEach(id=>{const p=Array.isArray(layout)?layout.find(n=>n?.id===id):layout[id];if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y))return;const d=(p.x-x)**2+(p.y-y)**2;if(d<=144&&d<dist){best=id;dist=d;}});
+ return best;
+}
+const SHA_K=[
+ 0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+ 0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+ 0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+ 0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+ 0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+ 0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+ 0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+ 0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+];
+function sha256(text){
+ const bytes=new TextEncoder().encode(text), n=bytes.length, buf=new Uint8Array(Math.ceil((n+9)/64)*64), dv=new DataView(buf.buffer), w=new Uint32Array(64);
+ buf.set(bytes);buf[n]=128;dv.setUint32(buf.length-8,Math.floor(n/0x20000000));dv.setUint32(buf.length-4,(n*8)>>>0);
+ const h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+ const rr=(x,k)=>(x>>>k)|(x<<(32-k));
+ for(let off=0;off<buf.length;off+=64){
+  for(let i=0;i<16;i++)w[i]=dv.getUint32(off+i*4);
+  for(let i=16;i<64;i++){const a=w[i-15],b=w[i-2];w[i]=w[i-16]+(rr(a,7)^rr(a,18)^(a>>>3))+w[i-7]+(rr(b,17)^rr(b,19)^(b>>>10));}
+  let [a,b,c,d,e,f,g,j]=h;
+  for(let i=0;i<64;i++){
+   const u=(j+(rr(e,6)^rr(e,11)^rr(e,25))+((e&f)^(~e&g))+SHA_K[i]+w[i])>>>0;
+   const v=((rr(a,2)^rr(a,13)^rr(a,22))+((a&b)^(a&c)^(b&c)))>>>0;
+   j=g;g=f;f=e;e=(d+u)>>>0;d=c;c=b;b=a;a=(u+v)>>>0;
+  }
+  [a,b,c,d,e,f,g,j].forEach((x,i)=>{h[i]=(h[i]+x)>>>0;});
+ }
+ return h.map(x=>x.toString(16).padStart(8,'0')).join('');
+}
+const NA='该卡未提供';
+const ident=s=>({name:s.identity.name.trim()||NA,student_id:s.identity.student_id.trim()||NA});
+function normalized(s){
+ const who=ident(s), gp=growthRule(s.growth), cp=caseRule(s.cases);
+ const light_params={scenes:S.map(id=>{
+  const p=s.lights[id], r=lightRules(id,p);
+  return {scene:id,...clone(p),directions:{key:p.key.side,fill:p.key.side==='left'?'right':'left',rim:'right',aim:p.rim.aim},shadowDetail:r.shadowDetail,rimEdge:r.rimEdge,separated:r.separated,fillRatio:r.fillRatio,recorded:recorded(s,id)};
+ }),reason:s.lightReason};
+ const shoot_locks=P.map(id=>{
+  const x=s.shoot[id], r=shootRules(id,x), shot=r.validShot?x.shot:null;
+  return {profile:id,settings:settings(x),locks:r.locks,valid_shot:r.validShot,replay_seconds:shot?.replay??null,magnified_percent:shot?.magnified??null,points:shot?.points??HOT.map(()=>null)};
+ });
+ const check12_rows=s.checks.map((x,i)=>{
+  const y=rowRule(x.id,x.evidence,x.choice);
+  return {id:x.id,evidence:x.evidence,declaration:ROW[i][x.evidence==='ready'?6:7],predicate:y.facts.evidenceOk===true,choice:x.choice,status:y.code,basis:y.basis};
+ });
+ const cp_growth_chain={slots:s.growth.map((x,i)=>({...x,match:gp.items[i]?.ok===true})),frozen_ledger:LEDGER};
+ const counter_cases=EX.map(([id],i)=>({...s.cases.find(x=>x.id===id),match:cp.items[i].ok,basis:cp.items[i].basis}));
+ return clone({lab:ID,ver:VER,user:s.identity.name.trim()||s.identity.student_id.trim()?'姓名：'+who.name+'｜学号：'+who.student_id:'匿名',stage_pass:stagePass(s),
+ metrics:{event_count:s.events.length,scene_records:light_params.scenes.filter(x=>x.recorded).length,shot_records:shoot_locks.filter(x=>x.valid_shot).length,unchecked_rows:check12_rows.filter(x=>x.choice==null).length},
+ teacher_review:s.teacher_review,events:s.events,light_params,shoot_locks,check12_rows,cp_growth_chain,counter_cases});
+}
+const label=(opts,v)=>opts.find(x=>x[0]===v)?.[1]??'未选';
+const yesno=x=>x?'有':'无';
+function renderReport(data,who){
+ const tr=(...cells)=>'<tr>'+cells.map(s=>'<td>'+esc(s)+'</td>').join('')+'</tr>';
+ const grid=(heads,rows)=>'<table><thead><tr>'+heads.map(s=>'<th>'+esc(s)+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>';
+ const light=data.light_params.scenes.flatMap(a=>L.map(k=>{const z=a[k];return tr(SC[a.scene][0],LN[k],z.angle+'°／'+z.distance+' mm／顶＋'+z.height+' mm',label(OPT.temp,z.temp)+'／'+label(OPT.paper,z.paper),label(OPT.basis,a.basis)+'；'+label(OPT.side,a.directions[k])+(k==='rim'?'；'+label(OPT.aim,a.rim.aim):k==='fill'?'；'+label(OPT.mode,a.fill.mode):''),a.recorded?'已记录':'未记录');}));
+ const shot=data.shoot_locks.map(a=>{const v=a.settings;return tr(PN[a.profile],v.bg+' mm；'+label(OPT.bgKind,v.bgKind)+'；'+label(OPT.ref,v.ref)+'；参照退距 '+v.retreat+' mm',label(OPT.ev,v.ev)+'；'+label(OPT.source,v.source)+'；'+label(OPT.wb,v.wb)+'；'+label(OPT.support,v.support)+'；'+label(OPT.delay,v.delay),v.distanceTo+' mm；'+label(OPT.zoomMode,v.zoomMode)+'；四锁 '+Object.values(a.locks).map(yesno).join('／'),a.valid_shot?'模拟回放 '+(a.replay_seconds??'未记录')+' 秒；放大 '+(a.magnified_percent??'未记录')+'%；'+a.points.map((x,i)=>HOT[i]+'：'+(x??'未查')).join('；'):'没有当前有效试拍');});
+ const txt=js(data,null,2);
+ return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MZ-L12 · CP6 附页</title><style>body{font:16px/1.5 system-ui,sans-serif;background:#E4EFEC;color:#253736;max-width:1100px;margin:24px auto;padding:0 16px;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;background:#F1F6F4}td,th{border:1px solid #8AA3A0;padding:6px;text-align:left;vertical-align:top}pre{white-space:pre-wrap}section{margin-bottom:20px}</style><body>'+
+ '<h1>MZ-L12 · 拍摄布光模拟与 CP 成长账</h1><p>姓名：'+esc(who.name)+'｜学号：'+esc(who.student_id)+'</p><p>这是 CP6 模拟证据附页，不替代成品照、工序照、工时账；无线上答辩，不合成总分。</p>'+
+ '<p>已核实：课程代码 05420。教学常用值：读本工艺与用光、拍摄、交付数。教学假设：模拟几何、阈值及夹具。须核验：官方大纲细项、真实器材及实际拍摄表现。</p>'+
+ '<section><h2>观察层 · 行动与模拟证据</h2><p>'+esc(RINGS.map((x,i)=>x+'：'+(data.stage_pass[i]?'已记录完整':'待补')).join('；'))+'</p>'+
+ '<h3>布光参数（目标为教学常用值；记录与图版为教学假设）</h3>'+grid(['场景','灯','角／距／高','色温／纸','量距与方向','记录'],light)+
+ '<p>距离理据：'+esc(label(OPT.reason,data.light_params.reason))+'</p><h3>模拟试拍（教学假设）</h3>'+grid(['档','背景与参照','手机与光源','景深与锁','回放证据'],shot)+
+ '<h3>十二项核对（模拟夹具）</h3>'+grid(['行','声明','手填','依据'],data.check12_rows.map((a,i)=>tr(i+1,a.declaration,label(OPT.choice,a.choice),a.basis)))+
+ '<h3>CP 成长账与反例</h3>'+grid(['槽','CP','落章','提交件'],data.cp_growth_chain.slots.map((a,i)=>tr(i+1,a.cp,label(CH,a.chapter),label(KIT,a.kit))))+
+ '<p>冻结账（教学假设）：支出 60／20／7.5／5／5 元，合计 97.5 元；预算 120 元，结余 22.5 元；实际 42 h 对计划 40 h（返工 2 h）；成品 78 件对开料 82 件（返工 4 件）。</p>'+
+ grid(['反例','判断','处置','依据'],data.counter_cases.map((a,i)=>tr(EX[i][1],label(OPT.judgment,a.judgment),label(EX.map(x=>[x[0],x[2]]),a.remedy),a.basis)))+
+ '</section><section><h2>规则建议层</h2><p>依据：第12章 §12.1—12.6、教材冻结包 §5。以上仅为任务证据核对；真实性与真实器材表现留给教师和现场复核。</p>'+
+ grid(['场景','背棱亮边／背景分离','名义辅主比'],data.light_params.scenes.map(a=>tr(SC[a.scene][0],yesno(a.rimEdge)+'／'+yesno(a.separated),a.fillRatio==null?'未记录':a.fillRatio.toFixed(3))))+
+ '</section><section><h2>教师判断层 · 仅手填</h2><p>评语：'+esc(data.teacher_review.comment)+'</p><p>署名：'+esc(data.teacher_review.by)+'｜手填分值：'+esc(data.teacher_review.score)+'</p></section>'+
+ '<details><summary>规范化附页与逻辑事件</summary><pre>'+esc(txt)+'</pre></details></body></html>';
+}
+function reportFor(data,who,cache){
+ const key=js([data,who]);
+ if(cache.key!==key){const resultHtml=renderReport(data,who);cache.key=key;cache.value={resultHtml,sha256:sha256(resultHtml)};}
+ return cache.value;
+}
+const cache={key:null,value:null};
+function packageFor(s,store){
+ const data=normalized(s), report=reportFor(data,ident(s),store);
+ return {data:{...data,ts:new Date().toISOString(),metrics:{...data.metrics,report_sha256:report.sha256}},report};
+}
+function exportLab(){return packageFor(state,cache).data;}
+function targetOrigin(raw){
+ if(typeof raw!=='string'||!/^(https?):\/\/[^/?#\\\s@*%]+\/?$/i.test(raw))return null;
+ try{const u=new URL(raw);return ['http:','https:'].includes(u.protocol)&&u.origin!=='null'&&!u.username&&!u.password&&u.pathname==='/'&&!u.search&&!u.hash?u.origin:null;}catch{return null;}
+}
+function deliver(quiet,download,post){
+ if(quiet)return {download:false,posted:false};
+ let downloaded=false,posted=false;
+ try{download();downloaded=true;}catch{}
+ if(post)try{posted=post()===true;}catch{}
+ return {download:downloaded,posted};
+}
+function downloadText(text,mime,file){
+ const url=URL.createObjectURL(new Blob([text],{type:mime})), a=document.createElement('a');
+ a.href=url;a.download=file;a.hidden=true;document.body.append(a);
+ try{a.click();}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+}
+function postReport(resultHtml){
+ if(window.parent===window)return false;
+ const target=targetOrigin(new URLSearchParams(window.location.search).get('parentOrigin'));
+ if(!target)return false;
+ window.parent.postMessage({type:'COURSE_PRACTICE_SUBMIT',resultHtml},target);
+ return true;
+}
+const ui={live:'已就绪，等待开始任务。',notes:[],timer:null,flash:null,ghost:null,drag:null,slotDrag:null,canvas:null,geo:null,last:null,rendered:null};
+function event(type,payload={}){state.events.push({t:state.events.length,type,payload:clone(payload)});}
+function note(text,target=null){
+ ui.live=text;$('live').textContent=text;$('mark').textContent='蓝注 · '+text;
+ if(ui.flash?.isConnected)ui.flash.classList.remove('flash');
+ ui.flash=target?.isConnected?target:$('mark');ui.flash.classList.add('flash');
+ clearTimeout(ui.timer);ui.timer=setTimeout(()=>{ui.flash?.classList.remove('flash');ui.flash=null;draw();},700);
+ draw();
+}
+function action(type,payload,message,render=false,target=null){
+ event(type,{...payload,note:message});
+ const pass=stagePass(state), blocked=state.ring>0&&!pass[state.ring-1];
+ if(blocked){state.ring=pass.indexOf(false);ui.ghost=null;render=true;message+='；后续草稿保留，已回到最早未完成环。';}
+ if(render)renderDesk();
+ refresh();note(message,target);
+}
+const optHTML=(values,val,blank='请选择')=>(blank?'<option value="">'+esc(blank)+'</option>':'')+values.map(([id,t])=>'<option value="'+esc(id)+'"'+(id===val?' selected':'')+'>'+esc(t)+'</option>').join('');
+function select(id,title,values,val,blank=''){
+ return '<label>'+title+'<select id="'+id+'" data-field>'+optHTML(values,val,blank)+'</select></label>';
+}
+function range(id,k,val){
+ const [min,max,title,unit]=DEF[k];return '<label>'+title+' <output id="o-'+id+'" for="'+id+'">'+val+unit+'</output><input id="'+id+'" data-field type="range" min="'+min+'" max="'+max+'" step="1" value="'+val+'"></label>';
+}
+const box=(id,title,v)=>'<label class="inline"><input type="checkbox" id="'+id+'" data-field'+(v?' checked':'')+'> '+title+'</label>';
+const btn=(act,text,arg='',attrs='')=>'<button type="button" data-act="'+act+'" data-arg="'+esc(arg)+'" '+attrs+'>'+text+'</button>';
+const canvasHTML=()=>'<div class="canvasbox"><canvas id="drawing" aria-label="模拟模型预览与灯位平面；灯头可用下方表单等价操作" role="img"></canvas></div>';
+const zoomBar=()=>'<div class="bar">'+btn('zoom','缩小','-1')+'<output id="zoomValue">'+state.view.zoom+'%</output>'+btn('zoom','放大','1')+' <small>仅预览 · 教学假设</small></div>';
+function lightsDesk(){
+ const p=state.lights[state.scene];
+ return '<div class="bar">'+S.map(id=>btn('scene',SC[id][0],id,'aria-pressed="'+(state.scene===id)+'"')).join('')+'</div><p class="muted">'+SC[state.scene].slice(1).join(' · ')+'（教学假设）｜模拟图版，非实拍 · 第12章 图12-01—02</p>'+
+ canvasHTML()+zoomBar()+'<p id="lightRead" class="mono"></p>'+
+ '<details><summary>只读失败对照与距离账（教学常用值；等出光为教学假设）</summary><p>同距名义照度比为 1；同出光时 E辅/E主＝(d主/d辅)²。弱一档约为一半，300 mm × 1.4＝420 mm。白卡代辅可作约 30% 的对照，继承主光色温。轮廓光照背景时，不能代替背棱亮边。</p><p>推荐背景距 300–500 mm；本环 400 mm（教学假设）。读本对照 300→600 mm，45° 示例落点偏移约 300 mm；600 mm 不是过门值。</p></details>'+
+ '<div class="fieldset"><h3>参数账 · 灯位目标为教学常用值</h3><small>滑杆范围、左／右及灯组辅光色温为教学假设。记录距离不因基准切换而换算。</small>'+
+ '<div class="pair">'+select('basis','量距基准',OPT.basis,p.basis)+select('aim','轮廓指向',OPT.aim,p.rim.aim)+'</div>'+
+ L.map(k=>'<div class="row" id="lamp-'+k+'"><h4><button type="button" data-act="lamp" data-arg="'+k+'" aria-pressed="'+(state.view.lamp===k)+'">'+LN[k]+'</button></h4><div class="pair">'+
+ ['angle','distance','height'].map(field=>range(k+'-'+field,field,p[k][field])).join('')+
+ select(k+'-temp','色温',OPT.temp,p[k].temp)+select(k+'-paper','纸层',OPT.paper,p[k].paper)+
+ (k==='key'?select('key-side','主光侧',OPT.side,p.key.side):k==='fill'?select('fill-mode','辅光方式',OPT.mode,p.fill.mode):'')+'</div></div>').join('')+
+ '<div class="pair">'+select('reason','距离理据',OPT.reason,state.lightReason,'待选理据')+'</div><p>'+btn('record','记录本场景',state.scene,'id="record"')+'</p></div>';
+}
+function shootingDesk(){
+ const p=state.profile,v=state.shoot[p];
+ return '<div class="bar">'+P.map(x=>btn('profile',PN[x],x,'aria-pressed="'+(p===x)+'"')).join('')+'</div><p class="muted">丙模 · 模拟图版，非实拍 · 第12章 图12-03—05</p>'+
+ canvasHTML()+zoomBar()+
+ '<div class="fieldset"><h3>取景与查点（模拟证据，非实拍）</h3><div class="bar">'+btn('shot','试拍')+btn('replay','模拟回放 3 秒')+btn('mag','放大到 100%')+'</div><div class="bar">'+HOT.map((t,i)=>btn('point',t,String(i),'class="hot" id="point-'+i+'" aria-pressed="'+!!v.shot?.points[i]+'"')).join('')+'</div><small>回放与尺度数为教学常用值。夜景指定出画，查脸位、边角只标未遮挡（教学假设）。</small></div>'+
+ '<div class="fieldset"><h3>背景与参照</h3><small>尺度、退距为教学常用值；所选拍摄档的取证目标与滑杆范围为教学假设。</small><div class="pair">'+
+ range('s-bg','bg',v.bg)+select('s-bgKind','背景状态',OPT.bgKind,v.bgKind)+select('s-ref','参照类型',OPT.ref,v.ref)+select('s-refModel','参照匹配档位',OPT.refModel,v.refModel)+select('s-refPlace','参照位置',OPT.refPlace,v.refPlace)+range('s-retreat','retreat',v.retreat)+box('s-blocks','遮挡主体',v.blocks)+
+ '</div><p>比例人是本轮白天指定证据；手或常见物能帮助估尺度；特写可以不放参照。</p></div>'+
+ '<div class="fieldset"><h3>手机四锁与景深</h3><small>设定数为教学常用值，控件范围为教学假设。窗光 6500 K 可作单源对照；不混用。</small><div class="pair">'+
+ box('s-focus','故事面锁焦',v.focus)+box('s-metering','亮面测光',v.metering)+box('s-exposureLock','锁曝光',v.exposureLock)+select('s-ev','曝光档',OPT.ev,v.ev)+select('s-source','光源',OPT.source,v.source)+select('s-wb','白平衡',OPT.wb,v.wb)+select('s-support','手机支撑',OPT.support,v.support)+select('s-delay','延时',OPT.delay,v.delay)+range('s-distanceTo','distanceTo',v.distanceTo)+select('s-zoomMode','变焦',OPT.zoomMode,v.zoomMode)+'</div></div>';
+}
+function checksDesk(){
+ return '<p class="notice">模拟夹具，不读取真实照片。每项约 5 分钟，合计约 1 小时，建议提前 24 小时过表（教学常用值）。第12章 图12-06—08。</p>'+
+ state.checks.map((x,i)=>{const row=ROW[i],r=rowRule(x.id,x.evidence,x.choice);
+ return '<article class="row" id="row-'+i+'"><h3>第 '+(i+1)+' 项 · '+row[0]+'</h3><p>'+esc(row[x.evidence==='ready'?6:7])+' <small>（教学假设：证据牌）</small></p>'+
+ (i===10?'<p><small>命名格式 05420-学号-档位-序号（课程代码已核实）；长边 ≥2000 px、单张 ≤5 MB（教学常用值）；夹具按 5,000,000 字节（教学假设），学号与身份输入无关。</small></p>':'')+
+ '<div class="bar">'+btn('plate','证据 A',i+':ready','aria-pressed="'+(x.evidence==='ready')+'"')+btn('plate','证据 B',i+':fault','aria-pressed="'+(x.evidence==='fault')+'"')+
+ select('row-choice-'+i,'判读',OPT.choice,x.choice,'待核')+'</div><small class="'+(r.code==='wrong'?'error':r.ok?'good':'muted')+'">'+esc(r.msg)+'｜依据：'+esc(r.basis)+'</small></article>';}).join('');
+}
+function growthDesk(){
+ return '<p class="notice">把牌放回对应槽位，再选落章与提交件。可拖牌，也可上移／下移。数量按课程作业链口径（教学常用值）。</p>'+
+ state.growth.map((x,i)=>'<article class="row" id="slot-'+i+'" data-slot="'+i+'"><h3><span draggable="true" data-drag="'+i+'" title="拖动到目标槽位">槽 '+(i+1)+' · '+x.cp+'</span>｜'+BOOK[CP.indexOf(x.cp)][0]+'</h3>'+
+ '<div class="bar">'+btn('move','上移',i+':-1')+btn('move','下移',i+':1')+'</div><div class="pair">'+select('g-chapter-'+i,'落章',CH,x.chapter,'待选')+select('g-kit-'+i,'提交件',KIT,x.kit,'待选')+'</div></article>').join('')+
+ '<div class="notice" id="ledger"><h3>丙模冻结账 · 只读（教学假设）</h3><p>支出 <span class="mono">60／20／7.5／5／5 元</span>，合计 97.5 元；预算 120 元，结余 22.5 元。计划 40 h，返工 2 h，实际 42 h 对 40 h；成品 78 件对开料 82 件，返工 4 件。</p>'+btn('ledger','为什么不在这里重算？')+'</div>';
+}
+function casesDesk(){
+ return '<p class="notice">每张卡同时判断原做法与补救，不按正确数计总分。选项中的拍摄量值为教学常用值。</p>'+EX.map(([id,title,,,],i)=>{
+ const r=state.cases[i];const radios=(kind,opts,val)=>opts.map(([k,t])=>'<label><input type="radio" data-field name="case-'+kind+'-'+i+'" id="case-'+kind+'-'+i+'-'+esc(k)+'" value="'+esc(k)+'"'+(k===val?' checked':'')+'> '+esc(t)+'</label>').join(kind==='remedy'?'<br>':'　');
+ const remedies=EX.slice((i+2)%6).concat(EX.slice(0,(i+2)%6)).map(e=>[e[0],e[2]]);
+ return '<article class="row" id="case-card-'+i+'"><h3>'+ (i+1)+' · '+title+'</h3><p>这做法： '+radios('judgment',OPT.judgment,r.judgment)+'</p><div>选补救：<br>'+radios('remedy',remedies,r.remedy)+'</div><small>依据：第12章 '+EX[i][3]+'</small></article>';
+ }).join('');
+}
+function renderDesk(){
+ $('workTitle').textContent=RINGS[state.ring];
+ if(ui.drag&&ui.canvas?.hasPointerCapture(ui.drag.pointer))ui.canvas.releasePointerCapture(ui.drag.pointer);
+ ui.drag=null;
+ $('desk').innerHTML=[lightsDesk,shootingDesk,checksDesk,growthDesk,casesDesk][state.ring]();
+ ui.canvas=$('drawing');ui.rendered=null;draw();
+}
+function refresh(){
+ const pass=stagePass(state), n=pass.filter(Boolean).length;
+ $('meter').textContent=n+'/5';$('meter').setAttribute('aria-valuenow',n);
+ const tabKey=js([state.ring,pass]);
+ if(ui.rendered!==tabKey){
+  $('tabs').innerHTML=RINGS.map((x,i)=>btn('ring',(i+1)+' '+x+(pass[i]?' ✓':i&&!pass[i-1]?' · 待解锁':''),String(i),'aria-current="'+(state.ring===i)+'"')).join('');
+  ui.rendered=tabKey;
+ }
+ $('start').textContent=state.entered?'任务已开始':'开始任务';
+ $('submit').title=n===5?'提交 HTML 报告':'五环完成后可提交；草稿可导出 JSON';
+ const out=[];
+ if(state.ring===0){
+  const r=lightRules(state.scene,state.lights[state.scene]);
+  ['A','B','C','D'].forEach(k=>out.push(r[k]));out.push(reasonRule(state.lightReason));
+  const el=$('lightRead');if(el)el.textContent='名义辅／主照度比：'+(r.fillRatio==null?'—':r.fillRatio.toFixed(3))+'（教学假设）｜本场 '+(recorded(state,state.scene)?'已记录':'未记录');
+ }else if(state.ring===1){
+  const r=shootRules(state.profile,state.shoot[state.profile]);out.push(r.F,r.G,r.H);
+  const a=state.shoot[state.profile].shot;HOT.forEach((_,i)=>$('point-'+i)?.setAttribute('aria-pressed',String(!!a?.points?.[i])));
+ }else if(state.ring===2){state.checks.forEach(x=>out.push(rowRule(x.id,x.evidence,x.choice)));}
+ else if(state.ring===3){const r=growthRule(state.growth);out.push(r,...r.items.filter(x=>!x.ok));}
+ else{out.push(...caseRule(state.cases).items);}
+ $('rules').innerHTML=out.map(r=>'<li class="'+(r.ok?'good':r.code==='wrong'?'error':'')+'">'+esc(r.msg)+'<br><small>依据：'+esc(r.basis)+'</small></li>').join('');
+ $('observed').textContent='操作 '+state.events.length+' 次 · 场景记录 '+S.filter(k=>recorded(state,k)).length+'/3 · 有效试拍 '+P.filter(k=>shootRules(k,state.shoot[k]).validShot).length+'/2';
+ const log=x=>'<li><span class="mono">'+x.t+'</span> · '+esc(x.payload.note??x.type)+'</li>';
+ $('recent').innerHTML=state.events.slice(-5).reverse().map(log).join('')||'<li>尚无操作</li>';
+ $('history').innerHTML=state.events.map(log).join('');
+}
+function draw(){
+ const el=ui.canvas;if(!el||!el.isConnected)return;
+ const rect=el.getBoundingClientRect(), w=rect.width,h=rect.height;if(!(w>0&&h>0))return;
+ const dpr=window.devicePixelRatio||1,bw=Math.max(1,Math.round(w*dpr)),bh=Math.max(1,Math.round(h*dpr));
+ if(el.width!==bw)el.width=bw;if(el.height!==bh)el.height=bh;
+ const ctx=el.getContext('2d');if(!ctx)return;
+ const scale=Math.min(w/800,h/420),ox=(w-800*scale)/2,oy=(h-420*scale)/2;
+ ui.geo={scale,ox,oy};
+ ctx.setTransform(bw/w,0,0,bh/h,0,0);ctx.clearRect(0,0,w,h);ctx.fillStyle=COL.page;ctx.fillRect(0,0,w,h);
+ ctx.translate(ox,oy);ctx.scale(scale,scale);
+ const shoot=state.ring===1, profile=state.profile, s=shoot?state.shoot[profile]:null, id=shoot?'night':state.scene, p=ui.drag?.preview??state.lights[id], bg=shoot?s.bg:400;
+ const r=lightRules(id,p,bg), dark=shoot?profile==='night':id==='night';
+ function rectFill(x,y,a,b,fill,stroke,width=1){if(fill){ctx.fillStyle=fill;ctx.fillRect(x,y,a,b);}if(stroke){ctx.lineWidth=width;ctx.strokeStyle=stroke;ctx.strokeRect(x,y,a,b);}}
+ function poly(points,fill,stroke,width=1,close=true){ctx.beginPath();points.forEach(([x,y],i)=>{if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});if(close)ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
+ function circle(x,y,rr,fill,stroke,width=1){ctx.beginPath();ctx.arc(x,y,rr,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
+ function text(t,x,y,color=COL.sub,sz=13){ctx.font=sz+'px system-ui, sans-serif';ctx.fillStyle=color;ctx.fillText(t,x,y);}
+ const frame=ui.flash?COL.blue:COL.line;
+ text((shoot?PN[profile]+'取景':SC[id][0])+' · 模拟图版，非实拍',16,24,COL.blue);
+ text(shoot?'模拟照片体检':'三灯平面 · 灯头量距示意',480,24,COL.blue);
+ rectFill(16,36,448,344,COL.card,frame,ui.flash?2:1);rectFill(480,36,304,344,COL.card,COL.line);
+ ctx.save();ctx.beginPath();ctx.rect(17,37,446,342);ctx.clip();
+ const z=state.view.zoom/100;ctx.translate(240,208);ctx.scale(z,z);ctx.translate(-240,-208);
+ const shade=clip((bg-200)/4,0,100), sx=p.key.side==='left'?1:-1, shift=sx*(10+(p.key.angle/180)*32), lower=bg<300?225:239;
+ if(s?.bgKind==='clutter'){ctx.save();ctx.globalAlpha=.45;for(let i=0;i<5;i++)poly([[28,88+i*19],[370,67+i*22],[445,99+i*21]],null,COL.line,1,false);ctx.restore();}
+ if(ui.ghost?.bg!=null&&shoot){ctx.save();ctx.setLineDash([5,4]);poly([[145,233],[300,233],[366,152+(ui.ghost.bg-200)/4],[222,154+(ui.ghost.bg-200)/4]],null,COL.blue,1);ctx.restore();text('GHOST',320,160+(ui.ghost.bg-200)/4,COL.blue,11);}
+ if(p.rim.aim==='background'){
+  ctx.save();ctx.globalAlpha=.38;ctx.beginPath();ctx.ellipse(350,124,50,24,-.23,0,Math.PI*2);ctx.fillStyle=COL.line;ctx.fill();ctx.restore();
+  circle(350,124,29,null,COL.err,2);text('ERR',377,113,COL.err,11);
+ }
+ ctx.save();ctx.globalAlpha=(p.key.paper===0?.52:p.key.paper===1?.26:.075);
+ if(p.key.paper===1){ctx.shadowColor=COL.mid;ctx.shadowBlur=8;}
+ poly([[139,250],[326,250],[346+shift,lower-38+shade*.17],[225+shift,lower-73+shade*.19],[142+shift,lower-46+shade*.17]],COL.mid,null);ctx.restore();
+ if(bg<300){circle(335,218,15,null,COL.err,2);text('ERR',349,214,COL.err,11);}
+ const floor=[[70,300],[326,300],[395,250],[139,250]], back=[[139,250],[395,250],[395,124],[139,124]];
+ poly(back,dark?COL.mid:COL.card,COL.ink,2);poly(floor,COL.page,COL.ink,2);
+ poly([[326,300],[395,250],[395,124],[326,164]],dark?COL.sub:COL.page,COL.ink,2);
+ poly([[139,250],[139,124],[153,124],[153,248]],COL.card,COL.ink,2);
+ poly([[139,124],[139,250],[70,300],[326,300]],null,COL.ink,4,false);
+ const storyLight=sx===1;
+ const sourceCold=shoot&&(s.source==='window'||s.wb===6500), warm=shoot?s.wb===2700:p.key.temp===2700;
+ ctx.save();ctx.globalAlpha=dark?.17:.08;poly(storyLight?[[156,130],[288,130],[241,248],[153,248]]:[[263,130],[392,130],[391,248],[281,248]],sourceCold?COL.blue:warm?COL.page:COL.line,null);ctx.restore();
+ const ctr=[[151,219],[261,219],[261,259],[151,259]], top=[[151,219],[261,219],[277,207],[168,207]];
+ poly(ctr,storyLight?COL.card:COL.line,COL.ink,2);poly(top,COL.card,COL.ink,2);poly([[261,219],[277,207],[277,247],[261,259]],COL.line,COL.ink,2);
+ const fill=clip(r.fillRatio??0,0,1);ctx.save();ctx.globalAlpha=.61*fill;poly([[261,219],[277,207],[277,247],[261,259]],COL.card,null);ctx.restore();
+ ctx.save();ctx.globalAlpha=id==='detail'&&p.key.paper===2?.19:shoot&&s.zoomMode==='digital'?.47:.84;
+ for(let y=227;y<259;y+=8){
+  poly([[152,y],[260,y]],null,COL.mid,1,false);
+  for(let x=160+((y-227)/8%2)*7;x<258;x+=14)poly([[x,y-7],[x,y]],null,COL.mid,1,false);
+ }ctx.restore();
+ [[290,248],[321,227],[349,211]].forEach(([x,y])=>{
+  poly([[x,y],[x,y+22],[x-9,y+26]],null,COL.ink,1,false);
+  ctx.beginPath();ctx.ellipse(x,y,16,6,0,0,Math.PI*2);ctx.fillStyle=COL.card;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=COL.sub;ctx.stroke();
+ });
+ [219,278,338].forEach((x,i)=>{const y=164-i*6;poly([[x,126],[x,y-6]],null,COL.ink,1,false);poly([[x-9,y],[x-4,y-6],[x+4,y-6],[x+9,y]],warm?COL.card:COL.page,COL.ink,1);});
+ const ref=shoot?s.ref:id==='detail'?'out':'person', rx=shoot&&s.refPlace==='center'?185:clip(135-(shoot?s.retreat:25)*.65,88,135), ry=shoot&&s.blocks?247:292;
+ if(ref==='person'){const sz=shoot&&s.refModel!=='c'?26:38;circle(rx,ry-sz,4,COL.card,COL.sub);poly([[rx,ry-sz+4],[rx,ry-14],[rx-5,ry],[rx,ry-14],[rx+6,ry],[rx,ry-23],[rx-7,ry-16],[rx,ry-23],[rx+8,ry-18]],null,COL.sub,2,false);}
+ if(ref==='hand')poly([[rx-10,ry],[rx-14,ry-12],[rx-10,ry-14],[rx-6,ry-9],[rx-5,ry-23],[rx,ry-24],[rx+3,ry-13],[rx+7,ry-19],[rx+10,ry-15],[rx+10,ry]],COL.card,COL.sub,2);
+ if(ref==='objects'){poly([[rx-10,ry],[rx+15,ry-13]],null,COL.sub,2,false);circle(rx+12,ry+2,4,COL.card,COL.sub);}
+ if(r.rimEdge){poly([[167,125],[391,125],[391,175]],null,COL.card,4,false);poly([[167,126],[390,126],[390,175]],null,COL.blue,1,false);}
+ if(id==='detail'&&p.key.paper===2){circle(203,236,22,null,COL.err,2);text('ERR',225,235,COL.err,11);}
+ if(shoot&&profile==='day'&&(s.retreat<20||s.blocks)){circle(rx,ry-19,22,null,COL.err,2);text('ERR',rx+20,ry-12,COL.err,11);}
+ if(shoot&&s.shot?.magnified===100){
+  [[200,237],[rx,ry-33],[145,174],[rx,ry]].forEach(([x,y],i)=>{circle(x,y,9,s.shot.points[i]?COL.page:null,COL.blue,1);text(String(i+1),x-3,y+4,COL.blue,10);});
+ }
+ text('白切面',77,137,COL.blue,12);poly([[116,135],[138,135]],null,COL.blue,1,false);
+ text('吧台 · 故事面',164,283,COL.blue,12);poly([[201,272],[201,261]],null,COL.blue,1,false);
+ ctx.restore();
+ text('背景 '+bg+' mm · '+(shoot?'设置值':'教学假设'),27,368,COL.blue,12);
+ if(shoot){
+  const q=shootRules(profile,s);
+  text('手机与回放 · 模拟取证',497,65,COL.blue);
+  [['焦点','focus'],['曝光','exposure'],['白平衡','white_balance'],['稳定','stability']].forEach(([t,k],i)=>{circle(509,91+i*29,5,q.locks[k]?COL.ok:COL.line,null);text(t+'：'+(q.locks[k]?'已记录':'待补'),524,96+i*29,q.locks[k]?COL.ok:COL.sub);});
+  const st=q.validShot?s.shot:null;text(st?'已试拍 · '+(st.replay===3?'回放 3 秒已记录':'待回放'):'没有当前有效试拍',497,222,COL.blue);
+  HOT.forEach((t,i)=>{const y=254+i*27;rectFill(497,y-16,270,24,st?.points[i]?COL.page:null,COL.line);text((i+1)+' '+t+' · '+(st?.points[i]??'待查'),506,y,COL.sub,12);});
+ }else{
+  const lay=lampLayout(p);
+  ctx.save();ctx.setLineDash([4,4]);poly([[632,55],[632,355]],null,COL.line,1,false);ctx.restore();
+  rectFill(610,192,44,32,COL.page,ui.flash===el?COL.blue:COL.ink,2);
+  text('模型固定',605,201,COL.blue,10);text('镜头 0°',607,365,COL.sub,12);
+  if(ui.ghost?.id===id&&ui.ghost.lamp){
+   const pos=ui.ghost.lamp;ctx.save();ctx.setLineDash([4,3]);circle(pos.x,pos.y,11,null,COL.blue);ctx.restore();text('GHOST',pos.x+12,pos.y+12,COL.blue,10);
+  }
+  lay.forEach(({x,y,id:k})=>{
+   const active=state.view.lamp===k;
+   poly([[632,208],[x,y]],null,active?COL.blue:COL.line,1,false);
+   circle(x,y,10,active?COL.page:COL.card,active?COL.blue:COL.sub,active?2:1);
+   text(LN[k][0],x-6,y+4,active?COL.blue:COL.ink,12);
+  });
+  text('距离显示不替换量距基准',492,54,COL.sub,11);text('GHOST 只作位置对照',492,369,COL.sub,11);
+ }
+ text('蓝注 · 操作定位',16,404,COL.blue,12);text('ERR · 病灶',154,404,COL.err,12);text('GHOST · 上次位置',254,404,COL.sub,12);
+}
+function logical(e){
+ const r=ui.canvas.getBoundingClientRect(), {scale,ox,oy}=ui.geo;
+ return [(e.clientX-r.left-ox)/scale,(e.clientY-r.top-oy)/scale];
+}
+function applyLight(lamp,key,val,next=null){
+ const id=state.scene, old=state.lights[id], p=next??clone(old);
+ if(!next){if(lamp)p[lamp][key]=val;else p[key]=val;}
+ const changed=!same(old,p);
+ if(changed){
+  if(lamp)ui.ghost={id,lamp:lampLayout(old).find(x=>x.id===lamp)};
+  state.lights[id]=p;state.lightEvidence[id]=null;
+  P.forEach(k=>{state.shoot[k].shot=null;});
+ }
+ if(lamp)state.view.lamp=lamp;
+ const name=lamp?LN[lamp]:'量距基准', rs=lightRules(id,p), issue=lamp==='key'?rs.B:lamp==='fill'?rs.C:lamp==='rim'?rs.D:rs.A;
+ const values=next?[p[lamp].angle+'°',p[lamp].distance+' mm',label(OPT.side,p.key.side)].slice(0,lamp==='key'?3:2).join('／'):DEF[key]?val+DEF[key][3]:label(OPT[key],val);
+ action('light',{scene:id,lamp,key,value:next?clone(p[lamp]):val,changed},name+'已记录 '+values+'；'+issue.msg+(changed?'。相应场景及已有试拍证据撤回。':'。参数未变。'),!!next,$('lamp-'+lamp));
+ return changed;
+}
+function updateShoot(key,value,target){
+ const profile=state.profile, old=state.shoot[profile], v=clearedShot(old,key,value);state.shoot[profile]=v;
+ if(v!==old&&key==='bg')ui.ghost={bg:old.bg};
+ const r=shootRules(profile,v), title=DEF[key]?.[2]??({bgKind:'背景状态',ref:'参照',refModel:'参照档位',refPlace:'参照位置',blocks:'遮挡',focus:'故事面焦点',metering:'亮面测光',exposureLock:'曝光锁',ev:'曝光档',source:'光源',wb:'白平衡',support:'支撑',delay:'延时',zoomMode:'变焦'}[key]);
+ const shown=DEF[key]?value+DEF[key][3]:OPT[key]?label(OPT[key],value):yesno(value);
+ action('shoot_setting',{profile,key,value,changed:v!==old},title+'已记录 '+shown+'；'+(old.shot&&v!==old?'设置已变，原试拍与回放撤回。':r.canShoot?'当前可试拍。':'查看本档缺项。'),false,target);
+}
+const convert=(opt,val)=>opt.find(([k])=>String(k)===val)?.[0];
+function field(el){
+ const id=el.id;
+ if(!id)return;
+ if(id==='name'||id==='student_id'){
+  if(state.identity[id]===el.value)return note('身份输入未变。');
+  state.identity[id]=el.value;return action('identity',{field:id},'已记录身份输入。');
+ }
+ if(['comment','by','score'].includes(id)){
+  if(id==='score'&&el.validity.badInput)return note('教师分值仅接受有限数值或空值。');
+  const val=id==='score'?(el.value===''?null:el.valueAsNumber):el.value;
+  if(id==='score'&&val!==null&&!Number.isFinite(val))return note('教师分值仅接受有限数值或空值。');
+  if(state.teacher_review[id]===val)return note('教师栏内容未变。');
+  state.teacher_review[id]=val;return action('teacher',{field:id},'教师栏已手填。');
+ }
+ if(!el.hasAttribute('data-field'))return;
+ if(!state.entered){renderDesk();refresh();return action('blocked',{control:id},'请先点「开始任务」。');}
+ if(el.type==='range'){
+  const key=id.split('-')[1], d=DEF[key], v=Number(el.value);
+  if(!d||!tickRange(v,d[0],d[1]))return note('滑杆数值越界，保留原记录。');
+  if($('o-'+id))$('o-'+id).textContent=v+d[3];
+  if(id.startsWith('s-'))return updateShoot(key,v,el);
+  return applyLight(id.split('-')[0],key,v);
+ }
+ if(id==='basis')return applyLight(null,'basis',convert(OPT.basis,el.value));
+ if(id==='aim')return applyLight('rim','aim',convert(OPT.aim,el.value));
+ if(id==='reason'){
+  state.lightReason=convert(OPT.reason,el.value)??null;
+  return action('light_reason',{id:state.lightReason},reasonRule(state.lightReason).msg,false,el);
+ }
+ if(/^(key|fill|rim)-/.test(id)){
+  const [lamp,key]=id.split('-');const v=convert(OPT[key],el.value);if(v!==undefined)return applyLight(lamp,key,v);
+ }
+ if(id.startsWith('s-')){
+  const k=id.slice(2), v=el.type==='checkbox'?el.checked:convert(OPT[k],el.value);
+  if(v!==undefined)return updateShoot(k,v,el);
+ }
+ if(id.startsWith('row-choice-')){
+  const i=Number(id.slice(11)),x=state.checks[i];if(!x)return;
+  x.choice=convert(OPT.choice,el.value)??null;
+  const r=rowRule(x.id,x.evidence,x.choice);
+  return action('review_row',{id:x.id,choice:x.choice},'第 '+(i+1)+' 项：'+r.msg,true);
+ }
+ if(id.startsWith('g-')){
+  const [,k,index]=id.split('-'), i=Number(index),x=state.growth[i];if(!x)return;
+  x[k]=convert(k==='chapter'?CH:KIT,el.value)??null;
+  const r=growthRule(state.growth).items[i];return action('cp_match',{slot:i+1,cp:x.cp,field:k,value:x[k]},x.cp+' · '+r.msg,false,$('slot-'+i));
+ }
+ if(id.startsWith('case-')&&el.checked){
+  const [,k,index]=el.name.split('-'), i=Number(index), x=state.cases[i];if(!x)return;
+  x[k]=el.value;const r=caseRule(state.cases).items[i];
+  return action('case_answer',{id:x.id,field:k,value:x[k]},EX[i][1]+'：'+r.msg,false,$('case-card-'+i));
+ }
+}
+function moveSlot(from,to){
+ if(!state.entered||state.ring!==3||!tickRange(from,0,5)||!tickRange(to,0,5))return action('slot_blocked',{from,to},'未放入槽位，原顺序保留。',false,$('slot-'+from));
+ if(from===to)return action('slot_same',{slot:from+1},'已在此槽，原顺序保留。',false,$('slot-'+from));
+ const x=state.growth.splice(from,1)[0];state.growth.splice(to,0,x);
+ action('cp_move',{cp:x.cp,from:from+1,to:to+1},x.cp+'已放入槽 '+(to+1)+'。',true);
+ note(ui.live,$('slot-'+to));
+}
+function inspect(){
+ const i=state.ring;
+ if(rawPass(state)[i])return '本环证据完整。'+(i<4?'下一环已解锁。':'可提交报告。');
+ if(i===0)return '待记录：'+(S.filter(k=>!recorded(state,k)).map(k=>SC[k][0]).join('、')||'无')+'；'+reasonRule(state.lightReason).msg+'。';
+ if(i===1)return P.map(k=>{const r=shootRules(k,state.shoot[k]);return PN[k]+'：'+['F','G','H'].filter(j=>!r[j].ok).map(j=>r[j].msg).join('；');}).join('｜');
+ if(i===2)return state.checks.flatMap(x=>{const r=rowRule(x.id,x.evidence,x.choice);return r.code==='confirmed'?[]:[r.msg];}).join('；');
+ return i===3?growthRule(state.growth).msg:caseRule(state.cases).msg;
+}
+function doExport(html){
+ if(html&&!stagePass(state).every(Boolean)){
+  const i=stagePass(state).indexOf(false);return action('submit_blocked',{ring:i+1},'先完成「'+RINGS[i]+'」；当前仅可导出草稿。');
+ }
+ const text=html?'已生成 HTML 报告。':'已生成 JSON 记录。';
+ action(html?'submit_report':'export_json',{},text);
+ const pkg=packageFor(state,cache), payload=html?pkg.report.resultHtml:js(pkg.data,null,2);
+ const io=deliver(!!window.__DSB_QA__,()=>downloadText(payload,html?'text/html;charset=utf-8':'application/json;charset=utf-8',ID+(html?'-报告.html':'-记录.json')),html?()=>postReport(payload):null);
+ ui.last={kind:html?'html':'json',payload,...io};
+ if(!window.__DSB_QA__&&!io.download)note(text+'未能启动本地下载。');
+}
+function audit(open){
+ const dialog=$('audit');
+ if(open){
+  const t=selftest();
+  $('auditTests').innerHTML='<p>'+t.passed+'/'+t.total+' 组通过</p><ol>'+t.tests.map(x=>'<li class="'+(x.pass?'good':'error')+'">'+(x.pass?'通过':'失败')+' · '+esc(x.name)+'：'+esc(x.detail)+'</li>').join('')+'</ol>';
+  $('auditState').textContent=js(state,null,2);$('auditExport').textContent=js(exportLab(),null,2).slice(0,400);
+  if(!dialog.open)dialog.showModal();
+  note('已打开只读自检。');
+ }else if(dialog.open){dialog.close();note('已返回工作台。');}
+}
+function button(el){
+ const {act,arg}=el.dataset;
+ if(act==='audit'||act==='close-audit')return audit(act==='audit');
+ if(act==='json'||act==='submit')return doExport(act==='submit');
+ if(act==='start'){
+  state.entered=true;return action('enter',{},'已打开「三灯位」任务；灯动模型不动。',false,el);
+ }
+ if(act==='ring'){
+  const i=Number(arg), pass=stagePass(state);
+  if(i&&!pass[i-1])return action('ring_locked',{ring:i+1},'先完成「'+RINGS[pass.indexOf(false)]+'」，当前不切换。',false,el);
+  state.ring=i;ui.ghost=null;action('ring',{ring:i+1},'已打开「'+RINGS[i]+'」。',true);return note(ui.live,$('tabs').children[i]);
+ }
+ if(act==='scene'||act==='profile'){
+  if(act==='scene')state.scene=arg;else state.profile=arg;
+  ui.ghost=null;action(act,{id:arg},'已打开「'+(act==='scene'?SC[arg][0]:PN[arg])+'」。',true);
+  return note(ui.live,$('desk').querySelector('button[aria-pressed=true]'));
+ }
+ if(act==='zoom'){
+  const i=Z.indexOf(state.view.zoom), next=clip(i+Number(arg),0,Z.length-1);
+  state.view.zoom=Z[next];$('zoomValue').textContent=Z[next]+'%';
+  return action('zoom',{percent:Z[next]},'预览 '+Z[next]+'%，不改变判定。'+(next===i?'已到边界。':''),false,ui.canvas);
+ }
+ if(act==='lamp'){
+  state.view.lamp=arg;
+  L.forEach(k=>$('lamp-'+k)?.querySelector('button')?.setAttribute('aria-pressed',String(k===arg)));
+  return action('lamp_select',{lamp:arg},'已定位'+LN[arg]+'；可调参数或拖灯头。',false,$('lamp-'+arg));
+ }
+ if(!state.entered)return action('blocked',{control:act},'请先点「开始任务」。',false,el);
+ if(act==='inspect')return action('inspect',{ring:state.ring+1},inspect(),false,el);
+ if(act==='record'){
+  const id=state.scene, r=lightRules(id,state.lights[id]), ok=lightOK(r);
+  if(ok)state.lightEvidence[id]=clone(state.lights[id]);
+  return action('record_light',{scene:id,ok},ok?'已记录'+SC[id][0]+'参数；A—D 对位。':['A','B','C','D'].filter(k=>!r[k].ok).map(k=>r[k].msg).join('；'),false,el);
+ }
+ if(['shot','replay','mag','point'].includes(act)){
+  const p=state.profile, x=state.shoot[p], r=shootRules(p,x), i=Number(arg);let msg='',ok=false;
+  if(act==='shot'){
+   if(r.canShoot){x.shot={settings:settings(x),replay:null,magnified:null,points:HOT.map(()=>null)};msg='已试拍，待回放。';ok=true;}
+   else msg='不能试拍：'+[...(!r.F.ok?[r.F.msg]:[]),...(!r.G.ok?[r.G.msg]:[]),...(!r.depth?[r.H.msg]:[])].join('；')+'。';
+  }else if(!r.validShot)msg='没有当前有效试拍，先检查设置再试拍。';
+  else if(act==='replay'){x.shot.replay=3;msg='已记录模拟回放，下一步放大。';ok=true;}
+  else if(x.shot.replay!==3)msg='先记录模拟回放 3 秒。';
+  else if(act==='mag'){x.shot.magnified=100;msg='已记录回放放大到 100%，再查四处。';ok=true;}
+  else if(x.shot.magnified!==100)msg='先将回放放大到 100%。';
+  else if(tickRange(i,0,3)){x.shot.points[i]=pointText(p,i);msg='已定位'+HOT[i]+(p==='night'&&(i===1||i===3)?'：指定出画，未遮挡。':'。');ok=true;}
+  return action(act,{profile:p,ok,...(act==='point'?{point:i}:{})},msg||'这里不是可操作对象。',false,act==='point'?el:ui.canvas);
+ }
+ if(act==='plate'){
+  const [j,plate]=arg.split(':'), i=Number(j), x=state.checks[i];
+  if(x.evidence!==plate){x.evidence=plate;x.choice=null;action('row_plate',{id:x.id,plate},'第 '+(i+1)+' 项：已切牌，需重新核对。',true);return note(ui.live,$('row-'+i));}
+  return action('row_plate_same',{id:x.id,plate},'第 '+(i+1)+' 项：已在此证据牌，判读保留。',false,$('row-'+i));
+ }
+ if(act==='move'){const [i,d]=arg.split(':').map(Number);return moveSlot(i,i+d);}
+ if(act==='ledger')return action('ledger_read',{},'回对应CP卡：L12 只串接既有证据。',false,$('ledger'));
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-act]');if(el){button(el);return;}
+ if(e.target.closest('#audit'))return note('自检只读，不改学习记录。');
+ const fieldEl=e.target.closest('input, select, textarea, label, summary');
+ if(fieldEl)return note(fieldEl.matches('summary')?'已切换说明或记录的展开状态。':'已定位输入或选择控件。',fieldEl.closest('.row,.fieldset')??$('mark'));
+ if(e.target===ui.canvas)return;
+ action('blank',{},'这里不是可操作对象。');
+});
+document.addEventListener('input',e=>{
+ const x=e.target;
+ if(x.matches('input[type=range], input:not([type]), input[type=number], textarea')){
+  const before=state.events.length;
+  if(x.type==='range'){
+   const [a,b]=x.id.split('-'), current=a==='s'?state.shoot[state.profile]?.[b]:state.lights[state.scene]?.[a]?.[b];
+   if(state.entered&&Number(x.value)===current)return note('已到当前档位，参数未变。',x);
+  }
+  field(x);if(x.type==='range'&&state.events.length>before)x.dataset.inputValue=x.value;
+ }
+});
+document.addEventListener('change',e=>{
+ const x=e.target;
+ if(x.matches('input[type=range]')){
+  if(x.dataset.inputValue===x.value){delete x.dataset.inputValue;return;}
+  return field(x);
+ }
+ if(x.matches('select, input[type=checkbox], input[type=radio]'))field(x);
+});
+document.addEventListener('pointerdown',e=>{
+ if(e.target!==ui.canvas||!ui.geo||e.button!==0)return;
+ const [x,y]=logical(e);
+ if(state.ring!==0){action('canvas_blank',{},'这里不是可操作对象；用取景框下的查点按钮。',false,ui.canvas);return;}
+ const id=hitLamp(x,y,lampLayout(state.lights[state.scene]));
+ if(!id){const model=x>=610&&x<=654&&y>=192&&y<=224;
+  action(model?'model_fixed':'canvas_blank',{},model?'模型固定，只移动灯。':'这里不是可操作对象。',false,ui.canvas);return;}
+ if(!state.entered){action('blocked',{control:'drag'},'请先点「开始任务」。',false,ui.canvas);return;}
+ state.view.lamp=id;L.forEach(k=>$('lamp-'+k)?.querySelector('button')?.setAttribute('aria-pressed',String(k===id)));
+ ui.drag={id,pointer:e.pointerId,x,y,moved:false,preview:clone(state.lights[state.scene])};
+ ui.canvas.setPointerCapture(e.pointerId);note('已定位'+LN[id]+'；拖动预览，抬起提交。',ui.canvas);
+});
+function dragPosition(e){
+ const d=ui.drag,[x,y]=logical(e);
+ if(!d.moved&&Math.hypot(x-d.x,y-d.y)<2)return;
+ d.moved=true;
+ const p=d.preview,dx=x-632,dy=y-208, side=p.key.side==='left'?-1:1;
+ const sign=d.id==='key'?(dx===0?side:Math.sign(dx)):d.id==='fill'?-side:1;
+ if(d.id==='key')p.key.side=sign<0?'left':'right';
+ p[d.id].angle=clip(Math.round(Math.atan2(Math.max(0,dx*sign),dy)*180/Math.PI),0,180);
+ p[d.id].distance=clip(Math.round(Math.hypot(dx,dy)/.24),150,500);
+}
+document.addEventListener('pointermove',e=>{
+ if(!ui.drag||ui.drag.pointer!==e.pointerId)return;
+ dragPosition(e);const d=ui.drag,z=d.preview[d.id];
+ if(d.moved){$('live').textContent=LN[d.id]+'预览 '+z.angle+'°／'+z.distance+' mm；尚未提交。';draw();}
+});
+document.addEventListener('pointerup',e=>{
+ if(!ui.drag||ui.drag.pointer!==e.pointerId)return;
+ dragPosition(e);const d=ui.drag;ui.drag=null;
+ if(ui.canvas.hasPointerCapture(e.pointerId))ui.canvas.releasePointerCapture(e.pointerId);
+ if(d.moved)applyLight(d.id,'position',null,d.preview);
+ else action('lamp_select',{lamp:d.id},'已定位'+LN[d.id]+'；参数未变。',false,ui.canvas);
+});
+function cancelDrag(e){
+ if(!ui.drag||ui.drag.pointer!==e.pointerId)return;
+ const id=ui.drag.id;ui.drag=null;action('drag_cancel',{lamp:id},'拖动已取消，保留原值。',false,ui.canvas);
+}
+document.addEventListener('pointercancel',cancelDrag);
+document.addEventListener('lostpointercapture',cancelDrag);
+document.addEventListener('dragstart',e=>{
+ const el=e.target.closest('[data-drag]');if(!el||state.ring!==3||!state.entered)return;
+ ui.slotDrag=Number(el.dataset.drag);e.dataTransfer.setData('text/plain',el.textContent);e.dataTransfer.effectAllowed='move';note('已提起'+state.growth[ui.slotDrag].cp+'，请选择目标槽。',el);
+});
+document.addEventListener('dragover',e=>{
+ if(ui.slotDrag===null)return;
+ const el=e.target.closest('[data-slot]');if(el){e.preventDefault();e.dataTransfer.dropEffect='move';}
+ document.querySelectorAll('.slot-target').forEach(x=>x.classList.remove('slot-target'));el?.classList.add('slot-target');
+});
+document.addEventListener('drop',e=>{
+ if(ui.slotDrag===null)return;
+ e.preventDefault();const i=ui.slotDrag,to=e.target.closest('[data-slot]');ui.slotDrag=null;
+ document.querySelectorAll('.slot-target').forEach(x=>x.classList.remove('slot-target'));
+ moveSlot(i,to?Number(to.dataset.slot):-1);
+});
+document.addEventListener('dragend',()=>{
+ if(ui.slotDrag===null)return;
+ const i=ui.slotDrag;ui.slotDrag=null;document.querySelectorAll('.slot-target').forEach(x=>x.classList.remove('slot-target'));moveSlot(i,-1);
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='F9'){e.preventDefault();audit(!$('audit').open);}
+});
+$('audit').addEventListener('cancel',e=>{e.preventDefault();audit(false);});
+window.addEventListener('resize',draw);
+if(typeof ResizeObserver==='function')new ResizeObserver(draw).observe($('stage'));
+function reset(){
+ clearTimeout(ui.timer);ui.flash?.classList.remove('flash');ui.flash=null;ui.timer=null;ui.ghost=null;ui.slotDrag=null;ui.last=null;
+ if($('audit').open)$('audit').close();
+ Object.assign(state,initial());cache.key=null;cache.value=null;
+ ['name','student_id','comment','by','score'].forEach(k=>{$(k).value='';});
+ renderDesk();refresh();ui.live='已就绪，等待开始任务。';$('live').textContent=ui.live;$('mark').textContent='蓝注 · 工作台已就绪';
+}
+function readyShot(p){
+ const v={...initialShot(p),bg:400,retreat:20,focus:true,metering:true,exposureLock:true,ev:p,wb:2700,support:'stand',delay:2,distanceTo:450,zoomMode:'optical'};
+ v.shot={settings:settings(v),replay:3,magnified:100,points:HOT.map((_,i)=>pointText(p,i))};return v;
+}
+const goodGrowth=()=>CP.map((cp,i)=>({cp,chapter:BOOK[i][1],kit:BOOK[i][2]}));
+const goodCases=()=>EX_IDS.map(id=>({id,judgment:'wrong',remedy:id}));
+function fullFixture(){
+ const v=initial();v.lights=Object.fromEntries(S.map(id=>[id,tg(id)]));v.lightEvidence=clone(v.lights);v.lightReason='square';
+ v.shoot=Object.fromEntries(P.map(id=>[id,readyShot(id)]));v.checks.forEach(q=>{q.choice='pass';});v.growth=goodGrowth();v.cases=goodCases();return v;
+}
+const EXPORT_KEYS=['lab','ver','user','ts','stage_pass','metrics','teacher_review','events','light_params','shoot_locks','check12_rows','cp_growth_chain','counter_cases'];
+function selftest(){
+ const tests=[];
+ function group(name,fn){
+  let count=0;
+  const ck=(v,detail)=>{if(!v)throw new Error(detail);count++;};
+  try{fn(ck);tests.push({name,pass:true,detail:count+' 个子例符合预期'});}
+  catch(e){tests.push({name,pass:false,detail:String(e.message)});}
+ }
+ group('数据完整',ck=>{
+  const unique=a=>new Set(a).size===a.length;
+  ck(S.length===3&&unique(S)&&S.every(id=>own(SC,id)),'场景表');
+  ck(L.length===3&&unique(L)&&L.every(k=>own(LN,k)),'灯型表');
+  ck(P.length===2&&unique(P)&&P.every(k=>own(PN,k)),'拍摄档');
+  Object.entries(OPT).forEach(([k,v])=>ck(unique(v.map(a=>a[0]))&&v.every(a=>a.length===2&&a[1]),k));
+  Object.entries(DEF).forEach(([k,[a,b,title,unit]])=>ck(Number.isInteger(a)&&a<b&&title&&unit,k));
+  ck(ROW.length===12&&unique(ROW_IDS)&&ROW.every(r=>r.length===8),'证据行');
+  ck(CP.length===6&&unique(CP)&&BOOK.every(x=>CH.some(a=>a[0]===x[1])&&KIT.some(a=>a[0]===x[2])),'CP 引用');
+  ck(EX.length===6&&unique(EX_IDS)&&EX.every(x=>x[2]&&x[3]),'反例引用');
+  ck(!lightRules('invalid',{}).A.ok&&!shootRules('invalid',{}).F.ok&&!rowRule('?',null,null).ok&&!growthRule(null).ok&&!caseRule(null).ok,'非法输入安全失败');
+  const l=[{id:'rim',x:12,y:0},{id:'fill',x:10,y:0},{id:'key',x:0,y:0}];
+  ck(hitLamp(5,0,l)==='key'&&hitLamp(10,0,l)==='fill'&&hitLamp(24,0,l)==='rim'&&hitLamp(24.01,0,l)===null,'命中最近、同距优先、半径端点');
+ });
+ group('A · 量距与高度',ck=>{
+  const t=tg('night');ck(lightRules('night',t).A.ok,'目标');ck(!lightRules('night',{...t,basis:'base'}).A.ok,'量灯座');
+  L.forEach(k=>ck(!lightRules('night',{...t,[k]:{...t[k],height:101}}).A.ok,k+' 高＋1'));
+ });
+ group('B · 主光与纹理',ck=>{
+  S.forEach(id=>{
+   const t=tg(id);ck(lightRules(id,t).B.ok,id+'目标');
+   [['angle',46],['distance',301],['temp',6000],['paper',0]].forEach(([k,v])=>ck(!lightRules(id,{...t,key:{...t.key,[k]:v}}).B.ok,id+k));
+  });
+  const t=tg('detail');ck(!lightRules('detail',{...t,key:{...t.key,side:'right'}}).B.ok,'反侧');
+  ck(lightRules('detail',{...t,key:{...t.key,paper:2}}).B.msg.includes('纹理被拍平'),'特写柔光');
+ });
+ group('C · 辅光与距离比',ck=>{
+  const t=tg('night'), test=(k,v)=>lightRules('night',{...t,fill:{...t.fill,[k]:v}});
+  ck(test('distance',420).C.ok&&test('distance',420).fillRatio===(300/420)**2,'名义比');
+  ck(!test('distance',300).C.ok&&test('distance',300).fillRatio===1,'同距');
+  [['mode','card'],['angle',31],['temp',6000],['paper',1]].forEach(([k,v])=>ck(!test(k,v).C.ok,k));
+  ck(test('mode','card').fillRatio===.3,'白卡近似');
+ });
+ group('D · 轮廓与背景',ck=>{
+  const t=tg('night');ck(lightRules('night',t).D.ok,'目标');
+  [['aim','background'],['paper',1],['angle',134],['distance',201],['temp',6500],['height',99]].forEach(([k,v])=>{
+   const r=lightRules('night',{...t,rim:{...t.rim,[k]:v}});ck(!r.D.ok&&!r.rimEdge&&!r.separated,k);
+  });
+  [300,500,299,501].forEach(n=>{const r=lightRules('night',t,n);ck(r.D.ok===(n>=300&&n<=500)&&r.rimEdge,'背景 '+n);});
+ });
+ group('E · 距离理据',ck=>{
+  OPT.reason.forEach(([v])=>ck(reasonRule(v).ok===(v==='square'),v));ck(reasonRule(null).code==='missing','未选');
+ });
+ group('F · 背景与参照',ck=>{
+  P.forEach(p=>{const v=readyShot(p);ck(shootRules(p,v).F.ok,p);[300,500,299,501].forEach(n=>ck(shootRules(p,{...v,bg:n}).F.ok===(n>=300&&n<=500),p+n));});
+  const v=readyShot('day');
+  [20,60,19,0].forEach(n=>ck(shootRules('day',{...v,retreat:n}).F.ok===(n>=20),'退距 '+n));
+  [['blocks',true],['refModel','b'],['bgKind','clutter'],['ref','hand'],['refPlace','center']].forEach(([k,x])=>ck(!shootRules('day',{...v,[k]:x}).F.ok,k));
+  ck(!shootRules('night',{...readyShot('night'),ref:'person'}).F.ok,'夜景指定出画');
+ });
+ group('G · 四锁与光源',ck=>{
+  P.forEach(p=>{
+   const v=readyShot(p);ck(shootRules(p,v).G.ok,p);
+   [['ev',p==='day'?'night':'day'],['wb','auto'],['source','mixed'],['focus',false],['metering',false],['exposureLock',false],['support','none'],['delay',0]].forEach(([k,x])=>ck(!shootRules(p,{...v,[k]:x}).G.ok,p+' '+k));
+   ck(shootRules(p,{...v,support:'books'}).G.ok,'书堆');
+  });
+ });
+ group('H · 景深、回放与撤照',ck=>{
+  P.forEach(p=>{
+   const v=readyShot(p);ck(shootRules(p,v).H.ok,p);
+   [399,400,500,501].forEach(n=>ck(shootRules(p,{...v,distanceTo:n}).canShoot===(n>=400&&n<=500),'物距 '+n));
+   ck(!shootRules(p,{...v,zoomMode:'digital'}).canShoot,'数字变焦');
+   ['replay','magnified'].forEach(k=>ck(!shootRules(p,{...v,shot:{...v.shot,[k]:null}}).H.ok,k));
+   HOT.forEach((_,i)=>ck(!shootRules(p,{...v,shot:{...v.shot,points:v.shot.points.map((x,k)=>i===k?null:x)}}).H.ok,'漏查 '+i));
+   ck(clearedShot(v,'support','books').shot===null&&clearedShot(v,'support','stand')===v,'实际改值撤照，不变保留');
+   ck(!shootRules(p,{...v,bg:401}).validShot,'快照不复用');
+  });
+  ck(pointText('night',1)==='指定出画，未遮挡'&&pointText('night',3)===pointText('night',1),'夜景不伪造脸位和参照');
+ });
+ group('十二项核对与边界',ck=>{
+  ROW_IDS.forEach((id,i)=>{
+   ck(rowRule(id,'ready','pass').code==='confirmed',id+' 正');
+   ck(rowRule(id,'fault','fail').code==='found_fault',id+' 反');
+   ck(rowRule(id,'ready',null).code==='unchecked',id+' 空');
+   ck(rowRule(id,'fault','pass').code==='wrong'&&rowRule(id,'ready','fail').code==='wrong',id+' 错判');
+   const base=ROW[i][4];
+   if(i===0)ck(!rowRule(id,{items:CATS.concat(CATS[0])},'pass').ok,'不以重复凑数');
+   const multi={1:['edge','separated'],2:['visible','ownSpace'],3:['whiteCut','warmKept'],7:['glue','offcut','restaged'],8:['pages','money','time','pieces','model']}[i];
+   if(multi)multi.forEach(k=>ck(!rowRule(id,{...base,[k]:k==='restaged'?true:false},'pass').ok,id+' '+k));
+  });
+  const a=ROW[6][4];
+  ck(rowRule('r7',a,'pass').ok&&!rowRule('r7',{pics:a.pics.slice(1)},'pass').ok,'工序6／5');
+  ['hand','tool','work'].forEach(k=>ck(!rowRule('r7',{pics:a.pics.map((x,i)=>i?x:{...x,[k]:false})},'pass').ok,k));
+  const f=ROW[10][4];
+  [[1999,5000000,false],[2000,5000000,true],[2001,5000000,true],[2000,4999999,true],[2000,5000001,false]].forEach(([px,bytes,ok])=>ck(rowRule('r11',{...f,px,bytes},'pass').ok===ok,px+'/'+bytes));
+  FILE.split('-').forEach((_,i)=>{const file=FILE.split('-').map((x,j)=>j===i?'错误':x).join('-');ck(!rowRule('r11',{...f,file},'pass').ok,'文件第 '+(i+1)+' 段');});
+ });
+ group('I · 成长账',ck=>{
+  const v=goodGrowth(), before=js(LEDGER);ck(growthRule(v).ok,'完整');
+  ck(!growthRule([v[1],v[0],...v.slice(2)]).ok,'错序');ck(!growthRule(v.slice(1)).ok,'缺槽');
+  ck(!growthRule([v[1],...v.slice(1)]).ok,'重复');
+  ['chapter','kit'].forEach(k=>ck(!growthRule([{...v[0],[k]:'invalid'},...v.slice(1)]).ok,'错 '+k));
+  ck(js(LEDGER)===before&&LEDGER.合计_元===97.5&&LEDGER.实际_h===42,'前卡账未改');
+ });
+ group('J · 反例判读',ck=>{
+  const v=goodCases();ck(caseRule(v).ok,'全对');
+  v.forEach((x,i)=>{
+   ck(!caseRule(v.map((a,j)=>i===j?{...x,judgment:'right'}:a)).items[i].ok,x.id+' 判断');
+   ck(!caseRule(v.map((a,j)=>i===j?{...x,remedy:EX_IDS[(i+1)%6]}:a)).ok,x.id+' 处置');
+  });
+ });
+ group('解锁与回退',ck=>{
+  const v=fullFixture();ck(stagePass(v).every(Boolean),'完整链');
+  const draft=js([v.checks,v.growth,v.cases]);v.shoot.day.shot=null;
+  ck(same(stagePass(v),[true,false,false,false,false]),'拍摄撤回使后缀全假');
+  ck(js([v.checks,v.growth,v.cases])===draft,'后环草稿保留');
+  v.shoot.day=readyShot('day');ck(stagePass(v).every(Boolean),'按当前证据恢复');
+  v.lights.white.key.angle=44;ck(!stagePass(v).some(Boolean),'灯位快照失配');
+ });
+ group('导出、转义与摘要',ck=>{
+  const v=initial(), store={}, a=packageFor(v,store), b=packageFor(v,store);
+  ck(same(Object.keys(a.data).sort(),EXPORT_KEYS.slice().sort()),'恰好五个专属字段');
+  ck(a.data.user==='匿名'&&new Date(a.data.ts).toISOString()===a.data.ts,'匿名和 ISO');
+  const without=({ts,...rest})=>rest;
+  ck(same(without(a.data),without(b.data))&&a.report===b.report,'确定性及缓存中同一报告');
+  a.data.light_params.scenes[0].key.angle=-1;ck(v.lights.night.key.angle===45,'引用独立');
+  ck(sha256('')==='e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855','空串');
+  ck(sha256('abc')==='ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad','标准短向量');
+  ck(sha256('abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq')==='248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1','跨块标准向量');
+  v.identity.name=' <甲> ';v.identity.student_id=' 240012 ';v.teacher_review.comment='<img onerror="任意文字">';
+  const q=packageFor(v,store);ck(q.data.user==='姓名：<甲>｜学号：240012','双身份去空白');
+  ck(q.report.resultHtml.includes('&lt;甲&gt;')&&!q.report.resultHtml.includes('<img'),'按文本转义');
+  ck(q.data.metrics.report_sha256===sha256(q.report.resultHtml)&&!q.report.resultHtml.includes(q.data.ts),'报告摘要和非墙钟输入');
+  v.identity.name=' ';ck(packageFor(v,store).data.user==='姓名：该卡未提供｜学号：240012','身份缺项');
+ });
+ group('平台目标与静默',ck=>{
+  ck(targetOrigin('https://平台.example/')==='https://xn--kput3i.example'||targetOrigin('https://平台.example/')===new URL('https://平台.example/').origin,'规范化来源');
+  ck(targetOrigin('http://localhost:8861/')==='http://localhost:8861','端口与单斜杠');
+  ['*','file://host','https://host/a','https://u:p@host','https://host?','https://host#','https://host//','https://*.example','https://host\\a','https://host:99999'].forEach(x=>ck(targetOrigin(x)===null,x));
+  let count=0;const io=deliver(true,()=>count++,()=>{count++;return true;});
+  ck(count===0&&!io.download&&!io.posted,'静默不触碰 I/O');
+  const local=deliver(false,()=>count++,()=>{throw new Error('夹具模拟回传失败');});
+  ck(count===1&&local.download&&!local.posted,'回传失败不影响下载');
+ });
+ const passed=tests.filter(x=>x.pass).length,total=tests.length;return {ok:passed===total,passed,failed:total-passed,total,tests};
+}
+function extra(){
+ const t=tg('night'), a=lightRules('night',t), fill=lightRules('night',{...t,fill:{...t.fill,distance:300}}), rim=lightRules('night',{...t,rim:{...t.rim,aim:'background'}});
+ const fixture=fullFixture();fixture.checks[4].choice=null;
+ const g=goodGrowth(), c=goodCases();
+ return {equalDistanceIsNotFill:a.C.ok&&!fill.C.ok&&fill.fillRatio===1,
+ rimAtBackdropHasNoEdge:a.rimEdge&&!rim.rimEdge&&!rim.separated,
+ dayAndNightEvDiffer:shootRules('day',readyShot('day')).G.ok&&shootRules('night',readyShot('night')).G.ok&&!shootRules('night',{...readyShot('night'),ev:'day'}).G.ok,
+ missingRowBlocksReview:stagePass(fullFixture())[2]&&!stagePass(fixture)[2],
+ cpOrderAndInputsMatter:growthRule(g).ok&&!growthRule([g[1],g[0],...g.slice(2)]).ok&&!growthRule([{...g[0],kit:null},...g.slice(1)]).ok,
+ remedyMismatchBlocks:caseRule(c).ok&&!caseRule([{...c[0],remedy:'edge'},...c.slice(1)]).ok};
+}
+function smoke(){
+ const had=own(window,'__DSB_QA__'), prior=window.__DSB_QA__, steps={entered:false,nightControls:false,nightRecord:false,lighting:false,shooting:false,checks:false,growth:false,cases:false,identity:false,jsonEvent:false,payload:false,quiet:false,submittable:false};
+ window.__DSB_QA__=true;
+ const click=(a,b)=>{const el=[...document.querySelectorAll('button[data-act]')].find(x=>x.dataset.act===a&&(b===undefined||x.dataset.arg===String(b)));if(!el)throw new Error('缺按钮 '+a+' '+b);el.click();};
+ const set=(id,value)=>{
+  const el=$(id);if(!el)throw new Error('缺控件 '+id);
+  if(el.type==='checkbox'||el.type==='radio'){if(el.checked!==value)el.click();return;}
+  el.value=String(value);
+  if(el.type==='range'||el.matches('input:not([type])'))el.dispatchEvent(new Event('input',{bubbles:true}));
+  el.dispatchEvent(new Event('change',{bubbles:true}));
+ };
+ try{
+  reset();$('start').click();steps.entered=state.entered;
+  click('scene','night');set('fill-distance',420);set('aim','edge');
+  steps.nightControls=state.lights.night.fill.distance===420&&state.lights.night.rim.aim==='edge'&&lightOK(lightRules('night',state.lights.night));
+  click('record','night');steps.nightRecord=recorded(state,'night');
+  click('scene','white');set('key-paper',2);set('key-height',100);click('record','white');
+  click('scene','detail');set('key-side','left');set('key-paper',1);set('basis','head');click('record','detail');set('reason','square');steps.lighting=stagePass(state)[0];
+  click('ring',1);
+  P.forEach(p=>{
+   click('profile',p);if(p==='day'){set('s-bg',400);set('s-retreat',20);}
+   ['focus','metering','exposureLock'].forEach(k=>set('s-'+k,true));
+   set('s-ev',p);set('s-wb',2700);set('s-support','stand');set('s-delay',2);set('s-distanceTo',450);set('s-zoomMode','optical');
+   click('shot');click('replay');click('mag');HOT.forEach((_,i)=>click('point',i));
+  });
+  steps.shooting=stagePass(state)[1];click('ring',2);
+  ROW_IDS.forEach((_,i)=>set('row-choice-'+i,'pass'));steps.checks=stagePass(state)[2];click('ring',3);
+  CP.forEach((id,i)=>{
+   let j=state.growth.findIndex(x=>x.cp===id);
+   while(j>i){click('move',j+':-1');j--;}
+   set('g-chapter-'+i,BOOK[i][1]);set('g-kit-'+i,BOOK[i][2]);
+  });
+  steps.growth=stagePass(state)[3];click('ring',4);
+  EX.forEach(([id],i)=>{set('case-judgment-'+i+'-wrong',true);set('case-remedy-'+i+'-'+id,true);});
+  steps.cases=stagePass(state)[4];
+  set('name','门禁样例');set('student_id','240012');steps.identity=state.identity.name.trim()!==''&&state.identity.student_id.trim()!=='';
+  $('json').click();steps.jsonEvent=state.events.at(-1)?.type==='export_json';
+  const data=JSON.parse(ui.last?.payload??'null');
+  steps.payload=ui.last?.kind==='json'&&data?.lab===ID&&data.stage_pass.every(Boolean)&&/^[a-f0-9]{64}$/.test(data.metrics.report_sha256);
+  steps.quiet=!!ui.last&&!ui.last.download&&!ui.last.posted;
+  steps.submittable=stagePass(state).every(Boolean)&&steps.identity;
+ }catch{}finally{if(had)window.__DSB_QA__=prior;else delete window.__DSB_QA__;}
+ return {ok:Object.values(steps).every(Boolean),steps};
+}
+window.__LAB={id:ID,ver:VER,state,selftest,export:exportLab,debug:{reset,smoke,extra,lightRules,shootRules,rowRule,growthRule,caseRule,hitLamp,stagePass}};
+reset();
+})();
+</script>
+</body>
+</html>

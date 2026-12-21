@@ -1,17 +1,21 @@
 # -*- coding: utf-8 -*-
-"""_mz_spec_check.py — MZ-L01—L06 规格 JSON 体检。"""
+"""_mz_spec_check.py — MZ-L01—L12 规格 JSON 体检。"""
 import json
 from pathlib import Path
 
 D = Path(r"D:\qjcNetDiskDownload\deepseek-harness\project\103\_labs\_mz_specs")
 NEED = ("id", "ch_file", "page", "title", "exports", "min_extra", "refs")
 BADWORDS = ("下料单", "工作模型", "缩尺模型", "深底", "底色 #10151c")
-PAGES = {"MZ-L01": "biaoda_lab.html", "MZ-L02": "leixing_lab.html", "MZ-L03": "bilv_lab.html",
-         "MZ-L04": "kailiao_lab.html", "MZ-L05": "gongwei_lab.html", "MZ-L06": "cailiao_lab.html"}
+PAGES = {
+    "MZ-L01": "biaoda_lab.html", "MZ-L02": "leixing_lab.html", "MZ-L03": "bilv_lab.html",
+    "MZ-L04": "kailiao_lab.html", "MZ-L05": "gongwei_lab.html", "MZ-L06": "cailiao_lab.html",
+    "MZ-L07": "denggao_lab.html", "MZ-L08": "waixie_lab.html", "MZ-L09": "jiaoji_lab.html",
+    "MZ-L10": "zuzhuang_lab.html", "MZ-L11": "pouqie_lab.html", "MZ-L12": "buguang_lab.html",
+}
 
 ok_all = True
-for i in range(1, 7):
-    lid = f"MZ-L0{i}"
+for i in range(1, 13):
+    lid = f"MZ-L{i:02d}"
     p = D / f"{lid}.json"
     if not p.exists():
         print(lid, "MISSING")
