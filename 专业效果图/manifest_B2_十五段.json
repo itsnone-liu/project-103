@@ -1,0 +1,156 @@
+{
+ "batch": "B2（专业效果图·ch4—6 十五段批产）",
+ "model": "gpt-6.2-sol（gpt 直连 codex 代理 127.0.0.1:8080）effort=high",
+ "tts": "CosyVoice v2 longxiaochun_v2（DashScope）",
+ "render": "chrome-frames + h264_nvenc (p4/vbr/cq20) shards=4，无 CPU 回退",
+ "qa": "15/15 PASS（时长窗/ass 对齐/字幕带/禁语/nvenc 凭证）",
+ "remote_dir": "/apps/ss2archive/103/专业效果图/视频",
+ "n": 15,
+ "total_bytes": 240811086,
+ "total_dur_s": 4465.39,
+ "token_by_stage": {
+  "decide_stepA": {
+   "prompt": 94450,
+   "completion": 7236,
+   "total": 101686
+  },
+  "decide_stepB": {
+   "prompt": 21153,
+   "completion": 11127,
+   "total": 32280
+  },
+  "codegen": {
+   "prompt": 141898,
+   "completion": 271155,
+   "total": 413053
+  },
+  "repair": {
+   "prompt": 32099,
+   "completion": 31764,
+   "total": 63863
+  }
+ },
+ "token_total": 610882,
+ "files": [
+  {
+   "seg": "xgt-4-01",
+   "name": "final_xgt-4-01.mp4",
+   "bytes": 14542041,
+   "sha256": "665531134530080ea27e1e7e3d4e8c9ac0de389a6bd901162bf4b46b78104e1d",
+   "dur_s": 296.46,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\xgt-4-01\\out\\final_xgt-4-01.mp4"
+  },
+  {
+   "seg": "xgt-4-02",
+   "name": "final_xgt-4-02.mp4",
+   "bytes": 16984308,
+   "sha256": "1478ab25a526b81774f29868bd3c6051bd3417dcfd37a533ace5a06b2ee28548",
+   "dur_s": 290.5,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\xgt-4-02\\out\\final_xgt-4-02.mp4"
+  },
+  {
+   "seg": "xgt-4-03",
+   "name": "final_xgt-4-03.mp4",
+   "bytes": 15081645,
+   "sha256": "e43cbabaf6b0df392a796271b589c59fed18f502e0e8ccdf425a0da01b4e9abe",
+   "dur_s": 300.92,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\xgt-4-03\\out\\final_xgt-4-03.mp4"
+  },
+  {
+   "seg": "xgt-4-04",
+   "name": "final_xgt-4-04.mp4",
+   "bytes": 15497374,
+   "sha256": "1616bcb19cba883c0a66b8099fd75ab3104da7d975f2e4af9266eea7e72dbeff",
+   "dur_s": 298.71,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\xgt-4-04\\out\\final_xgt-4-04.mp4"
+  },
+  {
+   "seg": "xgt-4-05",
+   "name": "final_xgt-4-05.mp4",
+   "bytes": 15641175,
+   "sha256": "1f6badf14db5f95f6231646ede5a730320c713c8832fa479365359ae8a3d8a4e",
+   "dur_s": 303.42,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\xgt-4-05\\out\\final_xgt-4-05.mp4"
+  },
+  {
+   "seg": "xgt-5-01",
+   "name": "final_xgt-5-01.mp4",
+   "bytes": 17764087,
+   "sha256": "b756815c18f239799ca6fe2b2695f02af4098d364a6cee2f6b01a3b3e3fb1c0e",
+   "dur_s": 303.71,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\xgt-5-01\\out\\final_xgt-5-01.mp4"
+  },
+  {
+   "seg": "xgt-5-02",
+   "name": "final_xgt-5-02.mp4",
+   "bytes": 18518503,
+   "sha256": "2e094fdc15597d85c3389769a8fb9bd5e7417f2dc5ee70c47219be4e6c40950e",
+   "dur_s": 297.0,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\xgt-5-02\\out\\final_xgt-5-02.mp4"
+  },
+  {
+   "seg": "xgt-5-03",
+   "name": "final_xgt-5-03.mp4",
+   "bytes": 17770056,
+   "sha256": "1b9d2688b165bfa626585aade569eb2f939037a732ce51c2d7c8a9ebe9ec6f1b",
+   "dur_s": 292.46,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\xgt-5-03\\out\\final_xgt-5-03.mp4"
+  },
+  {
+   "seg": "xgt-5-04",
+   "name": "final_xgt-5-04.mp4",
+   "bytes": 14412500,
+   "sha256": "4a537057f9b40a98afa74af75f3ca3f5f3335cd841ce3d8b9b69c3bf113937d1",
+   "dur_s": 298.29,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\xgt-5-04\\out\\final_xgt-5-04.mp4"
+  },
+  {
+   "seg": "xgt-5-05",
+   "name": "final_xgt-5-05.mp4",
+   "bytes": 16073616,
+   "sha256": "060088f6196ff9c2ff561e938589a2d3771c1bf1141e2472ce66bf50ee6a60d1",
+   "dur_s": 301.58,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\xgt-5-05\\out\\final_xgt-5-05.mp4"
+  },
+  {
+   "seg": "xgt-6-01",
+   "name": "final_xgt-6-01.mp4",
+   "bytes": 14910527,
+   "sha256": "f7ae8105af9d13d0774d5227b988cd24ab5d3016f5bdcad1803851062283ae8a",
+   "dur_s": 289.88,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\xgt-6-01\\out\\final_xgt-6-01.mp4"
+  },
+  {
+   "seg": "xgt-6-02",
+   "name": "final_xgt-6-02.mp4",
+   "bytes": 15379007,
+   "sha256": "f3ba914ac1cf0fe553ea29afb9749e296576d9ba50696c5a13380d2518c06d83",
+   "dur_s": 294.96,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\xgt-6-02\\out\\final_xgt-6-02.mp4"
+  },
+  {
+   "seg": "xgt-6-03",
+   "name": "final_xgt-6-03.mp4",
+   "bytes": 17695832,
+   "sha256": "073c63984022b1e7de85c909d54982839af4a0f5065b1d2a638d58a471d961ef",
+   "dur_s": 297.5,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\xgt-6-03\\out\\final_xgt-6-03.mp4"
+  },
+  {
+   "seg": "xgt-6-04",
+   "name": "final_xgt-6-04.mp4",
+   "bytes": 14714254,
+   "sha256": "6ca1dc7621d2bca0c58e5d18c75cf0beae95b14597957cb13dbf5fac7e6e94c7",
+   "dur_s": 296.38,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\xgt-6-04\\out\\final_xgt-6-04.mp4"
+  },
+  {
+   "seg": "xgt-6-05",
+   "name": "final_xgt-6-05.mp4",
+   "bytes": 15826161,
+   "sha256": "bf598d405368d3a16eb4902c4dab9ed72c94cc46a4e84c33ca6f06db596f2bdd",
+   "dur_s": 303.62,
+   "local": "D:\\qjcNetDiskDownload\\deepseek-harness\\project\\103\\runs\\xgt-6-05\\out\\final_xgt-6-05.mp4"
+  }
+ ]
+}
