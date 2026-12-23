@@ -1,0 +1,6 @@
+{"ts": "2026-12-22T20:39:46", "stage": "stage1-storyboard", "model": "gpt-6.2-sol (codex 8080 gpt-direct, effort=high)", "prompt_tokens": null, "completion_tokens": null, "total_tokens": null, "elapsed_s": 121.5, "note": ""}
+{"ts": "2026-12-22T20:53:02", "stage": "stage1-trim", "model": "gpt-6.2-sol (codex 8080 gpt-direct, effort=high)", "prompt_tokens": null, "completion_tokens": null, "total_tokens": null, "elapsed_s": 73.0, "note": ""}
+{"ts": "2026-12-22T21:05:27", "stage": "codegen", "model": "gpt-6.2-sol (codex 8080 gpt-direct, effort=high)", "prompt_tokens": null, "completion_tokens": null, "total_tokens": null, "elapsed_s": 302.5, "note": "total=321.381s"}
+{"ts": "2026-12-22T21:26:26", "stage": "repair", "model": "gpt-6.2-sol (codex 8080 gpt-direct, effort=high)", "prompt_tokens": null, "completion_tokens": null, "total_tokens": null, "elapsed_s": 319.3, "note": ""}
+{"ts": "2026-12-22T21:45:20", "stage": "repair", "model": "gpt-6.2-sol (codex 8080 gpt-direct, effort=high)", "prompt_tokens": null, "completion_tokens": null, "total_tokens": null, "elapsed_s": 372.6, "note": ""}
+{"ts": "2026-12-22T22:02:14", "stage": "repair", "model": "gpt-6.2-sol (codex 8080 gpt-direct, effort=high)", "prompt_tokens": null, "completion_tokens": null, "total_tokens": null, "elapsed_s": 385.4, "note": ""}

@@ -1,0 +1,2 @@
+{"ts": "2026-12-22T12:22:07", "stage": "codegen", "model": "gpt-6.3-astra (codex 8080 gpt-direct, effort=high)", "prompt_tokens": null, "completion_tokens": null, "total_tokens": null, "elapsed_s": 549.9, "note": "61146 chars"}
+{"ts": "2026-12-22T12:51:29", "stage": "repair", "model": "gpt-6.3-astra (codex 8080 gpt-direct, effort=high)", "prompt_tokens": null, "completion_tokens": null, "total_tokens": null, "elapsed_s": 517.7, "note": "64222 chars"}

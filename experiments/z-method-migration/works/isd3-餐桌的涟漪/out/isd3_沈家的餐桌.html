@@ -1,0 +1,1510 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>沈家的餐桌 · 人体工程学与住宅尺度</title>
+<style>
+:root{
+  --paper:#f5f2e8;
+  --ink:#243b38;
+  --muted:#697771;
+  --rule:#b9c0b5;
+  --green:#236c62;
+  --light:#7e9d8e;
+  --wood:#987347;
+  --red:#b33e30;
+  --song:"Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+button:disabled{opacity:.3;cursor:default}
+button svg{display:block}
+.page{
+  position:relative;isolation:isolate;
+  width:min(92%,1530px);height:100vh;height:100dvh;
+  min-height:640px;margin:auto;display:flex;flex-direction:column;
+}
+#paper{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.13;z-index:0}
+header,.stage,.caption,.controls,footer{position:relative;z-index:1}
+header{
+  flex:0 0 clamp(55px,8.1vh,82px);
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--rule);gap:20px;
+}
+.course,.takeover{display:flex;align-items:center;gap:13px}
+.course{font-size:14px;font-weight:550;letter-spacing:2.5px}
+.course svg{width:30px;height:30px;color:var(--green)}
+.course .chapter{font-weight:400;color:var(--muted);font-size:12px;letter-spacing:2px}
+.course i{display:block;width:1px;height:14px;background:var(--rule)}
+.takeover{font-size:12px;color:var(--muted);letter-spacing:1px;gap:8px}
+.takeover svg{width:20px;height:20px;color:var(--green)}
+.stage{flex:1 1 0;min-height:0;container-type:size;display:grid;place-items:center}
+.spread{
+  width:min(100%,216cqh);height:100%;display:grid;
+  grid-template-columns:38% 62%;align-items:center;
+}
+.notes{
+  min-width:0;position:relative;padding-left:4%;padding-right:3%;
+  container-type:inline-size;
+}
+#copy{width:100%}
+.kicker{display:flex;align-items:center;gap:13px;color:var(--green);margin:0 0 5.2cqw}
+.kicker b{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(26px,8cqw,43px);font-style:italic;line-height:1}
+.kicker i{width:41px;height:1px;background:currentColor}
+.kicker span{font-size:clamp(13px,3.3cqw,17px);letter-spacing:3.5px;font-weight:550}
+h1,h2,p,figure{margin:0}
+h1,h2{font-family:var(--song);font-weight:600}
+h1{font-size:16.3cqw;letter-spacing:.025em;line-height:1.25;white-space:nowrap}
+h2{font-size:10.9cqw;line-height:1.32;letter-spacing:.025em}
+.subtitle{font-family:var(--song);font-size:6.4cqw;letter-spacing:.09em;line-height:1.7;color:var(--green);margin-top:1.3cqw}
+.art{width:96%;margin:4.5cqw 0 0}
+.art svg,.chair-art svg{display:block;width:100%;height:auto;overflow:visible}
+.art-note{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:clamp(11px,2.9cqw,14px);letter-spacing:1.5px;margin-top:2cqw}
+.art-note:before{content:"";width:24px;height:1px;background:var(--rule)}
+.lead{font-size:clamp(14px,3.9cqw,19px);line-height:1.9;margin-top:3cqw;color:var(--muted)}
+.chair-art{margin:3.7cqw 0 0;width:95%}
+.rule{height:1px;background:var(--rule);margin:5cqw 0}
+.metric{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px}
+.metric strong{font:normal 13cqw/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.metric .unit{font-size:clamp(12px,3.4cqw,17px);color:var(--muted)}
+.metric b{font-size:clamp(14px,4cqw,19px);font-weight:550}
+.bad{color:var(--red)}
+.good{color:var(--green)}
+.small{font-size:clamp(12px,3.4cqw,16px);line-height:1.8;color:var(--muted)}
+.bound{font-size:clamp(13px,3.75cqw,18px);line-height:1.8;letter-spacing:.025em}
+.bound strong{font-variant-numeric:tabular-nums}
+.live-note{margin-top:5cqw;border-top:1px solid var(--rule);padding-top:4cqw}
+.live-note .metric strong{font-size:10.5cqw}
+.thread{display:flex;align-items:center;gap:8px;margin:4.5cqw 0;color:var(--green);font-size:clamp(12px,3.4cqw,16px);white-space:nowrap}
+.thread i{flex:1;height:1px;background:var(--light);position:relative}
+.thread i:after{content:"";position:absolute;right:0;top:-2px;width:4px;height:4px;border-top:1px solid var(--green);border-right:1px solid var(--green);transform:rotate(45deg)}
+.steps{font-size:clamp(12px,3.3cqw,15px);line-height:1.85;letter-spacing:.02em;color:var(--muted)}
+.legend{margin-top:4cqw}
+.legend-row{display:grid;grid-template-columns:13% 1fr;align-items:baseline;gap:4%;padding:2.3cqw 0}
+.legend-row .sample{align-self:center;border-top:2px solid var(--ink)}
+.legend-row:nth-child(2) .sample{border-top:2px dashed var(--green)}
+.legend-row:nth-child(3) .sample{border-top:2px dashed var(--light)}
+.legend-row b{font-family:var(--song);font-weight:600;font-size:5.2cqw;letter-spacing:.05em}
+.legend-row span{font-size:clamp(12px,3.3cqw,16px);color:var(--muted);margin-left:3cqw}
+.meeting{margin-top:4cqw;padding-top:3.4cqw;border-top:1px solid var(--rule)}
+.meeting .metric strong{font-size:10.5cqw}
+.principle{font-family:var(--song);font-size:clamp(14px,4.1cqw,19px);line-height:1.7;margin-top:4cqw;color:var(--green)}
+.people{margin-top:4cqw;border-top:1px solid var(--rule)}
+.person-row{
+  display:grid;grid-template-columns:13% 1fr auto;gap:3%;align-items:center;
+  min-height:16cqw;border-bottom:1px solid var(--rule);padding:2.3cqw 0;
+}
+.person-row svg{width:100%;max-height:58px}
+.person-row b{font-size:clamp(14px,4.2cqw,20px);font-weight:550}
+.person-row .need{font:normal 3.8cqw Georgia,serif;margin-left:2cqw;color:var(--muted)}
+.person-row .who small{font-size:clamp(11px,3cqw,14px);margin-left:3px;color:var(--muted)}
+.person-row .answer{text-align:right;font-size:clamp(13px,3.7cqw,17px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.person-row .answer b{margin-right:5px}
+.person-row.current .who b{color:var(--green)}
+.final-title{font-size:6.9cqw;line-height:1.75;letter-spacing:0;font-weight:600;white-space:nowrap}
+.slip{margin-top:4cqw;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--ink);padding:3cqw 0}
+.slip-head,.slip-results{display:flex;align-items:baseline;justify-content:space-between;gap:5px}
+.slip-head{font-size:clamp(13px,3.65cqw,17px)}
+.slip-head b{letter-spacing:.1em}
+.slip-head span{font-size:clamp(12px,3.5cqw,16px)}
+.slip-head strong{font:normal 6.2cqw Georgia,serif;margin-left:4px}
+.slip-results{padding:3cqw 0;margin-top:2.5cqw;border-top:1px dashed var(--rule);font-size:clamp(12px,3.7cqw,17px)}
+.slip-results b{font-size:1.18em;margin-left:4px}
+.verdict{font-family:var(--song);font-size:clamp(14px,4.1cqw,19px);line-height:1.65;font-weight:600}
+.plan{width:100%;height:100%;min-height:0;position:relative;display:grid;place-items:center}
+#drawing{display:block;width:100%;height:auto;max-height:100cqh;overflow:visible;user-select:none;-webkit-user-select:none}
+#drawing text{font-family:var(--sans);font-variant-numeric:tabular-nums}
+#drawing .dimension{font-family:Georgia,"Times New Roman",serif;letter-spacing:6px}
+#drawing .map-label{font-family:var(--song);font-weight:600;letter-spacing:13px}
+#drawing .paper-text{paint-order:stroke fill;stroke:var(--paper);stroke-width:38;stroke-linejoin:round}
+#grip{cursor:grab;touch-action:none;outline:none}
+#grip.dragging,.dragging #grip{cursor:grabbing}
+#grip:focus-visible rect:first-child{stroke:var(--green);stroke-width:16;stroke-dasharray:50 25}
+body.dragging{cursor:grabbing;user-select:none}
+.caption{
+  flex:0 0 clamp(62px,8vh,86px);margin-top:10px;display:grid;place-items:center;
+  text-align:center;padding:4px 5%;font-size:clamp(16px,1.43vw,22px);
+  line-height:1.7;letter-spacing:.045em;font-weight:450;
+}
+.caption p{max-width:1000px;text-wrap:balance}
+.controls{
+  flex:0 0 clamp(63px,8.5vh,82px);border-top:1px solid var(--rule);
+  display:flex;align-items:center;gap:clamp(18px,3vw,54px);
+}
+.transport{display:flex;gap:7px;align-items:center}
+.transport button,.reset{width:42px;height:44px;display:grid;place-items:center;flex-shrink:0}
+.transport button:hover:not(:disabled),.reset:hover{color:var(--green)}
+.transport svg{width:21px;height:21px}
+#play{width:43px;height:43px;border-radius:50%;background:var(--ink);color:var(--paper)}
+#play:hover{background:var(--green);color:var(--paper)}
+#play svg{width:20px;height:20px}
+#time{font-family:Georgia,"Times New Roman",serif;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#time span{color:var(--muted);margin-left:5px}
+.chapters{display:flex;flex:1;gap:clamp(6px,1vw,17px);min-width:0}
+.chapter-button{height:47px;display:flex;flex-direction:column;justify-content:center;gap:7px;align-items:stretch;min-width:0;position:relative}
+.chapter-button .track{display:block;background:#d0d4c9;height:2px;position:relative}
+.chapter-button .track i{display:block;height:100%;background:var(--green);transform-origin:left}
+.chapter-button .name{color:var(--muted);font-size:12px;letter-spacing:.07em;text-align:left;white-space:nowrap}
+.chapter-button[aria-current="step"] .name{color:var(--green);font-weight:600}
+.chapter-button[aria-current="step"] .track:before{content:"";width:6px;height:6px;position:absolute;border-radius:50%;left:0;top:-2px;background:var(--green)}
+.chapter-button:hover .name{color:var(--ink)}
+.reset{display:flex;width:auto;gap:8px;color:var(--muted);font-size:13px;letter-spacing:1px}
+.reset svg{width:19px;height:19px}
+footer{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  flex:0 0 clamp(36px,5.1vh,52px);font-size:11px;color:var(--muted);
+  letter-spacing:.035em;border-top:1px solid #d5d8cd;
+}
+footer span:last-child{white-space:nowrap}
+@media (min-width:761px) and (max-width:1050px){
+  .page{width:95%}
+  .notes{padding-left:2%}
+  .controls{gap:18px}
+  .course{letter-spacing:1.3px}
+  .caption{font-size:17px}
+  .chapter-button .name{font-size:11px}
+  .takeover{letter-spacing:0}
+  .person-row .need{font-size:14px}
+}
+@media (max-width:760px), (max-aspect-ratio:4/5){
+  .page{width:92%;min-height:720px}
+  header{flex-basis:50px;gap:5px}
+  .course{font-size:13px;gap:8px;letter-spacing:1px}
+  .course svg{width:24px;height:24px}
+  .course .chapter,.course i{display:none}
+  .takeover{font-size:11px;letter-spacing:0;gap:4px}
+  .takeover svg{width:16px;height:16px}
+  .spread{width:100%;grid-template-columns:100%;grid-template-rows:41% 59%;max-width:630px}
+  .notes{padding:0 2%;width:100%;max-width:530px;justify-self:center}
+  .plan{overflow:visible}
+  #drawing{width:104%;margin-left:-2%}
+  .kicker{margin-bottom:11px;gap:10px}
+  .kicker b{font-size:25px}
+  .kicker span{font-size:12px;letter-spacing:2px}
+  .kicker i{width:27px}
+  h1{font-size:10.6cqw}
+  h2{font-size:7.8cqw}
+  .subtitle{font-size:4.6cqw;letter-spacing:.05em;margin-top:6px}
+  .opening{display:grid;grid-template-columns:58% 42%;align-items:center}
+  .opening .art{grid-column:2;grid-row:1;width:106%;margin:0 0 0 -6%}
+  .art-note{font-size:11px;margin-top:12px;letter-spacing:.5px;gap:6px}
+  .art-note:before{width:15px}
+  .opening.live{display:block}
+  .opening.live h1{display:inline;font-size:7.5cqw}
+  .opening.live .subtitle{display:inline;margin-left:10px;font-size:3.5cqw;letter-spacing:0}
+  .opening.live .kicker{margin-bottom:7px}
+  .live-note{margin-top:12px;padding-top:8px}
+  .live-note .metric strong{font-size:8.5cqw}
+  .small,.steps{font-size:12px;line-height:1.6}
+  .bound{font-size:13px;line-height:1.65}
+  .dinner-layout{display:grid;grid-template-columns:48% 52%;align-items:center}
+  .dinner-layout .chair-art{grid-column:2;grid-row:1;margin:0;width:100%}
+  .dinner-layout .bound{grid-column:1/-1}
+  .dinner-layout h2{font-size:7cqw}
+  .dinner-layout .lead{font-size:12px;margin-top:6px}
+  .lead{font-size:13px;line-height:1.6;margin-top:6px}
+  .rule{margin:10px 0}
+  .metric strong{font-size:9cqw}
+  .metric .unit{font-size:12px}
+  .metric b{font-size:14px}
+  .thread{margin:9px 0;font-size:12px}
+  .walk-copy .metric{margin:3px 0}
+  .walk-copy .steps{margin-top:5px}
+  .walk-copy .rule{margin:8px 0}
+  .walk-copy .kicker,.ripple-copy .kicker,.bodies-copy .kicker,.keep-copy .kicker{margin-bottom:7px}
+  .legend{margin-top:6px}
+  .legend-row{display:flex;gap:9px;padding:3px 0;align-items:center}
+  .legend-row .sample{width:28px}
+  .legend-row b{font-size:15px}
+  .legend-row span{font-size:12px;margin-left:9px}
+  .meeting{margin-top:7px;padding-top:7px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  .meeting .metric{gap:5px}
+  .meeting .metric strong{font-size:6.5cqw}
+  .meeting .small{font-size:11px}
+  .principle{font-size:13px;line-height:1.5;margin-top:8px}
+  .people{margin-top:8px}
+  .person-row{min-height:38px;padding:3px 0;grid-template-columns:32px 1fr auto;gap:8px}
+  .person-row svg{height:32px}
+  .person-row b{font-size:14px}
+  .person-row .need{font-size:14px}
+  .person-row .answer{font-size:13px}
+  .bodies-copy .bound{margin-top:5px}
+  .final-title{font-size:6.55cqw;line-height:1.5}
+  .slip{margin-top:9px;padding:6px 0}
+  .slip-head{font-size:13px}
+  .slip-head span{font-size:12px}
+  .slip-head strong{font-size:18px}
+  .slip-results{font-size:13px;margin-top:5px;padding:6px 0}
+  .verdict{font-size:14px}
+  .caption{flex-basis:75px;font-size:15px;line-height:1.65;letter-spacing:.02em;padding:4px 2px}
+  .controls{flex-basis:62px;gap:10px}
+  .transport{gap:0}
+  .transport button{width:35px}
+  #play{width:39px;height:39px}
+  .transport svg{width:18px;height:18px}
+  .chapters{gap:5px}
+  .chapter-button{height:44px;gap:7px}
+  .chapter-button .name{font-size:0}
+  .chapter-button .name:before{content:attr(data-n);font:12px Georgia,serif}
+  .reset{width:34px;justify-content:center}
+  .reset span,#time{display:none}
+  footer{flex-basis:60px;display:flex;flex-direction:column;justify-content:center;gap:4px;font-size:10.5px;line-height:1.45;text-align:center;letter-spacing:0}
+}
+@media (max-width:360px){
+  .page{width:94%}
+  .takeover span{font-size:10px}
+  .course{font-size:12px}
+  .course svg{width:20px}
+  .caption{font-size:14px}
+  .slip-head b{letter-spacing:0}
+  .controls{gap:5px}
+  .transport button{width:32px}
+}
+@media (min-width:761px) and (max-aspect-ratio:4/5){
+  .page{min-height:970px}
+  .notes{max-width:600px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg id="paper" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <filter id="fiber" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".76" numOctaves="3" seed="31" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#fiber)" opacity=".52"/>
+</svg>
+<main class="page">
+  <header>
+    <div class="course">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <path d="M4 27V5h23v8m0 6v8H4M9 5v12h10v10M3 29 29 3M1 9h6M23 29v-5"/>
+        <path d="M20 5h7v7" stroke-width="2.8"/>
+        <circle cx="9" cy="17" r="1.7" fill="currentColor"/>
+      </svg>
+      <span class="chapter">室内空间设计　第三章</span><i></i>
+      <span>人体工程学与住宅尺度</span>
+    </div>
+    <div class="takeover">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2v20M2 12h20M8.5 5.5 12 2l3.5 3.5M8.5 18.5 12 22l3.5-3.5M5.5 8.5 2 12l3.5 3.5M18.5 8.5 22 12l-3.5 3.5"/>
+      </svg>
+      <span>拖动餐桌，随时接手</span>
+    </div>
+  </header>
+
+  <section class="stage" aria-label="沈家的餐桌——站着多大，活着多大">
+    <div class="spread">
+      <section class="notes" aria-label="本幕讲解">
+        <div id="copy"></div>
+      </section>
+      <div class="plan">
+        <svg id="drawing" xmlns="http://www.w3.org/2000/svg" viewBox="-495 -515 5790 4870" preserveAspectRatio="xMidYMid meet" role="group" aria-labelledby="plan-title plan-desc">
+          <title id="plan-title">沈家客餐厅平面图</title>
+          <desc id="plan-desc">客餐厅宽四千八百毫米，深三千九百毫米。拖动六人餐桌可以改变摆位，查看动作包络、通行路径和最窄段。也可用制表键选中餐桌后，按方向键移动。</desc>
+          <defs>
+            <pattern id="grid" width="300" height="300" patternUnits="userSpaceOnUse">
+              <path d="M300 0H0V300" fill="none" stroke="#9ba99d" stroke-width="5" opacity=".28"/>
+            </pattern>
+            <pattern id="wall-hatch" width="50" height="50" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+              <path d="M0 0V50" stroke="#7e8a7c" stroke-width="12" opacity=".8"/>
+            </pattern>
+            <pattern id="cab-hatch" width="55" height="55" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <path d="M0 0V55" stroke="#788b7b" stroke-width="6" opacity=".6"/>
+            </pattern>
+            <pattern id="action-hatch" width="76" height="76" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+              <path d="M0 0V76" stroke="#387e72" stroke-width="7" opacity=".29"/>
+            </pattern>
+            <pattern id="door-hatch" width="68" height="68" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+              <path d="M0 0V68" stroke="#9a8054" stroke-width="7" opacity=".48"/>
+            </pattern>
+            <pattern id="conflict-hatch" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <path d="M0 0V48" stroke="#b33e30" stroke-width="16" opacity=".75"/>
+            </pattern>
+            <pattern id="fabric" width="28" height="28" patternUnits="userSpaceOnUse">
+              <path d="M0 0H28M0 0V28" stroke="#71877b" stroke-width="3" opacity=".3"/>
+            </pattern>
+            <clipPath id="room-clip"><rect width="4800" height="3900"/></clipPath>
+            <g id="tick">
+              <path d="M-33 40 33-40" fill="none" stroke="currentColor" stroke-width="13"/>
+            </g>
+            <g id="chair">
+              <path d="M-207-192Q0-263 207-192L216 143Q216 217 150 220H-150Q-216 217-216 143Z" fill="#b19a73" stroke="#34433a" stroke-width="13"/>
+              <path d="M-179-148Q0-182 179-148L185 124Q185 183 133 186H-133Q-185 183-185 124Z" fill="#e4d9bd" stroke="#7b7259" stroke-width="9"/>
+              <path d="M-154-121Q0-150 154-121L159 116Q159 159 125 159H-125Q-159 159-159 116Z" fill="none" stroke="#9d8a67" stroke-width="6" stroke-dasharray="18 15"/>
+              <path d="M-195-178Q0-240 195-178" stroke="#3c5146" stroke-width="42" stroke-linecap="round" fill="none"/>
+              <path d="M-181-181Q0-234 181-181" stroke="#a99a73" stroke-width="9" stroke-linecap="round" fill="none"/>
+              <path d="M-198-145V-70M198-145V-70" stroke="#384a40" stroke-width="19" stroke-linecap="round"/>
+            </g>
+            <g id="place">
+              <circle r="103" fill="none" stroke="#e4ddc0" stroke-width="9"/>
+              <circle r="73" fill="none" stroke="#e4ddc0" stroke-width="5" opacity=".65"/>
+              <path d="M-143-80v160m-16-160v54q16 18 32 0v-54M-143-80v55M146 80V-79Q111-29 132 6h14" fill="none" stroke="#e4ddc0" stroke-width="8" stroke-linecap="round"/>
+            </g>
+            <g id="pillow">
+              <path d="M-148-145Q0-115 148-145Q117 0 148 145Q0 115-148 145Q-117 0-148-145Z" fill="#ded8b9" stroke="#5d7465" stroke-width="10"/>
+              <path d="M-119-116Q0-90 119-116Q90 0 119 116Q0 90-119 116Q-90 0-119-116Z" fill="url(#cab-hatch)" stroke="#95a189" stroke-width="6"/>
+              <path d="M-124-120l39 40M124 120l-39-40M124-120l-39 40M-124 120l39-40" stroke="#849579" stroke-width="7"/>
+            </g>
+          </defs>
+
+          <g id="world">
+            <g id="architecture">
+              <rect width="4800" height="3900" fill="#f8f6ed"/>
+              <rect width="4800" height="3900" fill="url(#grid)"/>
+              <g fill="none" stroke="#92a296" stroke-width="6" opacity=".5">
+                <path d="M2400 0v3900M0 1950h4800" stroke-dasharray="96 20 12 20"/>
+                <path d="M1100 1950h200m-100-100v200m2300-100h200m-100-100v200"/>
+              </g>
+            </g>
+            <g id="door"></g>
+            <g id="fixed">
+              <g aria-label="玄关柜">
+                <rect x="0" y="250" width="350" height="1150" fill="#d9dfcf" stroke="#3e5449" stroke-width="15"/>
+                <path d="M30 280H320V1370H30Z" fill="url(#cab-hatch)" stroke="#829181" stroke-width="6"/>
+                <path d="M0 820H350M0 850H350M297 309v470M297 896v438" fill="none" stroke="#516658" stroke-width="10"/>
+                <path d="M325 660v87M325 928v87" fill="none" stroke="#263f35" stroke-width="17" stroke-linecap="round"/>
+              </g>
+              <g aria-label="沙发">
+                <rect x="150" y="2950" width="1800" height="850" rx="74" fill="#b2c2b1" stroke="#354f44" stroke-width="17"/>
+                <rect x="175" y="2978" width="1750" height="794" rx="59" fill="url(#fabric)" stroke="#647e6b" stroke-width="8"/>
+                <rect x="315" y="2975" width="735" height="576" rx="54" fill="#d1dbca" stroke="#637c6a" stroke-width="12"/>
+                <rect x="1050" y="2975" width="735" height="576" rx="54" fill="#d1dbca" stroke="#637c6a" stroke-width="12"/>
+                <rect x="346" y="3005" width="670" height="514" rx="42" fill="url(#fabric)" stroke="#8c9e89" stroke-width="7" stroke-dasharray="23 15"/>
+                <rect x="1081" y="3005" width="670" height="514" rx="42" fill="url(#fabric)" stroke="#8c9e89" stroke-width="7" stroke-dasharray="23 15"/>
+                <rect x="185" y="2994" width="157" height="687" rx="57" fill="#bccdbb" stroke="#5d7764" stroke-width="10"/>
+                <rect x="1758" y="2994" width="157" height="687" rx="57" fill="#bccdbb" stroke="#5d7764" stroke-width="10"/>
+                <rect x="307" y="3515" width="1486" height="245" rx="77" fill="#adbfaa" stroke="#486451" stroke-width="12"/>
+                <path d="M350 3580Q703 3543 1048 3580Q1394 3543 1750 3580M1050 3530v211" fill="none" stroke="#819a80" stroke-width="9"/>
+                <use href="#pillow" transform="translate(535 3410) rotate(-13)"/>
+                <use href="#pillow" transform="translate(1565 3420) rotate(12)"/>
+              </g>
+            </g>
+            <g id="fixed-labels"></g>
+            <g id="outer-layer" pointer-events="none"></g>
+            <g id="action-layer" pointer-events="none"></g>
+            <g id="trail" pointer-events="none"></g>
+            <g id="furniture" clip-path="url(#room-clip)" pointer-events="none"></g>
+            <g id="walls">
+              <g fill="#44594d" stroke="#253b34" stroke-width="12">
+                <path d="M-90-90H400V0H0V3900H4800V0H1300V-90H4890V3990H-90Z"/>
+              </g>
+              <path d="M-90-90H400V0H0V3900H4800V0H1300V-90H4890V3990H-90Z" fill="url(#wall-hatch)"/>
+              <g stroke="#263c34" stroke-width="15" fill="none">
+                <path d="M400-100V38M1300-100V38M-20 0H400M1300 0H4820"/>
+              </g>
+              <path d="M400 0H1300" stroke="#607567" stroke-width="7" stroke-dasharray="36 24"/>
+            </g>
+            <g id="dimensions"></g>
+            <g id="probe" pointer-events="none"></g>
+            <g id="measurement" pointer-events="none"></g>
+            <g id="grip" role="button" tabindex="0" data-own-keys aria-label="六人餐桌。拖动摆位，或按方向键移动，按退出键结束键盘移动。"></g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="caption" aria-live="off" aria-label="字幕"><p id="subtitle"></p></div>
+
+  <nav class="controls" aria-label="放映控制">
+    <div class="transport">
+      <button id="prev" type="button" aria-label="上一幕" title="上一幕">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14M19 5l-9 7 9 7"/></svg>
+      </button>
+      <button id="play" type="button" aria-label="暂停" title="暂停"></button>
+      <button id="next" type="button" aria-label="下一幕" title="下一幕">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v14M5 5l9 7-9 7"/></svg>
+      </button>
+    </div>
+    <div id="time" aria-label="已播放时间"></div>
+    <div class="chapters" id="chapters" aria-label="选择幕次"></div>
+    <button class="reset" id="reset" type="button" aria-label="重置桌位并返回开场" title="重置桌位并返回开场">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>
+      <span>重置</span>
+    </button>
+  </nav>
+  <footer>
+    <span>数值为教学示意，非规范值；正式项目以实测、产品资料与现行规范为准。</span>
+    <span>《室内空间设计》第 3 章 · 互动课件</span>
+  </footer>
+</main>
+<script>
+/* 可选的播放时钟。不给作品添加 DOM、配色、字体或动画。 */
+(function (global) {
+  "use strict";
+  global.createShow = function createShow({ scenes, initial = {}, draw, keys = true }) {
+    if (!Array.isArray(scenes) || !scenes.length || typeof draw !== "function") {
+      throw new TypeError("需要场景列表和 draw 函数");
+    }
+    const byId = new Map();
+    let duration = 0;
+    const cues = scenes.map(({ id, seconds }, index) => {
+      if (typeof id !== "string" || !id.trim() || byId.has(id) ||
+          !Number.isFinite(seconds) || seconds <= 0) {
+        throw new TypeError("每幕需要唯一的 id 和正数秒数");
+      }
+      byId.set(id, index);
+      const start = duration;
+      duration += seconds;
+      return { id, start, seconds };
+    });
+    const original = structuredClone(initial);
+    let values = structuredClone(original);
+    const motion = global.matchMedia("(prefers-reduced-motion: reduce)");
+    let time = 0, running = false, raf = null, origin = 0;
+    const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+
+    function read() {
+      let index = 0;
+      while (index + 1 < cues.length && cues[index + 1].start <= time) index++;
+      const { id, start, seconds } = cues[index];
+      return { id, index, seconds, time, duration, t: time - start,
+        p: time === duration ? 1 : clamp((time - start) / seconds, 0, 1),
+        playing: running, ended: time === duration, reduced: motion.matches,
+        values: structuredClone(values) };
+    }
+    function render() { draw(read()); }
+    function stop() {
+      if (raf !== null) cancelAnimationFrame(raf);
+      raf = null;
+      running = false;
+    }
+    function tick(now) {
+      raf = null;
+      if (!running) return;
+      time = clamp((now - origin) / 1000, time, duration);
+      if (time >= duration) stop();
+      render();
+      if (running && raf === null) raf = requestAnimationFrame(tick);
+    }
+    function play() {
+      if (running) return;
+      if (time >= duration) time = 0;
+      origin = performance.now() - time * 1000;
+      running = true;
+      raf = requestAnimationFrame(tick);
+      render();
+    }
+    function pause() { stop(); render(); }
+    function seek(second) {
+      if (!Number.isFinite(second)) throw new TypeError("时间必须是有限数字");
+      stop();
+      time = clamp(second, 0, duration);
+      render();
+    }
+    function go(target) {
+      const i = typeof target === "string" ? byId.get(target) : target;
+      if (!Number.isInteger(i) || !cues[i]) throw new RangeError("没有这个场景");
+      seek(cues[i].start);
+    }
+    function prev() { go(Math.max(0, read().index - 1)); }
+    function next() {
+      const i = read().index + 1;
+      if (i < cues.length) go(i);
+      else seek(duration);
+    }
+    function set(patch) {
+      const update = structuredClone(patch);
+      stop();
+      values = { ...values, ...update };
+      render();
+    }
+    function reset() { values = structuredClone(original); seek(0); }
+    function onKey(e) {
+      if (e.defaultPrevented || e.isComposing || e.repeat || e.altKey || e.metaKey || e.ctrlKey ||
+          e.shiftKey || e.target.isContentEditable ||
+          e.target.closest?.("input,textarea,select,audio,video,[role=slider],[data-own-keys]") ||
+          (e.key === " " && e.target.closest?.("button,a,[role=button]")) ||
+          document.querySelector("dialog[open]")) return;
+      if (!["ArrowLeft", "ArrowRight", " ", "Home", "End"].includes(e.key)) return;
+      const action = ({ ArrowLeft: prev, ArrowRight: next,
+        " ": running ? pause : play, Home: () => seek(0), End: () => seek(duration) })[e.key];
+      if (typeof action === "function") { e.preventDefault(); action(); }
+    }
+    function visibility() { if (document.hidden && running) pause(); }
+    function dispose() {
+      stop();
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("visibilitychange", visibility);
+      motion.removeEventListener("change", render);
+    }
+    render();
+    if (keys) document.addEventListener("keydown", onKey);
+    document.addEventListener("visibilitychange", visibility);
+    motion.addEventListener("change", render);
+    return { play, pause, seek, go, prev, next, set, reset, render, read, dispose };
+  };
+})(window);
+
+</script>
+<script>
+"use strict";
+
+const scenes = [
+  {id:"arrive",seconds:10},
+  {id:"dinner",seconds:10},
+  {id:"walk",seconds:11},
+  {id:"ripple",seconds:9},
+  {id:"bodies",seconds:10},
+  {id:"keep",seconds:8}
+];
+const chapterNames = ["送货那天","开饭了","去厨房的路","三层尺度","一家三代","带走两句话"];
+const shortNames = ["入场","拉椅","通行","涟漪","三代","收尾"];
+const initial = {tableX:2.15,tableY:2.00,touched:0};
+const bodies = [
+  {name:"成年人",short:"成年",need:550},
+  {name:"六岁女儿",short:"女儿",need:450},
+  {name:"膝盖不便的祖母",short:"祖母",need:650}
+];
+const ink="#243b38",green="#236c62",muted="#697771",red="#b33e30",paper="#f5f2e8",wood="#987347";
+const $ = id=>document.getElementById(id);
+const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+const ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+const out=x=>1-Math.pow(1-clamp(x,0,1),3);
+const round=x=>Math.round(x*10)/10;
+const pad=n=>String(n).padStart(2,"0");
+const signed=n=>n<0?"−"+Math.abs(n):String(n);
+const clock=s=>`${pad(Math.floor(s/60))}:${pad(Math.floor(s%60))}`;
+const smallLayout=()=>matchMedia("(max-width:760px), (max-aspect-ratio:4/5)").matches;
+const cache=new WeakMap();
+
+function put(node,markup){
+  if(typeof node==="string") node=$(node);
+  if(cache.get(node)!==markup){
+    node.innerHTML=markup;
+    cache.set(node,markup);
+  }
+}
+function text(x,y,s,size=120,color=ink,anchor="middle",cls="",other=""){
+  return `<text x="${round(x)}" y="${round(y)}" text-anchor="${anchor}" font-size="${size}" fill="${color}" class="${cls}" ${other}>${s}</text>`;
+}
+function line(x1,y1,x2,y2,color=ink,width=8,dash=""){
+  return `<path d="M${round(x1)} ${round(y1)}L${round(x2)} ${round(y2)}" fill="none" stroke="${color}" stroke-width="${width}"${dash?` stroke-dasharray="${dash}"`:""}/>`;
+}
+function path(points){
+  return points.map((p,i)=>(i?"L":"M")+round(p[0])+" "+round(p[1])).join("");
+}
+function circle(x,y,r,fill,stroke="none",sw=0){
+  return `<circle cx="${round(x)}" cy="${round(y)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+}
+function tick(x,y,color=ink){
+  return `<use href="#tick" x="${round(x)}" y="${round(y)}" color="${color}"/>`;
+}
+function rect(x,y,w,h,attrs=""){
+  return `<rect x="${round(x)}" y="${round(y)}" width="${round(Math.max(0,w))}" height="${round(Math.max(0,h))}" ${attrs}/>`;
+}
+function kicker(i){
+  return `<div class="kicker"><b>${pad(i+1)}</b><i></i><span>${chapterNames[i]}</span></div>`;
+}
+
+/* 左页的轴测小图。与主图共用六把椅子的布置。 */
+function makeAxon(){
+  const P=(x,y,z)=>[round(195+(x-y)*.111),round(133+(x+y)*.047-z*.104)];
+  const poly=(pts,fill,stroke=ink,sw=1.05)=>{
+    const d=pts.map(p=>P(...p).join(",")).join(" ");
+    return `<polygon points="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+  };
+  const seg=(a,b,c=ink,w=1,d="")=>{
+    const p=P(...a),q=P(...b);return line(...p,...q,c,w,d);
+  };
+  const leg=(x,y,h,c)=>poly([[x-20,y,0],[x+20,y,0],[x+24,y,h],[x-24,y,h]],c);
+  function chair(x,y,a){
+    const co=Math.cos(a),si=Math.sin(a);
+    const tr=(i,j,k)=>[x+i*co-j*si,y+i*si+j*co,k];
+    const points=arr=>arr.map(v=>tr(...v));
+    let s="";
+    for(const i of [-155,155])for(const j of [-155,155]){
+      const top=tr(i,j,j<0?790:415),bottom=tr(i*1.09,j*1.09,0);
+      s+=seg(bottom,top,"#43594a",3.8)+seg(bottom,top,"#b9ac89",1.6);
+    }
+    s+=poly(points([[-190,-185,430],[190,-185,430],[190,185,430],[-190,185,430]]),"#c9b896");
+    s+=poly(points([[-190,185,430],[190,185,430],[190,185,396],[-190,185,396]]),"#8d896b");
+    s+=poly(points([[-185,-164,790],[185,-164,790],[185,-164,650],[-185,-164,650]]),"#d7c7a6");
+    s+=seg(tr(-165,-166,707),tr(165,-166,707),"#8a886c",.7);
+    return s;
+  }
+  let s=`<svg viewBox="0 0 390 230" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-linecap="round">`;
+  for(let i=-6;i<=6;i++){
+    s+=seg([-1050,i*120,0],[1050,i*120,0],"#b9c1b3",.45,"2 4");
+  }
+  s+=seg([-1280,0,0],[1280,0,0],"#93a497",.65,"7 3 1 3");
+  s+=seg([0,-1050,0],[0,1050,0],"#93a497",.65,"7 3 1 3");
+  s+=chair(-380,-620,0)+chair(380,-620,0)+chair(-970,0,-Math.PI/2);
+  for(const x of [-640,640])for(const y of [-300,300]) s+=leg(x,y,720,"#46675b");
+  s+=poly([[-750,400,750],[750,400,750],[750,400,695],[-750,400,695]],"#38564a");
+  s+=poly([[750,-400,750],[750,400,750],[750,400,695],[750,-400,695]],"#28483d");
+  s+=poly([[-750,-400,750],[750,-400,750],[750,400,750],[-750,400,750]],"#668c7c");
+  s+=poly([[-708,-358,752],[708,-358,752],[708,358,752],[-708,358,752]],"none","#b8c7ac",.65);
+  for(const y of [-240,240])for(const x of [-380,380]){
+    const p=P(x,y,756);
+    s+=`<ellipse cx="${p[0]}" cy="${p[1]}" rx="15" ry="6.3" fill="none" stroke="#e6e1c8" stroke-width=".9"/>`;
+    s+=`<ellipse cx="${p[0]}" cy="${p[1]}" rx="10" ry="4.3" fill="none" stroke="#e6e1c8" stroke-width=".5"/>`;
+  }
+  for(const x of [-588,588]){
+    const p=P(x,0,756);
+    s+=`<ellipse cx="${p[0]}" cy="${p[1]}" rx="14" ry="6" fill="none" stroke="#e6e1c8" stroke-width=".9"/>`;
+  }
+  s+=`<path d="M189 54Q185 60 189 69Q195 72 201 69Q205 60 201 54Z" fill="#dfd1a9" stroke="${ink}" stroke-width=".9"/>
+    <path d="M195 55Q198 39 211 32M195 56Q193 42 182 36M195 56Q200 42 199 29" fill="none" stroke="${ink}" stroke-width=".9"/>
+    <path d="M211 32q-8-3-8 6q8 1 8-6M182 36q0 8 7 7q1-7-7-7M199 29q-7 5-1 10q5-5 1-10" fill="#617c62" stroke="${ink}" stroke-width=".6"/>`;
+  s+=chair(970,0,Math.PI/2)+chair(-380,620,Math.PI)+chair(380,620,Math.PI);
+  s+=`<g fill="none" stroke="#839384" stroke-width=".8">
+    <path d="M43 143 201 211M39 149l8-12M197 217l8-12M42 129v22M200 197v21"/>
+    <path d="M229 209 322 170M225 202l8 13M318 163l8 13M230 192v24M322 154v24"/>
+    </g>
+    <g fill="#52695b" font-size="13" font-family="Georgia,serif">
+    <text x="112" y="192" transform="rotate(23 112 192)" text-anchor="middle">1500</text>
+    <text x="280" y="207" transform="rotate(-23 280 207)" text-anchor="middle">800</text>
+    </g></g></svg>`;
+  return s;
+}
+const axon=makeAxon();
+
+function chairDiagram(progress){
+  const x=150+progress*94;
+  return `<svg viewBox="0 0 400 193" aria-label="椅子收拢、拉出和起身的尺度示意">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 137H390" stroke="#9fae9e" stroke-width="1"/>
+      <path d="M12 48H137V57H12M120 57V136M128 57V136" stroke="${ink}" stroke-width="2.4"/>
+      <path d="M137 15V153M${x+23} 35V160" stroke="#89998a" stroke-width="1" stroke-dasharray="4 4"/>
+      <path d="M137 29H307V136H137" stroke="${green}" stroke-width="1.5" stroke-dasharray="6 4" fill="#dfe9dc" fill-opacity=".65"/>
+      <g stroke="#99a597" stroke-dasharray="4 3" stroke-width="1.5">
+        <path d="M43 85H166L171 27M53 85L48 136M156 85L162 136M43 91H166"/>
+      </g>
+      <g transform="translate(${round(x-150)} 0)" stroke="${ink}" stroke-width="2">
+        <path d="M43 85H166L171 27H177L172 91H43Z" fill="#c0ac83"/>
+        <path d="M53 91L48 136M156 91L162 136M60 91L55 136M163 91L169 136"/>
+        <path d="M46 84Q47 77 56 77H151Q162 77 163 84" fill="#e4d9bd"/>
+      </g>
+      <path d="M137 155H270M137 174H307M137 150v29M270 149v12M307 136v44" stroke="${ink}" stroke-width=".95"/>
+      <path d="M132 160l10-10M265 160l10-10M132 179l10-10M302 179l10-10" stroke="${ink}" stroke-width="1.5"/>
+      <path d="M185 53H234M228 48l6 5-6 5" stroke="${green}" stroke-width="1.5"/>
+    </g>
+    ${text(46,35,"桌面",14,muted)}
+    ${text(222,20,"拉椅＋起身",15,green)}
+    ${text(283,160,"450",16,ink,"start","dimension")}
+    ${text(319,179,"600",16,green,"start","dimension")}
+    ${text(10,178,"收拢 100",14,muted,"start")}
+  </svg>`;
+}
+
+/* 计算统一使用毫米；时钟的选择数据保存为米。 */
+function layout(values){
+  const x=Math.round(values.tableX*1000);
+  const y=Math.round(values.tableY*1000);
+  const L=x-1350,R=x+1350,T=y-1000,B=y+1000;
+  const gaps=[];
+  const add=(side,name,d,a,b,range)=>{
+    gaps.push({side,name,d:Math.round(d),a,b,range});
+  };
+  add("左","左墙",L,[0,y],[L,y],[Math.max(0,T),Math.min(3900,B)]);
+  add("右","右墙",4800-R,[R,y],[4800,y],[Math.max(0,T),Math.min(3900,B)]);
+  add("上","上墙",T,[x,0],[x,T],[Math.max(0,L),Math.min(4800,R)]);
+  add("下","下墙",3900-B,[x,B],[x,3900],[Math.max(0,L),Math.min(4800,R)]);
+
+  // 固定矩形与包络在另一轴有投影，才形成这一面的净距。
+  // 两轴都重叠时，取较浅的穿入量，并标明发生碰撞的面。
+  const cabinetX=L-350,cabinetY=T-1400;
+  if(cabinetX<=0||cabinetY<=0){
+    if(cabinetX>=cabinetY){
+      const lo=Math.max(T,250),hi=Math.min(B,1400),cy=(lo+hi)/2;
+      add("左","玄关柜",cabinetX,[350,cy],[L,cy],[lo,hi]);
+    }else{
+      const lo=Math.max(0,L),hi=Math.min(350,R),cx=(lo+hi)/2;
+      add("上","玄关柜",cabinetY,[cx,1400],[cx,T],[lo,hi]);
+    }
+  }
+  const sofaX=L-1950,sofaY=2950-B;
+  if(sofaX<=0||sofaY<=0){
+    if(sofaX>sofaY){
+      const lo=Math.max(T,2950),hi=Math.min(B,3800),cy=(lo+hi)/2;
+      add("左","沙发",sofaX,[1950,cy],[L,cy],[lo,hi]);
+    }else{
+      const lo=Math.max(150,L),hi=Math.min(1950,R);
+      const cx=clamp(lo+Math.min(300,(hi-lo)/2),lo,hi);
+      add("下","沙发",sofaY,[cx,B],[cx,2950],[lo,hi]);
+    }
+  }
+  gaps.sort((a,b)=>a.d-b.d);
+  const min=gaps[0];
+  const left=L-(T<1400?350:0);
+  return {x,y,L,R,T,B,gaps,min,left};
+}
+function status(d,need=550){
+  if(d<=0)return "堵死";
+  if(d>=need)return "可通过";
+  if(d>=350&&need===550)return "只能侧身";
+  return "不足";
+}
+function overlapText(d){
+  return d<0?`重叠 ${-d} 毫米`:d===0?"没有净距":`${d} 毫米`;
+}
+function resultText(d,need){
+  const m=d-need;
+  return m>=0?`余 ${m}`:`差 ${-m}`;
+}
+function metric(g,need=550){
+  const d=g.min.d;
+  return `<div class="metric ${d<need?"bad":"good"}">
+    <strong>${signed(d)}</strong><span class="unit">毫米</span><b>${status(d,need)}</b>
+  </div>`;
+}
+function narrowName(g){
+  return `${g.min.side}侧 · ${g.min.name}`;
+}
+function leftSentence(g){
+  const d=g.left;
+  if(d<=0)return `左侧通道堵死，${overlapText(d)}。`;
+  const what=d>=550?"可空手通过":d>=350?"只能侧身挤过":"连侧身也不够";
+  return `左侧净距 ${d} 毫米，${what}。`;
+}
+function verdict(g){
+  return bodies.every(b=>g.min.d>=b.need)
+    ?"三种身体都过得去——但别把余量用光"
+    :"几何不重叠，不等于安全";
+}
+function personIcon(i){
+  const ratio=[.94,.77,.97][i];
+  return `<svg viewBox="0 0 52 52" aria-hidden="true">
+    <g transform="translate(26 26) scale(${ratio})" fill="none" stroke="${green}" stroke-width="1.8" stroke-linecap="round">
+      <path d="M-19 7Q-22-8-9-9H9Q22-8 19 7Q16 14 6 13H-6Q-16 14-19 7Z" fill="#d8e2d3"/>
+      <circle cy="-3" r="10" fill="${paper}"/>
+      <path d="M-6-8Q0-14 6-8M0-15v-3"/>
+      ${i===1?`<circle cx="-10" cy="-8" r="3" fill="${green}"/><circle cx="10" cy="-8" r="3" fill="${green}"/>`:""}
+      ${i===2?`<path d="M17 7q7-5 7 2v13m-2 0h4" stroke-width="2.5"/>`:""}
+    </g></svg>`;
+}
+function copyFor(f,g){
+  const i=f.index,t=f.t,d=g.min.d,touched=f.values.touched;
+  const head=kicker(i);
+  const live=`<div class="live-note">
+    <p class="small">最窄段　${narrowName(g)}</p>${metric(g)}
+    <p class="bound">${leftSentence(g)}</p>
+    <p class="small">实线占位　／　虚线动作　／　浅虚线缓冲</p>
+  </div>`;
+  if(i===0){
+    return `<div class="opening ${touched?"live":""}">
+      <div>${head}<h1>沈家的餐桌</h1>
+      <p class="subtitle">站着多大，活着多大</p>
+      ${touched?"":`<p class="art-note">六人餐桌　1500 × 800 毫米</p>`}</div>
+      ${touched?live:`<figure class="art">${axon}</figure>`}
+    </div>`;
+  }
+  if(i===1){
+    const p=f.reduced||touched?1:ease(t/1.25);
+    return `<div class="dinner-layout">
+      <div>${head}<h2>椅子一拉开</h2>
+      <p class="lead">从桌边向外量，<br>人还要起身、转身。</p></div>
+      <figure class="chair-art">${chairDiagram(round(p))}</figure>
+      <div class="bound"><div class="rule"></div>
+        <p>动作包络伸到桌缘外 <strong>600 毫米</strong>。</p>
+        <p class="${g.left<550?"bad":"good"}">${leftSentence(g)}</p>
+        ${touched?`<p class="small">最窄段：${narrowName(g)}　${d<=0?"堵死，":""}${overlapText(d)}</p>`:""}
+      </div>
+    </div>`;
+  }
+  if(i===2){
+    return `<div class="walk-copy">${head}
+      <h2>通行不是一条线</h2>
+      <div class="thread"><span>沙发</span><i></i><span>左侧通道</span><i></i><span>厨房</span></div>
+      <p class="steps">固定障碍 → 家具实体 → 门扇开启 → 动作包络</p>
+      <div class="rule"></div>
+      <p class="small">全程最窄段　${narrowName(g)}</p>
+      ${metric(g)}
+      <p class="bound">${leftSentence(g)}</p>
+      <p class="small">空手通过 550　·　侧身挤过 350 毫米</p>
+    </div>`;
+  }
+  if(i===3){
+    const phase=f.reduced||touched?3:t;
+    const legend=[
+      ["静态占位","人和家具本身"],
+      ["动作包络","拉椅、起身、开门、转身"],
+      ["行为缓冲","会车、暂放物品、陪扶老人"]
+    ];
+    return `<div class="ripple-copy">${head}<h2>空间，向外扩散</h2>
+      <div class="legend">${legend.map((l,k)=>
+        `<div class="legend-row" style="opacity:${round(.38+.62*ease((phase-k*1.12+.65)/.65))}">
+          <i class="sample"></i><div><b>${l[0]}</b><span>${l[1]}</span></div></div>`).join("")}
+      </div>
+      <div class="meeting">
+        <div class="metric ${d<1100?"bad":"good"}"><strong>${signed(d)}</strong><span class="unit">毫米</span>
+          <b>${d>=1100?"可以会车":d<=0?"堵死，不能会车":"不能会车"}</b></div>
+        <p class="small">两人会车需 1100 毫米 · ${resultText(d,1100)} 毫米</p>
+      </div>
+      <p class="principle">永远不要先买家具、再从剩下的平面里挤通道。</p>
+    </div>`;
+  }
+  if(i===4){
+    const current=f.reduced||touched?2:t<2.55?0:t<5.15?1:2;
+    return `<div class="bodies-copy">${head}<h2>一家，三种身体</h2>
+      <p class="bound">最窄段　${narrowName(g)}　<strong class="${d<550?"bad":"good"}">${signed(d)} 毫米${d<=0?" · 堵死":""}</strong></p>
+      <div class="people">${bodies.map((b,k)=>{
+        const seen=k<=current,pass=d>=b.need;
+        return `<div class="person-row ${k===current?"current":""}" style="opacity:${seen?1:.38}">
+          ${personIcon(k)}
+          <div class="who"><b>${b.name}</b><span class="need">${b.need}</span><small>毫米</small></div>
+          <div class="answer ${pass?"good":"bad"}">${seen?`<b>${pass?"✓":"✗"}</b>${resultText(d,b.need)}`:""}</div>
+        </div>`;
+      }).join("")}</div>
+      <p class="small" style="margin-top:7px">余量＝最窄段净距－身体所需宽度（毫米）</p>
+    </div>`;
+  }
+  return `<div class="keep-copy">${head}
+    <h2 class="final-title">图上有空白，不等于人有空间。<br>几何不重叠，不等于安全。</h2>
+    <div class="slip">
+      <div class="slip-head"><b>尺度检查单</b>
+        <span>你的最窄段＝<strong class="${d<550?"bad":"good"}">${signed(d)}</strong> 毫米</span>
+      </div>
+      <div class="slip-results">${bodies.map(b=>
+        `<span>${b.short}<b class="${d>=b.need?"good":"bad"}">${d>=b.need?"✓":"✗"}</b></span>`).join("")}</div>
+      <p class="verdict">${verdict(g)}</p>
+    </div>
+    <p class="principle">永远不要先买家具、再从剩下的平面里挤通道。</p>
+  </div>`;
+}
+
+function subtitleFor(f,g){
+  const i=f.index,t=f.t,d=g.min.d;
+  if(i===0)return t<5.1
+    ?"沈家换了张六人餐桌，送货那天推进客餐厅——看起来刚刚好。"
+    :"桌子摆得下吗？你可以拖动它试试。";
+  if(i===1){
+    if(t>=5.1)return "椅子本体占的地方不大——拉开、起身划过的地方，才是要算的。";
+    if(g.left>=550)return "晚饭时椅子一拉开，这次去厨房的人还能从左侧通过。";
+    if(g.left<350)return "晚饭时麻烦来了：椅子一拉开，去厨房的人连侧身也挤不过去。";
+    return "晚饭时麻烦来了：椅子一拉开，去厨房的人只能侧着身子挤过去。";
+  }
+  if(i===2)return t<5.3
+    ?"通行不是一条线：从沙发到厨房，先看固定障碍，再叠包络和门弧。"
+    :"全程可用与否，取决于最窄的那一段。";
+  if(i===3)return t<4.7
+    ?"静态占位、动作包络、行为缓冲——像涟漪一样从家具向外扩散。"
+    :d>=1100?"两人会车还要再宽一格：这套摆法，可以会车。":"两人会车还要再宽一格：这套摆法，会不了车。";
+  if(i===4)return t<4.1
+    ?"一套房子要同时装下三种身体。"
+    :"平均值覆盖不了一个家——祖母的 650 毫米，你的最窄段够吗？";
+  return "带走两句话：图上有空白，不等于人有空间。几何不重叠，不等于安全。";
+}
+
+/* 平面底图、门扇开启弧，以及与房间坐标同尺度的尺寸链。 */
+function dimensions(g,f,small){
+  const sz=small?181:128,sub=small?152:99;
+  let s="";
+  s+=line(0,-130,0,-427,muted,6)+line(4800,-130,4800,-427,muted,6);
+  s+=line(-61,-335,4861,-335,muted,7)+tick(0,-335)+tick(4800,-335);
+  s+=text(2400,-362,"4800",sz,ink,"middle","dimension paper-text");
+  s+=line(-130,0,-411,0,muted,6)+line(-130,3900,-411,3900,muted,6);
+  s+=line(-320,-58,-320,3958,muted,7)+tick(-320,0)+tick(-320,3900);
+  s+=`<g transform="translate(-350 1950) rotate(-90)">${text(0,0,"3900",sz,ink,"middle","dimension paper-text")}</g>`;
+  s+=line(400,-82,400,-257,muted,5)+line(1300,-82,1300,-257,muted,5);
+  s+=line(365,-174,1335,-174,muted,6)+tick(400,-174)+tick(1300,-174);
+  s+=text(850,-191,"900",sub,ink,"middle","dimension paper-text");
+  s+=text(850,-365,"厨房",small?156:106,green,"middle","paper-text");
+  s+=`<path d="M850 45v-130m-34 32 34-32 34 32" stroke="${green}" stroke-width="10" fill="none"/>`;
+  const info=f.index>=2||f.values.touched;
+  if(info){
+    const d=g.min.d;
+    const label=d<=0?`堵死 · ${d===0?"净距为零":"重叠 "+(-d)}`:`净距 ${d}`;
+    s+=text(0,4240,`最窄段：${narrowName(g)}　${label}`,sub,d<550?red:green,"start");
+  }else{
+    s+=text(0,4240,"客餐厅平面　／　单位：毫米",sub,muted,"start");
+  }
+  if(!small||!info){
+    const bx=small?3700:3600,by=4160;
+    s+=rect(bx,by,500,55,`fill="${ink}"`);
+    s+=rect(bx+500,by,500,55,`fill="none" stroke="${ink}" stroke-width="7"`);
+    s+=line(bx,by-30,bx,by+60,ink,7)+line(bx+1000,by-30,bx+1000,by+60,ink,7);
+    s+=text(bx,by-50,"0",small?126:86,ink);
+    s+=text(bx+1000,by-50,"1000",small?126:86,ink);
+  }else{
+    s+=text(4780,4240,"毫米",sub,muted,"end");
+  }
+  return s;
+}
+function fixedLabels(small){
+  const sz=small?167:113;
+  return `<g transform="translate(212 825) rotate(-90)">${text(0,0,"玄关柜",sz,ink,"middle","map-label paper-text")}</g>`
+    +text(1050,3318,"沙发",sz,ink,"middle","map-label paper-text");
+}
+function doorDrawing(f,g,small){
+  const on=f.index>=2||f.values.touched;
+  const p=on?(f.index===2&&!f.reduced&&!f.values.touched?.5+.5*out(f.t/1.05):1):.24;
+  const dx=clamp(400,g.L,g.R),dy=clamp(0,g.T,g.B);
+  const crossed=on&&g.R>=400&&g.B>=0&&g.L<=1300&&g.T<=900&&Math.hypot(dx-400,dy)<900;
+  const c=crossed?red:wood;
+  let s=`<g opacity="${round(p)}">
+    <path d="M400 0H1300A900 900 0 0 1 400 900Z" fill="${on?"url(#door-hatch)":"none"}"/>
+    <path d="M1300 0A900 900 0 0 1 400 900" stroke="${c}" stroke-width="${on?14:9}" fill="none" stroke-dasharray="38 23"/>
+    <path d="M400 0V900H438V0" fill="#ded4b7" stroke="${ink}" stroke-width="12"/>
+    <path d="M438 798h42" fill="none" stroke="${ink}" stroke-width="13" stroke-linecap="round"/>
+    ${circle(400,0,27,paper,ink,10)}
+  </g>`;
+  if(on){
+    s+=text(873,445,"90°",small?176:128,c,"middle","dimension paper-text");
+    if(crossed)s+=text(872,665,"门弧受阻",small?142:98,red,"middle","paper-text");
+  }
+  return s;
+}
+
+/* 六把椅子从收拢外缘 100 毫米移动到 450 毫米。 */
+function chairs(f){
+  return Array.from({length:6},(_,k)=>{
+    if(f.reduced||f.values.touched)return f.index===0&&!f.values.touched?0:1;
+    if(f.index===0)return 0;
+    if(f.index>1)return 1;
+    return ease((f.t-k*.52+.08)/.8);
+  });
+}
+function chairPositions(progress){
+  return [
+    [-375,-275-350*progress[0],0],
+    [375,-275-350*progress[1],0],
+    [625+350*progress[2],0,90],
+    [375,275+350*progress[3],180],
+    [-375,275+350*progress[4],180],
+    [-625-350*progress[5],0,-90]
+  ];
+}
+function deskX(f,g){
+  if(f.index!==0||f.reduced||f.values.touched||f.t>=1.5||(!f.playing&&f.t===0))return g.x;
+  return g.x+(5960-g.x)*(1-ease(f.t/1.5));
+}
+function tableDrawing(f,g,progress,small){
+  const tx=deskX(f,g),ty=g.y;
+  const pos=chairPositions(progress);
+  let s="";
+  if(tx>g.x+3){
+    s+=`<g transform="translate(${g.x} ${g.y})" opacity=".58" fill="none" stroke="${green}" stroke-width="11" stroke-dasharray="45 30">
+      <rect x="-750" y="-400" width="1500" height="800" rx="60"/>
+      ${pos.map(a=>`<rect x="${a[0]-225}" y="${a[1]-225}" width="450" height="450" rx="44"/>`).join("")}
+      <path d="M-95 0H95M0-95V95"/>
+    </g>`;
+    s+=text(g.x,g.y+185,"六人餐桌",small?159:109,green,"middle","map-label paper-text");
+  }
+  s+=`<g transform="translate(${round(tx)} ${ty})">`;
+  for(const a of pos){
+    s+=`<use href="#chair" transform="translate(${round(a[0])} ${round(a[1])}) rotate(${a[2]})"/>`;
+  }
+  s+=`<rect x="-750" y="-400" width="1500" height="800" rx="64" fill="#305e52" stroke="#213c34" stroke-width="19"/>
+    <rect x="-715" y="-365" width="1430" height="730" rx="41" fill="none" stroke="#91a78c" stroke-width="8"/>
+    <path d="M-696-139H696M-696 139H696" stroke="#9cb09a" stroke-width="5" opacity=".35"/>
+    <path d="M-650-306Q-80-317 610-306M-641 305Q-250 296 656 305M-683 40Q-480 27-235 41M236-28Q490-15 675-28" stroke="#b3bea2" fill="none" stroke-width="4" opacity=".2"/>`;
+  for(const x of [-360,360]){
+    s+=`<use href="#place" transform="translate(${x} -230) scale(.92) rotate(180)"/>
+        <use href="#place" transform="translate(${x} 230) scale(.92)"/>`;
+  }
+  s+=`<use href="#place" transform="translate(-557 0) scale(.9) rotate(90)"/>
+      <use href="#place" transform="translate(557 0) scale(.9) rotate(-90)"/>`;
+  if(f.index===0&&!f.values.touched){
+    const pulse=f.reduced?1:1+.1*Math.sin(Math.PI*clamp((f.t-1.65)/1.85,0,1));
+    s+=`<g transform="scale(${pulse})" fill="none" stroke="#efe9d2" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-179-80V80M-259 0H-99M-210-49l31-31 31 31M-210 49l31 31 31-31M-228-31l-31 31 31 31M-130-31l31 31-31 31"/>
+      ${text(74,small?51:39,"拖动",small?154:115,"#f1ead3","middle","","stroke='none' letter-spacing='12'")}
+    </g>`;
+  }else{
+    s+=`<g fill="none" stroke="#d5dcb8" stroke-width="10" opacity=".86">
+      <circle r="61"/><circle r="35"/>
+      <path d="M-110 0H-76M76 0H110M0-110V-76M0 76V110"/>
+    </g>`;
+  }
+  return s+"</g>";
+}
+function gripDrawing(f,g,progress){
+  const tx=deskX(f,g);
+  const pos=chairPositions(progress);
+  let s=rect(g.x-750,g.y-400,1500,800,'rx="64" fill="transparent" pointer-events="all"');
+  for(const a of pos){
+    s+=rect(g.x+a[0]-225,g.y+a[1]-225,450,450,'rx="30" fill="transparent" pointer-events="all"');
+  }
+  if(tx>g.x+5&&tx-1200<4800){
+    const l=tx-900,r=Math.min(4800,tx+900);
+    if(l<r)s+=rect(l,g.y-540,r-l,1080,'fill="transparent" pointer-events="all"');
+  }
+  return s;
+}
+
+/* 包络始终以桌缘为基准，而不是以某一帧椅子的位置重新定义。 */
+function envelope(f,g,progress,small){
+  const touched=!!f.values.touched;
+  const on=f.index>=1||touched;
+  if(!on)return {action:"",outer:""};
+  const final=f.reduced||touched;
+  const dinner=f.index===1&&!final;
+  const ripple=f.index===3&&!final;
+  const actionP=dinner?.15+.85*ease(f.t/3.5):ripple?.3+.7*ease((f.t-.6)/1.65):1;
+  const outerP=f.index>=4||touched?1:f.index===3?(final?1:ease((f.t-1.75)/1.8)):0;
+  const a=600*actionP;
+  const ax=g.x-750-a,ay=g.y-400-a,aw=1500+2*a,ah=800+2*a;
+  let action=`<g clip-path="url(#room-clip)">`;
+  let outer="";
+  if(outerP>0){
+    const k=600+300*outerP,ox=g.x-750-k,oy=g.y-400-k;
+    const ow=1500+2*k,oh=800+2*k;
+    outer=`<g clip-path="url(#room-clip)" opacity="${round(.55+.45*outerP)}">
+      ${rect(ox,oy,ow,oh,'rx="130" fill="#a0bc9e" fill-opacity=".085" stroke="#83a28d" stroke-width="13" stroke-dasharray="32 38"')}
+    </g>`;
+  }
+  action+=rect(ax,ay,aw,ah,`rx="57" fill="#76a895" fill-opacity=".085" stroke="${green}" stroke-width="${f.index===3?17:13}" stroke-dasharray="64 32"`);
+  action+=rect(ax,ay,aw,ah,'rx="57" fill="url(#action-hatch)" opacity=".58"');
+  if(dinner){
+    const p=chairPositions(progress);
+    for(let k=0;k<p.length;k++){
+      const v=progress[k],q=p[k];
+      if(v<=0)continue;
+      action+=`<g transform="translate(${g.x} ${g.y}) rotate(${q[2]})" opacity="${round(v)}">`;
+      const side=k===2||k===5;
+      const offset=side?0:(k===0||k===3?-375:375);
+      const edge=side?750:400;
+      const far=edge+100+500*v;
+      action+=`<path d="M${offset-255} ${-edge}V${-far+75}Q${offset-255} ${-far} ${offset-180} ${-far}H${offset+180}Q${offset+255} ${-far} ${offset+255} ${-far+75}V${-edge}"
+        fill="#7ca996" fill-opacity=".11" stroke="${green}" stroke-width="11" stroke-dasharray="36 25"/>`;
+      action+="</g>";
+    }
+  }
+  if(f.index===3||touched){
+    action+=rect(g.x-790,g.y-440,1580,880,`rx="75" fill="none" stroke="${ink}" stroke-width="11" opacity=".75"`);
+  }
+  action+="</g>";
+  return {action,outer};
+}
+
+/* 用可见性图折线连接各点。人物符号的中心不穿越固定物或动作包络。 */
+function routeFor(g){
+  const boxes=[
+    [g.L,g.T,g.R,g.B],
+    [0,250,350,1400],
+    [150,2950,1950,3800],
+    [398,0,440,900]
+  ];
+  const inside=(p,b)=>p[0]>b[0]&&p[0]<b[2]&&p[1]>b[1]&&p[1]<b[3];
+  const usable=p=>p[0]>=1&&p[0]<=4799&&p[1]>=0&&p[1]<=3899&&!boxes.some(b=>inside(p,b));
+  function crosses(a,b,box){
+    let lo=0,hi=1;
+    for(let k=0;k<2;k++){
+      const v=b[k]-a[k],min=box[k]+.1,max=box[k+2]-.1;
+      if(Math.abs(v)<.0001){
+        if(a[k]<=min||a[k]>=max)return false;
+      }else{
+        let u=(min-a[k])/v,w=(max-a[k])/v;
+        if(u>w)[u,w]=[w,u];
+        lo=Math.max(lo,u);hi=Math.min(hi,w);
+        if(lo>=hi)return false;
+      }
+    }
+    return lo<hi&&hi>0&&lo<1;
+  }
+  const visible=(a,b)=>!boxes.some(box=>crosses(a,b,box));
+  const corners=[];
+  for(const b of boxes){
+    for(const x of [b[0]-4,b[2]+4])for(const y of [b[1]-4,b[3]+4]){
+      if(usable([x,y]))corners.push([x,y]);
+    }
+  }
+  const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+  function connect(start,end){
+    if(!usable(start)||!usable(end))return null;
+    if(visible(start,end))return [start,end];
+    const nodes=[start,end,...corners],n=nodes.length;
+    const ds=Array(n).fill(Infinity),prev=Array(n).fill(-1),done=Array(n).fill(false);
+    ds[0]=0;
+    for(let j=0;j<n;j++){
+      let best=-1;
+      for(let k=0;k<n;k++)if(!done[k]&&(best<0||ds[k]<ds[best]))best=k;
+      if(best<0||!Number.isFinite(ds[best]))break;
+      done[best]=true;
+      if(best===1)break;
+      for(let k=0;k<n;k++){
+        if(done[k]||!visible(nodes[best],nodes[k]))continue;
+        const d=ds[best]+dist(nodes[best],nodes[k]);
+        if(d<ds[k]){ds[k]=d;prev[k]=best;}
+      }
+    }
+    if(!Number.isFinite(ds[1]))return null;
+    const arr=[];
+    for(let i=1;i>=0;i=prev[i]){
+      arr.unshift(nodes[i]);if(i===0)break;
+    }
+    return arr;
+  }
+  const m=g.min;
+  const mid=[(m.a[0]+m.b[0])/2,(m.a[1]+m.b[1])/2];
+  const leftX=clamp(g.L*.62,65,965);
+  const corridorX=clamp((Math.max(0,g.L)+350)/2,360,1110);
+  const startOptions=[
+    [clamp(leftX,225,1800),2942],[230,2942],[800,2942],[1600,2942],
+    [140,3000],[1960,3050],[90,2860]
+  ];
+  const start=startOptions.find(usable);
+  if(!start)return {points:[[300,3160],[300,2950]],halt:210,total:210,reached:false,pin:[300,2950]};
+  const pts=[[start[0],Math.min(3240,start[1]+240)],start];
+  let total=dist(pts[0],pts[1]);
+  function append(target){
+    const seg=connect(pts[pts.length-1],target);
+    if(!seg)return false;
+    for(let k=1;k<seg.length;k++){
+      const l=dist(seg[k-1],seg[k]);
+      if(l>.01){total+=l;pts.push(seg[k]);}
+    }
+    return true;
+  }
+  let pin=mid;
+  if(m.d<=0){
+    if(m.name==="沙发"&&m.side==="下"){
+      pin=[clamp(g.L-105,75,1830),clamp(Math.min(2850,g.B-60),1500,2900)];
+    }else if(m.name==="玄关柜"){
+      pin=[clamp(g.L-70,95,1340),1510];
+    }else if(m.side==="右"){
+      pin=[clamp(g.L-110,140,1700),clamp(g.y,1450,2780)];
+    }else if(m.side==="上"){
+      pin=[clamp(g.L-95,85,2000),clamp(Math.max(1500,g.T+100),1500,2700)];
+    }else{
+      pin=[clamp(g.L-90,80,1750),clamp(g.y,1510,2870)];
+    }
+  }
+  if(!append(pin)){
+    const candidates=[...corners,[leftX,2800],[leftX,1600],[corridorX,1480]]
+      .filter(usable).sort((a,b)=>dist(a,mid)-dist(b,mid));
+    for(const p of candidates)if(append(p))break;
+  }
+  const halt=total;
+  pin=pts[pts.length-1];
+  const wantsLeft=m.side!=="右"&&m.side!=="上";
+  if(wantsLeft&&pin[1]>1450){
+    const xc=g.T>=1400?clamp(g.L*.55,90,960):corridorX;
+    append([xc,Math.min(pin[1],1550)]);
+    if(g.T<1400&&g.L>350)append([corridorX,Math.min(1300,Math.max(g.T+60,960))]);
+  }
+  const doorX=g.T<=0?clamp((440+Math.min(1300,g.L))/2,445,1260):850;
+  const reached=append([doorX,10]);
+  return {points:pts,halt,total,reached,pin};
+}
+function pointAt(route,distance){
+  const a=route.points;
+  let d=clamp(distance,0,route.total);
+  for(let i=1;i<a.length;i++){
+    const p=a[i-1],q=a[i],l=Math.hypot(q[0]-p[0],q[1]-p[1]);
+    if(d<=l||i===a.length-1){
+      const t=l?clamp(d/l,0,1):0;
+      return {x:p[0]+(q[0]-p[0])*t,y:p[1]+(q[1]-p[1])*t,
+        angle:Math.atan2(q[1]-p[1],q[0]-p[0])*180/Math.PI+90};
+    }
+    d-=l;
+  }
+  return {x:a[0][0],y:a[0][1],angle:0};
+}
+function walkingDistance(f,route){
+  if(f.reduced)return route.halt;
+  if(f.index!==2||f.values.touched)return route.halt;
+  const t=f.t;
+  if(t<3.7)return route.halt*ease(t/3.7);
+  if(t<5.2)return route.halt;
+  return route.halt+(route.total-route.halt)*ease((t-5.2)/4.65);
+}
+function drawRoute(f,g,route,small){
+  const d=walkingDistance(f,route),active=f.index===2;
+  const h=route.points,strokePath=path(h);
+  let s=`<g clip-path="url(#room-clip)">
+    <path d="${strokePath}" fill="none" stroke="#8a683a" stroke-width="${small?22:18}" stroke-dasharray="35 26" opacity=".82" stroke-linejoin="round"/>
+    <path d="${strokePath}" fill="none" stroke="${wood}" stroke-width="${small?26:19}" stroke-linecap="round" stroke-linejoin="round"
+      stroke-dasharray="${round(active&&!f.reduced&&!f.values.touched?d:route.total)} ${round(route.total+20)}" opacity="${active?.95:.67}"/>
+    ${circle(h[0][0],h[0][1],40,paper,wood,13)}`;
+  const end=h[h.length-1];
+  if(route.reached)s+=circle(end[0],end[1],34,wood,paper,9);
+  else s+=`<path d="M${end[0]-50} ${end[1]-50}l100 100m-100 0 100-100" stroke="${red}" stroke-width="20"/>`;
+  s+="</g>";
+  return s;
+}
+function symbol(x,y,angle,k,small,bad=false){
+  const c=bad?red:ink;
+  const scale=(small?1.13:1)*[1,.81,1.04][k];
+  return `<g transform="translate(${round(x)} ${round(y)}) rotate(${round(angle)}) scale(${scale})" stroke="${c}" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-181 51Q-207-68-94-81Q0-107 94-81Q207-68 181 51Q140 110 0 96Q-140 110-181 51Z" fill="${paper}" stroke-width="17"/>
+    <path d="M-163 8Q-116-73 0-62Q116-73 163 8" fill="none" stroke-width="9"/>
+    <circle cx="0" cy="-36" r="98" fill="#d5e0d1" stroke-width="17"/>
+    <path d="M-66-69Q-11-135 60-71" fill="none" stroke-width="13"/>
+    ${k===1?`<circle cx="-99" cy="-69" r="26" fill="${c}"/><circle cx="99" cy="-69" r="26" fill="${c}"/>`:""}
+    ${k===2?`<path d="M157 52q71-61 77 8v161m-34 0h66" stroke-width="23" fill="none"/>`:""}
+    <path d="M-26-161L0-194 26-161" stroke-width="12" fill="none"/>
+  </g>`;
+}
+function drawProbe(f,g,route,small){
+  if(f.index===2){
+    const p=pointAt(route,walkingDistance(f,route));
+    const sideways=g.left<550&&g.left>=350&&p.y<1550&&p.y>700;
+    const stopped=Math.abs(walkingDistance(f,route)-route.halt)<2;
+    return symbol(p.x,p.y,p.angle+(sideways?85:0),0,small,stopped&&g.min.d<550);
+  }
+  if(f.index===4){
+    const k=f.reduced||f.values.touched?2:f.t<2.55?0:f.t<5.15?1:2;
+    const start=[0,2.55,5.15][k],span=k===2?2.25:1.3;
+    const p=f.reduced||f.values.touched?1:ease((f.t-start+.2)/span);
+    const pos=pointAt(route,Math.max(0,route.halt-(1-p)*Math.min(route.halt,620)));
+    return symbol(pos.x,pos.y,pos.angle,k,small,g.min.d<bodies[k].need);
+  }
+  return "";
+}
+
+/* 净距用两个真实端点标出；发生重叠时，红色斜线表示穿入的部分。 */
+function measure(f,g,route,small){
+  const m=g.min,d=m.d,threshold=f.index===3?1100:
+    f.index===4?bodies[f.reduced||f.values.touched?2:f.t<2.55?0:f.t<5.15?1:2].need:550;
+  const c=d<threshold?red:green;
+  const horizontal=m.side==="左"||m.side==="右";
+  let [x1,y1]=m.a,[x2,y2]=m.b;
+  const mx=(x1+x2)/2,my=(y1+y2)/2;
+  const sText=small?181:132;
+  const sSub=small?145:103;
+  const halo=small?46:35;
+  let s="";
+  const low=Math.min(...m.range),high=Math.max(...m.range);
+  if(d<=0){
+    if(horizontal){
+      s+=rect(Math.min(x1,x2),low,Math.max(18,Math.abs(x2-x1)),Math.max(0,high-low),
+        `fill="url(#conflict-hatch)" stroke="${red}" stroke-width="11"`);
+    }else{
+      s+=rect(low,Math.min(y1,y2),Math.max(0,high-low),Math.max(18,Math.abs(y2-y1)),
+        `fill="url(#conflict-hatch)" stroke="${red}" stroke-width="11"`);
+    }
+  }
+  let a=[x1,y1],b=[x2,y2];
+  if(horizontal){
+    const len=Math.min(330,Math.max(140,(high-low)/2));
+    s+=line(x1,my-len/2,x1,my+len/2,c,18)+line(x2,my-len/2,x2,my+len/2,c,18);
+  }else{
+    const len=Math.min(370,Math.max(140,(high-low)/2));
+    s+=line(mx-len/2,y1,mx+len/2,y1,c,18)+line(mx-len/2,y2,mx+len/2,y2,c,18);
+  }
+  s+=line(...a,...b,paper,27)+line(...a,...b,c,12)+tick(...a,c)+tick(...b,c);
+  if(Math.abs(d)<100){
+    s+=circle(mx,my,halo,"none",c,12);
+    s+=line(mx-halo*.65,my-halo*.65,mx+halo*.65,my+halo*.65,c,11);
+    s+=line(mx-halo*.65,my+halo*.65,mx+halo*.65,my-halo*.65,c,11);
+  }
+  let lx,ly,anchor;
+  if(horizontal){
+    const right=m.side==="右";
+    lx=right?clamp(mx-150,1150,4540):clamp(mx+170,250,3580);
+    ly=clamp(my+(my<2450?355:-300),285,3660);
+    anchor=right?"end":"start";
+  }else{
+    const towardRight=mx<2650;
+    lx=clamp(mx+(towardRight?340:-340),250,4540);
+    ly=clamp(my+(m.side==="下"?-230:285),265,3670);
+    anchor=towardRight?"start":"end";
+  }
+  const width=small?1050:790;
+  if(anchor==="start")lx=Math.min(lx,4770-width);
+  else lx=Math.max(lx,width+30);
+  const elbow=anchor==="start"?lx-85:lx+85;
+  s+=`<path d="M${round(mx)} ${round(my)}L${round(elbow)} ${round(ly-43)}H${round(lx)}"
+    stroke="${paper}" stroke-width="30" fill="none" stroke-linejoin="round"/>`;
+  s+=`<path d="M${round(mx)} ${round(my)}L${round(elbow)} ${round(ly-43)}H${round(lx)}"
+    stroke="${c}" stroke-width="10" fill="none" stroke-linejoin="round"/>`;
+  const label=d<=0?`堵死 ${signed(d)}`:`${d} 毫米`;
+  s+=text(lx,ly,label,sText,c,anchor,"paper-text",'font-weight="600"');
+  if(f.index===4){
+    const k=f.reduced||f.values.touched?2:f.t<2.55?0:f.t<5.15?1:2;
+    const b=bodies[k],ok=d>=b.need;
+    const yy=ly+Math.round(sText*1.18);
+    s+=text(lx,yy,`${b.short} ${ok?"✓":"✗"} ${resultText(d,b.need)}`,sSub,ok?green:red,anchor,"paper-text",'font-weight="600"');
+  }else if(!small&&d<=0){
+    s+=text(lx,ly+142,`${m.side}侧 · ${m.name}`,sSub,c,anchor,"paper-text");
+  }
+  if(f.index===2&&g.left>0&&m.name!=="玄关柜"&&g.T<1400&&g.L>350){
+    const y=clamp((Math.max(g.T,250)+1400)/2,415,1300);
+    const col=g.left<550?red:green;
+    s+=line(350,y,g.L,y,col,11)+tick(350,y,col)+tick(g.L,y,col);
+    s+=text((350+g.L)/2,y-73,String(g.left),small?147:105,col,"middle","dimension paper-text");
+  }
+  return s;
+}
+
+function zoomFor(f){
+  if(f.reduced)return f.index>=3?.965:1;
+  if(f.index===3)return 1-.035*ease(f.t/2);
+  if(f.index===4)return .965;
+  if(f.index===5)return .965-.012*ease(f.t/1.75);
+  return 1;
+}
+
+/* 所有放映画面都只从本帧时间和当前选择重建。 */
+function draw(f){
+  const g=layout(f.values),small=smallLayout();
+  const progress=chairs(f);
+  const z=zoomFor(f);
+  $("world").setAttribute("transform",`translate(2400 1930) scale(${z}) translate(-2400 -1930)`);
+  put("copy",copyFor(f,g));
+  const subtitle=subtitleFor(f,g);
+  if($("subtitle").textContent!==subtitle)$("subtitle").textContent=subtitle;
+  put("door",doorDrawing(f,g,small));
+  put("fixed-labels",fixedLabels(small));
+  put("dimensions",dimensions(g,f,small));
+  const waves=envelope(f,g,progress,small);
+  put("outer-layer",waves.outer);
+  put("action-layer",waves.action);
+  put("furniture",tableDrawing(f,g,progress,small));
+  put("grip",gripDrawing(f,g,progress));
+  const inspect=f.index>=2||f.values.touched;
+  if(inspect){
+    const route=routeFor(g);
+    put("trail",drawRoute(f,g,route,small));
+    put("probe",drawProbe(f,g,route,small));
+    put("measurement",measure(f,g,route,small));
+  }else{
+    put("trail","");put("probe","");put("measurement","");
+  }
+  $("grip").setAttribute("aria-label",`六人餐桌，中心横向 ${g.x} 毫米，纵向 ${g.y} 毫米。按方向键移动。`);
+  const playLabel=f.playing?"暂停":f.ended?"重新放映":"播放";
+  $("play").setAttribute("aria-label",playLabel);
+  $("play").title=playLabel;
+  put("play",f.playing
+    ?`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 4h3.5v16H6.5zm7.5 0h3.5v16H14z"/></svg>`
+    :`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3.5 21 12 7 20.5Z"/></svg>`);
+  $("prev").disabled=f.index===0;
+  $("next").disabled=f.index===scenes.length-1;
+  put("time",`${clock(f.time)}<span>／ ${clock(f.duration)}</span>`);
+  sceneButtons.forEach((el,i)=>{
+    if(i===f.index)el.setAttribute("aria-current","step");
+    else el.removeAttribute("aria-current");
+    const p=i<f.index?1:i===f.index?f.p:0;
+    el.querySelector("i").style.transform=`scaleX(${p})`;
+  });
+}
+
+const sceneButtons=scenes.map((s,i)=>{
+  const b=document.createElement("button");
+  b.type="button";b.className="chapter-button";
+  b.setAttribute("aria-label",`第${i+1}幕，${chapterNames[i]}`);
+  b.title=chapterNames[i];b.style.flex=String(s.seconds);
+  b.innerHTML=`<span class="track"><i></i></span><span class="name" data-n="${pad(i+1)}">${pad(i+1)}　${shortNames[i]}</span>`;
+  $("chapters").appendChild(b);
+  return b;
+});
+
+const show=createShow({scenes,initial,draw});
+
+function goTo(i){
+  show.pause();
+  show.go(i);
+}
+sceneButtons.forEach((b,i)=>b.addEventListener("click",()=>goTo(i)));
+$("prev").addEventListener("click",()=>{show.pause();show.prev()});
+$("next").addEventListener("click",()=>{show.pause();show.next()});
+$("play").addEventListener("click",()=>{
+  const f=show.read();
+  if(f.playing)show.pause();
+  else{
+    if(f.ended)show.seek(0);
+    show.play();
+  }
+});
+
+const grip=$("grip"),drawing=$("drawing");
+let drag=null;
+
+/* 屏幕坐标经过当前平面变换的逆矩阵，换成房间中的米。 */
+function roomPoint(e){
+  const matrix=$("world").getScreenCTM();
+  if(!matrix)return null;
+  const p=drawing.createSVGPoint();
+  p.x=e.clientX;p.y=e.clientY;
+  const q=p.matrixTransform(matrix.inverse());
+  return {x:q.x/1000,y:q.y/1000};
+}
+function moveTable(x,y){
+  const X=Math.round(clamp(x,1.2,3.6)*1000)/1000;
+  const Y=Math.round(clamp(y,.85,3.05)*1000)/1000;
+  show.set({tableX:X,tableY:Y,touched:1});
+}
+function finishDrag(e,animate=true){
+  if(!drag||(e&&drag.id!==e.pointerId))return;
+  const id=drag.id;
+  drag=null;
+  if(grip.hasPointerCapture(id))grip.releasePointerCapture(id);
+  grip.classList.remove("dragging");document.body.classList.remove("dragging");
+  const f=show.read();
+  if(animate&&!f.reduced&&typeof $("action-layer").animate==="function"){
+    const g=layout(f.values);
+    for(const [id,delay] of [["action-layer",0],["outer-layer",100]]){
+      const node=$(id);
+      node.style.transformOrigin=`${g.x}px ${g.y}px`;
+      node.style.transformBox="view-box";
+      node.getAnimations().forEach(a=>a.cancel());
+      node.animate([
+        {opacity:.48,transform:"scale(.94)"},
+        {opacity:1,transform:"scale(1)"}
+      ],{duration:420,delay,easing:"cubic-bezier(.18,.69,.28,1)"});
+    }
+  }
+}
+grip.addEventListener("pointerdown",e=>{
+  if(drag||!e.isPrimary||e.button!==0)return;
+  const p=roomPoint(e);
+  if(!p)return;
+  e.preventDefault();
+  const before=show.read(),g=layout(before.values);
+  let cx=g.x/1000;
+  const moving=deskX(before,g)/1000;
+  if(Math.abs(p.x-moving)<.9&&Math.abs(p.x-cx)>.9)cx=clamp(moving,1.2,3.6);
+  drag={id:e.pointerId,dx:p.x-cx,dy:p.y-g.y/1000};
+  grip.setPointerCapture(e.pointerId);
+  grip.classList.add("dragging");document.body.classList.add("dragging");
+  for(const id of ["action-layer","outer-layer"]){
+    if($(id).getAnimations)$(id).getAnimations().forEach(a=>a.cancel());
+  }
+  moveTable(cx,g.y/1000);
+});
+grip.addEventListener("pointermove",e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const p=roomPoint(e);if(!p)return;
+  e.preventDefault();
+  moveTable(p.x-drag.dx,p.y-drag.dy);
+});
+grip.addEventListener("pointerup",e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const p=roomPoint(e);
+  if(p)moveTable(p.x-drag.dx,p.y-drag.dy);
+  finishDrag(e);
+});
+grip.addEventListener("pointercancel",e=>finishDrag(e,false));
+grip.addEventListener("lostpointercapture",e=>finishDrag(e,false));
+window.addEventListener("blur",()=>finishDrag(null,false));
+grip.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){grip.blur();return}
+  const moves={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+  const dir=moves[e.key];
+  if(!dir)return;
+  e.preventDefault();e.stopPropagation();
+  const v=show.read().values,step=e.shiftKey?.1:.025;
+  moveTable(v.tableX+step*dir[0],v.tableY+step*dir[1]);
+});
+$("reset").addEventListener("click",()=>{
+  finishDrag(null,false);
+  for(const id of ["action-layer","outer-layer"]){
+    if($(id).getAnimations)$(id).getAnimations().forEach(a=>a.cancel());
+  }
+  show.reset();
+  show.pause();
+});
+window.addEventListener("resize",()=>show.render());
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){
+    finishDrag(null,false);
+    show.pause();
+  }
+});
+if(!document.hidden)show.play();
+window.show = show;
+</script>
+</body>
+</html>

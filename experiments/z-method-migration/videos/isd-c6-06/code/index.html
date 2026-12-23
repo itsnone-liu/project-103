@@ -1,0 +1,1788 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§6.6 灵活性：一间房的多重身份</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f5f3ec}
+body{display:grid;place-items:center}
+canvas{display:block;width:min(100vw,177.7777778vh);height:auto;max-height:100vh;aspect-ratio:16/9}
+</style>
+</head>
+<body>
+<canvas id="stage" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+(()=>{
+const narr_starts = [0.0, 5.356, 9.947, 16.122, 21.481, 26.202, 28.942, 34.237, 39.212, 43.52, 48.476, 51.044, 54.665, 60.284, 65.689, 73.057, 78.333, 82.129, 88.409, 94.381, 99.949, 104.682, 108.118, 112.177, 117.22, 122.696, 125.57, 131.145, 137.754, 143.154, 149.329, 154.542, 159.389, 167.045, 173.094, 181.47, 186.455, 193.246, 201.402, 207.468, 212.737, 219.347, 225.799, 232.391, 237.93, 243.086, 247.587, 253.09, 257.954, 265.448, 270.765, 277.85, 283.806, 287.974, 294.269, 301.337, 308.511, 313.189, 317.633, 322.077, 327.351];
+const duration = 327.351;
+const fail=m=>{throw new Error("P103_ERROR: "+m)};
+const check=(v,m)=>{if(!v)fail(m)};
+check(narr_starts.length===60+1,"旁白锚点数量错误");
+check(narr_starts[0]===0,"首个锚点错误");
+check(narr_starts.every((v,i)=>Number.isFinite(v)&&(!i||v>narr_starts[i-1])),"旁白锚点必须严格递增");
+check(narr_starts[narr_starts.length-1]===duration&&duration===327.351,"时长不一致");
+Object.freeze(narr_starts);
+
+const freeze=o=>{
+  if(o&&typeof o==="object"){
+    Object.keys(o).forEach(k=>freeze(o[k]));
+    Object.freeze(o);
+  }
+  return o;
+};
+const FACT=freeze({
+  production:{duration:327.351,fps:24,w:1920,h:1080,textLimit:860,sentences:60},
+  principle:{
+    frequencies:["每天","每周","每季"],
+    costs:["翻床","铺床","挪桌"],makeBedMinutes:10,
+    priority:["最佳朝向","最完整的墙面"],discountMetaphor:"七折",
+    wall:"非承重隔墙",wallRooms:["儿童房","书房"],
+    research:["调整洞口","双面收纳界面"],
+    evidence:["比例底图","构造资料"],checks:["位置","净距","隔声"],
+    furniture:["折叠壁桌","滚轮柜","模块柜","布帘"],
+    renewalYears:10,renewalIsSchedule:false
+  },
+  family:{
+    code:"U120",members:4,childAge:12,grandmotherAge:72,
+    permanent:true,walker:"偶用",area:null,
+    room:{a:3.4,b:3.2,facing:"北向",dimensionOrientation:null},
+    childFacing:"南向",near:["公卫","玄关"],
+    baths:[["夫妇套间","主卫"],["祖母与孩子","公卫"]],
+    path:["玄关","老人房","公卫"],clearance:0.9,verified:false,
+    noStepRequired:true,tradeoff:4,
+    topics:["双卫分流","位置得失","声学与视线","无障碍路径","还原弹性"],
+    futures:["阅读室","客房"],storage:"行囊位"
+  },
+  example:{
+    room:{a:2.9,b:3.0,location:"东北角",facing:"北向窗",dimensionOrientation:null},
+    neighbor:"公卫紧邻西侧",partition:"与儿童房之间的隔墙可变",
+    unknown:["窗宽","门位","墙段长度"],
+    workDays:2,approximate:true,months:[3,4],defaultMode:"书房",
+    visitMode:"老人房",planA:["固定单人床","可移动工作桌"],
+    planB:["常态工作位","入住展开床"],
+    evidence:["比例底图","门窗定位","家具规格"],
+    envelopes:["床侧起身","椅子后退","柜门开启","房门通行"],
+    envelopeClearances:[null,null,null,null],
+    furnitureDimensions:null,furnitureFootprints:null,actualMoveDistances:null,
+    exactLayout:null,verified:false,methodChapter:3
+  },
+  drawing:{
+    roomPixelsPerMeter:110,
+    clearancePixelsPerMeter:300,
+    rulerDivisions:9,
+    annualTicks:12,
+    // 图标动作使用独立的局部坐标，不属于房间的米制比例图。
+    glyphMotion:{
+      hingeLength:154,hingeAngle:Math.PI/2,
+      rollingTravel:94,deskTravel:88,chairTravel:62,
+      moduleTravel:69,curtainSpan:178,
+      openingTravel:40,shirtTravel:380
+    }
+  }
+});
+const A=FACT.principle,B=FACT.family,E=FACT.example,D=FACT.drawing,M=D.glyphMotion;
+const eq=(a,b)=>Math.abs(a-b)<1e-8;
+check(FACT.production.sentences+1===narr_starts.length,"句数不符");
+check(FACT.production.w===1920&&FACT.production.h===1080&&FACT.production.fps===24,"视频规格错误");
+check(FACT.production.duration===duration&&FACT.production.textLimit===860,"渲染口径错误");
+check(A.makeBedMinutes===10&&A.frequencies.join("/")==="每天/每周/每季","时间参数错误");
+check(A.costs.length===3&&A.checks.length===3&&A.evidence.length===2&&A.furniture.length===4,"设计条件缺失");
+check(A.renewalYears===10&&!A.renewalIsSchedule&&A.discountMetaphor==="七折","比喻口径错误");
+check(B.code==="U120"&&B.members===4&&B.childAge===12&&B.grandmotherAge===72&&B.permanent&&B.walker==="偶用","家庭条件错误");
+check(B.area===null&&B.room.a===3.4&&B.room.b===3.2&&B.room.facing==="北向"&&B.room.dimensionOrientation===null,"U120房间参数错误");
+check(B.childFacing==="南向"&&B.near.join("/")==="公卫/玄关"&&B.topics.length===5&&B.tradeoff===4,"U120关系错误");
+check(B.path.join("—")==="玄关—老人房—公卫"&&B.clearance===0.9&&!B.verified&&B.noStepRequired,"路径核验条件错误");
+check(E.room.a===2.9&&E.room.b===3.0&&E.room.location==="东北角"&&E.room.facing==="北向窗","例题尺寸或方位错误");
+check(E.room.dimensionOrientation===null&&E.unknown.length===3&&!E.verified&&E.exactLayout===null,"例题未知条件不应补设");
+check(E.workDays===2&&E.approximate&&E.months[0]===3&&E.months[1]===4,"使用周期错误");
+check(E.evidence.length===3&&E.envelopes.length===4&&E.envelopeClearances.every(v=>v===null),"包络条件错误");
+check(E.furnitureDimensions===null&&E.furnitureFootprints===null&&E.actualMoveDistances===null,"不得虚构家具尺寸、面积或位移");
+check(D.roomPixelsPerMeter===110&&D.clearancePixelsPerMeter===300&&D.rulerDivisions===9&&D.annualTicks===12,"图形基准错误");
+for(const room of [B.room,E.room]){
+  const w=room.a*D.roomPixelsPerMeter,h=room.b*D.roomPixelsPerMeter;
+  check(eq(w/h,room.a/room.b)&&eq(w*h,room.a*room.b*D.roomPixelsPerMeter**2),"房间比例或面积失真");
+  check(w<=400&&h<=365&&w>0&&h>0,"房间尺度越界");
+}
+check(eq(B.clearance*D.clearancePixelsPerMeter,270)&&eq(B.clearance/D.rulerDivisions,0.1),"净宽标尺错误");
+check(eq(M.hingeAngle,Math.PI/2)&&M.hingeLength===154&&M.rollingTravel===94&&M.deskTravel===88&&M.chairTravel===62&&M.moduleTravel===69&&M.curtainSpan===178&&M.openingTravel===40&&M.shirtTravel===380,"动作图标参数错误");
+check(Object.values(M).every(v=>Number.isFinite(v)&&v>0&&v<=400),"图标动作越界");
+check(Object.isFrozen(FACT)&&Object.isFrozen(E.room)&&Object.isFrozen(M),"常量未冻结");
+
+const canvas=document.getElementById("stage");
+check(canvas&&canvas.width===1920&&canvas.height===1080,"画布规格错误");
+const g=canvas.getContext("2d");
+check(!!g,"Canvas 2D 不可用");
+
+const C=freeze({
+  bg:"#F5F3EC",paper:"#FFFEFA",ink:"#173C3F",muted:"#587173",
+  teal:"#087F75",deep:"#105650",mint:"#D9EEE6",pale:"#EDF6F0",
+  gold:"#F2BD61",sand:"#FAEACB",rust:"#BB5638",peach:"#FAE4D7",
+  sky:"#DCECF1",blue:"#416F84",line:"#CCDBD5",light:"#E7ECE4",
+  hair:"#A1BBB2",white:"#FFFFFF",wood:"#E6B675",wood2:"#C8874F",
+  shadow:"#E3E7DE",dark:"#143F42",dark2:"#215356",night:"#274D62",
+  skin:"#F3C8A0",hairDark:"#344B4E",grey:"#CBD4CE"
+});
+const K=C.ink,T=C.teal,O=C.rust,W=C.paper;
+const PI=Math.PI,TAU=2*PI;
+const font='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC","Heiti SC","WenQuanYi Micro Hei",system-ui,sans-serif';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=v=>{v=clamp(v);return v*v*(3-2*v)};
+const mix=(a,b,q)=>a+(b-a)*q;
+let time=0,n=1,local=0,progress=0;
+const cue=(i,delay=0,span=1)=>ease((time-narr_starts[i-1]-delay)/span);
+const phase=(a=0,b=1)=>ease((progress-a)/(b-a));
+const arch=(p)=>Math.sin(PI*clamp(p));
+const fmt=v=>v.toFixed(1);
+const two=v=>String(v).padStart(2,"0");
+
+function state(fn){g.save();fn();g.restore()}
+function at(x,y,s,fn,angle=0){
+  state(()=>{g.translate(x,y);g.scale(s,s);g.rotate(angle);fn()});
+}
+function alpha(a,fn){state(()=>{g.globalAlpha*=clamp(a);fn()})}
+function dash(fn,pattern=[10,9]){state(()=>{g.setLineDash(pattern);fn()})}
+function shape(d,fill,stroke=K,w=4){
+  const p=new Path2D(d);
+  if(fill){g.fillStyle=fill;g.fill(p)}
+  if(stroke&&w>0){g.strokeStyle=stroke;g.lineWidth=w;g.stroke(p)}
+}
+function rect(x,y,w,h,r,fill,stroke=null,lw=2){
+  r=Math.max(0,Math.min(r,Math.abs(w)/2,Math.abs(h)/2));
+  g.beginPath();g.moveTo(x+r,y);g.lineTo(x+w-r,y);
+  g.quadraticCurveTo(x+w,y,x+w,y+r);g.lineTo(x+w,y+h-r);
+  g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);g.lineTo(x+r,y+h);
+  g.quadraticCurveTo(x,y+h,x,y+h-r);g.lineTo(x,y+r);
+  g.quadraticCurveTo(x,y,x+r,y);g.closePath();
+  if(fill){g.fillStyle=fill;g.fill()}
+  if(stroke){g.lineWidth=lw;g.strokeStyle=stroke;g.stroke()}
+}
+function circle(x,y,r,fill,stroke=null,lw=3){
+  g.beginPath();g.arc(x,y,r,0,TAU);
+  if(fill){g.fillStyle=fill;g.fill()}
+  if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke()}
+}
+function ellipse(x,y,rx,ry,fill,stroke=null,w=3){
+  g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);
+  if(fill){g.fillStyle=fill;g.fill()}
+  if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.stroke()}
+}
+function line(x,y,a,b,col=K,w=4){
+  g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.strokeStyle=col;g.lineWidth=w;g.stroke();
+}
+function poly(pts,fill,stroke=K,w=4,close=true){
+  g.beginPath();g.moveTo(pts[0],pts[1]);
+  for(let i=2;i<pts.length;i+=2)g.lineTo(pts[i],pts[i+1]);
+  if(close)g.closePath();
+  if(fill){g.fillStyle=fill;g.fill()}
+  if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.stroke()}
+}
+function arc(x,y,r,a,b,col=K,w=4,cc=false){
+  g.beginPath();g.arc(x,y,r,a,b,cc);g.strokeStyle=col;g.lineWidth=w;g.stroke();
+}
+function text(s,x,y,size=32,col=K,weight=650,align="center",max=1700){
+  g.font=weight+" "+size+"px "+font;
+  g.fillStyle=col;g.textAlign=align;g.textBaseline="middle";
+  g.fillText(String(s),x,y,max);
+}
+function measure(s,size=32,weight=650){
+  g.font=weight+" "+size+"px "+font;return g.measureText(s).width;
+}
+function pill(s,x,y,size=27,fill=C.mint,col=T,pad=22,max=1500){
+  const tw=Math.min(measure(s,size,700),max);
+  const w=tw+2*pad,h=size+24;
+  rect(x-w/2,y-h/2,w,h,h/2,fill);
+  text(s,x,y-1,size,col,700,"center",max);
+  return w;
+}
+function panel(x,y,w,h,fill=W,edge=C.line,dotted=false,r=27){
+  rect(x,y+6,w,h,r,"rgba(35,67,60,.055)");
+  rect(x,y,w,h,r,fill);
+  if(edge){
+    if(dotted)dash(()=>rect(x,y,w,h,r,null,edge,2.6),[10,9]);
+    else rect(x,y,w,h,r,null,edge,2);
+  }
+}
+function arrow(x,y,a,b,col=T,w=4,dotted=false,head=15){
+  const ang=Math.atan2(b-y,a-x);
+  const ex=a-head*.75*Math.cos(ang),ey=b-head*.75*Math.sin(ang);
+  if(dotted)dash(()=>line(x,y,ex,ey,col,w),[10,10]);else line(x,y,ex,ey,col,w);
+  poly([a,b,a-head*Math.cos(ang-.55),b-head*Math.sin(ang-.55),a-head*Math.cos(ang+.55),b-head*Math.sin(ang+.55)],col,col,2);
+}
+function question(x,y,r=30,fill=C.peach,col=O){
+  circle(x,y,r,fill);text("?",x,y-2,r*1.4,col,800);
+}
+function checkMark(x,y,r=20,col=T){
+  circle(x,y,r,col);
+  poly([x-r*.48,y,x-r*.12,y+r*.37,x+r*.5,y-r*.4],null,W,3.4,false);
+}
+function cross(x,y,r=20,col=O){
+  circle(x,y,r,col);
+  line(x-r*.4,y-r*.4,x+r*.4,y+r*.4,W,3);
+  line(x+r*.4,y-r*.4,x-r*.4,y+r*.4,W,3);
+}
+function ground(x,y,w=100){
+  ellipse(x,y,w,8,"rgba(24,61,62,.10)");
+}
+function spark(x,y,r=12,col=C.gold){
+  poly([x,y-r,x+r*.24,y-r*.24,x+r,y,x+r*.24,y+r*.24,x,y+r,x-r*.24,y+r*.24,x-r,y,x-r*.24,y-r*.24],col,null);
+}
+function dots(x,y,w,h,col="#DAE5DE",step=24){
+  state(()=>{
+    g.fillStyle=col;
+    for(let i=x;i<=x+w;i+=step)for(let j=y;j<=y+h;j+=step)g.fillRect(i,j,2,2);
+  });
+}
+function bracket(x,y,w,h,col=C.hair){
+  const a=18;
+  for(const [xx,yy,dx,dy] of [[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]]){
+    line(xx,yy,xx+a*dx,yy,col,2.5);line(xx,yy,xx,yy+a*dy,col,2.5);
+  }
+}
+function tinyBook(x,y,w,h,fill,ang=0){
+  at(x,y,1,()=>{
+    rect(0,-h,w,h,2,fill,K,2.6);
+    line(4,-h+8,w-4,-h+8,K,1.8);
+  },ang);
+}
+function sun(x=0,y=0,r=44,v=0){
+  circle(x,y,r,C.gold,K,4);
+  for(let i=0;i<10;i++){
+    const a=i*TAU/10+v*.25;
+    line(x+Math.cos(a)*(r+10),y+Math.sin(a)*(r+10),
+         x+Math.cos(a)*(r+24),y+Math.sin(a)*(r+24),C.wood2,5);
+  }
+}
+function moon(x=0,y=0,r=68){
+  at(x,y,r/68,()=>{
+    shape("M 27 -65 A 68 68 0 1 0 65 25 A 63 63 0 0 1 27 -65 Z",C.gold,K,4);
+    spark(65,-45,16,C.gold);spark(86,-4,9,C.gold);
+  });
+}
+function walker(v=0){
+  ground(0,84,85);
+  poly([-68,65,-49,-54,-15,-54],null,K,7,false);
+  poly([68,65,49,-54,15,-54],null,K,7,false);
+  line(-44,-23,44,-23,T,7);line(-56,16,56,16,T,7);
+  line(-51,-56,-19,-56,C.wood2,12);line(19,-56,51,-56,C.wood2,12);
+  circle(-68,69,11,W,K,5);circle(68,69,11,W,K,5);
+  line(-30,-22,-35,71,K,5);line(30,-22,35,71,K,5);
+  line(-42,72,-28,72,T,6);line(28,72,42,72,T,6);
+}
+function person(type,x,y,s=1,highlight=false){
+  at(x,y,s,()=>{
+    const old=type==="grandma",kid=type==="child",female=old||type==="woman";
+    const hair=old?"#ADC2BF":type==="woman"?"#715445":C.hairDark;
+    const shirt=old?C.teal:kid?C.gold:type==="woman"?"#DC8B68":C.blue;
+    const bg=old?C.mint:kid?C.sand:type==="woman"?C.peach:C.sky;
+    circle(0,0,90,bg,highlight?T:null,4);
+    state(()=>{
+      g.beginPath();g.arc(0,0,88.5,0,TAU);g.clip();
+      if(female)ellipse(0,-24,49,53,hair,K,3);
+      if(old)circle(25,-60,23,hair,K,3.5);
+      shape("M -75 99 L -70 72 Q -66 37 -19 32 L 19 32 Q 65 38 70 72 L 75 99 Z",shirt,K,3.6);
+      rect(-15,18,30,33,11,C.skin,K,3);
+      if(old)shape("M -33 35 L 0 63 L 33 35 L 24 54 L 0 73 L -24 54 Z",W,K,2);
+      if(type==="man")shape("M -28 35 L -4 53 L -17 66 L -38 40 Z M 28 35 L 4 53 L 17 66 L 38 40 Z",W,K,2);
+      circle(-39,-6,9,C.skin,K,3);circle(39,-6,9,C.skin,K,3);
+      rect(-39,-58,78,91,33,C.skin,K,3.4);
+      if(old){
+        shape("M -40 -21 Q -53 -61 -10 -70 Q 32 -76 43 -38 L 40 -18 Q 25 -37 9 -44 Q -9 -27 -40 -21 Z",hair,K,3.5);
+        line(-27,5,-20,8,"#B67D5D",2);line(20,8,27,5,"#B67D5D",2);
+      }else if(kid){
+        shape("M -40 -25 Q -53 -55 -26 -62 L -25 -77 L -7 -68 Q 30 -80 42 -41 L 39 -20 L 21 -36 L 6 -27 L -3 -39 L -23 -26 L -27 -34 Z",hair,K,3.5);
+      }else{
+        shape("M -40 -21 Q -51 -52 -22 -65 Q 22 -81 42 -44 L 40 -17 L 26 -40 Q 4 -29 -17 -35 L -31 -24 Z",hair,K,3.5);
+      }
+      if(old||type==="man"){
+        circle(-17,-7,12,null,K,2.5);circle(17,-7,12,null,K,2.5);
+        line(-5,-8,5,-8,K,2.5);
+      }
+      circle(-17,-7,2.7,K);circle(17,-7,2.7,K);
+      arc(0,6,10,.25*PI,.75*PI,K,2.6);
+      if(kid){circle(-25,5,4,"#EBA47E");circle(25,5,4,"#EBA47E")}
+    });
+  });
+}
+function drawDesk(v=0,wheels=false){
+  ground(0,87,110);
+  for(const x of [-84,75]){
+    rect(x,24,12,55,3,C.wood2,K,3.5);
+    if(wheels){
+      line(x+6,79,x+6,84,K,3);
+      circle(x+6,86,6,W,K,3);
+    }
+  }
+  rect(-102,12,204,15,5,C.wood,K,4);
+  rect(-74,-49,87,54,6,C.night,K,4);
+  rect(-67,-42,73,39,3,C.sky);
+  line(-59,-30,-30,-30,C.teal,3);line(-59,-20,-17,-20,C.teal,3);
+  line(-59,-10,-41,-10,C.blue,2);
+  rect(-29,4,12,8,1,K);
+  rect(-80,7,101,5,2,C.blue,K,2);
+  line(71,10,49,-26,K,5);
+  line(49,-26,75,-56,K,5);
+  circle(49,-26,5,C.gold,K,2);
+  shape("M 74 -59 Q 93 -63 97 -42 L 63 -34 Q 60 -51 74 -59 Z",C.gold,K,3.5);
+  rect(54,6,36,6,3,C.wood2,K,2);
+  rect(27,-9,18,20,4,W,K,2.7);
+  arc(45,0,6,-PI/2,PI/2,K,2.4);
+  if(v>0)alpha(v,()=>poly([65,-31,96,-38,102,9,50,9],"rgba(242,189,97,.22)",null));
+}
+function drawBed(v=0){
+  ground(0,83,112);
+  rect(-104,-45,16,115,5,C.wood,K,4);
+  rect(92,13,14,59,4,C.wood,K,4);
+  rect(-94,30,190,23,4,C.wood,K,4);
+  rect(-86,53,12,26,2,C.wood2,K,3);
+  rect(73,53,12,26,2,C.wood2,K,3);
+  rect(-89,-2,181,34,12,W,K,4);
+  rect(-82,-23,59,22,10,W,K,3.5);
+  const start=20-48*v;
+  shape(`M ${start} -11 Q ${start} -17 ${start+11} -17 L 78 -17 Q 93 -16 93 0 L 93 31 L ${start} 31 Z`,C.mint,K,3.5);
+  line(start+13,-12,start+13,26,T,3);
+  for(let i=0;i<3;i++)line(63+i*8,-11,63+i*8,25,"#80B9AD",2);
+}
+function foldBed(v){
+  const L=M.hingeLength;
+  ground(0,86,108);
+  rect(-108,-92,39,169,3,C.wood,K,4);
+  line(-99,-81,-99,66,C.wood2,3);
+  rect(-111,70,205,10,3,C.wood2,K,3);
+  at(-71,68,1,()=>{
+    rect(0,-11,L,12,3,C.wood,K,3.5);
+    rect(0,-32,L,21,6,C.mint,K,3.5);
+    rect(5,-42,44,11,5,W,K,2.5);
+    line(57,-30,57,-14,T,3);
+    line(64,-30,64,-14,T,2);
+    line(L-13,0,L-13,10,K,4);
+  },-M.hingeAngle*(1-v));
+  circle(-71,68,8,C.gold,K,3);
+  dash(()=>arc(-71,68,L,-PI/2,0,O,2.5),[6,7]);
+  if(v<.95){
+    const a=-PI/2+PI/2*(v+.045);
+    const x=-71+Math.cos(a)*L,y=68+Math.sin(a)*L;
+    circle(x,y,5,O);
+  }
+}
+function bookcase(storage=false){
+  ground(0,91,86);
+  rect(-78,-86,156,170,5,C.wood,K,4);
+  rect(-67,-75,134,148,2,storage?C.pale:W,K,3);
+  if(storage){
+    line(-53,-53,53,-53,K,4);
+    drawShirt(0,-10,.8);
+    rect(-65,39,130,33,2,C.mint,K,2.5);
+    rect(-17,50,34,5,2,T);
+  }else{
+    for(let j=0;j<3;j++){
+      const y=-27+j*48;
+      line(-66,y,66,y,K,3.5);
+      const colors=[C.teal,C.gold,C.blue,C.wood2,C.mint];
+      for(let i=0;i<5;i++){
+        tinyBook(-57+i*20,y-2,15,26+((i+j*2)%3)*6,colors[(i+j)%5],i===4?-.12:0);
+      }
+    }
+  }
+  rect(-69,84,13,7,2,K);rect(56,84,13,7,2,K);
+}
+function drawShirt(x,y,s=1){
+  at(x,y,s,()=>{
+    shape("M 0 -52 Q 0 -63 9 -62 Q 19 -58 9 -49 L 1 -42",null,K,3);
+    poly([-37,-20,0,-43,37,-20],null,K,3,false);
+    shape("M -16 -35 Q 0 -19 16 -35 L 48 -18 L 35 4 L 24 -3 L 24 40 L -24 40 L -24 -3 L -35 4 L -48 -18 Z",C.gold,K,3.5);
+    line(-15,-29,0,-16,T,2.5);line(0,-16,15,-29,T,2.5);
+  });
+}
+function suitcase(){
+  ground(0,78,92);
+  rect(-32,-68,64,38,10,null,K,7);
+  rect(-87,-44,174,112,16,C.wood,K,4);
+  rect(-73,-31,146,86,10,"#F3CD92",K,2.5);
+  rect(-56,-45,12,114,3,C.wood2,K,2.5);
+  rect(44,-45,12,114,3,C.wood2,K,2.5);
+  rect(-16,-46,32,15,4,C.gold,K,3);
+  rect(-20,0,40,23,4,W,K,2.8);
+  line(-11,10,11,10,T,2.5);
+  circle(-60,72,6,K);circle(60,72,6,K);
+}
+function wall(v=0){
+  ground(0,83,110);
+  rect(-96,-73,192,146,4,C.sand,K,4);
+  for(let j=0;j<4;j++){
+    const y=-72+j*36;
+    if(j)line(-95,y,95,y,K,2.5);
+    for(let x=-96+(j%2?32:64);x<95;x+=64)line(x,y,x,y+36,K,2.5);
+  }
+  if(v>0){
+    const w=36+M.openingTravel*v;
+    rect(-w/2,-25,w,100,0,W,K,3.5);
+    dash(()=>rect(-w/2-7,-32,w+14,107,1,null,O,3),[6,6]);
+  }
+}
+function wallDesk(v){
+  ground(0,84,99);
+  rect(-91,-86,16,164,3,C.wood,K,4);
+  rect(-75,-61,58,13,2,C.wood,K,3);
+  tinyBook(-66,-61,12,26,C.gold);tinyBook(-50,-61,13,22,C.teal);
+  const a=-PI/2*(1-v),len=137;
+  at(-70,29,1,()=>{
+    rect(0,-12,len,13,3,C.wood,K,3.5);
+    line(14,2,58,2,K,4);
+    line(58,2,13,32*v,T,4);
+  },a);
+  circle(-70,29,7,C.gold,K,3);
+  dash(()=>arc(-70,29,len,-PI/2,0,O,2.5),[5,7]);
+}
+function rolling(v){
+  const dx=(v-.5)*M.rollingTravel;
+  ground(dx,74,63);
+  at(dx,0,1,()=>{
+    rect(-50,-55,100,112,5,C.wood,K,4);
+    for(let i=0;i<3;i++){
+      rect(-43,-48+i*34,86,29,3,i===0?C.mint:W,K,2.6);
+      line(-10,-35+i*34,10,-35+i*34,T,3);
+    }
+    circle(-32,65,8,W,K,3);circle(32,65,8,W,K,3);
+  });
+  arrow(-92,-76,92,-76,O,3.5,true,12);
+}
+function modules(v){
+  for(let i=0;i<3;i++){
+    const x=(i-1)*61+(i===0?-1:i===2?1:0)*M.moduleTravel*(1-v)*.55;
+    const y=26-(1-v)*(i===1?63:0);
+    at(x,y,1,()=>{
+      rect(-28,-56,56,115,3,C.wood,K,3);
+      rect(-22,-49,44,45,1,C.pale,K,2.5);
+      rect(-22,3,44,48,1,W,K,2.5);
+      tinyBook(-16,48,10,25,C.teal);tinyBook(-3,48,11,34,C.gold);
+    });
+  }
+  dash(()=>rect(-95,-37,190,129,5,null,T,2.5),[6,6]);
+}
+function curtain(v){
+  const span=M.curtainSpan;
+  line(-105,-75,105,-75,K,6);
+  circle(-106,-75,6,C.gold,K,2);circle(106,-75,6,C.gold,K,2);
+  const w=25+(span/2-25)*v;
+  for(const side of [-1,1]){
+    at(side*span/2,-67,1,()=>{
+      g.scale(-side,1);
+      const steps=6,dx=w/steps;
+      let d="M 0 0 ";
+      for(let j=0;j<steps;j++)d+=`Q ${j*dx+dx/2} -8 ${(j+1)*dx} 0 `;
+      d+=`L ${w} 145 `;
+      for(let j=steps;j>0;j--)d+=`Q ${j*dx-dx/2} 153 ${(j-1)*dx} 145 `;
+      d+="Z";
+      shape(d,C.mint,K,3);
+      for(let j=1;j<steps;j++){
+        const xx=j*dx;
+        line(xx,3,xx+(j%2?2:-2),143,"#73B2A6",2);
+      }
+      for(let j=0;j<=steps;j+=2)circle(j*dx,-5,4,W,K,2);
+    });
+  }
+}
+function drawCalendar(kind,v=0){
+  ground(0,83,88);
+  rect(-83,-69,166,145,13,W,K,4);
+  rect(-83,-69,166,40,10,C.teal,K,4);
+  rect(-82,-42,164,11,0,C.teal);
+  for(const x of [-49,49]){
+    rect(x-6,-84,12,33,6,C.gold,K,3);
+  }
+  if(kind){
+    text(kind,0,17,65,K,750);
+  }else{
+    for(let j=0;j<3;j++)for(let i=0;i<4;i++){
+      const on=j*4+i===Math.round(v*11);
+      rect(-63+i*34,-14+j*26,23,16,3,on?C.gold:C.mint);
+    }
+  }
+}
+function clock(v=0){
+  circle(0,0,77,W,K,5);
+  circle(0,0,65,C.pale);
+  for(let i=0;i<12;i++){
+    const a=i*TAU/12;
+    line(Math.cos(a)*55,Math.sin(a)*55,Math.cos(a)*63,Math.sin(a)*63,K,3);
+  }
+  const a=-PI/2+v*PI*.85;
+  line(0,0,Math.cos(a)*45,Math.sin(a)*45,T,6);
+  line(0,0,-26,-21,K,7);circle(0,0,6,C.gold,K,2);
+}
+function basin(){
+  ground(0,82,88);
+  rect(-68,21,136,58,5,C.mint,K,4);
+  line(0,23,0,76,K,3);
+  circle(-12,42,3,K);circle(12,42,3,K);
+  shape("M -90 -9 L 90 -9 Q 85 24 59 25 L -59 25 Q -85 24 -90 -9 Z",W,K,4);
+  shape("M -12 -12 L -12 -43 Q -12 -63 10 -63 Q 30 -63 30 -43 L 30 -37",null,K,8);
+  line(20,-37,39,-37,T,5);
+  shape("M 29 -28 Q 15 -12 29 -9 Q 43 -12 29 -28 Z",C.sky,C.blue,2);
+  rect(-67,-39,24,28,4,C.gold,K,3);
+  line(-55,-40,-55,-49,K,3);line(-56,-49,-43,-49,K,3);
+}
+function door(v=0){
+  ground(0,85,97);
+  rect(-67,-91,134,171,3,C.wood,K,4);
+  rect(-54,-80,108,160,1,C.pale,K,3);
+  const x=47-53*v;
+  poly([-53,-78,x,-69-12*v,x,76-15*v,-53,79],C.wood,K,3);
+  poly([-39,-58,x-12,-52-8*v,x-12,17,-39,22],null,C.wood2,2.5);
+  circle(x-14,8,5,C.gold,K,2.5);
+  line(-88,81,88,81,K,4);
+}
+function house(){
+  ground(0,84,98);
+  poly([-87,-15,0,-87,87,-15,87,76,-87,76],W,K,4);
+  poly([-103,-11,0,-98,103,-11,91,0,0,-75,-91,0],C.teal,K,4);
+  rect(-65,2,46,39,3,C.sky,K,3);
+  line(-42,2,-42,41,K,2.5);line(-65,21,-19,21,K,2.5);
+  rect(11,-8,49,84,2,C.wood,K,3);
+  circle(48,34,4,K);
+}
+function windowIcon(){
+  rect(-81,-78,162,156,3,C.wood,K,4);
+  rect(-70,-67,140,134,2,C.sky,K,3);
+  circle(40,-37,17,C.gold);
+  shape("M -65 40 L -20 2 L 8 25 L 33 4 L 65 36 L 65 62 L -65 62 Z","#9BCBBC",null);
+  line(0,-65,0,66,K,5);line(-68,0,68,0,K,5);
+  rect(-92,75,184,10,2,C.wood,K,3);
+}
+function blueprint(){
+  at(0,0,1,()=>{
+    rect(-77,-87,154,174,6,C.sky,K,4);
+    rect(-61,-69,122,124,0,null,C.blue,3);
+    poly([-61,-16,-8,-16,-8,-69],null,C.blue,3,false);
+    poly([-8,55,-8,18,61,18],null,C.blue,3,false);
+    line(11,-44,47,-44,C.blue,3);line(11,-32,36,-32,C.blue,3);
+    line(-48,68,39,68,C.blue,3);
+    at(41,12,1,()=>{
+      rect(-7,-64,14,115,3,C.gold,K,3);
+      poly([-7,51,7,51,0,68],C.wood,K,2.5);
+    },.58);
+  },-.08);
+}
+function docs(){
+  rect(-55,-81,132,160,6,C.mint,K,3);
+  rect(-75,-67,132,151,6,W,K,4);
+  rect(-55,-46,52,11,3,T);
+  for(let i=0;i<4;i++)line(-55,-17+i*21,36-(i%2)*20,-17+i*21,C.hair,4);
+  circle(47,49,29,C.gold,K,3);
+  poly([34,50,44,60,62,38],null,K,4,false);
+}
+function cup(){
+  ground(-6,72,87);
+  ellipse(-8,56,87,14,C.mint,K,3.5);
+  shape("M -66 -22 L 43 -22 L 34 33 Q 30 52 -8 52 Q -47 52 -56 33 Z",W,K,4);
+  shape("M 42 -12 Q 85 -24 77 7 Q 72 28 38 28",null,K,7);
+  ellipse(-12,-23,55,11,C.wood2,K,3);
+  for(let i=-1;i<=1;i++){
+    const x=i*25-10;
+    shape(`M ${x} -42 C ${x-15} -55 ${x+15} -66 ${x} -81`,null,T,4);
+  }
+}
+function speaker(v=0){
+  poly([-80,-25,-43,-25,0,-64,0,64,-43,25,-80,25],C.teal,K,4);
+  rect(-82,-25,21,50,4,C.mint,K,3);
+  for(let i=0;i<3;i++)alpha(.4+.6*clamp(v*3-i+.5),()=>{
+    arc(0,0,27+i*23,-.8,.8,i===2?O:K,4);
+  });
+}
+function eye(){
+  shape("M -99 0 Q 0 -105 99 0 Q 0 105 -99 0 Z",W,K,4);
+  circle(0,0,40,C.mint,K,4);circle(0,0,21,T,K,3);circle(8,-8,7,W);
+}
+function chair(){
+  ground(0,84,70);
+  rect(-43,-80,84,78,19,C.mint,K,4);
+  line(-1,-2,-1,16,K,8);
+  rect(-51,10,101,21,8,C.teal,K,4);
+  line(0,31,0,62,K,8);
+  line(-44,71,0,59,K,5);line(0,59,44,71,K,5);
+  circle(-46,75,6,W,K,3);circle(46,75,6,W,K,3);
+  line(-58,-10,-58,18,K,5);line(-58,-10,-34,-10,K,5);
+  line(58,-10,58,18,K,5);line(58,-10,34,-10,K,5);
+}
+function lamp(v){
+  ground(0,78,80);
+  if(v>0)alpha(v,()=>poly([-34,-18,31,-18,96,66,-100,66],"rgba(242,189,97,.38)",null));
+  line(-4,-2,-4,62,K,7);
+  rect(-44,61,80,13,6,C.wood,K,3.5);
+  poly([-30,-73,24,-73,52,-9,-58,-9],C.gold,K,4);
+  arc(-3,-7,12,0,PI,K,3);
+  line(35,-7,35,22,K,2.5);circle(35,25,4,T);
+}
+function camera(){
+  rect(-91,-56,130,112,16,C.teal,K,4);
+  poly([39,-25,93,-54,93,54,39,25],C.mint,K,4);
+  circle(-24,-10,19,C.sand,K,3);
+  shape("M -59 35 Q -51 4 -25 4 Q 4 4 10 35 Z",W,K,3);
+}
+function books(){
+  ground(0,76,92);
+  for(let i=0;i<3;i++){
+    const x=-82+(i%2)*14,y=40-i*32;
+    rect(x,y,154,29,7,[C.teal,C.gold,C.blue][i],K,3);
+    rect(x+9,y+5,138,18,3,W,K,2);
+    line(x+19,y+14,x+120,y+14,C.hair,2);
+  }
+  shape("M -68 -31 Q -32 -56 0 -33 Q 36 -56 68 -31 L 68 -2 Q 34 -21 0 -3 Q -34 -21 -68 -2 Z",W,K,3.5);
+  line(0,-31,0,-4,T,3);
+}
+function fixture(v=0){
+  rect(-88,-79,31,158,4,C.sand,K,4);
+  for(let i=0;i<4;i++)line(-85,-54+i*37,-60,-67+i*37,C.wood2,2.5);
+  const d=35*v;
+  at(d,0,1,()=>{
+    rect(-58,-43,23,86,6,C.mint,K,4);
+    shape("M -36 -27 L 36 -27 Q 67 -27 67 3 Q 67 33 38 33 L -36 33",null,K,12);
+    shape("M -36 -27 L 36 -27 Q 67 -27 67 3 Q 67 33 38 33 L -36 33",null,C.teal,6);
+    for(const y of [-31,31]){
+      circle(-46,y,5,W,K,2);
+      line(-50,y,-42,y,K,2);
+    }
+  });
+  if(v>.1)arrow(-33,-66,22,-66,O,3.5,true,12);
+}
+function kitchen(){
+  ground(0,84,107);
+  rect(-94,8,188,70,4,C.mint,K,4);
+  rect(-100,-4,200,14,3,C.wood,K,4);
+  line(-30,10,-30,77,K,3);line(36,10,36,77,K,3);
+  line(-76,26,-48,26,T,3);line(-11,26,16,26,T,3);
+  rect(48,25,33,35,3,C.night,K,3);
+  rect(-74,-49,83,43,9,C.sky,K,4);
+  line(-85,-36,-74,-36,K,5);line(9,-36,22,-36,K,5);
+  rect(-81,-58,98,9,5,W,K,3);
+  rect(-43,-68,23,10,4,C.gold,K,3);
+  shape("M 45 -7 L 45 -54 Q 45 -74 64 -74 Q 82 -74 82 -50",null,K,6);
+}
+function washer(){
+  ground(0,85,86);
+  rect(-72,-86,144,168,12,W,K,4);
+  rect(-71,-85,142,39,8,C.mint,K,3);
+  rect(-59,-75,48,19,3,W,K,2.5);
+  circle(47,-65,10,C.gold,K,3);
+  circle(0,15,49,C.sky,K,5);
+  circle(0,15,39,C.blue,K,3);
+  shape("M -34 17 Q -20 0 0 17 Q 19 34 35 14 A 35 35 0 0 1 -34 17 Z",C.mint,null);
+}
+function toy(){
+  ground(0,82,102);
+  rect(-86,11,76,65,4,C.gold,K,4);
+  circle(-48,43,18,W,K,3);
+  rect(-10,-21,75,97,5,C.mint,K,4);
+  poly([-22,-21,28,-72,77,-21],C.wood2,K,4);
+  rect(11,26,33,50,3,W,K,3);
+  circle(75,49,28,C.peach,K,4);
+  arc(77,49,19,.2,3.6,O,3);
+}
+function icon(key,x,y,s=1,v=0){
+  at(x,y,s,()=>{
+    switch(key){
+      case "desk":drawDesk(v);break;
+      case "mobileDesk":drawDesk(v,true);break;
+      case "bed":drawBed(v);break;
+      case "fold":foldBed(v);break;
+      case "shelf":bookcase();break;
+      case "storage":bookcase(true);break;
+      case "shirt":drawShirt(0,8,1.5);break;
+      case "case":suitcase();break;
+      case "wall":wall(v);break;
+      case "wallDesk":wallDesk(v);break;
+      case "rolling":rolling(v);break;
+      case "modules":modules(v);break;
+      case "curtain":curtain(v);break;
+      case "calendar":drawCalendar("",v);break;
+      case "day":drawCalendar("日");break;
+      case "week":drawCalendar("周");break;
+      case "season":drawCalendar("季");break;
+      case "year":drawCalendar("年");break;
+      case "clock":clock(v);break;
+      case "sun":sun(0,0,47,v);break;
+      case "moon":moon();break;
+      case "walker":walker(v);break;
+      case "basin":basin();break;
+      case "door":door(v);break;
+      case "house":house();break;
+      case "window":windowIcon();break;
+      case "blueprint":blueprint();break;
+      case "docs":docs();break;
+      case "cup":cup();break;
+      case "speaker":speaker(v);break;
+      case "eye":eye();break;
+      case "chair":chair();break;
+      case "lamp":lamp(v);break;
+      case "camera":camera();break;
+      case "books":books();break;
+      case "fixture":fixture(v);break;
+      case "kitchen":kitchen();break;
+      case "washer":washer();break;
+      case "toy":toy();break;
+      case "man":case "woman":case "grandma":case "child":person(key,0,0,1,v>.5);break;
+      default:fail("未知图标 "+key);
+    }
+  });
+}
+function halo(key,x,y,r=122,v=0,bg=C.pale){
+  circle(x,y,r,bg);
+  arc(x,y,r+9,-PI*.38,-PI*.10,T,2);
+  circle(x+Math.cos(-PI*.1)*(r+9),y+Math.sin(-PI*.1)*(r+9),4,T);
+  icon(key,x,y,r/121,v);
+}
+function iconLabel(key,x,y,label,v=0,r=93,col=C.pale){
+  halo(key,x,y,r,v,col);text(label,x,y+r+47,31,K,700);
+}
+
+const chapterNames=["设计三问","切换手段","U120","双模式","结语"];
+function background(){
+  g.fillStyle=C.bg;g.fillRect(0,0,1920,1080);
+  state(()=>{
+    g.globalAlpha=.45;
+    dots(22,18,1872,1036,"#D8DFD7",32);
+  });
+  const grad=g.createLinearGradient(0,730,0,1080);
+  grad.addColorStop(0,"rgba(245,243,236,0)");
+  grad.addColorStop(1,"rgba(245,243,236,.8)");
+  g.fillStyle=grad;g.fillRect(0,730,1920,350);
+}
+function header(){
+  const chapter=n<=11?0:n<=19?1:n<=40?2:n<=58?3:4;
+  at(119,64,1,()=>{
+    poly([-23,-7,0,-20,23,-7,0,6],C.teal,null);
+    poly([-23,2,0,15,23,2],null,K,4,false);
+    poly([-23,11,0,24,23,11],null,C.wood2,4,false);
+  });
+  text("§6.6",163,65,34,T,800,"left");
+  line(270,48,270,81,C.hair,2);
+  text("灵活性",296,65,33,K,750,"left");
+  text("一间房的多重身份",441,65,25,C.muted,550,"left");
+  const widths=[164,164,132,152,108];
+  let x=1824-widths.reduce((a,b)=>a+b,0)-4*12;
+  for(let i=0;i<5;i++){
+    const w=widths[i],on=i===chapter;
+    if(on)rect(x,39,w,52,26,C.dark);
+    if(i<chapter)circle(x+13,65,4,T);
+    text(chapterNames[i],x+w/2+(i<chapter?4:0),64,25,on?W:i<chapter?T:C.muted,on?750:550);
+    x+=w+12;
+  }
+  line(96,109,1824,109,C.line,2);
+  const chapterStarts=[0,51.044,94.381,212.737,317.633,327.351];
+  const p=clamp((time-chapterStarts[chapter])/(chapterStarts[chapter+1]-chapterStarts[chapter]));
+  line(96,109,96+1728*p,109,T,3);
+}
+function heading(main,aside="",tag=""){
+  let x=96;
+  if(tag){
+    const w=measure(tag,28,750)+40;
+    rect(x,151,w,55,12,C.dark);
+    text(tag,x+w/2,177,28,W,750);
+    x+=w+25;
+  }else{
+    rect(x,146,9,65,4,T);x+=31;
+  }
+  const asideW=aside?Math.min(635,measure(aside,27,550)):0;
+  text(main,x,178,56,K,780,"left",1824-x-asideW-(aside?44:0));
+  if(aside)text(aside,1824,181,27,C.muted,550,"right",635);
+}
+function uheading(i,name,aside="关系示意 · 非比例平面"){
+  heading(name,aside,"U120  /  "+two(i));
+}
+function exheading(name,aside=""){
+  heading(name,aside,"独立例题");
+}
+function cardGrid(count,draw){
+  const gap=24,w=(1728-gap*(count-1))/count;
+  for(let i=0;i<count;i++)draw(i,96+i*(w+gap),w,96+i*(w+gap)+w/2);
+}
+function featureCard(x,w,key,label,sub,v=0,active=false,tint=C.pale,unknown=false){
+  panel(x,252,w,551,active?"#FBFFFC":W,active?T:unknown?"#D9A58F":C.line,unknown);
+  const cx=x+w/2,r=Math.min(130,w*.31);
+  halo(key,cx,445,r,v,tint);
+  text(label,cx,620,38,K,750,"center",w-42);
+  if(sub)pill(sub,cx,716,28,unknown?C.peach:active?C.mint:C.light,unknown?O:active?T:C.muted,22,w-75);
+}
+function splitMark(x=960,y=528,type="arrow"){
+  circle(x,y,34,C.bg);
+  circle(x,y,28,W,C.line,2);
+  if(type==="plus"){
+    line(x-11,y,x+11,y,T,4);line(x,y-11,x,y+11,T,4);
+  }else if(type==="swap"){
+    arrow(x-15,y-6,x+15,y-6,T,3,false,9);
+    arrow(x+15,y+6,x-15,y+6,T,3,false,9);
+  }else arrow(x-13,y,x+14,y,T,3.5,false,10);
+}
+function rowBox(x,y,w,h,key,title,sub="",v=0,unknown=false,active=false){
+  panel(x,y,w,h,active?C.pale:W,unknown?"#D4A18A":active?T:C.line,unknown,20);
+  if(key)icon(key,x+90,y+h/2,.62,v);
+  const tx=x+(key?183:42);
+  text(title,tx,y+h/2-(sub?22:0),34,K,750,"left",w-(key?220:90));
+  if(sub)text(sub,tx,y+h/2+28,25,unknown?O:C.muted,550,"left",w-(key?220:90));
+  if(unknown)question(x+w-47,y+h/2,20);
+}
+function annualBoard(mode){
+  const isDefault=mode==="default",closing=mode==="close";
+  panel(96,251,1728,552,W,C.line);
+  const y=326;
+  pill("年度时间表",263,y,29,C.dark,W,24);
+  const x0=493,x1=1737;
+  line(x0,y+17,x1,y+17,C.hair,3);
+  for(let i=0;i<D.annualTicks;i++){
+    const xx=mix(x0,x1,i/11);
+    line(xx,y+9,xx,y+25,C.hair,2.5);
+    text(two(i+1),xx,y-15,22,C.muted,600);
+  }
+  const sweep=closing?cue(59,0,3.2):isDefault?cue(3,0,5.8):cue(2,0,3.9);
+  circle(mix(x0,x1,sweep),y+17,7,T);
+  line(141,396,1779,396,C.line,2);
+  const q=isDefault?cue(4,0,1.4):cue(2,0,1.05);
+  const lx=152,rx=1018,bw=750;
+  rect(lx,429,bw,315,22,isDefault?C.mint:C.pale);
+  rect(rx,429,bw,315,22,closing?C.sand:"#F8F1E5");
+  if(isDefault){
+    icon("calendar",321,577,1.12,sweep);
+    text("多数时间",507,503,28,C.muted,600,"left");
+    text("默认模式",507,580,48,T,800,"left");
+    pill("常态",566,661,27,C.teal,W,24);
+    const dx=(1-q)*22;
+    icon("case",1180+dx,577,1.05);
+    text("其他时段",1362,503,28,C.muted,600,"left");
+    text("临时模式",1362,580,45,K,750,"left");
+    pill("客人",1420,661,27,C.sand,O,24);
+    if(n===4){
+      alpha(cue(4,.25,.7),()=>rect(lx,429,bw,315,22,null,T,3.5));
+    }
+  }else{
+    icon("desk",324,577,1.17,1);
+    icon("bed",1187,577,1.18,1);
+    text("书房",512,546,48,K,760,"left");
+    text("老人房",1365,546,48,K,760,"left");
+    pill(closing?"年度常态":"工作身份",603,644,27,C.mint,T,20);
+    pill(closing?"长住切换":"居住身份",1463,644,27,C.sand,O,20);
+  }
+  circle(960,587,40,W,C.line,2);
+  arrow(939,577,981,577,T,3.5,false,12);
+  arrow(981,597,939,597,O,3.5,false,12);
+}
+function opening(callback=false){
+  heading(callback?"切换劳动 · 谁来承担？":"谁来挪桌子？",
+    callback?"低频切换也要评估人力":"书房  →  老人房");
+  panel(96,251,1728,552,C.dark,null);
+  dots(125,280,1666,487,"#2E5B5B",26);
+  const q=callback?cue(55,.25,2.5):cue(1,.4,2.15);
+  const x=407+M.deskTravel*q;
+  circle(x,499,185,"#D9EEE6");
+  circle(x,499,198,null,"#4C8881",2);
+  icon("mobileDesk",x,494,1.54,1);
+  pill("工作桌",x,735,29,C.mint,C.deep,27);
+  const end=callback?1010:1065;
+  arrow(x+211,498,end,498,C.gold,5,true,19);
+  const qr=43+8*arch(q);
+  question(end+58,498,qr,C.gold,K);
+  if(callback){
+    person("grandma",1410,430,1.03,true);
+    person("man",1616,430,1,false);
+    question(1475,365,23);question(1683,365,23);
+    pill("祖母动手？",1410,582,26,C.mint,T,19);
+    pill("需要人帮？",1625,582,26,C.sand,O,19);
+    line(1320,653,1702,653,"#55817D",2);
+    text("承担者待定",1511,716,34,W,650);
+  }else{
+    circle(1488,499,185,C.sand);
+    circle(1488,499,198,null,"#527D76",2);
+    icon("bed",1488,492,1.52,1);
+    pill("老人房",1488,735,29,C.sand,O,27);
+    text("移动责任",935,603,28,"#BDDAD2",600);
+  }
+}
+function principleCards(){
+  const q=cue(8,.25,2.3);
+  cardGrid(2,(i,x,w,cx)=>{
+    panel(x,252,w,551,i===0?C.dark:W,i===0?null:C.line);
+    const col=i===0?W:K;
+    pill(i===0?"高频使用":"低频使用",cx,341,30,i===0?C.mint:C.sand,i===0?C.deep:O,30);
+    if(i===0){
+      circle(cx,492,95,"#27635F");
+      arc(cx,492,72,-PI*.9,PI*.62,C.mint,8);
+      poly([cx-65,455,cx-40,455,cx-57,478],C.mint,null);
+      text("0",cx,494,93,C.gold,800);
+    }else{
+      halo("clock",cx,492,100,q,C.sand);
+    }
+    text(i===0?"零切换成本":"可承受成本",cx,658,49,col,780);
+    text(i===0?"默认状态直接使用":"预留切换条件",cx,731,27,i===0?"#B4DCD1":C.muted,550);
+  });
+}
+function branching(sourceKey,sourceTitle,sourceSub,items,q=0){
+  panel(96,252,678,551,C.dark,null);
+  circle(435,455,144,C.mint);
+  icon(sourceKey,435,450,1.24,q);
+  text(sourceTitle,435,650,43,W,750);
+  if(sourceSub)text(sourceSub,435,715,27,"#B9DAD3",550);
+  const x0=774,x1=943,ys=[384,670];
+  line(x0,527,852,527,T,4);
+  line(852,ys[0],852,ys[1],T,4);
+  for(let i=0;i<2;i++){
+    arrow(852,ys[i],x1,ys[i],T,4,false,15);
+    const item=items[i];
+    panel(950,252+i*286,874,265,W,C.line);
+    halo(item[0],1115,384+i*286,94,q,i?C.sand:C.pale);
+    text(item[1],1263,363+i*286,39,K,750,"left",520);
+    text(item[2],1263,427+i*286,26,C.muted,550,"left",517);
+  }
+}
+function resourceComparison(){
+  const reverse=n===32;
+  const q=reverse?cue(32,.3,3):0;
+  const a=arch(q*.53);
+  const left=522,right=1398;
+  cardGrid(2,(i,x,w,cx)=>{
+    panel(x,252,w,551,W,C.line);
+    person(i?"child":"grandma",cx-176,422,1.09,i===0);
+    text(i?"儿童房":"老人房",cx+8,384,39,K,750,"left",340);
+    pill(i?B.childFacing:B.room.facing,cx+87,463,29,i?C.sand:C.mint,i?O:T,27);
+    line(x+45,556,x+w-45,556,C.line,2);
+    if(!reverse){
+      text(i?"南向日照":"近公卫 · 近玄关",cx,743,28,C.muted,550);
+    }else{
+      text(i?"无障碍路径如何补偿？":"如厕便利如何补偿？",cx,747,29,O,700);
+    }
+  });
+  const centers=[left,right];
+  for(let i=0;i<2;i++){
+    const x=reverse?mix(centers[i],i===0?838:1082,q):centers[i];
+    const y=644+(i===0?-1:1)*a*18;
+    const w=reverse?206:270;
+    rect(x-w/2,y-43,w,86,43,i?C.sand:C.mint);
+    if(i===1)icon("sun",x-w*.24,y,.34,q);
+    else icon("door",x-w*.24,y,.33,.35);
+    text(i?"日照":"就近",x+31,y-2,36,i?O:T,800);
+  }
+  if(reverse){
+    question(960,624,35,C.peach,O);
+    dash(()=>arc(960,634,115,PI*1.05,PI*1.95,O,3),[6,7]);
+  }else{
+    splitMark(960,531,"swap");
+  }
+}
+function comparisonRows(x,w,isWall,active){
+  const cx=x+w/2;
+  panel(x,252,w,551,active?C.pale:W,active?T:C.line);
+  const y=363;
+  icon(isWall?"wall":"rolling",x+151,y,.82,isWall?0:.5);
+  text(isWall?"动隔墙":"动家具",x+289,332,43,K,780,"left");
+  pill(isWall?"结构性改造":"日常切换",x+405,403,26,isWall?C.sand:C.mint,isWall?O:T,22);
+  line(x+43,479,x+w-43,479,C.line,2);
+  const labels=isWall?["成本","切换","收益"]:["成本","切换","隔声"];
+  const vals=isWall?["高","慢","结构性"]:["低","快","有限"];
+  for(let j=0;j<3;j++){
+    const xx=x+143+j*(w-286)/2;
+    if(j)line(xx-(w-286)/4,512,xx-(w-286)/4,622,C.line,2);
+    text(labels[j],xx,535,26,C.muted,550);
+    text(vals[j],xx,597,37,isWall&&j<2||!isWall&&j===2?O:T,760);
+  }
+  rect(x+45,672,w-90,82,15,isWall?C.sand:C.mint);
+  text(isWall?"“每十年动一次”的改造层级":"日常切换优先选用",cx,712,29,isWall?O:T,700,"center",w-110);
+}
+function wallScene(){
+  heading("儿童房与书房之间",A.wall+" · 关系示意","动墙");
+  panel(96,252,1728,551,W,C.line);
+  const y=473;
+  rect(145,301,668,442,23,C.sand);
+  rect(1107,301,668,442,23,C.pale);
+  icon("toy",481,y,1.48);
+  icon("desk",1438,y,1.45,1);
+  text(A.wallRooms[0],481,664,40,K,750);
+  text(A.wallRooms[1],1438,664,40,K,750);
+  const p=cue(13,.25,3);
+  rect(926,321,68,334,5,C.wood,K,4);
+  for(let j=0;j<8;j++)line(930,347+j*38,990,347+j*38,C.wood2,2.5);
+  line(960,322,960,655,C.wood2,2);
+  dash(()=>rect(907-5*p,303-5*p,106+10*p,369+10*p,10,null,O,3),[8,8]);
+  pill(A.wall,960,719,27,C.dark,W,26);
+}
+function wallOptions(){
+  heading("隔墙的两种研究方向","虚线表示待研究的改造","动墙");
+  cardGrid(2,(i,x,w,cx)=>{
+    panel(x,252,w,551,W,"#D5AC93",true);
+    const q=cue(14,i*.95,.95+1.6);
+    circle(cx,466,151,i?C.pale:C.sand);
+    if(!i)icon("wall",cx,466,1.35,.18+.82*q);
+    else{
+      rect(cx-12,328,24,276,3,C.wood,K,3);
+      icon("shelf",cx-98-20*q,466,.98);
+      icon("shelf",cx+98+20*q,466,.98);
+      arrow(cx-38,466,cx-77,466,T,3,false,11);
+      arrow(cx+38,466,cx+77,466,T,3,false,11);
+      dash(()=>rect(cx-227,319,454,294,15,null,T,2.5),[8,8]);
+    }
+    text(A.research[i],cx,657,40,K,750);
+    pill("可研究",cx,733,26,C.peach,O,22);
+  });
+}
+function evidenceScene(){
+  heading("核查依据与核查项","隔声效果尚未确认","动墙");
+  panel(96,252,828,551,W,C.line);
+  pill("资料依据",510,326,27,C.dark,W,25);
+  for(let i=0;i<2;i++){
+    const x=310+403*i;
+    halo(i?"docs":"blueprint",x,490,111,0,i?C.sand:C.sky);
+    text(A.evidence[i],x,684,35,K,750);
+  }
+  arrow(944,528,1030,528,T,4,false,17);
+  for(let i=0;i<3;i++){
+    const q=cue(15,.35+i*1.22,1);
+    const y=252+i*190;
+    panel(1054,y,770,171,W,"#D6AD99",true,21);
+    circle(1128,y+85,28,q>.5?C.peach:C.light);
+    text(two(i+1),1128,y+85,23,q>.5?O:C.muted,750);
+    text(A.checks[i],1200,y+83,36,K,750,"left");
+    pill("待核查",1620,y+85,27,C.peach,O,23);
+    question(1760,y+85,23);
+  }
+}
+function furnitureScene(){
+  heading(n===16?"四种可动家具":"家具作为临时界面",
+          "独立动作图解 · 非实际摆位","动家具");
+  const keys=["wallDesk","rolling","modules","curtain"];
+  const subs=["翻折展开","滚动移位","组合成面","拉合分隔"];
+  cardGrid(4,(i,x,w,cx)=>{
+    const onset=cue(16,.15+i*.88,1.75);
+    const v=n===17?(.80+.20*cue(17,i*.27,1.8)):onset*.96+.04;
+    panel(x,252,w,551,W,n===17?T:C.line);
+    rect(x+24,276,w-48,309,19,i%2?C.sand:C.pale);
+    if(n===17){
+      dash(()=>line(cx-135,321,cx-135,552,T,2.5),[7,7]);
+      dash(()=>line(cx+135,321,cx+135,552,T,2.5),[7,7]);
+    }
+    icon(keys[i],cx,438,1.14,v);
+    text(A.furniture[i],cx,651,35,K,750,"center",w-35);
+    pill(subs[i],cx,731,26,n===17?C.mint:C.light,n===17?T:C.muted,19);
+  });
+}
+function familyIntro(){
+  heading("从一间房到家庭结构","居住成员与生活需求",B.code);
+  panel(96,252,1728,551,W,C.line);
+  const p=cue(20,.2,3.9);
+  rect(127,283,353,489,22,C.dark);
+  icon("house",303,459,1.14,p);
+  text(B.code,303,624,56,W,800);
+  text("家庭案例",303,700,27,"#B8DAD2",550);
+  arrow(502,525,566,525,T,4,false,16);
+  const xs=[720,996,1272,1548],types=["man","woman","child","grandma"];
+  const labels=["夫","妻",B.childAge+"岁孩子",B.grandmotherAge+"岁祖母"];
+  for(let i=0;i<4;i++){
+    const q=cue(21,i*.52,1.15);
+    const y=451-8*q;
+    person(types[i],xs[i],y,1.08,i===3&&n===22);
+    text(labels[i],xs[i],600,31,K,750);
+  }
+  line(720,641,720,664,T,3);line(996,641,996,664,T,3);line(720,664,996,664,T,3);
+  pill("夫妇",858,714,26,C.mint,T,23);
+  if(n===22){
+    rect(1400,306,393,450,20,null,T,3);
+    pill("常住",1519,683,26,C.mint,T,21);
+    icon("walker",1684,466,.7,cue(22,0,1));
+    pill("偶用助行器",1668,690,23,C.sand,O,16);
+  }else pill("常住",1548,692,26,C.mint,T,21);
+}
+function topicMap(){
+  heading("两代同住：分与合","五个看点",B.code);
+  const keys=["basin","bed","speaker","walker","shelf"];
+  const p=cue(23,0,3.7);
+  panel(96,252,1728,551,W,C.line);
+  line(277,428,1643,428,C.hair,4);
+  for(let i=0;i<5;i++){
+    const x=277+i*341.5;
+    const hot=p*5>=i;
+    circle(x,428,108,W);
+    halo(keys[i],x,428,90,hot?1:0,hot?C.mint:C.light);
+    circle(x,589,25,hot?T:C.hair);
+    text(String(i+1),x,587,26,W,750);
+    text(B.topics[i],x,682,32,K,750,"center",300);
+  }
+}
+function bathScene(){
+  uheading(1,"双卫分流与私密边界");
+  cardGrid(2,(i,x,w,cx)=>{
+    const p=cue(25,i*.2,1.9);
+    panel(x,252,w,551,W,C.line);
+    rect(x+22,275,w-44,504,23,i?C.sand:C.pale,i?C.wood2:T,2+2*p);
+    pill(i?"公用边界":"套间边界",cx,334,27,i?C.peach:C.mint,i?O:T,23);
+    const types=i?["grandma","child"]:["man","woman"];
+    person(types[0],x+170,490,.88,i===1);
+    person(types[1],x+358,490,.88);
+    arrow(x+461,490,x+549,490,T,4,false,16);
+    icon("basin",x+663,480,.90);
+    text(B.baths[i][0],x+264,650,34,K,750);
+    text(B.baths[i][1],x+663,650,36,i?O:T,800);
+    text(i?"祖母与孩子共用":"夫妇套间专用",cx,728,26,C.muted,550);
+  });
+}
+function dimension(x1,y1,x2,y2,label,vertical=false){
+  line(x1,y1,x2,y2,C.muted,2);
+  if(vertical){
+    line(x1-8,y1,x1+8,y1,C.muted,2.5);line(x2-8,y2,x2+8,y2,C.muted,2.5);
+    line(x1-5,y1+7,x1+5,y1-7,C.muted,2.5);line(x2-5,y2+7,x2+5,y2-7,C.muted,2.5);
+    at(x1,(y1+y2)/2,1,()=>{
+      rect(-61,-19,122,38,4,W);text(label,0,-1,25,C.muted,650);
+    },-PI/2);
+  }else{
+    line(x1,y1-8,x1,y1+8,C.muted,2.5);line(x2,y2-8,x2,y2+8,C.muted,2.5);
+    line(x1-6,y1+7,x1+6,y1-7,C.muted,2.5);line(x2-6,y2+7,x2+6,y2-7,C.muted,2.5);
+    rect((x1+x2)/2-61,y1-19,122,38,4,W);
+    text(label,(x1+x2)/2,y1-1,25,C.muted,650);
+  }
+}
+function roomDiagram(room,cx,cy,title,small=""){
+  const u=D.roomPixelsPerMeter,w=room.a*u,h=room.b*u,x=cx-w/2,y=cy-h/2;
+  rect(x,y,w,h,0,C.pale,T,4);
+  state(()=>{
+    g.beginPath();g.rect(x+2,y+2,w-4,h-4);g.clip();
+    for(let j=1;j<12;j++){
+      const xx=x+j*u/2,yy=y+j*u/2;
+      if(xx<x+w)line(xx,y,xx,y+h,"#D2E6DB",1.3);
+      if(yy<y+h)line(x,yy,x+w,yy,"#D2E6DB",1.3);
+    }
+  });
+  for(const [xx,yy] of [[x,y],[x+w,y],[x,y+h],[x+w,y+h]])circle(xx,yy,4.5,T);
+  line(x,y-10,x,y-50,C.hair,1.5);line(x+w,y-10,x+w,y-50,C.hair,1.5);
+  line(x-10,y,x-51,y,C.hair,1.5);line(x-10,y+h,x-51,y+h,C.hair,1.5);
+  dimension(x,y-36,x+w,y-36,fmt(room.a)+" m");
+  dimension(x-36,y,x-36,y+h,fmt(room.b)+" m",true);
+  const tw=Math.min(w-28,315);
+  rect(cx-tw/2,cy-63,tw,126,15,W);
+  text(title,cx,cy-25,31,K,750,"center",tw-10);
+  text(fmt(room.a)+" × "+fmt(room.b)+" m",cx,cy+28,34,T,800,"center",tw-16);
+  if(small)text(small,cx,cy+h/2+45,23,C.muted,550,"center",550);
+}
+function elderLocation(){
+  uheading(2,"老人房的位置得失","尺寸图与方位信息分列");
+  panel(96,252,795,551,W,C.line);
+  roomDiagram(B.room,520,531,"老人房","尺寸按比例 · 不指定各边方位");
+  const p=cue(27,.2,2.6);
+  const x=929,w=895;
+  panel(x,252,w,551,W,C.line);
+  pill(B.room.facing,x+148,332,31,C.dark,W,32);
+  text("就近的两项资源",x+289,332,32,K,700,"left");
+  line(x+45,391,x+w-45,391,C.line,2);
+  for(let i=0;i<2;i++){
+    const cy=488+i*184;
+    const q=cue(28,i*1.8,1.5);
+    circle(x+137,cy,70,i?C.sand:C.pale);
+    icon(i?"door":"basin",x+137,cy,.59,.35);
+    text("近"+B.near[i],x+256,cy-15,36,K,750,"left");
+    text(i?"清晨出行":"夜间如厕",x+256,cy+36,26,C.muted,550,"left");
+    const ex=x+665;
+    alpha(.45+.55*q,()=>{
+      icon(i?"sun":"moon",ex,cy-4,.53,p);
+      text(i?"不穿客厅":"就近可达",ex+68,cy,25,T,700,"left",155);
+    });
+    if(!i)line(x+50,cy+91,x+w-50,cy+91,C.line,1.5);
+  }
+}
+function acoustic(){
+  uheading(3,"声学与视线","作息差异 · 声源比较");
+  cardGrid(2,(i,x,w,cx)=>{
+    const v=cue(33,i*1.5,2.9);
+    panel(x,252,w,551,i?C.night:W,i?null:C.line);
+    const col=i?W:K;
+    pill(i?"夜间":"清晨",cx,333,29,i?C.sky:C.sand,i?C.night:O,25);
+    icon(i?"moon":"sun",cx-150,480,1,v);
+    icon("speaker",cx+139,479,.87,v);
+    for(let j=0;j<19;j++){
+      const xx=cx-181+j*20;
+      const amp=6+17*(.5+.5*Math.sin(j*1.73+v*5));
+      line(xx,609-amp,xx,609+amp,i?"#B1DAD6":T,4);
+    }
+    text(i?"活动声":"家务声",cx,704,42,col,750);
+  });
+}
+function sight(){
+  uheading(3,"玄关视线核查","直视关系尚未确认");
+  panel(96,252,1728,551,W,C.line);
+  const y=461;
+  halo("door",350,y,118,.5,C.pale);
+  halo("door",1570,y,118,.05,C.sand);
+  text("玄关",350,635,36,K,750);
+  text("老人房门",1570,635,36,K,750);
+  dash(()=>line(499,y,1421,y,O,4),[11,11]);
+  const p=cue(34,.1,3.8);
+  circle(960,y,114,W);
+  icon("eye",960,y,.78,p);
+  question(1061,390,32);
+  text("进门直见？",960,616,37,O,750);
+  pill("比例平面图",795,732,27,C.mint,T,24);
+  arrow(927,732,1000,732,T,3.5,false,14);
+  pill("视线缓冲待定",1168,732,27,C.peach,O,24);
+}
+function pathScene(){
+  uheading(4,"无障碍路径","概念顺序 · 不代表实际路线");
+  panel(96,252,1728,291,W,C.line);
+  const xs=[344,960,1576],y=389;
+  const p=cue(35,.2,6.7);
+  for(let i=0;i<2;i++)arrow(xs[i]+127,y,xs[i+1]-128,y,C.hair,4,true,16);
+  for(let i=0;i<3;i++){
+    const q=clamp(p*2-i+1);
+    circle(xs[i],y,88,q>=.98?C.mint:C.pale);
+    icon(["door","bed","basin"][i],xs[i],y-3,.68,i?1:.4);
+    text(B.path[i],xs[i],505,30,K,750);
+  }
+  const xx=mix(464,1456,p);
+  const yy=346-13*arch(p);
+  circle(xx,yy,47,C.sand,K,2);
+  icon("walker",xx,yy,.40,p);
+  const show=n===36;
+  cardGrid(3,(i,x,w,cx)=>{
+    panel(x,568,w,235,W,show?"#D5A58E":C.line,show,23);
+    if(i===0){
+      text("全程净宽",cx,612,29,K,750);
+      const L=B.clearance*D.clearancePixelsPerMeter;
+      const x0=cx-L/2,y0=670;
+      line(x0,y0,x0+L,y0,T,3);
+      for(let j=0;j<=D.rulerDivisions;j++){
+        const px=x0+j*L/D.rulerDivisions;
+        line(px,y0-((j===0||j===D.rulerDivisions)?15:7),px,y0+9,T,2.5);
+      }
+      if(show)pill("≥ "+fmt(B.clearance)+" m · 须核验",cx,747,27,C.peach,O,19);
+      else pill("助行器校核",cx,747,26,C.mint,T,19);
+    }else if(i===1){
+      text("转弯空间",cx,612,29,K,750);
+      arc(cx-28,694,40,-PI/2,0,T,5);
+      arrow(cx+12,693,cx+12,716,T,4,false,13);
+      line(cx-75,654,cx-28,654,T,5);
+      question(cx+77,682,21);
+      text("全程待核验",cx,756,26,O,650);
+    }else{
+      text("高差控制",cx,612,29,K,750);
+      line(cx-125,694,cx+125,694,T,5);
+      for(let j=-4;j<=4;j++)line(cx+j*26,694,cx+j*26-12,708,C.hair,2);
+      arrow(cx-100,664,cx+100,664,T,3,false,12);
+      text("要求：全程无高差",cx,756,26,T,700);
+    }
+  });
+}
+function teaScene(){
+  uheading(5,"增加茶水点？","靠近公卫 ≠ 可行");
+  panel(96,252,747,551,W,"#D39C80",true);
+  halo("cup",469,466,145,0,C.sand);
+  question(633,350,32);
+  text("茶水点",469,664,43,K,750);
+  pill("拟新增",469,742,26,C.peach,O,20);
+  arrow(865,530,958,530,T,4,true,16);
+  panel(982,252,842,551,W,C.line);
+  pill("专业复核",1403,330,28,C.dark,W,24);
+  const list=["新增给排水","防水要求"];
+  for(let i=0;i<2;i++){
+    const y=427+136*i;
+    const v=cue(38,.7+i*1.8,1.2);
+    rect(1035,y,736,106,15,v>.5?C.peach:C.light);
+    question(1100,y+53,23);
+    text(list[i],1160,y+52,32,K,720,"left");
+    text("待复核",1719,y+52,26,O,650,"right");
+  }
+  text("邻接条件不能替代技术论证",1403,735,26,C.muted,550);
+}
+function storageScene(){
+  uheading(5,"可拆卸固定件与保留收纳","用途改变 · 归属保留");
+  panel(96,252,777,551,W,C.line);
+  const q=cue(39,.3,2.5);
+  halo("fixture",484,465,137,q,C.pale);
+  text("适老化固定件",484,656,39,K,750);
+  pill("可拆卸",484,735,27,C.mint,T,24);
+  panel(899,252,925,551,C.dark,null);
+  circle(1163,491,171,C.pale);
+  icon("storage",1163,486,1.46,1);
+  const v=cue(40,.2,2.25);
+  text("祖母专属收纳",1390,368,29,"#BDDDD5",600,"left");
+  text("“"+B.storage+"”",1390,468,51,C.gold,800,"left",395);
+  line(1390,525,1745,525,"#558680",2);
+  text("固定分区",1390,581,31,W,700,"left");
+  const mode=n===39?"老人房":v<.5?"阅读室":"客房";
+  pill(mode,1163,724,27,C.mint,T,23);
+  arrow(1280,724,1371,724,C.gold,3.5,false,14);
+  pill("分区始终保留",1558,724,27,C.sand,O,23);
+}
+function exampleStart(){
+  exheading("书房／老人房双模式","净尺寸 · 独立于 U120");
+  panel(96,252,833,551,W,C.line);
+  roomDiagram(E.room,540,531,"共用房间","仅表达净尺寸 · 门窗位置未知");
+  panel(956,252,868,551,C.dark,null);
+  const p=cue(41,.3,3.6);
+  circle(1197,484,133,C.mint);
+  icon("desk",1197,480,1.12,1);
+  circle(1583,484,133,C.sand);
+  icon("bed",1583,480,1.12,1);
+  arrow(1348,474,1432,474,C.gold,4,false,14);
+  arrow(1432,499,1348,499,C.gold,4,false,14);
+  circle(mix(1355,1420,p),474,4.5,W);
+  text(E.defaultMode,1197,684,39,W,750);
+  text(E.visitMode,1583,684,39,W,750);
+}
+function exampleKnown(){
+  exheading("方位与邻接条件","关系示意 · 非比例平面");
+  panel(96,252,1728,551,W,C.line);
+  const x1=416,x2=1080,y=474;
+  rect(169,313,494,326,22,C.pale);
+  rect(835,313,500,326,22,C.sand);
+  icon("basin",x1,432,1);
+  text("公卫",x1,573,36,K,750);
+  icon("house",x2,428,.96);
+  text("共用房间",x2,573,36,K,750);
+  line(663,476,835,476,T,4);
+  pill("紧邻西侧",749,414,23,C.mint,T,13);
+  const q=cue(42,.3,3);
+  line(1415,346,1415,616,C.line,2);
+  icon("window",1570,408,.73,q);
+  pill(E.room.location,1570,532,27,C.dark,W,24);
+  text(E.room.facing,1570,602,28,T,700);
+  rect(168,678,1583,83,18,C.pale);
+  icon("wall",345,719,.37,0);
+  text("儿童房",441,719,30,K,750,"left");
+  line(609,719,743,719,T,3);
+  pill("可变隔墙",869,719,26,C.mint,T,23);
+  line(995,719,1128,719,T,3);
+  text("共用房间",1181,719,30,K,750,"left");
+  text("隔墙方位未定",1699,719,23,C.muted,550,"right");
+}
+function knownUnknown(){
+  exheading("已知与未知","没有比例底图");
+  cardGrid(2,(i,x,w,cx)=>{
+    panel(x,252,w,551,W,i?"#D39C80":C.line,!!i);
+    pill(i?"待核验":"已知条件",cx,325,29,i?C.peach:C.mint,i?O:T,27);
+    const known=["净尺寸 "+fmt(E.room.a)+" × "+fmt(E.room.b)+" m","东北角 · 北向窗","公卫紧邻西侧","与儿童房隔墙可变"];
+    if(!i){
+      for(let j=0;j<4;j++){
+        const y=431+j*86;
+        checkMark(x+89,y,18,T);
+        text(known[j],x+140,y,31,K,680,"left",w-177);
+        if(j<3)line(x+73,y+43,x+w-65,y+43,C.line,1.5);
+      }
+    }else{
+      for(let j=0;j<3;j++){
+        const y=438+j*112;
+        const q=cue(43,.2+j*1.4,.85);
+        rect(x+57,y-42,w-114,85,16,q>.5?C.peach:"#F8F2EC");
+        text(E.unknown[j],x+111,y,33,K,730,"left");
+        question(x+w-116,y,25,q>.5?C.rust:C.peach,q>.5?W:O);
+      }
+    }
+  });
+}
+function usageTime(){
+  exheading("两种使用时间尺度","周与年分别判断");
+  const info=[
+    ["week","沈先生 · 居家办公","每周约 "+E.workDays+" 天",C.pale,T],
+    ["year","祖母 · 长住","每年 "+E.months[0]+"—"+E.months[1]+" 个月",C.sand,O]
+  ];
+  cardGrid(2,(i,x,w,cx)=>{
+    const [key,title,val,bg,col]=info[i];
+    panel(x,252,w,343,W,C.line);
+    halo(key,x+175,424,111,0,bg);
+    text(title,x+335,367,30,C.muted,600,"left",w-368);
+    text(val,x+335,467,45,col,800,"left",w-365);
+  });
+  panel(96,619,1728,184,C.dark,null);
+  const v=cue(45,.45,2.5);
+  text("年度常态",210,710,29,"#B8D9D1",600,"left");
+  pill(E.defaultMode,579,710,35,C.mint,T,35);
+  arrow(742,710,1160,710,C.gold,4,false,18);
+  rect(824,670,251,80,40,C.dark);
+  text("祖母入住",950,710,30,C.gold,700);
+  pill(E.visitMode,1342,710,35,C.sand,O,35);
+  if(n===45){
+    const xx=mix(709,1189,v);
+    circle(xx,754,6,C.gold);
+    text("模式切换",1674,710,26,W,650);
+  }
+}
+function planA(){
+  heading("固定单人床 ＋ 可移动工作桌","组件图解 · 不代表具体摆位","方案 A");
+  cardGrid(2,(i,x,w,cx)=>{
+    panel(x,252,w,551,W,C.line);
+    const q=cue(46,.4,3);
+    const xx=i?cx+(q-.5)*M.deskTravel:cx;
+    circle(cx,446,148,i?C.pale:C.sand);
+    if(i){
+      icon("mobileDesk",xx,442,1.19,1);
+      arrow(cx-130,313,cx+130,313,T,3.5,true,14);
+    }else{
+      icon("bed",cx,443,1.31,1);
+      line(cx-125,549,cx+125,549,C.wood2,4);
+      for(let j=-4;j<=4;j++)line(cx+j*27,549,cx+j*27-9,560,C.wood2,2.2);
+    }
+    text(E.planA[i],cx,631,38,K,750);
+    const label=n===46?(i?"可移动":"持续保留"):(i?"办公面积缩小":"无需每天折床");
+    pill(label,cx,724,28,i&&n===47?C.peach:C.mint,i&&n===47?O:T,24);
+  });
+  splitMark(960,526,"plus");
+}
+function planB(){
+  heading("常态工作位 ＋ 入住展开床","组件图解 · 不代表具体摆位","方案 B");
+  cardGrid(2,(i,x,w,cx)=>{
+    panel(x,252,w,551,W,C.line);
+    const q=cue(48,.65,3.5);
+    circle(cx,444,149,i?C.sand:C.pale);
+    if(!i){
+      icon("desk",cx,444,1.29,1);
+      if(n===49)alpha(cue(49,.2,1.15),()=>checkMark(cx+146,334,27));
+    }else{
+      icon("fold",cx,448,1.30,.035+.965*q);
+    }
+    text(E.planB[i],cx,627,39,K,750);
+    if(n===48){
+      pill(i?"翻折床展开":"日间减少占位",cx,724,28,i?C.sand:C.mint,i?O:T,25);
+    }else if(!i){
+      pill("保留办公面积",cx,724,28,C.mint,T,25);
+    }else{
+      pill("使用者出力",cx-145,724,26,C.peach,O,20);
+      pill("设备待核验",cx+145,724,26,C.peach,O,20);
+    }
+  });
+  splitMark(960,526);
+}
+function plansReview(){
+  exheading("两案均待核验","现有资料不足以确认具体摆位");
+  panel(96,252,821,551,W,C.line);
+  for(let i=0;i<2;i++){
+    const y=394+i*268;
+    const key=i?"fold":"bed";
+    rect(125,y-112,762,221,21,i?C.sand:C.pale);
+    icon(key,275,y,.87,i?.63:1);
+    text("方案 "+(i?"B":"A"),422,y-37,35,K,750,"left");
+    text(i?"翻折床":"固定床＋移动桌",422,y+27,26,C.muted,600,"left",285);
+    question(790,y,31);
+  }
+  arrow(938,529,1024,529,T,4,false,16);
+  panel(1047,252,777,551,W,n===50?"#D3A58E":C.line,n===50);
+  pill(n===50?"缺少核验资料":"第 "+E.methodChapter+" 章 · 动作包络法",1435,325,27,C.dark,W,24);
+  for(let i=0;i<3;i++){
+    const yy=439+i*126;
+    const v=cue(51,.2+i*1.0,1.08);
+    rect(1092,yy-50,687,99,16,v>.4?C.pale:"#F1F3EF");
+    icon(["blueprint","door","docs"][i],1179,yy,.42,.38);
+    text(E.evidence[i],1265,yy,31,K,730,"left");
+    question(1712,yy,20);
+  }
+}
+function envelope(i,x,y,s,v){
+  at(x,y,s,()=>{
+    const wash="rgba(222,137,84,.20)";
+    if(i===0){
+      rect(-9,-92,107,177,20,wash);
+      dash(()=>rect(-9,-92,107,177,20,null,O,2.8),[6,6]);
+      at(-53,25,.53,()=>drawBed(1));
+      const px=32+v*18,py=15-v*32;
+      circle(px,py-36,14,C.skin,K,3.5);
+      line(px,py-20,px-4,py+16,T,10);
+      poly([px-4,py+16,px+18,py+36,px+18,77],null,K,6,false);
+      poly([px-4,py+16,px-16,py+38,px-22,77],null,K,6,false);
+      line(px,py-11,px-25,py+5,K,5);
+      arrow(89,35,89,-62,O,3,true,11);
+    }else if(i===1){
+      rect(-101,-79,199,164,22,wash);
+      dash(()=>rect(-101,-79,199,164,22,null,O,2.8),[6,6]);
+      const dx=(v-.5)*M.chairTravel;
+      at(dx,0,.86,()=>chair());
+      arrow(-77,-89,81,-89,O,3.5,false,12);
+    }else if(i===2){
+      rect(-90,-82,180,62,4,C.wood,K,3.5);
+      line(0,-80,0,-23,K,3);
+      const start=-83,end=83,r=83;
+      for(const side of [-1,1]){
+        const xx=side===-1?start:end;
+        const a0=side===-1?0:PI,a1=side===-1?PI/2:PI/2;
+        g.beginPath();g.moveTo(xx,-19);
+        g.arc(xx,-19,r,a0,a1,side===1);g.closePath();
+        g.fillStyle=wash;g.fill();
+        dash(()=>arc(xx,-19,r,a0,a1,O,2.8,side===1),[6,6]);
+        const a=side===-1?v*PI/2:PI-v*PI/2;
+        line(xx,-19,xx+r*Math.cos(a),-19+r*Math.sin(a),T,6);
+      }
+    }else{
+      rect(-100,-85,37,170,4,C.sand,K,3.5);
+      rect(63,-85,37,170,4,C.sand,K,3.5);
+      rect(-50,-96,100,192,16,wash);
+      dash(()=>rect(-50,-96,100,192,16,null,O,2.8),[6,6]);
+      arrow(0,82,0,-79,T,4,false,14);
+      const yy=54-108*v;
+      ellipse(0,yy,32,19,C.mint,K,3);
+      circle(0,yy,15,C.skin,K,3);
+    }
+  });
+}
+function envelopeScene(){
+  heading("四种动作包络","净距均待核验，不预设数值","第 3 章");
+  cardGrid(4,(i,x,w,cx)=>{
+    panel(x,252,w,551,W,C.line);
+    rect(x+23,277,w-46,311,18,i%2?C.pale:"#F8F4EB");
+    const v=cue(52,.1+i*.65,2.1);
+    envelope(i,cx,438,1.23,v);
+    text(E.envelopes[i],cx,644,34,K,750,"center",w-35);
+    pill("净距 ？",cx,730,28,C.peach,O,22);
+  });
+}
+function shelfReview(){
+  exheading("书柜的两种判断","功能不等于性能");
+  panel(96,252,1728,551,W,C.line);
+  const cx=960;
+  circle(cx,478,169,C.sand);
+  icon("shelf",cx,473,1.52);
+  text("书柜",cx,719,42,K,780);
+  arrow(764,480,625,480,T,4,false,16);
+  arrow(1156,480,1295,480,O,4,true,16);
+  rect(153,333,448,334,22,C.pale);
+  checkMark(377,410,32);
+  text("储物界面",377,507,40,T,750);
+  text("可作为收纳",377,589,27,C.muted,550);
+  dash(()=>rect(1319,333,448,334,22,C.peach,O,2.4),[9,8]);
+  question(1543,410,34);
+  text("隔声量",1543,507,40,O,750);
+  text("另行核查",1543,589,27,O,600);
+}
+function switchList(){
+  exheading("切换操作清单","明确动作与使用条件");
+  const keys=["mobileDesk","shirt","lamp"];
+  const labels=["家具移动","祖母衣物","夜起照明"];
+  const questions=["移哪一件？","放在哪里？","如何启用？"];
+  cardGrid(3,(i,x,w,cx)=>{
+    const v=cue(54,.2+i*1.3,1.5);
+    panel(x,252,w,551,W,"#D8AE98",true);
+    halo(keys[i],cx,445,122,v,i===2?C.sand:C.pale);
+    text(labels[i],cx,621,37,K,750);
+    pill(questions[i],cx,722,28,C.peach,O,23);
+  });
+}
+function nightConflict(){
+  exheading("长住期间的夜间使用","工作地点与时段需另约");
+  panel(96,252,1728,551,W,C.line);
+  const isDining=n===57;
+  const q=cue(56,.8,3.4);
+  const xx=isDining?mix(1112,1326,cue(57,.1,2.05)):mix(534,1092,q);
+  rect(134,287,654,444,23,C.night);
+  icon("moon",281,390,.67);
+  icon("bed",461,501,1.24,1);
+  text("老人房",461,657,38,W,750);
+  const yy=401;
+  if(isDining){
+    rect(972,287,814,444,23,C.sand);
+    icon("desk",1399,505,1.05,1);
+    person("woman",1664,410,.77);
+    icon("books",1610,568,.62);
+    text("沈太太备课",1598,657,29,K,700);
+    text("夜间餐区",1170,657,30,K,700);
+  }else{
+    dash(()=>rect(972,287,814,444,23,C.pale,T,2.5),[10,10]);
+    question(1494,454,52);
+    text("另约地点与时段",1391,634,37,T,750);
+  }
+  arrow(802,512,950,512,O,4,true,17);
+  circle(xx,yy,75,W,C.line,2);
+  icon("camera",xx,yy,.49);
+  if(!isDining){
+    cross(678,361,29);
+    pill("深夜视讯受限",458,307,24,C.peach,O,20);
+  }else{
+    const a=cue(57,.6,1.2);
+    question(1440,378,32+4*arch(a),C.rust,W);
+    pill("时段冲突",1443,745,28,C.peach,O,22);
+  }
+  if(!isDining)text("深夜视讯",xx,yy+105,24,xx<790?W:K,700);
+}
+function clothing(){
+  exheading("长住衣物的固定位置","从临时行李到专属收纳");
+  panel(96,252,1728,551,W,C.line);
+  const p=cue(58,.15,2.9);
+  const lx=400,rx=1518;
+  circle(lx,470,150,C.sand);
+  circle(rx,470,150,C.pale);
+  icon("case",lx,481,1.25);
+  icon("storage",rx,472,1.42);
+  arrow(608,495,1308,495,T,4,true,17);
+  const xx=770+M.shirtTravel*p;
+  const yy=446-68*arch(p);
+  circle(xx,yy,87,W,C.line,2);
+  icon("shirt",xx,yy,.71);
+  text("行李箱",lx,674,38,K,750);
+  pill("临时收纳",lx,747,26,C.sand,O,23);
+  text("固定分区",rx,674,38,T,750);
+  pill("祖母衣物",rx,747,26,C.mint,T,23);
+  alpha(.45+.55*p,()=>checkMark(1665,333,28));
+}
+function nextLesson(){
+  heading("厨房、卫浴与家务空间","住宅设计课程","下一讲");
+  const items=[["kitchen","厨房"],["basin","卫浴"],["washer","家务空间"]];
+  cardGrid(3,(i,x,w,cx)=>{
+    const p=cue(60,i*.3,2.3);
+    panel(x,252,w,551,i===0?C.dark:W,i===0?null:C.line);
+    const bg=[C.sand,C.pale,C.sky][i];
+    circle(cx,470,150,bg);
+    icon(items[i][0],cx,470-8*p,1.28,p);
+    text(items[i][1],cx,693,44,i===0?W:K,780);
+    line(cx-38,752,cx+38,752,i===0?C.gold:T,4);
+  });
+}
+
+function drawScene(){
+  switch(n){
+    case 1:opening();break;
+    case 2:
+      heading("灵活性：一间房的多重身份","按时间安排房间身份");
+      annualBoard("intro");break;
+    case 3:case 4:
+      heading("默认模式",n===3?"年度占用时间判断":"常态与临时身份","第一问");
+      annualBoard("default");break;
+    case 5:{
+      heading("切换频率","不同时间尺度","第二问");
+      const keys=["day","week","season"];
+      cardGrid(3,(i,x,w,cx)=>{
+        const q=cue(5,.1+i*1.05,1.0);
+        panel(x,252,w,551,q>.55?C.pale:W,q>.55?T:C.line);
+        halo(keys[i],cx,443,129,q,i===2?C.sand:C.mint);
+        text(A.frequencies[i],cx,644,45,K,780);
+        line(cx-62,720,cx+62,720,C.line,5);
+        line(cx-62,720,cx-62+124*q,720,T,5);
+      });
+      break;
+    }
+    case 6:case 7:{
+      heading("切换成本 · 谁承担？","动作、时间与空间分别核算","第三问");
+      const keys=["fold","bed","mobileDesk"];
+      const costs=["力气",A.makeBedMinutes+" 分钟","腾挪空间"];
+      cardGrid(3,(i,x,w,cx)=>{
+        const p=cue(7,.08+i*.95,1.72);
+        panel(x,252,w,551,W,n===7&&p>.1?T:C.line);
+        circle(cx,444,136,i===1?C.sand:C.pale);
+        const dx=i===2?(p-.5)*M.deskTravel:0;
+        icon(keys[i],cx+dx,445,i===0?1.19:1.13,i===0?.15+.85*p:i===1?p:1);
+        if(i===2)arrow(cx-124,321,cx+124,321,T,3.5,true,13);
+        if(i===1&&n===7)icon("clock",cx+119,352,.37,p);
+        text(A.costs[i],cx,625,40,K,750);
+        if(n===6)question(cx,722,28);
+        else pill(costs[i],cx,722,30,i===1?C.sand:C.mint,i===1?O:T,27);
+      });break;
+    }
+    case 8:
+      heading("使用频率与切换成本","设计原则 · 非费用测算");
+      principleCards();break;
+    case 9:
+      heading("优先配置给默认模式","不预设具体朝向");
+      branching("calendar","默认模式","年度主要身份",
+        [["sun",A.priority[0],"朝向资源优先"],["wall",A.priority[1],"连续墙面优先"]],cue(9,.1,3.3));break;
+    case 10:{
+      heading("“万能房”的代价","形象说法 · 非性能测量");
+      panel(96,252,1728,551,W,C.line);
+      halo("desk",414,475,144,1,C.pale);
+      halo("bed",1506,475,144,1,C.sand);
+      text("工作模式",414,704,37,K,750);
+      text("居住模式",1506,704,37,K,750);
+      const q=cue(10,.2,2.35);
+      at(960,490,1,()=>{
+        shape("M -223 -110 L 139 -110 L 225 0 L 139 110 L -223 110 Z",C.peach,O,4);
+        circle(163,0,13,W,O,3);
+        text("“"+A.discountMetaphor+"”",-19,-4,78,O,800);
+      },-.10+.1*q);
+      text("每种模式都让步",960,704,32,O,700);
+      break;
+    }
+    case 11:
+      heading("有主次的灵活性","默认模式优先");
+      annualBoard("default");break;
+    case 12:
+      heading("两种切换手段","房间身份的改变");
+      cardGrid(2,(i,x,w,cx)=>{
+        featureCard(x,w,i?"rolling":"wall",i?"动家具":"动墙",
+          i?"改变临时界面":"调整空间边界",i?cue(12,0,2.7):0,i===0,i?C.pale:C.sand);
+      });splitMark(960,528,"swap");break;
+    case 13:wallScene();break;
+    case 14:wallOptions();break;
+    case 15:evidenceScene();break;
+    case 16:case 17:furnitureScene();break;
+    case 18:case 19:
+      heading("隔墙与家具的切换层级",n===18?"长期改造 · 非固定周期":"日常切换 · 注意隔声限制");
+      cardGrid(2,(i,x,w)=>comparisonRows(x,w,i===0,n===18?i===0:i===1));break;
+    case 20:case 21:case 22:familyIntro();break;
+    case 23:topicMap();break;
+    case 24:case 25:bathScene();break;
+    case 26:case 27:case 28:elderLocation();break;
+    case 29:
+      uheading(2,"就近的代价：南向日照","老人房北向 · 儿童房南向");
+      resourceComparison();
+      pill("失去南向日照",522,304,25,C.peach,O,20);break;
+    case 30:
+      uheading(2,"就近与日照的分配","不同朝向 · 不同资源");
+      resourceComparison();break;
+    case 31:
+      heading("朝向分配与代际价值分配","U120 · 位置得失","本章第 "+B.tradeoff+" 处取舍");
+      resourceComparison();break;
+    case 32:
+      heading("反向排序的补偿问题","交换设想 · 尚未定案","本章第 "+B.tradeoff+" 处取舍");
+      resourceComparison();break;
+    case 33:acoustic();break;
+    case 34:sight();break;
+    case 35:case 36:pathScene();break;
+    case 37:
+      uheading(5,"老人房的还原弹性","祖母不需常住时");
+      branching("bed","老人房","可还原的使用模式",
+        [["books",B.futures[0],"阅读与日常使用"],["bed",B.futures[1],"临时留宿"]],cue(37,.15,3.4));break;
+    case 38:teaScene();break;
+    case 39:case 40:storageScene();break;
+    case 41:exampleStart();break;
+    case 42:exampleKnown();break;
+    case 43:knownUnknown();break;
+    case 44:case 45:usageTime();break;
+    case 46:case 47:planA();break;
+    case 48:case 49:planB();break;
+    case 50:case 51:plansReview();break;
+    case 52:envelopeScene();break;
+    case 53:shelfReview();break;
+    case 54:switchList();break;
+    case 55:opening(true);break;
+    case 56:case 57:nightConflict();break;
+    case 58:clothing();break;
+    case 59:
+      heading("给不同的未来留门","年度常态与长住切换");
+      annualBoard("close");break;
+    case 60:nextLesson();break;
+    default:fail("画面锚点越界");
+  }
+}
+
+function findSentence(t){
+  let lo=0,hi=narr_starts.length-1;
+  while(lo+1<hi){
+    const mid=(lo+hi)>>1;
+    if(narr_starts[mid]<=t)lo=mid;else hi=mid;
+  }
+  return Math.min(60,lo+1);
+}
+function renderFrame(t){
+  g.setTransform(1,0,0,1,0,0);
+  g.clearRect(0,0,1920,1080);
+  time=Number.isFinite(t)?clamp(t,0,duration):0;
+  n=findSentence(time);
+  local=time-narr_starts[n-1];
+  progress=clamp(local/(narr_starts[n]-narr_starts[n-1]));
+  g.globalAlpha=1;
+  g.globalCompositeOperation="source-over";
+  g.lineJoin="round";g.lineCap="round";g.setLineDash([]);
+  g.shadowColor="transparent";g.shadowBlur=0;g.shadowOffsetX=0;g.shadowOffsetY=0;
+  g.imageSmoothingEnabled=true;
+  background();
+  state(()=>{
+    g.beginPath();g.rect(0,0,1920,855);g.clip();
+    header();
+    drawScene();
+  });
+  return true;
+}
+
+window.P103=Object.freeze({duration,fps:24,width:1920,height:1080,renderFrame});
+renderFrame(0);
+})();
+</script>
+</body>
+</html>

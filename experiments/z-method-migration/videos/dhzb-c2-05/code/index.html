@@ -1,0 +1,2463 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>现代设计史 §2.5 信息可视化的早期发展与经典案例</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#242824}
+body{display:flex;align-items:center;justify-content:center}
+canvas{display:block;width:min(100vw,177.77777778vh);height:auto;aspect-ratio:16/9}
+</style>
+</head>
+<body>
+<canvas id="stage" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+
+const narr_starts = [0.0, 3.841, 8.327, 12.113, 20.325, 25.884, 32.004, 39.852, 45.236, 50.499, 55.672, 63.032, 66.878, 70.053, 75.856, 79.943, 83.148, 86.673, 92.072, 96.855, 100.129, 106.627, 113.292, 121.147, 126.594, 133.299, 136.645, 141.973, 145.757, 151.692, 159.19, 162.494, 167.467, 171.797, 176.173, 179.991, 184.551, 190.009, 196.131, 200.751, 204.468, 210.204, 217.751, 226.11, 232.0, 238.377, 243.884, 246.58, 252.542, 259.726, 264.398, 271.053, 276.279, 281.67, 287.831, 295.207, 298.633, 304.52, 313.567, 321.415, 330.337];
+const duration = 330.337;
+
+function assertP103(v,message){
+  if(!v)throw new Error("P103_ERROR: "+message);
+}
+assertP103(narr_starts.length===60+1,"narr_starts length");
+assertP103(narr_starts[0]===0,"first narration anchor");
+for(let i=0;i<narr_starts.length;i++){
+  assertP103(Number.isFinite(narr_starts[i]),"nonfinite narration anchor");
+  if(i)assertP103(narr_starts[i]>narr_starts[i-1],"nonmonotonic narration anchors");
+}
+assertP103(narr_starts[narr_starts.length-1]===duration,"duration mismatch");
+Object.freeze(narr_starts);
+
+function immutable(o){
+  if(o&&typeof o==="object"&&!Object.isFrozen(o)){
+    Object.keys(o).forEach(k=>immutable(o[k]));
+    Object.freeze(o);
+  }
+  return o;
+}
+
+const FACT=immutable({
+  course:"现代设计史",
+  title:"信息可视化的早期发展与经典案例",
+  fps:24,width:1920,height:1080,sentences:60,
+  persons:[
+    ["威廉·普莱费尔","William Playfair","1759—1823","统计图形与贸易数据"],
+    ["约翰·斯诺","John Snow","1813—1858","伦敦医生"],
+    ["弗洛伦斯·南丁格尔","Florence Nightingale","1820—1910","现代护理学先驱"],
+    ["查尔斯·米纳德","Charles Minard","1781—1870","法国土木工程师"],
+    ["爱德华·塔夫特","Edward Tufte","1942—","统计学家、数据可视化专家"]
+  ],
+  playfair:{
+    year:1786,place:"伦敦",book:"《商业与政治地图集》",
+    english:"The Commercial and Political Atlas",
+    content:"英国进出口贸易状况",
+    forms:["折线图","柱状图","时间序列图"],
+    period:"19世纪上半叶",
+    laterForms:["柱状图","饼图","折线图"]
+  },
+  staticAdvantages:["可读性强","传播效率高","信息密度集中","印刷成本低"],
+  snow:{
+    year:1854,place:"伦敦苏豪区",english:"Soho",
+    street:"宽街",streetEnglish:"Broad Street",
+    mark:"一例霍乱死者的住址",
+    legend:"每条短黑线＝1 例死亡，标在死者住址",
+    interpretation:"瘴气致病",hypothesis:"受污染的水",
+    method:"空间数据分析",
+    relationship:"霍乱与特定水源的强烈关联",
+    distribution:["水泵周围高度集中","距离越近，病例越多"],
+    originalAddressCoordinates:null,
+    renderingMode:"结构示意",
+    revealAnchor:21
+  },
+  rose:{
+    year:1858,period:"19世纪50年代",
+    name:"极坐标区域图",english:"polar area diagram",
+    aliases:[["南丁格尔玫瑰图","Nightingale rose diagram"],["鸡冠花图","coxcomb chart"]],
+    background:"克里米亚战争",
+    subjects:"战地医院中的英军士兵",
+    months:12,theta:Math.PI/6,
+    classes:[
+      ["#397997","可预防或可减轻的传染病"],
+      ["#B9473D","战斗创伤"],
+      ["#252B29","其他原因"]
+    ],
+    mainCauses:["恶劣的卫生条件","管理不善"],
+    effect:"军事医疗体系改革",
+    monthlyDeaths:[
+      [2761,83,324],
+      [2120,42,361],
+      [1205,32,172],
+      [477,48,57],
+      [508,49,37],
+      [802,209,31],
+      [382,134,33],
+      [483,164,25],
+      [189,276,20],
+      [128,53,18],
+      [178,33,32],
+      [91,18,28]
+    ],
+    radialOrder:[2,1,0],
+    dataPeriod:1855
+  },
+  minard:{
+    campaign:1812,drawing:1869,
+    name:"拿破仑1812年俄国战役人员持续损失示意图",
+    shortName:"拿破仑1812年俄国战役图",
+    departure:422000,returned:10000,
+    departureText:"42.2万人",returnText:"1万人",
+    from:"波兰—俄国边境",to:"莫斯科",river:"别列津纳河",
+    advance:"#C9A674",retreat:"#232724",
+    crossingRatio:0.5,
+    scale:0.0004,
+    temperatureScale:"列氏温标",
+    temperatureStart:"零度",temperatureEnd:"零下三十余度",
+    variables:["军队规模","地理位置","进向","经纬度","时间","温度"],
+    advanceNodes:[
+      [24.0,54.9,422000],
+      [25.5,54.5,340000],
+      [26.0,54.7,320000],
+      [27.0,54.8,300000],
+      [28.0,54.9,280000],
+      [28.5,55.0,240000],
+      [29.0,55.1,210000],
+      [30.0,55.2,180000],
+      [30.3,55.3,175000],
+      [31.0,55.0,145000],
+      [31.5,55.0,140000],
+      [32.0,54.9,127100],
+      [33.2,54.9,127100],
+      [34.4,55.5,127100],
+      [35.5,55.4,100000],
+      [36.0,55.5,100000],
+      [37.6,55.8,100000]
+    ],
+    retreatNodes:[
+      [37.6,55.7,100000],
+      [37.5,55.7,98000],
+      [37.0,55.0,97000],
+      [36.8,55.0,96000],
+      [35.4,55.3,87000],
+      [34.3,55.2,55000],
+      [33.3,54.8,37000],
+      [32.0,54.6,24000],
+      [30.4,54.4,20000],
+      [29.2,54.4,20000],
+      [28.5,54.3,20000],
+      [28.3,54.4,10000],
+      [24.0,54.4,10000]
+    ],
+    crossingLongitude:28.4,
+    temperatures:[
+      [37.6,0,"10/18",0],
+      [36.0,0,"10/24",6],
+      [33.2,-9,"11/09",22],
+      [32.0,-21,"11/14",27],
+      [29.2,-11,"11/24",37],
+      [28.5,-20,"11/28",41],
+      [27.2,-24,"12/01",44],
+      [26.7,-30,"12/06",49],
+      [25.3,-26,"12/07",50]
+    ]
+  },
+  tufte:{
+    book:"《定量信息的视觉显示》",
+    english:"The Visual Display of Quantitative Information",
+    quote:"有史以来最好的统计图形",
+    principle:"优图原则",
+    principleEnglish:"Principles of Graphical Excellence",
+    original:"以最短的时间、最少的笔墨、最小的篇幅传达最大量的信息。",
+    display:"以最短的时间、最少的笔墨、最小的篇幅，传达最大量的信息"
+  },
+  shotStart:[1,4,8,12,17,21,24,29,32,36,41,44,47,51,55,59],
+  historicalOriginalsAvailable:false,
+  next:"中国近代设计的起步——洋务运动与被打开的国门"
+});
+
+const M=FACT.minard,R=FACT.rose,S=FACT.snow,P=FACT.playfair,U=FACT.tufte;
+const ROSE_TOTALS=Object.freeze([0,1,2].map(k=>R.monthlyDeaths.reduce((s,m)=>s+m[k],0)));
+const ROSE_MAX=Math.max(...R.monthlyDeaths.map(m=>m[0]+m[1]+m[2]));
+
+function radiusFromArea(area,angle){
+  return Math.sqrt(2*area/angle);
+}
+function roseBoundaries(row,r){
+  const areaScale=R.theta*r*r/(2*ROSE_MAX);
+  const out=[0];
+  let total=0;
+  for(const k of R.radialOrder){
+    total+=row[k];
+    out.push(radiusFromArea(total*areaScale,R.theta));
+  }
+  return out;
+}
+function validateFacts(){
+  assertP103(FACT.width===1920&&FACT.height===1080&&FACT.fps===24,"video format");
+  assertP103(FACT.sentences+1===narr_starts.length,"sentence count");
+  assertP103(FACT.shotStart.length===16&&FACT.shotStart.join(",")==="1,4,8,12,17,21,24,29,32,36,41,44,47,51,55,59","shot structure");
+  const people=[
+    "威廉·普莱费尔|William Playfair|1759—1823",
+    "约翰·斯诺|John Snow|1813—1858",
+    "弗洛伦斯·南丁格尔|Florence Nightingale|1820—1910",
+    "查尔斯·米纳德|Charles Minard|1781—1870",
+    "爱德华·塔夫特|Edward Tufte|1942—"
+  ];
+  assertP103(FACT.persons.length===5,"person count");
+  FACT.persons.forEach((p,i)=>assertP103(p.slice(0,3).join("|")===people[i],"person "+i));
+  assertP103(P.year===1786&&P.place==="伦敦"&&P.book==="《商业与政治地图集》","Playfair publication");
+  assertP103(P.forms.join("/")==="折线图/柱状图/时间序列图"&&!P.forms.includes("饼图"),"1786 forms");
+  assertP103(P.period==="19世纪上半叶"&&P.laterForms.includes("饼图"),"later forms");
+  assertP103(FACT.staticAdvantages.length===4,"static advantages");
+  assertP103(S.year===1854&&S.place==="伦敦苏豪区"&&S.streetEnglish==="Broad Street","Snow place and year");
+  assertP103(S.mark==="一例霍乱死者的住址"&&S.legend==="每条短黑线＝1 例死亡，标在死者住址","Snow encoding");
+  assertP103(S.originalAddressCoordinates===null&&S.renderingMode==="结构示意"&&S.revealAnchor===21,"Snow schematic and reveal");
+  assertP103(R.year===1858&&R.period==="19世纪50年代"&&R.months===12,"rose date and months");
+  assertP103(R.name==="极坐标区域图"&&Math.abs(R.theta*R.months-2*Math.PI)<1e-11,"rose angles");
+  assertP103(R.classes.map(x=>x[1]).join("|")==="可预防或可减轻的传染病|战斗创伤|其他原因","rose color meaning");
+  assertP103(R.classes.map(x=>x[0]).join("|")==="#397997|#B9473D|#252B29","rose colors");
+  assertP103(R.monthlyDeaths.length===12&&R.dataPeriod===1855,"rose monthly series");
+  assertP103(R.radialOrder.join(",")==="2,1,0","rose radial order");
+  R.monthlyDeaths.forEach((row,i)=>{
+    assertP103(row.length===3&&row.every(v=>Number.isInteger(v)&&v>0),"monthly causes "+i);
+    const b=roseBoundaries(row,200);
+    const unit=R.theta*200*200/(2*ROSE_MAX);
+    for(let j=0;j<3;j++){
+      const area=R.theta*(b[j+1]*b[j+1]-b[j]*b[j])/2;
+      assertP103(b[j+1]>b[j]&&Math.abs(area-row[R.radialOrder[j]]*unit)<1e-7,"cumulative radial area "+i);
+    }
+  });
+  assertP103(ROSE_TOTALS[0]>3*(ROSE_TOTALS[1]+ROSE_TOTALS[2]),"rose area comparison");
+  assertP103(M.campaign===1812&&M.drawing===1869&&M.campaign<M.drawing,"Minard years");
+  assertP103(M.departure===422000&&M.returned===10000&&M.scale===0.0004,"army counts");
+  assertP103(Math.abs(M.departure*M.scale/(M.returned*M.scale)-42.2)<1e-10,"army width ratio");
+  assertP103(M.crossingRatio===1/2&&M.river==="别列津纳河","river crossing");
+  assertP103(M.from==="波兰—俄国边境"&&M.to==="莫斯科","campaign nodes");
+  assertP103(M.temperatureScale==="列氏温标"&&M.temperatureStart==="零度"&&M.temperatureEnd==="零下三十余度","temperature");
+  assertP103(M.variables.length===6&&new Set(M.variables).size===6,"variables");
+  assertP103(M.advanceNodes[0][2]===M.departure&&M.retreatNodes[M.retreatNodes.length-1][2]===M.returned,"route endpoints");
+  assertP103(M.advanceNodes[M.advanceNodes.length-1][2]===M.retreatNodes[0][2],"Moscow continuity");
+  [M.advanceNodes,M.retreatNodes].forEach((a,k)=>{
+    a.forEach((v,i)=>{
+      assertP103(v.length===3&&v.every(Number.isFinite)&&v[2]>0&&v[2]<=M.departure,"route node");
+      if(i)assertP103(k===0?v[0]>a[i-1][0]:v[0]<a[i-1][0],"route direction");
+    });
+  });
+  const pre=M.retreatNodes.find(v=>v[0]===28.5);
+  const post=M.retreatNodes.find(v=>v[0]===28.3);
+  assertP103(pre[2]*M.crossingRatio===post[2],"crossing half width");
+  assertP103(M.temperatures.length===9&&M.temperatures[0][1]===0,"temperature observations");
+  assertP103(M.temperatures.map(v=>v[2]).join("|")==="10/18|10/24|11/09|11/14|11/24|11/28|12/01|12/06|12/07","observation dates");
+  assertP103(M.temperatures.map(v=>v[1]).join(",")==="0,0,-9,-21,-11,-20,-24,-30,-26","temperature observations values");
+  M.temperatures.forEach((v,i)=>{
+    assertP103(v[0]>=24&&v[0]<=37.6&&v[1]<=0&&v[1]>=-40,"temperature observation bounds");
+    if(i)assertP103(v[0]<M.temperatures[i-1][0]&&v[3]>M.temperatures[i-1][3],"temperature sequence");
+  });
+  assertP103(U.quote==="有史以来最好的统计图形","Tufte quotation");
+  assertP103(U.original==="以最短的时间、最少的笔墨、最小的篇幅传达最大量的信息。","principle");
+  assertP103(U.display.replace("，","")+"。"===U.original,"principle display");
+}
+validateFacts();
+
+const canvas=document.getElementById("stage");
+assertP103(canvas.width===1920&&canvas.height===1080,"canvas size");
+const g=canvas.getContext("2d",{alpha:false});
+assertP103(!!g,"2d context");
+
+const C=immutable({
+  paper:"#F6F2E8",paper2:"#F0EBDD",light:"#FCF9F1",
+  ink:"#232E2C",ink2:"#34453F",muted:"#4D5B54",
+  quiet:"#647067",rule:"#AAAFA1",fine:"#D0CCBD",
+  red:"#A53F34",redDark:"#823228",teal:"#235F58",
+  tealDark:"#194A45",tealPale:"#DCE9E2",
+  blue:"#397997",blueDark:"#28556D",bluePale:"#DBE8EC",
+  tan:"#C9A674",tanDark:"#735334",tanPale:"#EDE0C8",
+  black:"#232724",white:"#FFFDF7"
+});
+const TAU=Math.PI*2;
+const F={
+  sans:'"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC","WenQuanYi Micro Hei",sans-serif',
+  serif:'"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun","Microsoft YaHei",serif',
+  latin:'Georgia,"Times New Roman",serif',
+  mono:'"SFMono-Regular",Consolas,"Liberation Mono",monospace'
+};
+
+let t=0,n=1;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,p)=>a+(b-a)*p;
+function ease(p){p=clamp(p);return p*p*(3-2*p);}
+function cue(i,delay=0,length=1){return ease((t-narr_starts[i-1]-delay)/length);}
+function progress(i){return clamp((t-narr_starts[i-1])/(narr_starts[i]-narr_starts[i-1]));}
+function segment(a,b){return ease((t-narr_starts[a-1])/(narr_starts[b]-narr_starts[a-1]));}
+function save(fn){g.save();fn();g.restore();}
+function opacity(a,fn){if(a<=0)return;save(()=>{g.globalAlpha*=clamp(a);fn();});}
+function move(x,y,s,fn){save(()=>{g.translate(x,y);g.scale(s,s);fn();});}
+function rot(x,y,a,fn){save(()=>{g.translate(x,y);g.rotate(a);fn();});}
+function rect(x,y,w,h,fill,stroke=null,lw=1){
+  if(fill){g.fillStyle=fill;g.fillRect(x,y,w,h);}
+  if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.strokeRect(x,y,w,h);}
+}
+function line(x1,y1,x2,y2,color=C.ink,lw=1,dash=null){
+  g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);
+  g.strokeStyle=color;g.lineWidth=lw;
+  if(dash)g.setLineDash(dash);
+  g.stroke();
+  if(dash)g.setLineDash([]);
+}
+function poly(points,stroke=C.ink,lw=1,fill=null,closed=false,dash=null){
+  if(!points.length)return;
+  g.beginPath();g.moveTo(points[0][0],points[0][1]);
+  for(let i=1;i<points.length;i++)g.lineTo(points[i][0],points[i][1]);
+  if(closed)g.closePath();
+  if(fill){g.fillStyle=fill;g.fill();}
+  if(stroke){
+    if(dash)g.setLineDash(dash);
+    g.lineWidth=lw;g.strokeStyle=stroke;g.stroke();
+    if(dash)g.setLineDash([]);
+  }
+}
+function circle(x,y,r,fill=null,stroke=null,lw=1){
+  g.beginPath();g.arc(x,y,Math.max(0,r),0,TAU);
+  if(fill){g.fillStyle=fill;g.fill();}
+  if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke();}
+}
+function arc(x,y,r,a,b,color=C.ink,lw=1){
+  g.beginPath();g.arc(x,y,r,a,b);g.strokeStyle=color;g.lineWidth=lw;g.stroke();
+}
+function path(d,stroke=null,lw=1,fill=null){
+  const p=new Path2D(d);
+  if(fill){g.fillStyle=fill;g.fill(p);}
+  if(stroke){g.lineWidth=lw;g.strokeStyle=stroke;g.stroke(p);}
+}
+function txt(str,x,y,size=32,col=C.ink,opt={}){
+  if(str===undefined||str===null)return;
+  const family=F[opt.font||"sans"]||opt.font||F.sans;
+  const actualSize=size<=23?size+2:size;
+  const actualWeight=opt.weight||(actualSize<=26?500:400);
+  g.font=(opt.italic?"italic ":"")+actualWeight+" "+actualSize+"px "+family;
+  g.textAlign=opt.align||"left";
+  g.textBaseline="middle";
+  g.fillStyle=col;
+  if(opt.max)g.fillText(String(str),x,y,opt.max);
+  else g.fillText(String(str),x,y);
+}
+function serif(str,x,y,size=40,col=C.ink,opt={}){
+  txt(str,x,y,size,col,{font:"serif",weight:600,...opt});
+}
+function en(str,x,y,size=23,col=C.muted,opt={}){
+  txt(str,x,y,size,col,{font:"latin",...opt});
+}
+function mono(str,x,y,size=20,col=C.muted,opt={}){
+  txt(str,x,y,size,col,{font:"mono",...opt});
+}
+function mid(str,x,y,size=30,col=C.ink,opt={}){
+  txt(str,x,y,size,col,{align:"center",...opt});
+}
+function right(str,x,y,size=26,col=C.ink,opt={}){
+  txt(str,x,y,size,col,{align:"right",...opt});
+}
+function head(str,x,y,max=1500,size=48){
+  serif(str,x,y,size,C.ink,{max});
+}
+function textWidth(str,size,font="sans",weight=400){
+  const actualSize=size<=23?size+2:size;
+  g.font=weight+" "+actualSize+"px "+F[font];
+  return g.measureText(str).width;
+}
+function arrow(x1,y1,x2,y2,color=C.ink,lw=2,headSize=10,dash=null){
+  line(x1,y1,x2,y2,color,lw,dash);
+  const a=Math.atan2(y2-y1,x2-x1);
+  poly([[x2-headSize*Math.cos(a-.49),y2-headSize*Math.sin(a-.49)],[x2,y2],
+        [x2-headSize*Math.cos(a+.49),y2-headSize*Math.sin(a+.49)]],color,lw);
+}
+function chevron(x,y,size=12,color=C.ink,dir=1,lw=2){
+  poly([[x-dir*size,y-size],[x,y],[x-dir*size,y+size]],color,lw);
+}
+function diamond(x,y,r,color=C.red){
+  poly([[x,y-r],[x+r,y],[x,y+r],[x-r,y]],null,0,color,true);
+}
+function marker(x,y,color=C.red){
+  line(x-8,y,x+8,y,color,1.5);line(x,y-8,x,y+8,color,1.5);
+}
+function dashedCircle(x,y,r,color=C.rule,lw=1.3,dash=[5,7]){
+  save(()=>{g.setLineDash(dash);circle(x,y,r,null,color,lw);});
+}
+function bracket(x,y1,y2,col=C.ink,s=8){
+  line(x,y1,x,y2,col,1.7);
+  line(x-s,y1,x+s,y1,col,1.7);line(x-s,y2,x+s,y2,col,1.7);
+}
+function tag(str,x,y,col=C.teal,max=480){
+  const w=Math.min(max,textWidth(str,22,"sans",500)+30);
+  rect(x,y-20,w,40,null,col,1.4);
+  mid(str,x+w/2,y+1,22,col,{weight:550,max:w-18});
+  return w;
+}
+function label(str,x,y,color=C.teal,size=23){
+  rect(x,y-10,4,20,color);
+  txt(str,x+17,y,size,color,{weight:550});
+}
+function underline(x,y,w,p=1,col=C.red){
+  line(x,y,x+w*clamp(p),y,col,3);
+}
+function hatch(x,y,w,h,spacing=7,col=C.fine,angle=1){
+  save(()=>{
+    g.beginPath();g.rect(x,y,w,h);g.clip();
+    for(let k=-h;k<w+h;k+=spacing)line(x+k,y,x+k+angle*h,y+h,col,1);
+  });
+}
+function sector(cx,cy,r,a,b,fill,stroke=null,lw=1){
+  g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,r,a,b);g.closePath();
+  if(fill){g.fillStyle=fill;g.fill();}
+  if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke();}
+}
+function annular(cx,cy,r1,r2,a,b,fill,stroke=null,lw=1){
+  g.beginPath();
+  g.arc(cx,cy,r2,a,b);
+  if(r1>0)g.arc(cx,cy,r1,b,a,true);
+  else g.lineTo(cx,cy);
+  g.closePath();
+  if(fill){g.fillStyle=fill;g.fill();}
+  if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke();}
+}
+function cutMark(x,y,col=C.rule){
+  line(x-7,y,x+7,y,col,1.2);line(x,y-7,x,y+7,col,1.2);
+}
+function corners(x,y,w,h,len=19,col=C.rule){
+  for(const [u,v,a,b] of [[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]]){
+    line(u,v,u+a*len,v,col,1.4);line(u,v,u,v+b*len,col,1.4);
+  }
+}
+function figurePlate(x,y,w,h,code,description,footer=""){
+  rect(x,y,w,h,"rgba(255,253,247,.33)");
+  corners(x,y,w,h,22,C.rule);
+  mono(code,x+24,y+28,19,C.teal,{weight:600});
+  right(description,x+w-24,y+28,21,C.muted,{max:w-190,weight:550});
+  line(x+24,y+52,x+w-24,y+52,C.fine,1);
+  if(footer){
+    line(x+24,y+h-53,x+w-24,y+h-53,C.fine,1);
+    txt(footer,x+25,y+h-26,20,C.muted,{max:w-48,weight:500});
+  }
+}
+function person(id,x,y,w){
+  const p=FACT.persons[id];
+  line(x,y,x+w,y,C.rule,1.2);
+  rect(x,y,62,4,C.red);
+  mono("0"+(id+1),x,y+31,20,C.red);
+  txt(p[3],x+53,y+31,22,C.muted,{max:w-55});
+  serif(p[0],x,y+88,46,C.ink,{max:w});
+  en(p[1],x,y+142,29,C.ink2,{italic:true,max:w*.62});
+  right(p[2],x+w,y+142,24,C.muted,{font:"latin",max:w*.38});
+  line(x,y+174,x+w,y+174,C.fine,1);
+}
+function splitRule(x=748,y1=155,y2=810){
+  line(x,y1,x,y2,C.fine,1);
+  diamond(x,y1,3,C.rule);
+  diamond(x,y2,3,C.rule);
+}
+function chapterAt(i){return i<12?0:i<24?1:i<41?2:i<55?3:4;}
+const CHAPTERS=immutable([
+  ["Ⅰ","数据怎样变成图"],
+  ["Ⅱ","地图如何成为证据"],
+  ["Ⅲ","面积与颜色如何说服人"],
+  ["Ⅳ","一张图如何讲述一场战争"],
+  ["Ⅴ","什么是一张好图"]
+]);
+
+const paper=document.createElement("canvas");
+paper.width=1920;paper.height=1080;
+const pg=paper.getContext("2d");
+(function makePaper(){
+  let seed=0x73A1B5C9;
+  function rng(){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    return seed/4294967296;
+  }
+  const im=pg.createImageData(1920,1080);
+  for(let y=0;y<1080;y++){
+    for(let x=0;x<1920;x++){
+      const i=(y*1920+x)*4;
+      const v=(rng()+rng()-1)*3.1-.7*(y/1080)+1.2*Math.cos((x-650)/1200);
+      im.data[i]=245+v;im.data[i+1]=241+v;im.data[i+2]=231+v;im.data[i+3]=255;
+    }
+  }
+  pg.putImageData(im,0,0);
+  for(let i=0;i<3400;i++){
+    const x=rng()*1920,y=rng()*1080,l=1+rng()*8;
+    pg.strokeStyle="rgba(104,91,66,"+(.015+rng()*.025)+")";
+    pg.lineWidth=.55;
+    pg.beginPath();pg.moveTo(x,y);pg.lineTo(x+l,y+(rng()-.5)*2);pg.stroke();
+  }
+})();
+
+function header(){
+  const h=chapterAt(n),ch=CHAPTERS[h];
+  const x=105,y=65;
+  rect(x,y-20,42,40,C.tealDark);
+  for(let i=0;i<4;i++){
+    rect(x+7+i*8,y+12-[9,21,15,26][i],4,[9,21,15,26][i],C.paper);
+  }
+  txt(FACT.course,165,66,28,C.ink,{weight:650});
+  line(339,48,339,82,C.rule,1.3);
+  en("§ 2.5",365,66,28,C.red,{weight:600});
+  txt(FACT.title,452,66,27,C.ink2,{max:550,weight:550});
+  en(ch[0],1305,66,30,C.red,{weight:600,align:"right"});
+  line(1323,49,1323,82,C.rule,1.2);
+  txt(ch[1],1345,66,26,C.ink,{weight:550,max:350});
+  for(let i=0;i<5;i++){
+    const xx=1712+i*22;
+    if(i===h)rect(xx,55,12,22,C.red);
+    else rect(xx,62,12,8,i<h?C.teal:C.fine);
+  }
+  line(104,110,1816,110,C.rule,1.25);
+  line(104,110,104+1712*t/duration,110,C.teal,2.4);
+}
+function page(){
+  g.setTransform(1,0,0,1,0,0);
+  g.globalAlpha=1;
+  g.globalCompositeOperation="source-over";
+  g.setLineDash([]);
+  g.lineCap="butt";g.lineJoin="round";
+  g.clearRect(0,0,1920,1080);
+  g.drawImage(paper,0,0);
+  header();
+}
+
+function waves(x,y,w,rows=5,col=C.teal){
+  for(let j=0;j<rows;j++){
+    const pts=[];
+    for(let i=0;i<=100;i++){
+      const f=i/100;
+      pts.push([x+f*w,y+8*j+Math.sin(f*TAU*5+j*.68)*2.8]);
+    }
+    opacity(.7-j*.08,()=>poly(pts,col,1.4));
+  }
+}
+function ship(x,y,s=1,col=C.ink2){
+  move(x,y,s,()=>{
+    waves(-175,64,350,5,C.teal);
+    poly([[-147,28],[-115,54],[-72,66],[80,66],[123,49],[149,24],[110,31],[-90,36]],col,2.1,C.tanPale,true);
+    line(-130,40,130,36,col,1.3);
+    line(-115,49,118,45,col,1.2);
+    line(-100,57,99,55,col,1);
+    for(let i=0;i<12;i++)rect(-98+i*17,41,7,4,col);
+    for(const [mx,top,span] of [[-65,-99,51],[12,-146,64],[79,-80,39]]){
+      line(mx,33,mx,top,col,2.7);
+      line(mx-3,32,mx-3,top+2,col,1);
+      const q=top+20;
+      line(mx-span,q,mx+span,q,col,2);
+      line(mx-span+6,q+54,mx+span-4,q+54,col,1.8);
+      const sail=`M ${mx-span+4} ${q+2} Q ${mx-span+17} ${q+24} ${mx-span+9} ${q+50} Q ${mx} ${q+39} ${mx+span-7} ${q+51} Q ${mx+span+4} ${q+26} ${mx+span-3} ${q+2} Z`;
+      path(sail,col,1.6,C.light);
+      for(let i=1;i<6;i++){
+        const sx=mx-span+8+(2*span-18)*i/6;
+        line(sx,q+5,sx+3,q+42,col,.65);
+      }
+      if(mx===12){
+        path("M -40 -68 Q -27 -30 -34 18 Q 12 6 66 17 Q 73 -19 67 -68 Z",col,1.5,C.light);
+        for(let a=-26;a<65;a+=13)line(a,-63,a+2,9,col,.7);
+      }
+      line(mx,top,mx+span+21,30,col,.9);
+      line(mx,top,mx-span-20,30,col,.9);
+      poly([[mx,top],[mx+36,top+1],[mx+26,top+8],[mx+38,top+14],[mx,top+12]],col,1,C.red,true);
+    }
+    line(-151,21,155,26,col,1.6);
+    line(-147,22,-65,-99,col,1.2);
+    line(145,26,80,-80,col,1.2);
+  });
+}
+function government(x,y,s=1){
+  move(x,y,s,()=>{
+    const col=C.ink2;
+    poly([[-147,-58],[0,-137],[147,-58]],col,2.7,C.tanPale,true);
+    poly([[-119,-68],[0,-121],[119,-68]],col,1.4,null,true);
+    circle(0,-90,12,null,col,1.6);
+    for(let i=0;i<12;i++){
+      const a=i*TAU/12;
+      line(Math.cos(a)*16,-90+Math.sin(a)*16,Math.cos(a)*21,-90+Math.sin(a)*21,col,1);
+    }
+    rect(-146,-58,292,16,C.light,col,2);
+    for(let j=0;j<6;j++){
+      const a=-119+j*48;
+      rect(a,-34,18,105,C.light,col,1.7);
+      rect(a-5,-42,28,8,C.tanPale,col,1.4);
+      rect(a-5,71,28,7,C.tanPale,col,1.4);
+      for(let k=1;k<4;k++)line(a+k*4.5,-30,a+k*4.5,67,col,.7);
+    }
+    rect(-140,78,280,9,C.light,col,1.8);
+    rect(-151,87,302,9,C.tanPale,col,1.8);
+    line(-170,97,170,97,col,1.5);
+    for(let i=0;i<28;i++)line(-135+i*10,-54,-135+i*10,-46,col,.7);
+  });
+}
+function factory(x,y,s=1){
+  move(x,y,s,()=>{
+    const col=C.ink2;
+    for(let j=0;j<2;j++){
+      const a=-100+j*56;
+      poly([[a-8,32],[a-3,-118+j*35],[a+14,-118+j*35],[a+21,32]],col,1.9,C.tanPale,true);
+      for(let k=0;k<10;k++)line(a-3,-106+j*35+k*11,a+14,-106+j*35+k*11,col,.75);
+      rect(a-6,-123+j*35,23,8,C.light,col,1.6);
+    }
+    poly([[-148,87],[-148,-8],[-79,-49],[-79,-8],[-8,-49],[-8,-8],[63,-49],[63,-8],[134,-49],[134,87]],col,2.3,C.light,true);
+    for(let j=0;j<4;j++){
+      for(let i=0;i<3;i++){
+        const xx=-134+j*70+i*17;
+        rect(xx,12,12,37,C.bluePale,col,1.4);
+        line(xx+6,13,xx+6,48,col,.65);line(xx,29,xx+12,29,col,.8);
+      }
+      line(-138+j*70,-5,-88+j*70,-34,col,1.3);
+    }
+    for(let i=0;i<4;i++)line(-145,58+i*6,130,58+i*6,col,.75);
+    rect(-20,54,40,33,C.tanPale,col,1.5);
+    line(0,54,0,87,col,1.1);
+    line(-167,88,160,88,col,1.4);
+    for(let i=0;i<3;i++){
+      const sy=-129-i*8;
+      path(`M -96 ${sy} C -76 ${sy-14},-47 ${sy+6},-23 ${sy-12} S 15 ${sy-24},51 ${sy-20}`,C.muted,1.3);
+    }
+  });
+}
+function house(x,y,s=1,col=C.ink2){
+  move(x,y,s,()=>{
+    rect(-92,-108,184,202,C.light,col,2);
+    rect(-98,-119,196,12,C.tanPale,col,2);
+    rect(-93,-127,186,8,C.light,col,1.7);
+    for(let i=0;i<18;i++)rect(-89+i*10,-117,5,5,col);
+    rect(-87,-150,22,23,C.tanPale,col,1.5);
+    rect(-91,-157,30,7,C.light,col,1.5);
+    for(let i=0;i<3;i++){
+      const yy=-91+i*61;
+      line(-92,yy-7,92,yy-7,col,1.1);
+      for(let j=0;j<4;j++){
+        const xx=-77+j*42;
+        if(i===2&&j===1)continue;
+        rect(xx,yy,25,39,C.bluePale,col,1.4);
+        line(xx+12.5,yy,xx+12.5,yy+39,col,.9);
+        line(xx,yy+18,xx+25,yy+18,col,.9);
+        rect(xx-3,yy+39,31,4,C.tanPale,col,1);
+      }
+    }
+    rect(-37,29,32,65,C.tanPale,col,1.7);
+    rect(-32,36,22,20,null,col,1);
+    rect(-32,62,22,23,null,col,1);
+    circle(-12,59,2,col);
+    rect(-98,94,196,8,C.light,col,1.6);
+    line(-115,102,115,102,col,1.7);
+    for(let i=0;i<9;i++){
+      line(-89,-95+i*21,-83,-95+i*21,col,.65);
+      line(84,-95+i*21,90,-95+i*21,col,.65);
+    }
+  });
+}
+function pump(x,y,s=1){
+  move(x,y,s,()=>{
+    const col=C.ink;
+    path("M -20 112 L -20 -60 Q -20 -72 -13 -79 L -13 -102 Q -5 -114 0 -114 Q 8 -114 14 -102 L 14 -79 Q 23 -75 23 -61 L 23 112 Z",col,2.6,C.tealPale);
+    for(let i=0;i<5;i++)line(-13+i*7,-58,-13+i*7,106,C.teal,1.1);
+    rect(-29,-80,60,12,C.tanPale,col,2.2);
+    rect(-26,-67,54,8,C.light,col,1.7);
+    rect(-29,100,61,12,C.tanPale,col,2);
+    rect(-38,112,80,10,C.light,col,2);
+    rect(-49,122,102,10,C.tanPale,col,2);
+    path("M -19 -32 L -57 -32 Q -76 -32 -76 -12 L -76 2 L -59 2 L -59 -10 Q -59 -15 -49 -15 L -19 -15 Z",col,2.2,C.light);
+    line(-75,3,-59,3,col,3);
+    path("M 17 -98 Q 54 -111 72 -81 Q 84 -61 78 -30 L 72 17 Q 68 26 62 21 Q 57 18 60 7 L 66 -34 Q 71 -63 57 -77 Q 44 -91 17 -85 Z",col,2.2,C.tanPale);
+    circle(17,-91,8,C.light,col,2);circle(17,-91,3,col);
+    line(-70,133,73,133,col,1.8);
+    for(let i=0;i<4;i++)line(-34+i*18,115,-29+i*18,119,col,.8);
+    path("M -68 13 C -72 21 -78 25 -78 32 C -78 44 -58 44 -58 32 C -58 25 -64 20 -68 13 Z",C.blueDark,1.4,C.blue);
+  });
+}
+function drop(x,y,s=1){
+  move(x,y,s,()=>{
+    path("M 0 -87 C -21 -46 -63 -4 -63 27 C -63 64 -38 88 0 88 C 38 88 63 64 63 27 C 63 -4 21 -46 0 -87 Z",C.blueDark,2.5,C.bluePale);
+    path("M -36 1 Q -49 39 -20 56",C.blue,3);
+    for(let i=0;i<4;i++)line(-14+i*10,19,-2+i*10,31,C.blue,1);
+  });
+}
+function lens(x,y,s=1,col=C.ink2){
+  move(x,y,s,()=>{
+    circle(0,0,54,"rgba(255,253,247,.64)",col,3);
+    circle(0,0,46,null,col,1);
+    line(39,40,92,93,col,10);
+    line(44,37,97,90,C.tan,3);
+    line(-25,-18,-7,-36,C.rule,2);
+  });
+}
+function calendarIcon(x,y,s=1,col=C.teal){
+  move(x,y,s,()=>{
+    rect(-20,-16,40,34,C.light,col,1.8);
+    line(-20,-6,20,-6,col,1.6);
+    line(-10,-22,-10,-11,col,3);line(10,-22,10,-11,col,3);
+    for(let i=0;i<3;i++)for(let j=0;j<2;j++)rect(-12+i*10,-1+j*8,5,4,col);
+  });
+}
+function thermometer(x,y,s=1){
+  move(x,y,s,()=>{
+    path("M -5 12 L -5 -22 A 5 5 0 0 1 5 -22 L 5 12 A 11 11 0 1 1 -5 12 Z",C.blueDark,2,C.light);
+    circle(0,22,6,C.blue);line(0,-8,0,21,C.blue,4);
+    for(let i=0;i<4;i++)line(10,-17+i*7,16,-17+i*7,C.blueDark,1.3);
+  });
+}
+
+function chartGlyph(kind,x,y,w,h,col=C.teal,detail=1){
+  save(()=>{
+    const l=x+15,r=x+w-12,top=y+12,b=y+h-15;
+    const W=r-l,H=b-top;
+    if(kind==="pie"){
+      const cx=x+w/2,cy=y+h/2,rr=Math.min(w,h)*.41;
+      circle(cx,cy,rr,C.tealPale,col,2.4);
+      line(cx,cy,cx,cy-rr,col,2);
+      line(cx,cy,cx+rr*Math.cos(.5),cy+rr*Math.sin(.5),col,2);
+      line(cx,cy,cx+rr*Math.cos(2.7),cy+rr*Math.sin(2.7),col,2);
+      arc(cx,cy,rr+6,-Math.PI/2,.5,C.red,2);
+      circle(cx,cy,3,col);
+      return;
+    }
+    for(let j=1;j<=3;j++)line(l,b-H*j/4,r,b-H*j/4,C.fine,1,[3,5]);
+    line(l,top,l,b,C.ink2,1.7);line(l,b,r,b,C.ink2,1.7);
+    if(kind==="bar"){
+      const hs=[.36,.62,.48,.84,.69];
+      hs.forEach((v,i)=>{
+        const bw=W*.105;
+        const xx=l+W*(.085+i*.18);
+        rect(xx,b-H*v,bw,H*v,i===3?C.tanPale:C.tealPale,col,1.5);
+        if(detail)hatch(xx+2,b-H*v+2,bw-4,H*v-4,8,i===3?C.tan:C.rule);
+      });
+    }else{
+      const vals=kind==="time"?[.25,.42,.34,.58,.53,.75,.68,.8]:[.23,.46,.39,.71,.57,.84];
+      const points=vals.map((a,i)=>[l+W*(.05+.9*i/(vals.length-1)),b-H*a]);
+      if(kind==="time"){
+        points.forEach(([xx,yy])=>line(xx,yy,xx,b,C.rule,1,[3,4]));
+        arrow(l,b+9,r,b+9,C.teal,1.5,8);
+      }
+      poly(points,col,3);
+      points.forEach(([xx,yy])=>circle(xx,yy,4,C.light,col,1.7));
+    }
+  });
+}
+function tinyGrid(x,y,w,h){
+  for(let i=0;i<7;i++)line(x+i*w/6,y,x+i*w/6,y+h,C.fine,.9);
+  for(let i=0;i<5;i++)line(x,y+i*h/4,x+w,y+i*h/4,C.fine,.9);
+}
+
+function opening(){
+  if(n===3){
+    const p=cue(3,0,1.5);
+    en("§ 2.5",108,222,78,C.red,{italic:true});
+    head("信息可视化的",108,347,950,90);
+    head("早期发展与经典案例",108,468,1050,88);
+    underline(112,550,810,.55+.45*p,C.teal);
+    label("18世纪",114,640,C.teal,31);
+    txt("伦敦",293,640,37,C.ink,{weight:600});
+    en("London",405,640,31,C.muted,{italic:true});
+    const cx=1485,cy=465;
+    circle(cx,cy,287,null,C.rule,1.4);
+    circle(cx,cy,275,null,C.fine,1.1);
+    for(let i=0;i<72;i++){
+      const a=i*TAU/72;
+      const r=i%6===0?261:269;
+      line(cx+Math.cos(a)*r,cy+Math.sin(a)*r,cx+Math.cos(a)*275,cy+Math.sin(a)*275,C.rule,i%6===0?1.5:.8);
+    }
+    ship(cx-5,cy+30,1.3);
+    line(cx-185,cy+205,cx+185,cy+205,C.fine,1);
+    mid("贸易与统计图形",cx,cy+235,23,C.muted);
+    return;
+  }
+  const p=cue(1,.2,2.3),q=cue(2,0,1.4);
+  const y=395,wh=M.departure*.0005,thin=M.returned*.0005;
+  label("出发",112,184,C.tanDark,28);
+  en("42.2",106,252,105,C.ink,{weight:600});
+  txt("万人",345,264,45,C.ink,{weight:600});
+  right("422000 人",1799,256,28,C.tanDark,{font:"mono"});
+  rect(112,y-wh/2,1685,wh,C.tan);
+  opacity(.54,()=>{
+    for(let i=0;i<6;i++){
+      const xx=310+i*248+38*p;
+      chevron(xx,y,22,C.white,1,2);
+      chevron(xx+16,y,22,C.white,1,2);
+    }
+  });
+  line(112,y-wh/2,1797,y-wh/2,C.tanDark,1.2);
+  line(112,y+wh/2,1797,y+wh/2,C.tanDark,1.2);
+  bracket(1813,y-wh/2,y+wh/2,C.tanDark,6);
+  const yy=666;
+  opacity(.25+.75*p,()=>{
+    label("返回",112,550,C.ink2,28);
+    en("1",108,612,98,C.ink,{weight:600});
+    txt("万人",174,618,43,C.ink,{weight:600});
+    right("10000 人",1799,612,28,C.ink2,{font:"mono"});
+    rect(112,yy-thin/2,1685,thin,M.retreat);
+    line(111,yy-14,111,yy+14,C.ink,1.5);
+    line(1797,yy-14,1797,yy+14,C.ink,1.5);
+  });
+  opacity(1-q,()=>{
+    txt("色带宽度",112,761,25,C.muted);
+    line(258,761,333,761,C.rule,1.3);
+    txt("同一人数比例尺",359,761,25,C.ink2);
+    right("42.2 ∶ 1",1797,761,36,C.teal,{font:"latin",weight:600});
+  });
+  opacity(q,()=>{
+    diamond(119,763,6,C.red);
+    serif("静态图形",148,762,38,C.ink);
+    arrow(343,762,449,762,C.red,1.8,10);
+    serif("战役叙事",485,762,38,C.ink);
+    en("?",731,762,55,C.red,{italic:true});
+    right("宽度比例   42.2 ∶ 1",1798,763,28,C.muted);
+  });
+}
+function backgroundScene(){
+  head("18世纪的伦敦",108,186,850,56);
+  right("社会需求与统计方法",1810,187,27,C.muted);
+  const items=[
+    ["贸易扩张","贸易数据",ship],
+    ["政府管理","调查与统计",government],
+    ["工业社会","复杂的信息",factory]
+  ];
+  for(let i=0;i<3;i++){
+    const cx=372+i*587,pp=cue(4,i*1.23,1.3);
+    if(i)line(cx-294,278,cx-294,666,C.fine,1.2);
+    opacity(.45+.55*pp,()=>{
+      circle(cx,429,173,null,C.fine,1.3);
+      arc(cx,429,181,-Math.PI/2,-Math.PI/2+TAU*(.2+.8*pp),i===0?C.tan:C.teal,1.6);
+      items[i][2](cx,447,i===0?.89:.86);
+      mid(items[i][0],cx,642,38,C.ink,{font:"serif",weight:600});
+    });
+  }
+  line(109,706,1810,706,C.rule,1.1);
+  const a=cue(4,4.2,1.2);
+  opacity(.55+.45*a,()=>{
+    label("科学方法",111,767,C.teal,27);
+    for(let i=0;i<3;i++){
+      const xx=667+i*335;
+      mid(["调查","统计","呈现"][i],xx,764,33,C.ink,{weight:550});
+      if(i<2)arrow(xx+76,764,xx+250,764,C.rule,1.6,10);
+    }
+  });
+}
+function playfairScene(){
+  if(n===7){
+    label("基本形式的完善",111,165,C.teal,25);
+    head(P.period,108,239,1000,60);
+    right("现代数据图形",1808,232,30,C.muted);
+    const forms=[["bar","柱状图"],["pie","饼图"],["line","折线图"]];
+    forms.forEach(([kind,name],i)=>{
+      const x=114+i*575;
+      const a=cue(7,.18+i*.5,1.35);
+      corners(x,311,535,392,19,C.rule);
+      opacity(.55+.45*a,()=>{
+        chartGlyph(kind,x+69,352,395,233,i===1?C.red:C.teal);
+        mid(name,x+268,646,35,C.ink,{weight:550,font:"serif"});
+      });
+    });
+    line(112,754,1808,754,C.fine,1);
+    txt("结构示意",113,793,23,C.teal,{weight:600});
+    right("图形语法展示，不对应具体贸易统计值",1808,793,22,C.muted);
+    return;
+  }
+  person(0,108,159,636);
+  splitRule(787,158,809);
+  en(String(P.year),105,433,97,C.red,{weight:600});
+  txt("年",323,448,32,C.red);
+  line(379,409,379,465,C.rule,1.5);
+  serif(P.place,405,436,49,C.ink);
+  serif(P.book,92,550,47,C.ink,{max:660});
+  en(P.english,110,613,30,C.muted,{italic:true,max:625});
+  label(P.content,111,730,C.teal,30);
+  figurePlate(828,156,984,655,"01 / 1786","结构示意 · 图形语法","英国进出口贸易状况  /  不使用虚构贸易金额或年代序列");
+  const kinds=["line","bar","time"];
+  for(let i=0;i<3;i++){
+    const xx=870+i*310;
+    const a=cue(6,.12+i*.68,1);
+    opacity(n===5?.58:.55+.45*a,()=>{
+      chartGlyph(kinds[i],xx,323,257,212,i===1?C.tanDark:C.teal);
+      mid(P.forms[i],xx+128,606,30,C.ink,{weight:550});
+      line(xx+31,654,xx+225,654,C.fine,1);
+      if(n===6)underline(xx+31,654,194,a,i===1?C.tanDark:C.teal);
+    });
+    if(i<2)line(xx+282,281,xx+282,690,C.fine,1);
+  }
+  mid("平面上的统计表达",1320,254,27,C.muted);
+}
+function dataTable(x,y,w,h,p){
+  rect(x,y,w,h,C.light,C.rule,1.5);
+  rect(x,y,w,h*.22,C.tealPale);
+  for(let i=1;i<=4;i++)line(x,y+h*i/5,x+w,y+h*i/5,C.fine,1);
+  for(let i=1;i<=2;i++)line(x+w*i/3,y,x+w*i/3,y+h,C.fine,1);
+  for(let a=0;a<3;a++)for(let b=0;b<5;b++){
+    const cx=x+w*(a+.5)/3,cy=y+h*(b+.5)/5;
+    if(!b)line(cx-17,cy,cx+17,cy,C.teal,3);
+    else{
+      const dx=(1-p)*Math.sin(11*a+7*b)*23;
+      const dy=(1-p)*Math.cos(17*a+3*b)*11;
+      if(a===0)circle(cx+dx,cy+dy,4,C.ink2);
+      if(a===1)rect(cx-5+dx,cy-3+dy,10,6,C.tan);
+      if(a===2)line(cx-11+dx,cy+dy,cx+11+dx,cy+dy,C.muted,2);
+    }
+  }
+}
+function staticScene(){
+  const a=cue(8,0,2.2),b=cue(8,2.2,2),c=cue(9,0,2.7);
+  head(n===11?"从分析到社会说服":"静态信息设计",108,181,1250,52);
+  right("结构示意",1810,184,23,C.teal,{weight:550});
+  if(n===11){
+    const pp=cue(11,.3,2),pp2=cue(11,2.1,2.1);
+    const cx=[351,944,1540];
+    const names=["学术分析","叙事与价值评判","社会说服"];
+    for(let i=0;i<3;i++){
+      const x=cx[i];
+      circle(x,435,155,null,C.fine,1.4);
+      circle(x,435,145,null,i===2?C.red:C.teal,1.4);
+      if(i===0){
+        chartGlyph("line",x-95,349,182,156);
+        lens(x+27,437,.64);
+      }else if(i===1){
+        for(let j=0;j<3;j++){
+          const xx=x-74+74*j,yy=435+(j===1?-46:28);
+          circle(xx,yy,22,C.light,j===1?C.red:C.teal,2);
+          if(j<2)arrow(xx+20,yy-8,xx+56,j===0?399:450,C.teal,1.7,8);
+        }
+        line(x-86,508,x+86,508,C.rule,1.3);
+      }else{
+        for(let k=0;k<3;k++)arc(x-53,435,47+31*k,-.83,.83,C.red,2.6);
+        circle(x-60,435,17,C.red);
+        for(let i2=0;i2<3;i2++)circle(x+68,380+i2*55,9,null,C.ink2,2);
+      }
+      mid(names[i],x,652,37,i===2?C.red:C.ink,{font:"serif",weight:600,max:510});
+    }
+    arrow(537,434,730,434,C.teal,2,14);
+    arrow(1128,434,1326,434,C.red,2,14);
+    circle(lerp(537,730,pp),434,5,C.teal);
+    circle(lerp(1128,1326,pp2),434,5,C.red);
+    line(110,732,1810,732,C.rule,1.1);
+    label("信息图形",110,783,C.teal,26);
+    right("分析   /   举证   /   叙事",1808,782,28,C.ink2);
+    return;
+  }
+  const centers=[336,944,1542];
+  const y=409;
+  const aNames=["收集整理数据","确定坐标和参数","平面表达"];
+  for(let i=0;i<3;i++){
+    const xx=centers[i];
+    if(i<2){
+      arrow(xx+196,411,xx+405,411,C.rule,1.6,12);
+      const pp=i===0?b:c;
+      circle(xx+196+209*pp,411,4.5,i===0?C.teal:C.red);
+    }
+    mid(aNames[i],xx,592,32,C.ink,{weight:550});
+    mono("0"+(i+1),xx,266,21,C.red,{align:"center"});
+  }
+  dataTable(centers[0]-134,y-98,268,193,a);
+  tinyGrid(centers[1]-131,y-93,262,180);
+  arrow(813,496,813,303,C.ink2,2,10);
+  arrow(813,496,1095,496,C.ink2,2,10);
+  for(let k=1;k<6;k++)line(813+k*43,492,813+k*43,502,C.ink2,1);
+  opacity(.25+.75*b,()=>{
+    for(let k=0;k<4;k++){
+      const xx=857+k*54,yy=469-k*37;
+      circle(xx,yy,6,C.teal);
+      line(xx,yy,xx,495,C.rule,1,[3,4]);
+    }
+  });
+  rect(1380,298,324,218,C.light,C.rule,1.5);
+  opacity(.35+.65*c,()=>{
+    line(1404,322,1510,322,C.ink,4);
+    line(1404,337,1479,337,C.rule,2);
+    chartGlyph("bar",1398,345,209,149,C.teal);
+    for(let j=0;j<3;j++){
+      rect(1626,365+j*37,13,13,[C.teal,C.red,C.tan][j]);
+      line(1648,371+j*37,1680,371+j*37,C.muted,1.4);
+    }
+  });
+  line(110,656,1810,656,C.rule,1);
+  if(n<10){
+    const words=["图像","文字","色彩","布局"];
+    words.forEach((w,i)=>{
+      const xx=307+i*431;
+      const p=cue(9,i*.63,1);
+      opacity(.4+.6*p,()=>{
+        if(i===0){
+          circle(xx-65,745,17,null,C.teal,2);
+          poly([[xx-80,753],[xx-65,738],[xx-57,745],[xx-48,737]],C.teal,1.6);
+        }else if(i===1)en("Aa",xx-91,746,34,C.teal,{italic:true});
+        else if(i===2){
+          circle(xx-81,745,12,C.blue);circle(xx-60,745,12,C.red);circle(xx-39,745,12,C.tan);
+        }else{
+          rect(xx-88,728,39,34,null,C.teal,1.5);
+          line(xx-72,729,xx-72,761,C.teal,1.3);line(xx-72,744,xx-50,744,C.teal,1.3);
+        }
+        txt(w,xx-14,745,30,C.ink);
+      });
+    });
+  }else{
+    FACT.staticAdvantages.forEach((w,i)=>{
+      const xx=119+i*430;
+      const p=cue(10,i*.8,.85);
+      opacity(.28+.72*p,()=>{
+        diamond(xx+9,749,6,C.teal);
+        txt(w,xx+35,749,30,C.ink,{weight:550});
+      });
+    });
+  }
+}
+
+/* 第二幕：固定街道拓扑与住址编码模板，不随机生成病例坐标。 */
+function snowIntro(){
+  person(1,108,155,602);
+  splitRule(754);
+  label("19世纪中叶 · 伦敦",110,384,C.teal,27);
+  serif("霍乱的传播途径",108,458,47,C.ink,{max:605});
+  const a=cue(14,0,1.2),b=cue(15,0,1.1),c=cue(16,0,.9);
+  if(n<14){
+    line(109,528,701,528,C.fine,1);
+    txt("医学解释",109,583,27,C.muted);
+    txt("流行病学调查",109,649,29,C.ink2);
+    txt("地图与证据",109,715,29,C.teal,{weight:550});
+  }else{
+    label("当时的主流解释",110,541,C.muted,23);
+    opacity(.45+.55*a,()=>{
+      serif("瘴气致病",110,602,36,C.ink2);
+      txt("空气传播",349,602,32,C.muted);
+    });
+    line(110,650,705,650,C.fine,1);
+    if(n>=15){
+      opacity(.45+.55*b,()=>{
+        label("斯诺的推断 · 流行病学调查",110,693,C.teal,23);
+        if(n===15)serif("质疑与调查",110,760,36,C.ink);
+        else serif(S.hypothesis,110,760,41,C.teal);
+      });
+    }
+  }
+  figurePlate(800,155,1012,655,"02 / 1854","结构示意 · 伦敦霍乱地图","图 2-7  /  住址、空间分布与传播途径");
+  const cx=1304,cy=463;
+  circle(cx,cy,228,null,C.fine,1.3);
+  for(let i=0;i<4;i++)arc(cx,cy,239,i*Math.PI/2+.12,i*Math.PI/2+1.4,C.rule,1.1);
+  if(n<16){
+    house(cx,cy+64,1.43);
+    if(n>=14){
+      opacity(.5+.5*a,()=>{
+        for(let j=0;j<5;j++){
+          const yy=288+j*22;
+          const x0=935+10*j;
+          const dx=22*cue(14,0,4);
+          path(`M ${x0+dx} ${yy} C 1062 ${yy-32},1152 ${yy+30},1254 ${yy-8} S 1450 ${yy-36},1558 ${yy-12} S 1642 ${yy+1},1678 ${yy-10}`,C.muted,1.6);
+        }
+      });
+    }
+    if(n===15){
+      lens(1431-36*b,493,1.45);
+      circle(1395,493,15,null,C.red,1.8);
+    }
+  }else{
+    opacity(.13,()=>house(cx,cy+55,1.43));
+    circle(cx,cy,169,C.light,C.teal,1.8);
+    drop(cx,cy-11,1.3);
+    arc(cx,cy,181,-Math.PI/2,-Math.PI/2+TAU*(.3+.7*c),C.teal,3);
+  }
+  mid(n<14?"伦敦 · 霍乱":n===14?"空气传播假说":n===15?"细致的流行病学调查":"水源传播推断",cx,716,27,n===16?C.teal:C.ink2,{weight:500});
+}
+
+const SNOW_SCHEME=immutable({
+  angle:-.205,
+  cx:1304,cy:479,
+  pump:[0,0],
+  sample:[-164,36],
+  verticalStreets:[-380,-266,-78,118,282,410],
+  horizontalStreets:[-211,-123,0,134,230],
+  axisWidths:[32,30,59,32,30],
+  frontageBands:[
+    [-455,-399],[-361,-285],[-247,-97],[-59,99],[137,263],[301,391],[429,476]
+  ],
+  broadFrontages:[
+    [-442,1,0,4],[-418,0,1,5],
+    [-346,1,0,3],[-320,0,1,5],[-297,1,0,4],
+    [-232,1,1,3],[-210,2,1,2],[-188,1,2,4],[-164,2,2,1],
+    [-141,3,2,3],[-117,2,3,4],
+    [-46,5,3,2],[-25,7,6,3],[-4,8,5,1],[17,6,8,2],
+    [38,5,7,3],[59,4,4,2],[80,3,5,4],
+    [151,3,2,3],[174,2,3,1],[197,2,1,4],[221,1,2,5],[246,1,1,3],
+    [316,1,0,3],[342,0,1,4],[366,1,0,5],
+    [444,0,1,5]
+  ],
+  sideFrontages:[
+    [-266,-87,1,0,5],[-266,-60,1,1,4],[-266,69,0,1,3],[-266,99,1,0,5],
+    [-78,-184,1,0,5],[-78,-153,1,1,4],[-78,-91,2,3,3],[-78,-68,3,4,2],
+    [-78,-45,2,3,1],[-78,52,3,4,2],[-78,76,2,4,4],[-78,103,2,3,3],
+    [-78,165,1,2,4],[-78,192,1,1,5],
+    [118,-178,1,0,4],[118,-151,0,1,5],[118,-94,1,2,2],[118,-70,3,2,3],
+    [118,-46,3,3,1],[118,52,3,2,2],[118,77,2,2,4],[118,101,1,1,3],
+    [118,166,1,0,4],[118,194,0,1,5],
+    [282,-87,0,1,4],[282,-57,1,0,3],[282,71,1,0,4],[282,99,0,1,5]
+  ],
+  parallelFrontages:[
+    [-123,-225,0,1,5],[-123,-186,1,0,4],[-123,-139,1,1,3],
+    [-123,-43,2,2,2],[-123,-18,1,3,3],[-123,9,2,2,4],
+    [-123,37,1,2,3],[-123,70,1,1,4],[-123,161,1,1,4],
+    [-123,208,0,1,5],
+    [134,-211,1,0,5],[134,-170,0,1,4],[134,-130,1,1,3],
+    [134,-37,2,1,3],[134,-9,2,1,4],[134,20,2,2,2],
+    [134,49,1,1,3],[134,78,1,0,4],[134,166,1,0,4],[134,222,0,1,5]
+  ]
+});
+assertP103(SNOW_SCHEME.sample[0]===-164&&SNOW_SCHEME.sample[1]===36,"Snow sample address");
+assertP103(SNOW_SCHEME.broadFrontages.some(a=>a[0]===SNOW_SCHEME.sample[0]&&a[2]>0),"Snow first mark on frontage");
+assertP103(SNOW_SCHEME.broadFrontages.every(a=>a[3]>=1&&a[3]<=5),"Snow staged layers");
+
+function addressLegend(x,y,w){
+  line(x,y,x+68,y,"#191D1B",8);
+  txt("一条短黑线",x+90,y,28,C.ink,{weight:600});
+  line(x,y+43,x+w,y+43,C.fine,1);
+  txt(S.legend,x,y+92,28,C.ink,{weight:600,max:w});
+}
+function snowTransformPoint(xx,yy,scale=1){
+  const a=SNOW_SCHEME.angle;
+  return [
+    SNOW_SCHEME.cx+scale*(xx*Math.cos(a)-yy*Math.sin(a)),
+    SNOW_SCHEME.cy+scale*(xx*Math.sin(a)+yy*Math.cos(a))
+  ];
+}
+function snowStreetBase(){
+  const V=SNOW_SCHEME.verticalStreets;
+  const H=SNOW_SCHEME.horizontalStreets;
+  const HW=SNOW_SCHEME.axisWidths;
+  rect(-610,-410,1220,820,"#E9E5D8");
+  for(let i=0;i<V.length+1;i++){
+    const x0=i===0?-600:V[i-1]+17;
+    const x1=i===V.length?600:V[i]-17;
+    for(let j=0;j<H.length+1;j++){
+      const y0=j===0?-395:H[j-1]+HW[j-1]/2;
+      const y1=j===H.length?395:H[j]-HW[j]/2;
+      if(x1<=x0||y1<=y0)continue;
+      rect(x0,y0,x1-x0,y1-y0,"#EAE6D9","#9C9F91",1.2);
+      const cols=Math.max(2,Math.round((x1-x0)/23));
+      const step=(x1-x0)/cols;
+      for(let k=1;k<cols;k++){
+        const xx=x0+step*k;
+        line(xx,y0,xx,y1,"#C9C6B7",.85);
+      }
+      if(y1-y0>46)line(x0,(y0+y1)/2,x1,(y0+y1)/2,"#C5C2B4",.9);
+      const inset=Math.min(8,(x1-x0)/8);
+      rect(x0+inset,y0+6,x1-x0-inset*2,y1-y0-12,null,"#D4D0C1",.75);
+    }
+  }
+  H.forEach((yy,j)=>{
+    const hh=HW[j];
+    rect(-610,yy-hh/2,1220,hh,"#FCF9EF");
+    line(-610,yy-hh/2,610,yy-hh/2,"#959A8B",1.45);
+    line(-610,yy+hh/2,610,yy+hh/2,"#959A8B",1.45);
+  });
+  V.forEach(xx=>{
+    rect(xx-16,-410,32,820,"#FCF9EF");
+    for(let j=0;j<H.length+1;j++){
+      const y0=j===0?-410:H[j-1]+HW[j-1]/2;
+      const y1=j===H.length?410:H[j]-HW[j]/2;
+      line(xx-16,y0,xx-16,y1,"#959A8B",1.4);
+      line(xx+16,y0,xx+16,y1,"#959A8B",1.4);
+    }
+  });
+  H.forEach((yy,j)=>{
+    V.forEach(xx=>rect(xx-16.6,yy-HW[j]/2-1.2,33.2,HW[j]+2.4,"#FCF9EF"));
+  });
+}
+function snowLayerAlpha(layer){
+  if(n<19)return 0;
+  if(n>=21)return 1;
+  const from=narr_starts[18]+2.20;
+  const gap=.49;
+  const start=from+(layer-1)*gap;
+  return ease((t-start)/.57);
+}
+function snowMark(xx,yy,orientation=0){
+  if(orientation===0)rect(xx-7.4,yy-1.75,14.8,3.5,"#171D1A");
+  else rect(xx-1.75,yy-7.4,3.5,14.8,"#171D1A");
+}
+function snowMarks(){
+  const sample=SNOW_SCHEME.sample;
+  snowMark(sample[0],sample[1]);
+  for(const [xx,above,below,layer] of SNOW_SCHEME.broadFrontages){
+    for(let k=0;k<above;k++){
+      const level=1+(layer-1+k)%5;
+      opacity(snowLayerAlpha(level),()=>snowMark(xx,-36-k*5.5));
+    }
+    for(let k=0;k<below;k++){
+      if(xx===sample[0]&&k===0)continue;
+      const level=1+(layer-1+k)%5;
+      opacity(snowLayerAlpha(level),()=>snowMark(xx,36+k*5.5));
+    }
+  }
+  for(const [xx,yy,left,rightCount,layer] of SNOW_SCHEME.sideFrontages){
+    for(let k=0;k<left;k++){
+      opacity(snowLayerAlpha(1+(layer-1+k)%5),()=>snowMark(xx-22-k*5.5,yy,1));
+    }
+    for(let k=0;k<rightCount;k++){
+      opacity(snowLayerAlpha(1+(layer-1+k)%5),()=>snowMark(xx+22+k*5.5,yy,1));
+    }
+  }
+  for(const [yy,xx,above,below,layer] of SNOW_SCHEME.parallelFrontages){
+    for(let k=0;k<above;k++){
+      opacity(snowLayerAlpha(1+(layer-1+k)%5),()=>snowMark(xx,yy-21-k*5.5));
+    }
+    for(let k=0;k<below;k++){
+      opacity(snowLayerAlpha(1+(layer-1+k)%5),()=>snowMark(xx,yy+21+k*5.5));
+    }
+  }
+}
+function snowSpatialEvidence(){
+  const revealed=n>=S.revealAnchor;
+  const zoom=n===19?1.10-.10*cue(19,1.8,2):
+    n===21?1.11-.11*cue(21,.65,3.3):1;
+  const cx=SNOW_SCHEME.cx,cy=SNOW_SCHEME.cy;
+  const bounds=[833,222,954,516];
+  save(()=>{
+    g.beginPath();g.rect(...bounds);g.clip();
+    move(cx,cy,zoom,()=>{
+      g.rotate(SNOW_SCHEME.angle);
+      snowStreetBase();
+      snowMarks();
+      if(revealed){
+        const pp=cue(21,0,.8);
+        opacity(.6+.4*pp,()=>{
+          mid("宽街",203,1,24,C.tealDark,{weight:650});
+          en("Broad Street",-301,2,22,C.ink2,{align:"center",italic:true});
+        });
+      }
+    });
+    if(revealed){
+      const p=cue(21,0,1.1);
+      const [px,py]=snowTransformPoint(0,0,zoom);
+      opacity(.33+.67*p,()=>{
+        circle(px,py,22,C.light,C.teal,2.8);
+        circle(px,py,14,C.teal);
+        line(px-8,py,px+8,py,C.white,3);
+        line(px,py-8,px,py+8,C.white,3);
+        if(n===21){
+          const pp=cue(21,.3,2.4);
+          opacity(.7*(1-pp),()=>circle(px,py,29+pp*69,null,C.teal,2.3));
+        }
+      });
+    }
+  });
+  corners(...bounds,14,C.rule);
+  if(n===19){
+    const [sx,sy]=snowTransformPoint(SNOW_SCHEME.sample[0],SNOW_SCHEME.sample[1],zoom);
+    const focus=1-cue(19,3.05,1.35);
+    opacity(focus,()=>{
+      circle(sx,sy,16,null,C.red,2.2);
+      const ax=1571,ay=360;
+      poly([[sx+15,sy-6],[sx+103,sy-87],[ax-104,ay+38]],C.teal,2);
+      circle(ax,ay,120,C.light,C.teal,2.5);
+      circle(ax,ay,109,null,C.fine,1.2);
+      rect(ax-53,ay-15,106,11,"#171D1A");
+      mid("一条短黑线",ax,ay+40,23,C.ink,{weight:600,max:191});
+      const tagY=sy+51;
+      rect(sx-86,tagY-20,172,40,C.light,C.teal,1.1);
+      mid("死者住址",sx,tagY,22,C.teal,{weight:600});
+    });
+  }
+  if(revealed){
+    const p=cue(21,.1,.9);
+    const [px,py]=snowTransformPoint(0,0,zoom);
+    opacity(.62+.38*p,()=>{
+      poly([[px+14,py-15],[1460,321],[1538,321]],C.teal,2.2);
+      rect(1512,248,249,104,C.light,C.teal,1.6);
+      pump(1552,298,.28);
+      txt("宽街水泵",1590,282,28,C.tealDark,{weight:650,max:158});
+      en("Broad Street",1590,320,21,C.ink2,{italic:true,max:158});
+    });
+    if(n===21){
+      const q=cue(21,1.2,1.05);
+      opacity(.4+.6*q,()=>{
+        const a=snowTransformPoint(-29,-56,zoom);
+        poly([[a[0],a[1]],[1096,354],[1009,354]],C.teal,1.8);
+        circle(a[0],a[1],4,C.teal);
+        rect(851,295,203,75,C.light,C.teal,1.2);
+        mid("近处 · 密集",952,332,25,C.tealDark,{weight:600});
+        const b=snowTransformPoint(327,53,zoom);
+        poly([[b[0],b[1]],[1655,604],[1655,649]],C.muted,1.6);
+        circle(b[0],b[1],4,C.ink2);
+        rect(1546,649,218,62,C.light,C.rule,1.2);
+        mid("远处 · 较少",1655,680,25,C.ink2,{weight:550});
+      });
+    }
+  }
+}
+function snowMap(){
+  const x=808,y=154,w=1004,h=656;
+  if(n<21){
+    label("霍乱地图",110,181,C.teal,26);
+    en("1854",105,273,100,C.red,{weight:600});
+    txt("年",342,293,32,C.red);
+    serif("伦敦苏豪区",108,387,50,C.ink);
+    en("Soho",110,449,34,C.muted,{italic:true});
+    line(109,502,712,502,C.fine,1.3);
+    if(n===17){
+      label("调查对象",110,565,C.muted,25);
+      serif("霍乱死者的住址",109,641,39,C.ink);
+      txt("位置与分布",110,719,28,C.teal);
+    }else if(n===18){
+      label("绘图目的",110,558,C.muted,25);
+      serif("验证判断",109,629,37,C.ink);
+      arrow(115,684,170,684,C.teal,1.8,9);
+      txt("向公众举证",197,686,32,C.teal,{weight:550});
+    }else{
+      addressLegend(111,560,595);
+      if(n===20)serif("住址分布 · 哪儿最密？",110,756,37,C.red,{max:600});
+      else label("住址标记",111,753,C.teal,25);
+    }
+  }else{
+    label("1854年 · 伦敦苏豪区",109,179,C.teal,26);
+    serif("宽街水泵",107,261,59,C.ink);
+    en("Broad Street",111,328,33,C.muted,{italic:true});
+    line(110,381,710,381,C.rule,1.2);
+    if(n===21){
+      label("死亡住址的空间分布",109,445,C.muted,24);
+      serif(S.distribution[0],108,521,40,C.teal,{max:608});
+      serif(S.distribution[1],108,597,37,C.ink,{max:608});
+      line(109,660,710,660,C.fine,1);
+      line(112,722,165,722,C.black,6);
+      txt(S.mark,191,722,25,C.ink2,{max:510});
+    }else if(n===22){
+      label("位置与分布",109,441,C.teal,24);
+      serif("霍乱",109,520,47,C.ink);
+      line(243,522,350,522,C.teal,2.3);
+      circle(244,522,5,C.teal);circle(350,522,5,C.teal);
+      serif("特定水源",379,520,43,C.ink);
+      serif("强烈关联",109,620,57,C.teal);
+      underline(111,672,304,cue(22,.5,1.4));
+      txt("直观的空间证据",110,745,27,C.ink2);
+    }else{
+      label("方法与影响",109,436,C.teal,25);
+      serif(S.method,108,504,44,C.ink);
+      txt("流行病学中的应用",110,568,29,C.ink2);
+      line(110,620,708,620,C.fine,1);
+      txt("现代流行病学",110,674,29,C.ink);
+      txt("信息图形设计",110,727,29,C.ink);
+      tag("奠基之作",486,701,C.red,214);
+    }
+  }
+  splitRule(756,155,809);
+  figurePlate(x,y,w,h,"图 2-7","结构示意 · 空间证据",
+    n<19?"住址符号与空间位置  /  伦敦苏豪区":
+    "结构示意 · 街道与标记用于说明分布关系，非历史原图点位及病例总数");
+  if(n===17||n===18){
+    const cx=1310,cy=466;
+    circle(cx,cy,212,null,C.fine,1);
+    circle(cx,cy,225,null,C.fine,1);
+    house(cx,cy+41,1.48);
+    if(n===17){
+      marker(cx-201,cy-120,C.teal);marker(cx+201,cy+120,C.teal);
+      mid("住址",cx,714,28,C.ink2);
+    }else{
+      lens(cx+101,cy+69,1.05);
+      mid("绘制位置标记",cx,714,27,C.teal);
+    }
+  }else snowSpatialEvidence();
+}
+
+/* 第三幕：每个扇形按累计死亡人数开平方确定径向边界。
+   三色面积始终固定，不用缩放数据区域或改变填色制造对比。 */
+function roseFocusClass(){
+  if(n===34)return 0;
+  if(n===35)return progress(35)<.48?1:2;
+  if(n===36)return progress(36)<.34?-2:0;
+  return -1;
+}
+function roseClassEmphasis(k){
+  const f=roseFocusClass();
+  return f===k||(f===-2&&k>0);
+}
+function roseFramework(cx,cy,r,mode="grid",p=1){
+  const theta=R.theta,start=-Math.PI/2-theta/2;
+  const active=1;
+  const a0=start+active*theta,a1=a0+theta;
+  const dataR=r*.815;
+  const miniature=r<170;
+  for(let i=0;i<12;i++){
+    const a=start+i*theta,b=a+theta;
+    annular(cx,cy,r*.838,r*.982,a+.004,b-.004,
+      i===active&&(mode==="month"||mode==="area")?C.tealPale:
+      i%2===0?"#ECE7DA":"#F5F1E7",C.fine,1);
+  }
+  for(let j=1;j<=4;j++){
+    const rr=dataR*j/4;
+    if(j===4)circle(cx,cy,rr,null,C.rule,1.3);
+    else dashedCircle(cx,cy,rr,"#C8C5B7",1,[3,5]);
+  }
+  for(let i=0;i<12;i++){
+    const a=start+i*theta;
+    line(cx,cy,cx+Math.cos(a)*r*.978,cy+Math.sin(a)*r*.978,C.rule,1.1);
+    for(let j=1;j<6;j++){
+      const aa=a+theta*j/6;
+      line(cx+Math.cos(aa)*r*.991,cy+Math.sin(aa)*r*.991,
+        cx+Math.cos(aa)*r*1.012,cy+Math.sin(aa)*r*1.012,C.rule,.85);
+    }
+  }
+  for(let i=0;i<12;i++){
+    const a=start+i*theta,b=a+theta;
+    const bounds=roseBoundaries(R.monthlyDeaths[i],dataR);
+    for(let j=0;j<3;j++){
+      const k=R.radialOrder[j];
+      annular(cx,cy,bounds[j],bounds[j+1],a,b,R.classes[k][0]);
+    }
+  }
+  for(let i=0;i<12;i++){
+    const a=start+i*theta;
+    const p0=roseBoundaries(R.monthlyDeaths[i],dataR)[3];
+    const p1=roseBoundaries(R.monthlyDeaths[(i+11)%12],dataR)[3];
+    const rr=Math.max(p0,p1);
+    line(cx,cy,cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,C.light,miniature?.8:1.5);
+  }
+  if(!miniature&&(mode==="month"||mode==="area")){
+    const bounds=roseBoundaries(R.monthlyDeaths[active],dataR);
+    const rr=bounds[3];
+    const highlight=.65+.35*cue(32,0,.8);
+    opacity(highlight,()=>{
+      sector(cx,cy,rr,a0,a1,null,C.tealDark,2.2);
+      arc(cx,cy,r*.989,a0+.014,a1-.014,C.red,3.6);
+    });
+    if(mode==="area"){
+      const rad=a1;
+      line(cx,cy,cx+Math.cos(rad)*rr,cy+Math.sin(rad)*rr,C.redDark,3);
+      circle(cx+Math.cos(rad)*rr,cy+Math.sin(rad)*rr,4.5,C.redDark);
+      en("r",cx+Math.cos(rad)*rr*.68+15,cy+Math.sin(rad)*rr*.68+15,30,C.redDark,{italic:true});
+      const am=(a0+a1)/2;
+      const textR=lerp(bounds[2],bounds[3],.50);
+      en("S",cx+Math.cos(am)*textR,cy+Math.sin(am)*textR,29,C.white,{align:"center",italic:true,weight:600});
+    }
+  }
+  if(!miniature&&(mode==="color"||mode==="effect")){
+    const f=roseFocusClass();
+    if(f!==-1){
+      for(let i=0;i<12;i++){
+        const a=start+i*theta,b=a+theta;
+        const bounds=roseBoundaries(R.monthlyDeaths[i],dataR);
+        for(let j=0;j<3;j++){
+          const k=R.radialOrder[j];
+          if(!roseClassEmphasis(k))continue;
+          if(k===0){
+            arc(cx,cy,bounds[3]+2,a+.012,b-.012,C.blueDark,1.8);
+          }else if(k===1){
+            arc(cx,cy,bounds[j+1],a+.012,b-.012,"#F7C0B7",1.1);
+          }else{
+            arc(cx,cy,bounds[j+1],a+.012,b-.012,"#F9E8C3",1.15);
+          }
+        }
+      }
+    }
+  }
+  circle(cx,cy,r*.982,null,C.tealDark,1.55);
+  circle(cx,cy,r*1.018,null,C.rule,1);
+  for(let i=0;i<12;i++){
+    const a=start+(i+.5)*theta;
+    const xx=cx+Math.cos(a)*r*.91,yy=cy+Math.sin(a)*r*.91;
+    if(miniature){
+      mid(String(i+1),xx,yy,13,C.ink2,{weight:600});
+    }else{
+      mid((i+1)+"月",xx,yy,19,i===active&&(mode==="month"||mode==="area")?C.tealDark:C.ink2,
+        {weight:i===active?650:550,max:r*.205});
+    }
+  }
+  circle(cx,cy,miniature?2:3.2,C.light,C.ink2,1);
+}
+function roseCompactKey(x,y){
+  const rows=[
+    ["可预防或可减轻","的传染病"],
+    ["战斗创伤"],
+    ["其他原因"]
+  ];
+  const ys=[y,y+112,y+194];
+  for(let i=0;i<3;i++){
+    const yy=ys[i];
+    rect(x,yy-12,24,24,R.classes[i][0]);
+    if(roseClassEmphasis(i)){
+      rect(x-5,yy-17,34,34,null,R.classes[i][0],1.6);
+    }
+    txt(rows[i][0],x+38,yy,21,C.ink2,{weight:550,max:171});
+    if(rows[i][1])txt(rows[i][1],x+38,yy+34,21,C.ink2,{weight:550,max:171});
+  }
+}
+function rosePlate(mode="grid"){
+  figurePlate(809,155,1003,656,"图 2-8","结构示意 · 月份与死因",
+    "1855年逐月死亡人数 · 等角扇形按累计面积重绘，非历史原图");
+  const cx=1293,cy=479,r=247;
+  roseFramework(cx,cy,r,mode,n>=32?cue(32,0,1.1):1);
+  if(mode==="month"||mode==="area"){
+    const theta=R.theta;
+    const am=-Math.PI/2+theta;
+    const rr=roseBoundaries(R.monthlyDeaths[1],r*.815)[3];
+    const ax=cx+Math.cos(am)*rr,ay=cy+Math.sin(am)*rr;
+    poly([[ax,ay],[1553,286],[1753,286]],C.teal,1.8);
+    circle(ax,ay,4,C.teal);
+    txt(mode==="month"?"一个月":"扇形面积",1556,256,26,C.teal,{weight:600});
+    if(mode==="area"){
+      const a1=-Math.PI/2+theta*1.5;
+      const bx=cx+Math.cos(a1)*rr,by=cy+Math.sin(a1)*rr;
+      poly([[bx,by],[1572,431],[1745,431]],C.red,1.6);
+      txt("半径 r",1595,399,24,C.red);
+      txt("面积 S",1555,548,28,C.teal,{weight:550});
+      en("S ∝ N",1555,593,35,C.ink,{italic:true});
+      en("r ∝ √N",1555,640,32,C.ink,{italic:true});
+    }else{
+      txt("月份",1571,396,24,C.muted);
+      txt("等角扇形",1571,444,27,C.ink2,{weight:550});
+      line(1571,485,1754,485,C.rule,1);
+      txt("面积",1571,535,24,C.muted);
+      txt("死亡人数",1571,582,27,C.teal,{weight:550});
+    }
+    roseCompactKey(832,365);
+  }else if(mode==="color"||mode==="effect"){
+    if(n===36){
+      label("面积比较",1558,320,C.teal,23);
+      rect(1562,376,36,34,R.classes[0][0]);
+      txt("蓝色",1614,394,25,C.blueDark,{weight:600});
+      en("≫",1623,456,47,C.ink,{align:"center",weight:600});
+      rect(1562,501,32,32,R.classes[1][0]);
+      en("+",1612,518,32,C.ink);
+      rect(1651,501,32,32,R.classes[2][0]);
+      txt("红色＋黑色",1562,583,23,C.ink2,{weight:550,max:207});
+      line(1562,629,1758,629,C.rule,1.2);
+      txt("按面积读取",1562,672,21,C.muted,{max:205});
+    }else{
+      const ax=cx+63,ay=cy-141;
+      poly([[ax,ay],[1584,305],[1749,305]],C.blueDark,1.6);
+      circle(ax,ay,4,C.light,C.blueDark,1.6);
+      txt("死因分段",1576,275,24,C.blueDark,{weight:600});
+      line(1566,444,1757,444,C.fine,1);
+      txt("面积",1566,484,25,C.muted);
+      en("S ∝ N",1565,543,38,C.ink,{italic:true});
+      txt("死亡人数",1566,600,25,C.muted);
+    }
+    if(n<34||n>36)roseCompactKey(832,365);
+    else{
+      label("径向分段",837,338,C.teal,22);
+      const row=R.monthlyDeaths[1];
+      const b=roseBoundaries(row,136);
+      const sx=925,sy=544;
+      for(let j=0;j<3;j++){
+        const k=R.radialOrder[j];
+        annular(sx,sy,b[j],b[j+1],-Math.PI*.67,-Math.PI*.33,R.classes[k][0]);
+      }
+      const f=roseFocusClass();
+      for(let j=0;j<3;j++){
+        const k=R.radialOrder[j];
+        if(f===k||(f===-2&&k>0)){
+          arc(sx,sy,b[j+1],-Math.PI*.67,-Math.PI*.33,C.tanDark,2);
+        }
+      }
+      mid("同一月份",925,588,21,C.ink2,{weight:550});
+      mid("三类死因",925,630,21,C.ink2,{weight:550});
+    }
+  }else{
+    const a=cue(25,0,2.3);
+    arc(cx,cy,r+11,-Math.PI/2,-Math.PI/2+TAU*(.14+.86*a),C.teal,2);
+    txt("等角",1591,372,25,C.teal,{weight:550});
+    line(1591,406,1749,406,C.rule,1.2);
+    txt("月份",1591,453,25,C.ink2);
+    txt("面积",1591,508,25,C.ink2);
+    txt("颜色",1591,563,25,C.ink2);
+    roseCompactKey(832,365);
+  }
+}
+function roseIntro(){
+  splitRule(757);
+  rosePlate("grid");
+  if(n<=25){
+    label("1858年 · 玫瑰图",109,181,C.teal,27);
+    serif(R.name,107,270,55,C.ink);
+    en(R.english,111,336,35,C.muted,{italic:true});
+    line(109,383,702,383,C.rule,1.25);
+    if(n===24){
+      label("研究问题",110,451,C.muted,24);
+      serif("英军士兵的死因",108,533,45,C.ink,{max:614});
+      en("?",610,536,72,C.red,{italic:true});
+      txt("死因分类与数量比较",110,633,29,C.teal);
+      underline(110,680,370,cue(24,.3,1.7),C.teal);
+    }else{
+      for(let i=0;i<2;i++){
+        const p=cue(25,i*1.4,1.1),yy=465+150*i;
+        opacity(.4+.6*p,()=>{
+          label(R.aliases[i][0],110,yy,C.ink,32);
+          en(R.aliases[i][1],128,yy+58,30,C.muted,{italic:true,max:570});
+        });
+      }
+      txt("等角扇形的面积编码",111,758,26,C.teal);
+    }
+    return;
+  }
+  person(2,109,155,600);
+  label("1858年 · 玫瑰图",111,380,C.teal,26);
+  if(n===26){
+    serif("极坐标区域图",107,471,46,C.ink);
+    txt("玫瑰图的发明者",111,542,30,C.ink2);
+    en("Florence Nightingale",110,637,33,C.teal,{italic:true});
+    underline(111,691,380,cue(26,.1,1.3));
+  }else{
+    const list=["现代护理学","视觉呈现","统计图形"];
+    for(let i=0;i<3;i++){
+      const p=cue(27,i*.62,.85);
+      opacity(.45+.55*p,()=>{
+        diamond(119,458+i*66,5,C.teal);
+        txt(list[i],144,458+i*66,32,C.ink,{weight:550});
+      });
+    }
+    tag("先驱",506,522,C.teal,135);
+    line(110,647,709,647,C.fine,1);
+    if(n===28){
+      txt("英国皇家统计学会",110,701,29,C.ink2);
+      serif("首位女性会员",108,763,37,C.red);
+    }else txt("现代护理与统计图形",110,720,28,C.muted);
+  }
+}
+function roseBackground(){
+  splitRule(757);
+  rosePlate(n===31?"month":"grid");
+  label(R.period,109,181,C.teal,27);
+  serif(R.background,107,267,57,C.ink);
+  en("Florence Nightingale",110,338,32,C.muted,{italic:true});
+  line(109,389,707,389,C.rule,1.1);
+  label("英国随军护士",110,446,C.teal,26);
+  serif("战地医院",108,517,40,C.ink);
+  txt("英军士兵",328,517,32,C.ink2);
+  if(n===29){
+    line(110,585,699,585,C.fine,1);
+    txt("调查对象",110,644,25,C.muted);
+    txt(R.subjects,110,709,31,C.ink);
+  }else if(n===30){
+    const pp=cue(30,1.6,1.7);
+    txt("高死亡率",110,602,31,C.red,{weight:550});
+    opacity(.4+.6*pp,()=>{
+      serif("绝大多数并非",107,684,40,C.ink);
+      serif("死于战斗创伤",107,752,40,C.ink);
+      underline(110,795,335,pp,C.red);
+    });
+  }else{
+    const p=cue(31,.1,1.5);
+    label("收集数据",110,620,C.muted,25);
+    arrow(119,680,235,680,C.teal,2,11);
+    opacity(.55+.45*p,()=>serif("设计玫瑰图",267,680,39,C.teal));
+    txt("死亡原因的分类表达",110,760,26,C.ink2);
+  }
+}
+function roseLegend(x,y){
+  R.classes.forEach((a,i)=>{
+    const yy=y+i*79;
+    const active=roseClassEmphasis(i);
+    if(active){
+      rect(x-9,yy-24,46,48,null,a[0],1.9);
+      line(x+53,yy+25,x+Math.min(577,54+textWidth(a[1],27,"sans",550)),yy+25,a[0],2.1);
+    }
+    rect(x,yy-15,31,31,a[0]);
+    txt(a[1],x+54,yy,27,active?a[0]:C.ink,{weight:active?650:500,max:535});
+    line(x,yy+38,x+591,yy+38,C.fine,1);
+  });
+}
+function roseCoding(){
+  splitRule(757);
+  label("1858年 · 极坐标区域图",109,180,C.teal,25);
+  if(n===32||n===33){
+    rosePlate(n===32?"month":"area");
+    serif("极坐标下的柱状图",107,257,45,C.ink,{max:610});
+    line(110,321,704,321,C.rule,1.2);
+    label("时间编码",111,379,C.muted,24);
+    serif("一个扇形",108,453,41,C.ink);
+    en("=",343,454,43,C.teal);
+    serif("一个月",409,453,41,C.teal);
+    line(110,516,704,516,C.fine,1);
+    if(n===32){
+      txt("圆心角相同",110,587,30,C.ink2);
+      txt("月份按次序排列",110,649,30,C.ink2);
+      en("polar area diagram",110,744,31,C.muted,{italic:true});
+    }else{
+      label("数量编码",111,569,C.muted,24);
+      serif("扇形面积",108,636,38,C.teal);
+      en("∝",326,639,42,C.ink);
+      serif("死亡人数",396,636,38,C.ink);
+      en("S = θr² / 2",111,718,36,C.ink,{italic:true});
+      en("r ∝ √N",383,718,35,C.red,{italic:true});
+      txt("等角扇形 · 累计人数开平方确定边界",111,781,23,C.muted,{max:585});
+    }
+  }else{
+    rosePlate("color");
+    serif("颜色与死因",108,260,49,C.ink);
+    line(109,317,704,317,C.rule,1.2);
+    label("颜色编码",110,369,C.muted,24);
+    roseLegend(111,437);
+    txt("扇形面积",110,716,26,C.muted);
+    en("∝",276,716,37,C.ink);
+    txt("死亡人数",342,716,28,C.teal,{weight:550});
+    txt("N  /  人数",110,783,23,C.muted);
+  }
+}
+function roseInequality(x,y){
+  rect(x,y-22,44,44,R.classes[0][0]);
+  en("≫",x+79,y,50,C.ink,{weight:600});
+  en("(",x+170,y-1,49,C.ink);
+  rect(x+200,y-20,40,40,R.classes[1][0]);
+  en("+",x+263,y,42,C.ink);
+  rect(x+312,y-20,40,40,R.classes[2][0]);
+  en(")",x+372,y-1,49,C.ink);
+}
+function roseComparisonBar(x,y,w){
+  const total=ROSE_TOTALS.reduce((a,b)=>a+b,0);
+  let xx=x;
+  for(let i=0;i<3;i++){
+    const width=w*ROSE_TOTALS[i]/total;
+    rect(xx,y,width,21,R.classes[i][0]);
+    xx+=width;
+  }
+  line(x,y+26,x+w,y+26,C.rule,1);
+}
+function roseEffect(){
+  splitRule(757);
+  rosePlate("effect");
+  label("玫瑰图 · 视觉论证",109,180,C.teal,26);
+  if(n===36){
+    serif("死因的面积比较",107,257,47,C.ink);
+    roseLegend(111,351);
+    roseInequality(120,609);
+    roseComparisonBar(112,663,567);
+    txt("蓝色面积远大于红、黑之和",110,735,29,C.blueDark,{weight:600,max:600});
+    txt("三类死亡人数的面积比较",110,787,23,C.muted);
+  }else if(n===37){
+    serif("主要死亡原因",107,260,49,C.ink);
+    line(109,322,707,322,C.rule,1);
+    roseInequality(114,398);
+    label("调查结论",110,492,C.muted,24);
+    R.mainCauses.forEach((a,i)=>{
+      const p=cue(37,i*1.2,.95);
+      opacity(.45+.55*p,()=>{
+        diamond(120,570+i*83,6,C.red);
+        serif(a,148,570+i*83,38,C.ink);
+      });
+    });
+    txt("战地医院中的英军士兵",110,758,26,C.muted);
+  }else if(n===38){
+    serif("面积的视觉效力",107,260,48,C.ink);
+    line(109,320,706,320,C.rule,1);
+    label("数据关系",110,375,C.muted,25);
+    en("S ∝ N",110,445,49,C.teal,{italic:true});
+    en("r ∝ √N",365,444,44,C.ink,{italic:true});
+    line(109,511,702,511,C.fine,1);
+    label("视觉感受",110,572,C.muted,25);
+    serif("差异与强烈反差",108,645,39,C.ink);
+    txt("面积编码 · 心理冲击",110,728,28,C.red);
+    underline(111,780,414,cue(38,1,2.1),C.red);
+  }else if(n===39){
+    serif("图形的说服力",107,261,49,C.ink);
+    roseInequality(114,385);
+    line(109,462,704,462,C.fine,1);
+    label("设计意图",110,515,C.muted,24);
+    serif("震撼议会和公众",107,598,43,C.red,{max:610});
+    arrow(113,674,245,674,C.teal,2,11);
+    txt("视觉说服",273,674,32,C.teal,{weight:550});
+    txt("由统计比较走向公共议题",110,754,26,C.muted);
+  }else{
+    serif("从图形到改革",107,261,49,C.ink);
+    const items=["统计证据","议会与公众",R.effect];
+    items.forEach((a,i)=>{
+      const yy=390+i*151;
+      opacity(.65+.35*cue(40,i*.45,.7),()=>{
+        circle(125,yy,10,i===2?C.red:C.teal);
+        serif(a,165,yy,i===2?40:35,i===2?C.red:C.ink,{max:535});
+        if(i<2)arrow(125,yy+25,125,yy+113,C.rule,1.7,10);
+      });
+    });
+    txt("视觉呈现与社会影响",110,781,25,C.muted);
+  }
+}
+
+/* 第四幕：统一人数宽度比例尺，连续连接各行军节点。
+   日期、温度观测与撤退节点共用横向位置映射。 */
+function twoRibbons(x,y,w,scale,labels=true){
+  const a=M.departure*scale,b=M.returned*scale;
+  rect(x,y-a/2,w,a,M.advance);
+  rect(x,y+a*.91-b/2,w,b,M.retreat);
+  if(labels){
+    txt(M.departureText,x+19,y,30,C.ink,{weight:600});
+    txt(M.returnText,x+18,y+a*.91+35,25,C.ink);
+  }
+}
+function minardBridge(){
+  head("从举证到叙事",107,186,1200,54);
+  const p=cue(41,1.3,2.2);
+  const left=113,ww=473,yy=273,hh=399;
+  corners(left,yy,ww,hh,19,C.rule);
+  corners(628,yy,ww,hh,19,C.rule);
+  circle(350,443,125,null,C.fine,1);
+  dashedCircle(350,443,103,C.rule,1.1);
+  pump(350,440,.71);
+  mid("斯诺 · 空间分布",350,610,28,C.ink,{weight:550});
+  roseFramework(864,446,130,"grid");
+  mid("南丁格尔 · 面积比较",864,610,27,C.ink,{weight:550});
+  arrow(1151,468,1280,468,C.teal,2,13);
+  opacity(.55+.45*p,()=>{
+    twoRibbons(1321,416,467,.00031,false);
+    txt(M.departureText,1336,414,35,C.ink,{weight:600});
+    txt(M.returnText,1330,581,28,C.ink);
+    mid("色带 · 人员损失",1551,639,28,C.ink,{weight:550});
+  });
+  line(110,717,1810,717,C.rule,1);
+  label("为论点举证",111,773,C.teal,29);
+  right("结构示意  /  战役叙事",1810,772,26,C.muted);
+}
+function riverMark(x,y1,y2,col=C.blue){
+  for(let i=0;i<3;i++){
+    const pts=[];
+    for(let k=0;k<=70;k++){
+      const v=k/70;
+      pts.push([x+(i-1)*4.7+Math.sin(v*Math.PI*3)*3.4,y1+v*(y2-y1)]);
+    }
+    poly(pts,col,i===1?2.1:1.3);
+  }
+}
+function gridBackdrop(x,y,w,h,strength){
+  opacity(strength,()=>{
+    for(let i=0;i<=12;i++){
+      const xx=x+w*i/12;
+      line(xx,y,xx,y+h,C.fine,1);
+      line(xx,y,xx,y+6,C.rule,1.1);
+      line(xx,y+h-6,xx,y+h,C.rule,1.1);
+    }
+    for(let i=0;i<=6;i++){
+      const yy=y+h*i/6;
+      line(x,yy,x+w,yy,C.fine,1);
+      line(x,yy,x+6,yy,C.rule,1.1);
+      line(x+w-6,yy,x+w,yy,C.rule,1.1);
+    }
+    for(let i=0;i<=6;i++)cutMark(x+w*i/6,y+h*.5,C.rule);
+  });
+}
+function marchCursor(x,y,color,amount=1){
+  opacity(amount,()=>{
+    circle(x,y,14,C.light,color,2);
+    circle(x,y,5,color);
+    line(x,y-27,x,y-16,color,1.5);
+  });
+}
+function interpolateRoute(nodes,longitude){
+  if(longitude<=Math.min(nodes[0][0],nodes[nodes.length-1][0])){
+    return nodes[0][0]<nodes[nodes.length-1][0]?nodes[0]:nodes[nodes.length-1];
+  }
+  if(longitude>=Math.max(nodes[0][0],nodes[nodes.length-1][0])){
+    return nodes[0][0]>nodes[nodes.length-1][0]?nodes[0]:nodes[nodes.length-1];
+  }
+  for(let i=1;i<nodes.length;i++){
+    const a=nodes[i-1],b=nodes[i];
+    if((longitude-a[0])*(longitude-b[0])<=0){
+      const p=(longitude-a[0])/(b[0]-a[0]);
+      return [longitude,lerp(a[1],b[1],p),lerp(a[2],b[2],p)];
+    }
+  }
+  return nodes[nodes.length-1];
+}
+function ribbonPolygon(nodes,project,scale,color){
+  const top=[],bottom=[];
+  for(const row of nodes){
+    const p=project(row[0],row[1]);
+    const width=row[2]*scale;
+    top.push([p[0],p[1]-width/2]);
+    bottom.push([p[0],p[1]+width/2]);
+  }
+  poly(top.concat(bottom.reverse()),null,0,color,true);
+}
+function ribbonPosition(nodes,longitude,project,scale){
+  const row=interpolateRoute(nodes,longitude);
+  const p=project(row[0],row[1]);
+  return [p[0],p[1],row[2]*scale];
+}
+function routeDirectionMark(nodes,longitude,project,scale,dir,color){
+  const [xx,yy,width]=ribbonPosition(nodes,longitude,project,scale);
+  const d=Math.min(11,width*.28);
+  if(d<2)return;
+  chevron(xx,yy,d,color,dir,Math.min(2.4,d*.38));
+}
+function temperatureAt(day){
+  const a=M.temperatures;
+  if(day<=0)return a[0];
+  if(day>=a[a.length-1][3])return a[a.length-1];
+  for(let i=1;i<a.length;i++){
+    if(day<=a[i][3]){
+      const p=(day-a[i-1][3])/(a[i][3]-a[i-1][3]);
+      return [lerp(a[i-1][0],a[i][0],p),lerp(a[i-1][1],a[i][1],p),null,day];
+    }
+  }
+  return a[a.length-1];
+}
+function temperatureProgress(){
+  if(n===51)return .42*ease(progress(51));
+  if(n===52)return .42+.58*ease(progress(52));
+  return 1;
+}
+function drawTemperatureChart(cfg){
+  const {x,y,w,h,compact,projectR,lonX,scale,alpha,guide}=cfg;
+  const axisY=y+(compact?379:396);
+  const baseY=y+(compact?448:465);
+  const amplitude=compact?69:79;
+  const tempY=v=>baseY+(-v/30)*amplitude;
+  const obs=M.temperatures;
+  const pts=obs.map(v=>[lonX(v[0]),tempY(v[1])]);
+  const leftX=lonX(24),rightX=lonX(37.6);
+  const active=n===51||n===52;
+  const p=temperatureProgress();
+  const day=p*50;
+  const selected=temperatureAt(day);
+  const currentX=lonX(selected[0]),currentY=tempY(selected[1]);
+  const dateRows=[0,1,0,1,0,1,0,1,0];
+  const dateSize=compact?17:20;
+  opacity(alpha,()=>{
+    line(x+20,axisY-19,x+w-20,axisY-19,C.rule,1.1);
+    arrow(rightX+5,axisY,leftX-8,axisY,C.ink2,1.7,9);
+    for(let i=0;i<obs.length;i++){
+      const row=obs[i],xx=lonX(row[0]);
+      const pos=ribbonPosition(M.retreatNodes,row[0],projectR,scale);
+      const rowY=axisY+18+dateRows[i]*(compact?22:25);
+      line(xx,pos[1]+Math.max(5,pos[2]/2+3),xx,axisY-3,
+        active?"#A3A99E":"#BCC0B3",active?1.2:.95,[4,5]);
+      line(xx,axisY-6,xx,axisY+6,C.ink2,1.5);
+      if(dateRows[i])line(xx,axisY+6,xx,rowY-13,C.rule,1);
+      const labelW=compact?59:76;
+      rect(xx-labelW/2,rowY-11,labelW,22,C.paper);
+      mid(row[2],xx,rowY,dateSize,C.ink2,{font:"mono",weight:600,max:labelW});
+      line(xx,rowY+14,xx,pts[i][1]-7,"#C0C6BD",.9,[3,5]);
+    }
+    line(x+27,baseY,x+w-27,baseY,"#B8C3BD",1,[4,6]);
+    line(x+27,baseY+amplitude,x+w-27,baseY+amplitude,"#CFD0C3",1,[3,6]);
+    const fullColor=active?"#A7BEC5":C.blueDark;
+    poly(pts,fullColor,active?2.1:3.1);
+    for(let i=0;i<pts.length;i++){
+      circle(pts[i][0],pts[i][1],compact?3.4:4.1,C.light,fullColor,1.8);
+    }
+    if(active){
+      const partial=[];
+      for(let i=0;i<obs.length;i++){
+        if(obs[i][3]<=day)partial.push(pts[i]);
+      }
+      if(day<50)partial.push([currentX,currentY]);
+      if(partial.length>1)poly(partial,C.blueDark,3.4);
+      for(let i=0;i<obs.length;i++){
+        if(obs[i][3]<=day){
+          circle(pts[i][0],pts[i][1],compact?3.7:4.4,C.light,C.blueDark,2.1);
+        }
+      }
+      const route=ribbonPosition(M.retreatNodes,selected[0],projectR,scale);
+      line(currentX,route[1]+7,currentX,currentY-9,C.red,1.8,[6,5]);
+      circle(currentX,currentY,8.5,C.light,C.red,2.3);
+      circle(currentX,currentY,3.5,C.red);
+      circle(currentX,route[1],7,C.light,C.red,1.8);
+    }
+    if(n===53){
+      const cold=pts[7];
+      const route=ribbonPosition(M.retreatNodes,obs[7][0],projectR,scale);
+      const q=cue(53,0,1.3);
+      opacity(.4+.6*q,()=>{
+        line(cold[0],route[1]+7,cold[0],cold[1]-8,C.red,1.8,[5,5]);
+        circle(cold[0],cold[1],8,null,C.red,2);
+        circle(cold[0],route[1],7,C.light,C.red,1.8);
+      });
+    }
+    const lx=x+25;
+    thermometer(lx+5,baseY+13,.66);
+    txt(M.temperatureScale,lx+25,baseY+15,compact?18:21,C.blueDark,{weight:650,max:compact?115:158});
+    right(M.temperatureStart,rightX-6,baseY+28,compact?19:22,C.blueDark,{weight:600});
+    txt(M.temperatureEnd,pts[7][0]+(compact?23:33),baseY+amplitude-5,compact?19:23,C.blueDark,{weight:600,max:w*.32});
+    const dateLabelX=x+w*.70;
+    calendarIcon(dateLabelX-95,axisY-43,.61,C.teal);
+    mid("撤退日期",dateLabelX,axisY-43,compact?19:22,C.tealDark,{weight:600});
+    if(guide){
+      const xx=lonX(obs[2][0]);
+      circle(xx,axisY,13,C.paper,C.red,1.7);
+      mid("5",xx,axisY,16,C.red,{font:"mono",weight:650});
+      const xx2=lonX(obs[3][0]);
+      circle(xx2,tempY(obs[3][1]),13,C.paper,C.red,1.7);
+      mid("6",xx2,tempY(obs[3][1]),16,C.red,{font:"mono",weight:650});
+    }
+  });
+}
+function minardGraph(x,y,w,h,opt={}){
+  const compact=!!opt.compact;
+  const u=k=>x+k*w;
+  const fs=compact?21:25;
+  const sm=compact?18:21;
+  const scale=M.scale*(compact?.72:1);
+  const advanceWidth=M.departure*scale;
+  const returnWidth=M.returned*scale;
+  assertP103(Math.abs(advanceWidth/returnWidth-42.2)<1e-10,"ribbon width at render");
+  const ya=y+(compact?138:148);
+  const yb=y+(compact?282:293);
+  const start=u(.049),dest=u(.947);
+  const lonX=lon=>lerp(start,dest,(lon-24)/13.6);
+  const latFactor=compact?20:26;
+  const yA=lat=>ya-(lat-54.9)*latFactor;
+  const yR=lat=>yb-(lat-54.4)*latFactor;
+  const projectA=(lon,lat)=>[lonX(lon),yA(lat)];
+  const projectR=(lon,lat)=>[lonX(lon),yR(lat)];
+  const river=lonX(M.crossingLongitude);
+  const routeAlpha=n===44?.34:n===45?.86:1;
+  const tempAlpha=n>=44&&n<=50?.60:1;
+  const focusGeo=n===44;
+  const focusWidth=n===46||n===47;
+  const focusRiver=n===49;
+  const guide=n===57;
+  const bottom=y+h;
+
+  rect(x,y,w,h,"rgba(255,253,247,.34)");
+  corners(x,y,w,h,20,C.rule);
+  gridBackdrop(x+16,y+13,w-32,compact?340:359,focusGeo?1:.56);
+
+  opacity(focusGeo?1:.75,()=>{
+    riverMark(river,y+54,yb+43,C.blue);
+  });
+  if(focusGeo){
+    rect(u(.364),y+25,w*.411,46,C.paper);
+    mid("经纬度 · 隐含于地图坐标",u(.569),y+48,25,C.teal,{weight:600,max:w*.39});
+  }
+  rect(x+23,y+14,compact?224:262,39,C.paper);
+  txt(M.from,x+28,y+34,fs,C.ink,{weight:650,max:w*.31});
+  rect(u(.805),y+14,w*.176,39,C.paper);
+  right(M.to,x+w-33,y+34,fs,C.ink,{weight:650});
+  line(dest,y+55,dest,yA(55.8)-18,C.rule,1.2,[4,4]);
+
+  opacity(routeAlpha,()=>{
+    ribbonPolygon(M.advanceNodes,projectA,scale,M.advance);
+    ribbonPolygon(M.retreatNodes,projectR,scale,M.retreat);
+
+    const turnA=projectA(37.6,55.8),turnR=projectR(37.6,55.7);
+    const turnW=M.advanceNodes[M.advanceNodes.length-1][2]*scale;
+    const bend=Math.min(23,w*.020);
+    const turnTop=turnA[1],turnBottom=turnR[1];
+    const turnPath=`M ${dest} ${turnTop}
+      C ${dest+bend} ${turnTop},${dest+bend} ${turnTop+22},${dest+bend} ${turnTop+35}
+      L ${dest+bend} ${turnBottom-35}
+      C ${dest+bend} ${turnBottom-16},${dest+bend} ${turnBottom},${dest} ${turnBottom}`;
+    save(()=>{
+      g.lineCap="butt";
+      path(turnPath,M.retreat,turnW);
+    });
+    circle(dest,turnTop,5,C.light,C.tanDark,1.7);
+    line(start,ya-advanceWidth/2,start,ya+advanceWidth/2,C.tanDark,1.25);
+    line(start,yR(54.4)-10,start,yR(54.4)+10,C.ink,1.3);
+
+    const btext=compact?29:37;
+    txt(M.departureText,start+17,ya-10,btext,C.ink,{weight:650,max:w*.176});
+    txt("出发",start+19,ya+(compact?26:34),sm,C.tanDark,{weight:600});
+    txt(M.returnText,start+3,yR(54.4)-32,compact?27:34,C.ink,{weight:650});
+    txt("返回",start+3,yR(54.4)+32,sm,C.ink2,{weight:600});
+
+    for(const lon of [27.3,29.7,32.3,34.8,36.4]){
+      routeDirectionMark(M.advanceNodes,lon,projectA,scale,1,"#F8F0DA");
+    }
+    for(const lon of [36.7,35.1,33.9,32.8]){
+      routeDirectionMark(M.retreatNodes,lon,projectR,scale,-1,"#F4F0E7");
+    }
+
+    if(!focusGeo){
+      const advLabel=ribbonPosition(M.advanceNodes,31.6,projectA,scale);
+      mid("进军",advLabel[0],advLabel[1]-advLabel[2]/2-28,fs,C.tanDark,{weight:650});
+      if(!compact)mid("浅褐色 · 去",u(.605),ya+71,sm,C.tanDark,{weight:550});
+      const retLabel=ribbonPosition(M.retreatNodes,34.2,projectR,scale);
+      mid(compact?"撤退":"撤退 · 黑色",retLabel[0],retLabel[1]-retLabel[2]/2-29,fs,C.ink,{weight:600});
+    }
+
+    if(focusWidth){
+      bracket(start-13,ya-advanceWidth/2,ya+advanceWidth/2,C.red,6);
+      const pp=cue(46,1.3,1.2);
+      opacity(.5+.5*pp,()=>{
+        line(start-9,ya-advanceWidth/2,start+47,ya-advanceWidth/2,C.red,1.8);
+        line(start-9,ya+advanceWidth/2,start+47,ya+advanceWidth/2,C.red,1.8);
+        bracket(start-13,yR(54.4)-returnWidth/2,yR(54.4)+returnWidth/2,C.red,5);
+      });
+    }
+
+    const crossY=yR(54.35);
+    const before=M.retreatNodes.find(v=>v[0]===28.5)[2]*scale;
+    const after=M.retreatNodes.find(v=>v[0]===28.3)[2]*scale;
+    assertP103(Math.abs(after/before-.5)<1e-12,"river width ratio");
+    const riverTextY=yb-(compact?56:61);
+    const riverTitleW=compact?165:188;
+    rect(river-riverTitleW/2,riverTextY-17,riverTitleW,34,C.paper);
+    mid(M.river,river,riverTextY,fs,C.blueDark,{weight:650,max:riverTitleW-6});
+    line(river,riverTextY+18,river,crossY-9,C.blueDark,1.5);
+    save(()=>{
+      g.beginPath();g.rect(river-5,crossY-11,10,22);g.clip();
+      riverMark(river,crossY-12,crossY+12,C.blueDark);
+    });
+    if(focusRiver){
+      const pp=cue(49,.4,1.1);
+      opacity(.55+.45*pp,()=>{
+        circle(river,crossY,32,null,C.red,2);
+        const p1=ribbonPosition(M.retreatNodes,28.75,projectR,scale);
+        const p2=ribbonPosition(M.retreatNodes,28.05,projectR,scale);
+        bracket(p1[0],p1[1]-p1[2]/2,p1[1]+p1[2]/2,C.red,4);
+        bracket(p2[0],p2[1]-p2[2]/2,p2[1]+p2[2]/2,C.red,4);
+      });
+    }
+    const msg=compact?"渡河后人数减半":"渡过别列津纳河 · 人数再次减半";
+    const mw=compact?210:382;
+    rect(river-mw/2,yb+34,mw,33,C.paper);
+    mid(msg,river,yb+50,sm,focusRiver?C.red:C.ink2,{weight:focusRiver?650:550,max:mw-5});
+
+    if(n===47){
+      const q=cue(47,0,1.35);
+      const edge=[];
+      for(let i=0;i<=32;i++){
+        const lo=lerp(24,26.9,i/32*q);
+        const p=ribbonPosition(M.advanceNodes,lo,projectA,scale);
+        edge.push([p[0],p[1]+p[2]/2+7]);
+      }
+      poly(edge,C.red,2.4);
+    }
+    if(n===48){
+      const q=ease(progress(48));
+      const pos=ribbonPosition(M.advanceNodes,lerp(24,37.6,q),projectA,scale);
+      marchCursor(pos[0],pos[1],C.tanDark);
+    }
+    if(n===49){
+      const q=ease(progress(49));
+      const pos=ribbonPosition(M.retreatNodes,lerp(37.6,28.22,q),projectR,scale);
+      marchCursor(pos[0],pos[1],C.red,.94);
+    }
+    if(n===50){
+      const q=ease(progress(50));
+      const pos=ribbonPosition(M.retreatNodes,lerp(28.22,24,q),projectR,scale);
+      marchCursor(pos[0],pos[1],C.teal);
+    }
+  });
+
+  drawTemperatureChart({x,y,w,h,compact,projectR,lonX,scale,alpha:tempAlpha,guide});
+
+  if(guide){
+    const adv3=ribbonPosition(M.advanceNodes,34.5,projectA,scale);
+    const spots=[
+      [start+advanceWidth*.42,ya-advanceWidth*.42],
+      [dest,yA(55.8)],
+      [adv3[0],adv3[1]],
+      [u(.46),y+64]
+    ];
+    spots.forEach(([xx,yy],i)=>{
+      const pp=cue(57,i*.48,.65);
+      opacity(.4+.6*pp,()=>{
+        circle(xx,yy,13,C.paper,C.red,1.6);
+        mid(String(i+1),xx,yy+1,16,C.red,{font:"mono",weight:650});
+      });
+    });
+  }
+  if(!compact){
+    txt("结构示意 · 主线节点连续连接，色带采用统一人数比例尺；日期与列氏气温沿撤退位置对齐",
+        x+3,bottom+23,19,C.muted,{max:w,weight:500});
+  }
+}
+function minardIntro(){
+  head(M.name,107,173,1700,44);
+  if(n===42){
+    person(3,108,248,567);
+    label("战役",110,479,C.tanDark,24);
+    en("1812",108,551,76,C.ink,{weight:600});
+    txt("年",289,565,29,C.ink);
+    line(359,479,359,588,C.fine,1.3);
+    label("绘图",392,479,C.teal,24);
+    en("1869",389,551,76,C.red,{weight:600});
+    txt("年",570,565,29,C.red);
+    line(109,638,669,638,C.fine,1);
+    txt("人员持续损失",109,704,31,C.ink2);
+    txt("地图、色带与时间",109,763,26,C.muted);
+  }else{
+    label("1812年 · 俄国战役",108,278,C.teal,25);
+    serif("人员持续损失",108,358,46,C.ink);
+    const a=cue(43,.2,1.9);
+    en("42.2",107,464,73,C.tanDark,{weight:600});
+    txt("万人",291,474,33,C.tanDark);
+    arrow(121,545,121,619,C.rule,1.8,9);
+    opacity(.55+.45*a,()=>{
+      en("1",153,592,67,C.ink,{weight:600});
+      txt("万人",208,603,33,C.ink);
+    });
+    line(110,669,668,669,C.fine,1);
+    serif("信息可视化经典",108,730,36,C.teal);
+    txt("史诗般的数据叙事",109,786,25,C.muted);
+  }
+  splitRule(709,243,808);
+  minardGraph(745,242,1066,550,{compact:true});
+  txt("图 2-9 · 结构示意  /  统一人数宽度比例尺与撤退温度观测",746,822,20,C.muted,{max:1060});
+}
+function minardWide(){
+  const focus={
+    44:"地理位置  /  经纬度",
+    45:"路线  /  城市与河流",
+    46:"进向  /  色带宽度",
+    47:"进军 · 浅褐色色带",
+    48:"出发  42.2万人  →  莫斯科",
+    49:"别列津纳河  /  人数再次减半",
+    50:"返回  1万人",
+    51:"撤退位置  /  日期  /  温度",
+    52:"列氏温标  /  零度 → 零下三十余度",
+    53:"军队规模锐减  /  气温陡降",
+    54:"人员持续损失 · 静态叙事"
+  }[n];
+  head(M.shortName,108,168,960,42);
+  right(focus,1812,169,28,n===49?C.red:C.teal,{weight:550,max:790});
+  minardGraph(111,224,1697,576);
+  if(n===46){
+    rect(853,191,950,27,C.paper);
+    rect(929,197,28,13,M.advance);
+    txt("去",971,204,20,C.tanDark);
+    rect(1083,197,28,13,M.retreat);
+    txt("回",1124,204,20,C.ink);
+    txt("军队规模 ＝ 色带宽度",1298,204,21,C.ink2);
+  }else if(n===50){
+    txt("出发与返回宽度比  42.2 ∶ 1",111,204,20,C.muted);
+  }else if(n===51||n===52){
+    txt("时间与温度 · 随撤退路线自右向左读取",111,204,19,C.muted);
+  }else if(n===54){
+    txt("地图坐标 · 进退方向 · 军队规模 · 时间与温度",111,204,19,C.muted);
+  }else txt("图 2-9   /   结构示意",111,204,19,C.muted);
+}
+
+/* 第五幕 */
+function tufte(){
+  minardGraph(766,204,1046,553,{compact:true});
+  txt("图 2-9 · 结构示意",768,789,21,C.teal,{weight:550});
+  right("人员损失、撤退日期与列氏气温",1811,789,20,C.muted);
+  splitRule(727,158,808);
+  if(n===55||n===56){
+    person(4,108,155,584);
+    serif(U.book,92,395,36,C.ink,{max:611});
+    en("The Visual Display of",110,454,30,C.muted,{italic:true});
+    en("Quantitative Information",110,495,30,C.muted,{italic:true});
+    line(110,546,692,546,C.rule,1.1);
+    if(n===55){
+      label("评价对象",111,600,C.teal,24);
+      txt("米纳德",109,661,34,C.ink,{weight:550});
+      txt(M.shortName,110,728,29,C.ink2,{max:586});
+    }else{
+      const a=cue(56,.1,1.4);
+      opacity(.5+.5*a,()=>{
+        en("“",103,616,86,C.red);
+        serif("有史以来最好的",147,638,39,C.ink,{max:540});
+        serif("统计图形",147,709,43,C.teal);
+        en("”",452,729,74,C.red);
+        underline(149,762,330,a,C.red);
+      });
+    }
+  }else if(n===57){
+    label("塔夫特的评价",110,182,C.teal,26);
+    serif("高数据密度",107,260,46,C.ink);
+    serif("多变量分析",107,327,46,C.ink);
+    line(110,380,691,380,C.rule,1.2);
+    const descriptions=["色带宽度","地图路径","色带颜色","地图坐标","撤退日期","列氏温标"];
+    for(let i=0;i<6;i++){
+      const yy=430+i*64;
+      const pp=cue(57,i*.48,.6);
+      opacity(.4+.6*pp,()=>{
+        circle(127,yy,13,C.light,C.red,1.4);
+        mid(String(i+1),127,yy+1,17,C.red,{font:"mono",weight:600});
+        txt(M.variables[i],157,yy,27,C.ink,{weight:550});
+        line(307,yy,395,yy,C.rule,1.2);
+        txt(descriptions[i],424,yy,25,C.muted);
+      });
+    }
+  }else{
+    label("米纳德 · 战役叙事",110,182,C.teal,26);
+    serif("一个静态平面",107,270,45,C.ink);
+    line(109,328,687,328,C.rule,1.2);
+    const words=["复杂","动态","多因素"];
+    words.forEach((a,i)=>{
+      const xx=112+i*183;
+      txt(a,xx,396,31,C.ink2,{weight:550});
+      if(i<2)diamond(xx+135,396,4,C.rule);
+    });
+    arrow(115,457,115,533,C.teal,1.7,10);
+    const pp=cue(58,2.4,1.6);
+    opacity(.62+.38*pp,()=>{
+      serif("忠实于数据",108,594,44,C.teal);
+      serif("人道主义的悲悯",108,680,42,C.ink,{max:575});
+      underline(110,743,451,pp,C.red);
+    });
+    txt("信息可视化史上的经典之作",110,789,24,C.muted);
+  }
+}
+function principlePhrase(items,y,size){
+  const widths=items.map(a=>textWidth(a.text,size,"serif",600));
+  const total=widths.reduce((a,b)=>a+b,0);
+  let xx=(1920-total)/2;
+  items.forEach((a,i)=>{
+    const color=a.color||C.ink;
+    serif(a.text,xx,y,size,color,{weight:600});
+    if(a.emphasis!==undefined&&a.emphasis>0){
+      const width=widths[i];
+      line(xx,y+size*.73,xx+width*a.emphasis,y+size*.73,color,3);
+    }
+    xx+=widths[i];
+  });
+}
+function principle(){
+  const elapsed=t-narr_starts[58];
+  const outgoing=1-ease(elapsed/.82);
+  const incoming=ease((elapsed-.18)/.84);
+  if(outgoing>0){
+    opacity(outgoing,()=>tufte());
+  }
+  opacity(incoming,()=>{
+    mid(U.principle,960,245,68,C.ink,{font:"serif",weight:650});
+    en(U.principleEnglish,960,325,32,C.muted,{align:"center",italic:true});
+    line(339,388,1581,388,C.rule,1.2);
+    diamond(960,388,6,C.red);
+
+    const e1=cue(59,1.0,.72);
+    const e2=cue(59,2.13,.72);
+    const e3=cue(59,3.26,.72);
+    const e4=cue(59,4.47,.86);
+
+    principlePhrase([
+      {text:"以"},
+      {text:"最短的时间",color:e1>.5?C.teal:C.ink,emphasis:e1},
+      {text:"、"},
+      {text:"最少的笔墨",color:e2>.5?C.teal:C.ink,emphasis:e2},
+      {text:"、"},
+      {text:"最小的篇幅",color:e3>.5?C.teal:C.ink,emphasis:e3},
+      {text:"，"}
+    ],506,49);
+
+    principlePhrase([
+      {text:"传达"},
+      {text:"最大量的信息",color:e4>.5?C.red:C.ink,emphasis:e4},
+      {text:"。"}
+    ],650,59);
+
+    line(338,791,1581,791,C.rule,1.1);
+    const a=[e1,e2,e3,e4];
+    for(let i=0;i<4;i++){
+      circle(909+i*34,790,5,a[i]>.5?(i===3?C.red:C.teal):C.paper,C.rule,1);
+    }
+  });
+}
+function portal(x,y,s=1){
+  move(x,y,s,()=>{
+    const col=C.ink2;
+    const a=cue(60,.5,2.4);
+    const cx=0,cy=-27,r=171;
+    arc(cx,cy,r,Math.PI,TAU,col,2.8);
+    arc(cx,cy,r+16,Math.PI,TAU,col,1.6);
+    arc(cx,cy,r+23,Math.PI,TAU,col,1.4);
+    line(-194,-27,-194,210,col,2);
+    line(194,-27,194,210,col,2);
+    line(-171,-27,-171,205,col,2);
+    line(171,-27,171,205,col,2);
+    for(let i=0;i<=18;i++){
+      const ang=Math.PI+i*Math.PI/18;
+      line(Math.cos(ang)*174,cy+Math.sin(ang)*174,Math.cos(ang)*187,cy+Math.sin(ang)*187,col,1.1);
+    }
+    for(let j=0;j<8;j++){
+      line(-193,-10+j*28,-173,-10+j*28,col,.9);
+      line(173,-10+j*28,193,-10+j*28,col,.9);
+    }
+    save(()=>{
+      g.beginPath();
+      g.moveTo(-168,202);g.lineTo(-168,-27);
+      g.arc(0,-27,168,Math.PI,TAU);
+      g.lineTo(168,202);g.closePath();g.clip();
+      rect(-169,-198,338,403,C.tealPale);
+      const sunY=-35;
+      for(let i=0;i<25;i++){
+        const ang=-Math.PI+i*Math.PI/24;
+        line(0,sunY,Math.cos(ang)*260,sunY+Math.sin(ang)*260,"rgba(168,138,83,.45)",1.1);
+      }
+      circle(0,sunY,39,C.tanPale,C.tanDark,1.5);
+      line(-170,33,170,33,C.teal,1);
+      waves(-170,62,340,10,C.teal);
+      for(let i=0;i<7;i++){
+        const yy=144+i*10;
+        line(-173,yy,173,yy,C.rule,.9);
+      }
+      const opening=65+49*a;
+      for(const side of [-1,1]){
+        const out=side*168,inner=side*opening;
+        const pts=[[out,-30],[inner,-9],[inner,175],[out,204]];
+        poly(pts,col,2.4,C.tanPale,true);
+        for(let i=1;i<5;i++){
+          const xx=lerp(out,inner,i/5);
+          line(xx,-26+i*3,xx,198-i*4,C.tanDark,1.2);
+        }
+        for(let j=0;j<3;j++){
+          const yy=12+j*70;
+          line(out,yy,inner,yy+5,col,2);
+        }
+        circle(inner+side*12,83,5,C.tanDark);
+      }
+      line(-169,-27,169,-27,col,2);
+      arc(0,-27,112,Math.PI,TAU,col,1.3);
+      for(let i=0;i<=10;i++){
+        const ang=Math.PI+i*Math.PI/10;
+        line(Math.cos(ang)*112,-27+Math.sin(ang)*112,Math.cos(ang)*166,-27+Math.sin(ang)*166,col,1.2);
+      }
+    });
+    rect(-212,204,424,11,C.light,col,2);
+    rect(-226,215,452,11,C.tanPale,col,1.7);
+    line(-257,227,257,227,col,1.8);
+    for(let j=0;j<5;j++)line(-239-j*4,237+j*6,239+j*4,237+j*6,C.rule,.8);
+  });
+}
+function nextLesson(){
+  const p=cue(60,.2,2);
+  tag("下一讲",111,199,C.red,200);
+  serif("中国近代设计的起步",105,333,69,C.ink,{max:1005});
+  line(111,409,1068,409,C.rule,1.4);
+  rect(111,406,67,5,C.red);
+  serif("洋务运动",107,506,57,C.teal);
+  serif("与被打开的国门",108,591,57,C.ink);
+  underline(112,667,660,.35+.65*p,C.teal);
+  txt(FACT.course,111,759,28,C.muted,{weight:550});
+  line(295,744,295,774,C.rule,1.2);
+  txt("中国近代设计",323,759,28,C.ink2);
+  const cx=1487,cy=452;
+  circle(cx,cy,298,null,C.fine,1.3);
+  arc(cx,cy,310,Math.PI*.94,Math.PI*1.91,C.rule,1.2);
+  arc(cx,cy,310,-.12,Math.PI*.66,C.rule,1.2);
+  portal(cx,cy-5,1.03);
+  cutMark(cx-310,cy,C.rule);cutMark(cx+310,cy,C.rule);
+}
+
+function renderFrame(seconds){
+  const v=Number(seconds);
+  t=Number.isFinite(v)?clamp(v,0,duration):0;
+  n=1;
+  for(let i=1;i<60;i++){
+    if(t>=narr_starts[i])n=i+1;
+    else break;
+  }
+  page();
+  g.save();
+  g.beginPath();
+  g.rect(0,0,1920,856);
+  g.clip();
+  if(n<=3)opening();
+  else if(n===4)backgroundScene();
+  else if(n<=7)playfairScene();
+  else if(n<=11)staticScene();
+  else if(n<=16)snowIntro();
+  else if(n<=23)snowMap();
+  else if(n<=28)roseIntro();
+  else if(n<=31)roseBackground();
+  else if(n<=35)roseCoding();
+  else if(n<=40)roseEffect();
+  else if(n===41)minardBridge();
+  else if(n<=43)minardIntro();
+  else if(n<=54)minardWide();
+  else if(n<=58)tufte();
+  else if(n===59)principle();
+  else nextLesson();
+  g.restore();
+  return true;
+}
+
+window.P103=Object.freeze({
+  duration,
+  fps:24,
+  width:1920,
+  height:1080,
+  renderFrame
+});
+renderFrame(0);
+</script>
+</body>
+</html>

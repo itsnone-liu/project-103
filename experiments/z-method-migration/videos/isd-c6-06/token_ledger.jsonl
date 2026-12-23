@@ -1,0 +1,4 @@
+{"ts": "2026-12-22T22:52:12", "stage": "stage1-storyboard", "model": "gpt-6.3-astra (codex 8080 gpt-direct, effort=high)", "prompt_tokens": null, "completion_tokens": null, "total_tokens": null, "elapsed_s": 219.1, "note": ""}
+{"ts": "2026-12-22T23:06:27", "stage": "stage1-trim", "model": "gpt-6.3-astra (codex 8080 gpt-direct, effort=high)", "prompt_tokens": null, "completion_tokens": null, "total_tokens": null, "elapsed_s": 262.5, "note": ""}
+{"ts": "2026-12-22T23:09:42", "stage": "stage1-trim", "model": "gpt-6.3-astra (codex 8080 gpt-direct, effort=high)", "prompt_tokens": null, "completion_tokens": null, "total_tokens": null, "elapsed_s": 183.5, "note": ""}
+{"ts": "2026-12-22T23:30:51", "stage": "codegen", "model": "gpt-6.3-astra (codex 8080 gpt-direct, effort=high)", "prompt_tokens": null, "completion_tokens": null, "total_tokens": null, "elapsed_s": 620.9, "note": "total=327.351s"}

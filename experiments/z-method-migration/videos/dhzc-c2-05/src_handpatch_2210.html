@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dhzc-c2-05｜静态图中的证据与叙事</title>
+<style>
+html,body{margin:0;width:100%;height:100%;background:#242b2c}
+body{display:grid;place-items:center}
+#stage{display:block;width:min(100vw,177.7777778vh);height:auto;max-height:100vh}
+</style>
+</head>
+<body>
+<canvas id="stage" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+
+const narr_starts = Object.freeze([0.0, 4.891, 12.815, 18.374, 24.065, 30.905, 36.195, 41.963, 47.112, 54.261, 62.596, 70.533, 75.798, 79.882, 83.978, 89.122, 94.811, 97.03, 101.603, 108.015, 112.22, 118.629, 125.569, 129.353, 134.616, 141.645, 145.615, 151.807, 156.303, 160.11, 166.956, 171.358, 177.055, 182.631, 189.761, 195.576, 203.141, 206.865, 211.429, 218.132, 223.23, 230.071, 232.718, 237.499, 242.227, 246.518, 252.501, 259.228, 265.835, 270.399, 277.583, 281.42, 287.158, 292.688, 297.105, 299.793, 305.941, 313.107, 321.381]);
+const duration = 321.381;
+const sentenceCount = 58;
+function check(ok,msg){if(!ok)throw new Error('P103_ERROR '+msg);}
+check(narr_starts.length===sentenceCount+1,'narr_starts length');
+check(narr_starts[0]===0 && narr_starts.every((v,i,a)=>
+  Number.isFinite(v) && (i===0 || v>a[i-1])),'narr_starts order');
+check(narr_starts[narr_starts.length-1]===duration && duration===321.381,'duration');
+
+const freeze=Object.freeze;
+const P=freeze({
+  playfair:freeze({
+    name:'威廉·普莱费尔',life:freeze([1759,1823]),year:1786,place:'伦敦',
+    book:'《商业与政治地图集》',subject:'英国进出口贸易',
+    atlas:freeze(['折线图','柱状图','时间序列图']),
+    early:freeze(['柱状图','饼图','折线图']),earlyPeriod:'至19世纪上半叶'
+  }),
+  design:freeze({
+    steps:freeze(['收集整理数据','确定坐标和参数','平面表达']),
+    elements:freeze(['图像','文字','色彩','布局']),
+    strengths:freeze(['可读性强','传播效率高','信息密度集中','印刷成本低'])
+  }),
+  snow:freeze({
+    name:'约翰·斯诺',life:freeze([1813,1858]),year:1854,place:'伦敦苏豪区',
+    pump:'宽街水泵',mark:'一条短黑线＝一例死者的住址',
+    mainstream:'瘴气',inference:'受污染的水',observation:'强烈的空间关联',
+    density:'泵周围集中；总体上越近，病例越多',mapSource:null,
+    demoLabel:'示意分布（非真实点位）'
+  }),
+  rose:freeze({
+    name:'弗洛伦斯·南丁格尔',life:freeze([1820,1910]),warPeriod:'19世纪50年代',
+    war:'克里米亚战争',role:'英国随军护士',society:'英国皇家统计学会首位女性会员',
+    year:1858,names:freeze(['极坐标区域图','南丁格尔玫瑰图','鸡冠花图']),
+    months:12,encoding:'等角扇形面积 ∝ 死亡人数',
+    colors:freeze(['#236caa','#ae4746','#20292b']),
+    causes:freeze(['可预防或可减轻的传染病','战斗创伤','其他原因']),
+    overall:'蓝色面积整体远超红、黑两色之和',
+    argument:'卫生条件与医院管理',outcome:'军事医疗体系改革',monthlySource:null,
+    demoLabel:'示意（非逐月数据）'
+  }),
+  minard:freeze({
+    name:'查尔斯·米纳德',life:freeze([1781,1870]),role:'法国土木工程师',
+    campaign:1812,drawing:1869,start:422000,finish:10000,
+    border:'波兰与俄国边境',turn:'莫斯科',river:'别列津纳河',crossing:0.5,
+    colors:freeze(['#bc9262','#20292b']),directions:freeze(['去程','回程']),
+    scale:freeze(['兵力 · 带宽','地理 · 路线／城市／河流','进退 · 颜色',
+      '经纬度 · 地图坐标','日期 · 撤退路线','气温 · 与时间轴联动']),
+    tempStart:0,tempEnd:'零下30余度',tempUnit:'列氏温标',
+    routeSource:null,dateSource:null,temperatureSeries:null,crossingHeadcount:null
+  }),
+  tufte:freeze({
+    name:'爱德华·塔夫特',birth:1942,book:'《定量信息的视觉显示》',
+    quote:'有史以来最好的统计图形',
+    principle:'以最短的时间、最少的笔墨、最小的篇幅，传达最大量的信息',
+    lines:freeze(['以最短的时间、','最少的笔墨、','最小的篇幅，','传达最大量的信息'])
+  })
+});
+const A=P.playfair,D=P.design,S=P.snow,R=P.rose,M=P.minard,E=P.tufte;
+const same=(a,b)=>a.length===b.length && a.every((v,i)=>v===b[i]);
+const lifeOK=(pair,a,b)=>same(pair,[a,b]) && a<b;
+check(lifeOK(A.life,1759,1823) && A.year===1786 && A.place==='伦敦' &&
+  A.book==='《商业与政治地图集》' && A.subject==='英国进出口贸易' &&
+  same(A.atlas,['折线图','柱状图','时间序列图']) &&
+  same(A.early,['柱状图','饼图','折线图']) && A.earlyPeriod==='至19世纪上半叶','Playfair');
+check(same(D.steps,['收集整理数据','确定坐标和参数','平面表达']) &&
+  same(D.elements,['图像','文字','色彩','布局']) &&
+  same(D.strengths,['可读性强','传播效率高','信息密度集中','印刷成本低']),'design');
+check(lifeOK(S.life,1813,1858) && S.year===1854 && S.place==='伦敦苏豪区' &&
+  S.pump==='宽街水泵' && S.mark==='一条短黑线＝一例死者的住址' &&
+  S.mainstream==='瘴气' && S.inference==='受污染的水' &&
+  S.observation==='强烈的空间关联' && S.density==='泵周围集中；总体上越近，病例越多' &&
+  S.mapSource===null && S.demoLabel==='示意分布（非真实点位）','Snow');
+check(lifeOK(R.life,1820,1910) && R.year===1858 && R.months===12 &&
+  R.war==='克里米亚战争' && R.warPeriod==='19世纪50年代' && R.role==='英国随军护士' &&
+  R.society==='英国皇家统计学会首位女性会员' &&
+  same(R.names,['极坐标区域图','南丁格尔玫瑰图','鸡冠花图']) &&
+  R.encoding==='等角扇形面积 ∝ 死亡人数' &&
+  same(R.causes,['可预防或可减轻的传染病','战斗创伤','其他原因']) &&
+  same(R.colors,['#236caa','#ae4746','#20292b']) &&
+  R.overall==='蓝色面积整体远超红、黑两色之和' &&
+  R.argument==='卫生条件与医院管理' && R.outcome==='军事医疗体系改革' &&
+  R.monthlySource===null && R.demoLabel==='示意（非逐月数据）','Nightingale');
+check(lifeOK(M.life,1781,1870) && M.role==='法国土木工程师' &&
+  M.campaign===1812 && M.drawing===1869 && M.start===422000 && M.finish===10000 &&
+  M.start>M.finish && M.finish>0 && M.crossing===0.5 &&
+  M.border==='波兰与俄国边境' && M.turn==='莫斯科' && M.river==='别列津纳河' &&
+  same(M.colors,['#bc9262','#20292b']) && same(M.directions,['去程','回程']) &&
+  same(M.scale,['兵力 · 带宽','地理 · 路线／城市／河流','进退 · 颜色',
+    '经纬度 · 地图坐标','日期 · 撤退路线','气温 · 与时间轴联动']) &&
+  M.tempStart===0 && M.tempEnd==='零下30余度' && M.tempUnit==='列氏温标' &&
+  M.routeSource===null && M.dateSource===null && M.temperatureSeries===null &&
+  M.crossingHeadcount===null,'Minard');
+check(E.birth===1942 && E.book==='《定量信息的视觉显示》' &&
+  E.quote==='有史以来最好的统计图形' &&
+  E.principle==='以最短的时间、最少的笔墨、最小的篇幅，传达最大量的信息' &&
+  E.lines.join('')===E.principle,'Tufte');
+
+const W=1920,H=1080,FPS=24;
+const canvas=document.getElementById('stage');
+check(canvas instanceof HTMLCanvasElement && canvas.width===W && canvas.height===H,'canvas');
+const g=canvas.getContext('2d');
+check(g!==null,'2d context');
+
+const C=freeze({
+  bg:'#f1ecdf',paper:'#fcf9f1',ink:'#20292b',sub:'#475858',mute:'#405050',
+  line:'#d9d3c4',teal:'#176b65',tealP:'#e2eee7',tealL:'#85b6aa',
+  blue:R.colors[0],blueP:'#e4edf6',blueL:'#a7bfd5',
+  red:R.colors[1],redP:'#f4e5e0',sand:M.colors[0],sandP:'#f0e2cf',
+  gold:'#82541f',dark:'#263736'
+});
+const F='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif';
+const TAU=Math.PI*2;
+const wedge=TAU/R.months;
+const Q=freeze({finishPx:4,advance:1006,turnRadius:56,returnToRiver:600,riverToFinish:406});
+const troopScale=Q.finishPx/M.finish;
+const troopWidth=n=>n*troopScale;
+const W0=troopWidth(M.start),W1=troopWidth(M.finish);
+const bendLength=Math.PI*Q.turnRadius;
+const beforeLength=Q.advance+bendLength+Q.returnToRiver;
+// 只在示意路径上插值：渡河前后沿用同一绘图斜率，渡点单独施加 1/2。
+// 示意路径的长度不是地理距离，推得的截面宽度不是史料中的渡河兵力。
+const slope=(W1-M.crossing*W0)/(M.crossing*beforeLength+Q.riverToFinish);
+const widthBefore=d=>W0+slope*d;
+const preWidth=widthBefore(beforeLength),postWidth=preWidth*M.crossing;
+const widthAfter=f=>postWidth+(W1-postWidth)*f;
+const areaOf=r=>wedge*r*r/2;
+const demoAreas=freeze([286,43,31]);
+check(Math.abs(areaOf(72)/areaOf(36)-4)<1e-12 &&
+  Math.abs(W0/W1-42.2)<1e-12 && W1===4 && troopWidth(0)===0 &&
+  slope<0 && W0>widthBefore(Q.advance) &&
+  widthBefore(Q.advance)<2*Q.turnRadius &&
+  widthBefore(Q.advance+bendLength)>preWidth && preWidth>postWidth &&
+  postWidth>W1 && Math.abs(postWidth/preWidth-M.crossing)<1e-12 &&
+  Math.abs(widthAfter(1)-W1)<1e-12,'encoding scale');
+check(demoAreas.every(v=>Number.isFinite(v)&&v>0) &&
+  demoAreas[0]>demoAreas[1]+demoAreas[2],'qualitative area example');
+
+function box(x,y,w,h,fill){
+  g.fillStyle=fill;g.fillRect(x,y,w,h);
+}
+function panel(x,y,w,h,fill=C.paper,edge=C.line,r=17,lw=1.5){
+  g.beginPath();g.roundRect(x,y,w,h,r);
+  if(fill){g.fillStyle=fill;g.fill();}
+  if(edge){g.lineWidth=lw;g.strokeStyle=edge;g.stroke();}
+}
+function path(points,col,w=2,dash=[]){
+  g.beginPath();g.moveTo(points[0][0],points[0][1]);
+  for(let j=1;j<points.length;j++)g.lineTo(points[j][0],points[j][1]);
+  g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash);g.stroke();g.setLineDash([]);
+}
+function curve(x,y,x1,y1,x2,y2,x3,y3,col,w=2){
+  g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x1,y1,x2,y2,x3,y3);
+  g.strokeStyle=col;g.lineWidth=w;g.stroke();
+}
+function dot(x,y,r,fill,edge=null,lw=2){
+  g.beginPath();g.arc(x,y,r,0,TAU);
+  if(fill){g.fillStyle=fill;g.fill();}
+  if(edge){g.strokeStyle=edge;g.lineWidth=lw;g.stroke();}
+}
+function sector(x,y,r,a,b,fill,edge=null,lw=2){
+  g.beginPath();g.moveTo(x,y);g.arc(x,y,r,a,b);g.closePath();
+  if(fill){g.fillStyle=fill;g.fill();}
+  if(edge){g.strokeStyle=edge;g.lineWidth=lw;g.stroke();}
+}
+function txt(str,x,y,size=26,col=C.ink,weight=500,align='left',max){
+  if(size<=23){size+=3;weight=Math.max(weight,600);if(col===C.sub)col=C.mute;}
+  g.font=weight+' '+size+'px '+F;g.textAlign=align;g.textBaseline='middle';g.fillStyle=col;
+  if(max!==undefined)g.fillText(str,x,y,max);else g.fillText(str,x,y);
+}
+function tag(str,x,y,w,fill=C.tealP,col=C.teal){
+  panel(x,y,w,37,fill,null,8);
+  txt(str,x+w/2,y+19,18,col,700,'center',w-16);
+}
+function arrow(x,y,X,Y,col=C.teal,w=2.5,head=11,dash=[]){
+  path([[x,y],[X,Y]],col,w,dash);
+  const a=Math.atan2(Y-y,X-x);
+  path([[X-head*Math.cos(a-.53),Y-head*Math.sin(a-.53)],[X,Y],
+    [X-head*Math.cos(a+.53),Y-head*Math.sin(a+.53)]],col,w);
+}
+function life(pair){return pair.join('—');}
+function tenK(n){return String(n/10000)+'万人';}
+function activeLine(x,y,w,color,p){
+  box(x,y,w,3,C.line);box(x,y,w*(.22+.78*p),3,color);
+}
+function halo(x,y,r,p,color){
+  g.save();g.globalAlpha=.62-.38*p;dot(x,y,r+10*p,null,color,2);g.restore();
+}
+function local(x,y,scale,fn){
+  g.save();g.translate(x,y);g.scale(scale,scale);fn();g.restore();
+}
+function marker(x,y,len=52){path([[x-len/2,y],[x+len/2,y]],C.ink,7);}
+function pump(x,y,s=1,col=C.teal){
+  local(x,y,s,()=>{
+    path([[-31,40],[25,40]],col,4);
+    path([[-16,37],[-16,-12],[-4,-21],[7,-21],[17,-12],[17,37]],col,4);
+    path([[-28,-13],[22,-13]],col,4);
+    path([[3,-24],[3,-34],[-21,-34],[-34,-23]],col,4);
+    path([[17,2],[37,2],[44,10],[44,20]],col,4);
+    path([[43,27],[43,32]],col,3);
+  });
+}
+function drop(x,y,s=1){
+  local(x,y,s,()=>{
+    g.beginPath();g.moveTo(0,-58);g.bezierCurveTo(-18,-25,-43,-3,-43,23);
+    g.bezierCurveTo(-43,76,43,76,43,23);g.bezierCurveTo(43,-3,18,-25,0,-58);
+    g.closePath();g.fillStyle=C.blueP;g.fill();g.strokeStyle=C.blue;g.lineWidth=3;g.stroke();
+    curve(-26,25,-25,38,-21,43,-12,47,C.blue,3);
+  });
+}
+function air(x,y,s=1){
+  local(x,y,s,()=>{
+    for(const [j,e] of [[-30,48],[0,68],[30,40]])
+      curve(-65,j,-25,j-36,5,j+35,e,j-9,C.gold,4);
+  });
+}
+function glyph(kind,x,y,s=1,color=C.teal){
+  local(x,y,s,()=>{
+    if(kind==='饼图'){
+      dot(0,0,39,null,color,3);path([[0,-39],[0,0],[36,16]],color,3);
+      path([[0,0],[-33,21]],color,3);return;
+    }
+    if(kind==='收集整理数据'){
+      for(let j=-1;j<=1;j++){
+        panel(-39,j*30-11,78,22,null,color,4,2);
+        dot(-27,j*30,2.8,color);path([[-17,j*30],[22,j*30]],color,2);
+      }return;
+    }
+    if(kind==='确定坐标和参数'){
+      path([[-39,-38],[-39,37],[45,37]],color,3);
+      for(let j=0;j<3;j++){
+        path([[-39,13-j*22],[40,13-j*22]],color,1,[4,5]);
+        path([[-15+j*22,-38],[-15+j*22,37]],color,1,[4,5]);
+      }return;
+    }
+    if(kind==='平面表达'){
+      panel(-46,-37,92,74,null,color,4,3);box(-34,-24,36,49,color);
+      for(let j=0;j<3;j++)path([[12,-19+j*18],[32,-19+j*18]],color,2.5);
+      return;
+    }
+    path([[-46,-34],[-46,36],[48,36]],color,2.5);
+    if(kind==='柱状图'){
+      [-34,-8,18].forEach((xx,j)=>{const h=[29,53,41][j];box(xx,34-h,15,h,color);});
+    }else{
+      const a=[[-34,18],[-13,-5],[6,8],[25,-20],[43,-28]];
+      path(a,color,3);
+      if(kind==='时间序列图')a.forEach(([u,v])=>{dot(u,v,3.3,color);path([[u,36],[u,42]],color,1.5);});
+    }
+  });
+}
+function ringMark(x,y,s=1){
+  local(x,y,s,()=>{
+    dot(0,0,54,C.tealP,C.tealL);dot(0,0,68,null,C.tealL,1.3);
+    marker(0,0,64);path([[48,48],[72,72]],C.teal,4);
+  });
+}
+function angularIcon(x,y,s=1){
+  local(x,y,s,()=>{
+    dot(0,0,63,null,C.blueL,1.5);
+    for(let i=0;i<R.months;i++){
+      const a=-Math.PI/2+i*wedge;
+      sector(0,0,63,a,a+wedge,i===1?C.blue:C.blueP,C.paper,1.5);
+    }
+    dot(0,0,4,C.ink);
+  });
+}
+function endpointsIcon(x,y){
+  box(x-85,y-W0/2,61,W0,M.colors[0]);
+  box(x+25,y-W1/2,61,W1,M.colors[1]);
+  arrow(x-13,y,x+14,y,C.mute,2,7);
+}
+
+const chapters=freeze([
+  freeze([1,'数据上纸','图形与方法',C.teal]),
+  freeze([10,'霍乱地图','位置与证据',C.teal]),
+  freeze([21,'玫瑰图','面积与对比',C.blue]),
+  freeze([35,'战役图','变量与叙事',C.gold]),
+  freeze([50,'优图原则','评价与回看',C.teal])
+]);
+function backdrop(){
+  box(0,0,W,H,C.bg);
+  const grad=g.createLinearGradient(0,867,0,H);
+  grad.addColorStop(0,C.bg);grad.addColorStop(1,'#ded8c9');
+  box(0,850,W,230,grad);
+  for(let i=0;i<54;i++){
+    const x=(i*397+133)%W,y=(i*191+33)%H;
+    box(x,y,2,1,'#b4a99436');
+  }
+}
+function frameHeader(act,k,title,sub,p){
+  const [first,name,lens,col]=chapters[act];
+  txt('设计史｜静态信息图形',84,57,23,C.ink,750);
+  for(let j=0;j<chapters.length;j++){
+    const x=912+j*185,on=j===act;
+    if(on)panel(x-12,36,146,39,j===2?C.blueP:j===3?C.sandP:C.tealP,null,8);
+    txt('0'+(j+1),x,56,16,on?col:C.mute,750);
+    txt(chapters[j][1],x+31,56,19,on?C.ink:C.mute,on?750:500);
+  }
+  path([[84,91],[1836,91]],C.line,1.5);
+  txt('0'+(act+1)+'  /  '+name+'  ·  '+lens,84,124,20,col,750);
+  txt(title,84,180,56,C.ink,760,'left',1752);
+  txt(sub,88,232,24,C.sub,500,'left',1744);
+  const next=act+1<chapters.length?chapters[act+1][0]:sentenceCount+1;
+  for(let i=first;i<next;i++){
+    const x=88+(i-first)*20;
+    box(x,254,12,3,i<k?col:C.line);
+    if(i===k)box(x,252,12,5,col);
+  }
+  activeLine(1696,255,140,col,p);
+}
+function foot(left,right,col=C.mute){
+  path([[84,800],[1836,800]],C.line,1.5);
+  txt(left,84,827,21,col,680,'left',1280);
+  txt(right,1836,827,21,C.mute,650,'right',430);
+}
+
+function triptych(isEnd,p){
+  const titles=['霍乱地图','玫瑰图','战役图'];
+  const ideas=isEnd?['空间证据','构成证据','历史叙事']:['短黑线','等角扇形','有宽度的色带'];
+  const hints=isEnd?['从住址分布定位聚集','从面积对比辨别主因','把进退、兵力与寒冷放在一起']:
+    ['一个符号，指向一个住址','同样的角度，不同的面积','同一尺度，比较兵力'];
+  const colors=[C.teal,C.blue,C.gold],fills=[C.tealP,C.blueP,C.sandP];
+  for(let i=0;i<3;i++){
+    const x=84+i*590,cx=x+285;
+    panel(x,288,572,482,C.paper,C.line);
+    tag('0'+(i+1)+'  '+ideas[i],x+28,315,172,fills[i],colors[i]);
+    panel(x+28,372,516,218,fills[i],null,12);
+    if(isEnd){
+      recapCrop(i,x+28,372,p);
+    }else{
+      if(i===0){ringMark(cx,475,1.15);halo(cx,475,87,p,C.teal);}
+      if(i===1)angularIcon(cx,481,1.38);
+      if(i===2)endpointsIcon(cx,481);
+    }
+    txt(titles[i],x+28,643,37,C.ink,750);
+    txt(hints[i],x+29,705,24,C.sub,500);
+  }
+}
+function origins(k,p){
+  if(k===1){
+    frameHeader(0,k,'一张图里的两件事','证据可以定位，故事可以循迹。',p);
+    triptych(false,p);foot('三种数据编码','读图规则示意');return;
+  }
+  if(k===2){
+    frameHeader(0,k,'数据怎样上纸','贸易扩张、政府管理与工业社会，催生新的统计需求。',p);
+    panel(84,292,1752,476);
+    const from=['贸易扩张','政府管理','工业社会'],to=['调查','统计','呈现'];
+    for(let i=0;i<3;i++){
+      const x=130+i*571;
+      panel(x,346,518,119,C.sandP,null,12);
+      txt(from[i],x+259,405,34,C.ink,750,'center');
+      arrow(x+259,481,x+259,534,C.gold,2.5,11);
+      panel(x,552,518,151,C.tealP,null,12);
+      glyph(D.steps[i],x+87,627,.8,C.teal);
+      txt(to[i],x+174,627,38,C.teal,750);
+    }
+    foot('背景','从社会需求到纸面图形');return;
+  }
+  if(k<=5){
+    const basic=k===5;
+    frameHeader(0,k,basic?'早期统计图形的基本形式':A.book,
+      basic?'区分两个范围：1786年地图集用图，与19世纪上半叶的基本图形。':
+      A.name+'（'+life(A.life)+'） · '+A.year+'年 · '+A.place,p);
+    panel(84,286,578,492,C.dark,null);
+    box(111,311,5,440,'#7ca89d');
+    tag(A.year+'年 · '+A.place,148,323,185,'#3d5350','#eef3e8');
+    txt('商业与政治',148,438,60,'#fcf9ee',750);
+    txt('地图集',148,512,60,'#fcf9ee',750);
+    path([[149,586],[614,586]],'#67807b',1.5);
+    txt(A.name+'  '+life(A.life),148,637,28,'#fcf9ee',650);
+    txt('主题｜'+A.subject,148,700,25,'#d2e2d9',500);
+    panel(684,286,1152,492);
+    txt(basic?A.earlyPeriod+'：基本图形':'地图集中的用图',721,339,32,C.ink,750);
+    const forms=basic?A.early:A.atlas;
+    for(let i=0;i<3;i++){
+      const x=719+i*362,hi=basic?i===1:k===4;
+      panel(x,391,340,258,hi?C.tealP:C.bg,hi?C.tealL:null,13);
+      glyph(forms[i],x+170,498,1.45,hi?C.teal:C.sub);
+      txt(forms[i],x+170,606,29,C.ink,700,'center');
+    }
+    txt(basic?'饼图属于后列的基本图形，不在左侧地图集的用图清单内。':
+      '用图主题：'+A.subject,721,718,24,C.sub,500);
+    foot('图标只识别形式，不表示贸易数值','早期统计图形');return;
+  }
+  frameHeader(0,k,'静态图的制作顺序','把材料、坐标和视觉编码组织在同一个平面上。',p);
+  panel(84,288,1148,486);panel(1252,288,584,486,k>=8?C.tealP:C.paper);
+  txt('制作步骤',116,335,29,C.ink,750);
+  for(let i=0;i<3;i++){
+    const x=114+i*370,on=(k===6&&i<2)||(k===7&&i===2)||k>=8;
+    panel(x,385,335,305,on?C.tealP:C.bg,on?C.tealL:null,12);
+    tag('0'+(i+1),x+16,401,51,on?C.paper:C.tealP);
+    glyph(D.steps[i],x+167,504,1.08,on?C.teal:C.sub);
+    txt(D.steps[i],x+167,595,27,C.ink,750,'center');
+    if(i===2)txt(D.elements.join(' · '),x+167,647,19,C.sub,600,'center');
+    if(i<2)arrow(x+341,529,x+364,529,C.teal,2,7);
+  }
+  txt('静态媒介的四项优势',1286,335,29,C.ink,750);
+  for(let i=0;i<D.strengths.length;i++){
+    const y=402+i*69;
+    path([[1286,y+32],[1798,y+32]],C.line,1);
+    dot(1301,y,5,k>=8?C.teal:C.tealL);
+    txt(D.strengths[i],1328,y,29,C.ink,650);
+  }
+  if(k===9)tag('分析 · 叙事 · 说服',1286,701,246,C.dark,C.paper);
+  foot(k===9?'从统计分析到公共论证':'顺序固定：先处理数据，再选择表达','静态信息设计');
+}
+
+function buildSnowExample(){
+  let seed=0x1854b0ad;
+  function next(){
+    seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+    return seed/4294967296;
+  }
+  const rows=[];
+  for(const [count,lo,hi] of [[29,26,64],[23,68,107],[12,111,151],[5,156,193]]){
+    for(let i=0;i<count;i++){
+      const a=TAU*(i+.15+.7*next())/count;
+      const r=Math.sqrt(lo*lo+(hi*hi-lo*lo)*next());
+      rows.push(freeze([Math.cos(a)*r,Math.sin(a)*r,7+4*next()]));
+    }
+  }
+  return freeze(rows);
+}
+const snowExample=buildSnowExample();
+function snowScatter(x,y,sx,sy,focus,p){
+  g.save();g.translate(x,y);g.scale(sx,sy);
+  for(const [u,v,l] of snowExample)path([[u-l/2,v],[u+l/2,v]],C.ink,2.9);
+  g.restore();
+  const r=focus?32:27;
+  dot(x,y,r,C.paper,C.teal,focus?3.5:2.5);
+  pump(x,y,.43);
+  if(focus)halo(x,y,r+6,p,C.teal);
+}
+function snowScene(k,p){
+  if(k<=11){
+    frameHeader(1,k,k===10?'伦敦霍乱：两种解释':'斯诺的调查与推断',
+      '19世纪中叶 · '+S.name+'（'+life(S.life)+'）',p);
+    const xs=[84,970];
+    for(let i=0;i<2;i++){
+      const x=xs[i],on=k===10?i===0:i===1;
+      panel(x,288,866,482,on?(i===0?C.sandP:C.blueP):C.paper,
+        on?(i===0?C.sand:C.blueL):C.line,17,on?2.5:1.5);
+      tag(i===0?'当时的主流解释':'斯诺经调查的推断',x+33,317,215,
+        i===0?C.sandP:C.blueP,i===0?C.gold:C.blue);
+      if(i===0)air(x+433,477,1.54);else drop(x+433,470,1.38);
+      txt(i===0?S.mainstream:S.inference,x+433,595,48,C.ink,750,'center');
+      txt(i===0?'假说中的传播途径：空气':'推断中的传播途径：饮用水',
+        x+433,675,25,C.sub,600,'center');
+    }
+    foot('分清假说、调查推断与地图证据','伦敦霍乱');return;
+  }
+  const h=[
+    '用地图检验推断','把证据摆到公众眼前','一条短黑线怎样读','从单例转向分布',
+    '看宽街水泵周围','看距离与聚集','位置与水源的关联','把调查变成可读的证据','空间数据与流行病学'
+  ][k-12];
+  frameHeader(1,k,h,S.year+'年 · '+S.place+' · '+S.name+'（'+life(S.life)+'）',p);
+  panel(84,287,946,490);panel(1050,287,786,490);
+  tag('图2-7 读图规则示意',113,311,236);
+  tag('空间观察',1080,311,156);
+  const markOn=k===14,pumpOn=k>=16&&k<=18;
+  if(k<15){
+    panel(116,377,408,267,markOn?C.tealP:C.bg,markOn?C.tealL:null,12);
+    panel(590,377,407,267,C.bg,null,12);
+    ringMark(318,483,1);
+    if(markOn)halo(318,483,78,p,C.teal);
+    dot(793,483,68,C.tealP,C.tealL,1.5);pump(793,483,1.04);
+    arrow(539,484,575,484,C.teal,2.5,9);
+    txt('短黑线',320,603,27,C.ink,750,'center');
+    txt(S.pump,793,603,27,C.ink,750,'center');
+    txt(S.mark,117,693,26,C.ink,650);
+    txt('用住址标记读出分布。',117,738,20,C.mute,600);
+  }else{
+    panel(116,362,881,332,C.bg,pumpOn?C.tealL:null,12);
+    tag(S.demoLabel,134,379,258,C.paper,C.teal);
+    snowScatter(555,526,1.51,.76,pumpOn,p);
+    path([[576,506],[597,488],[752,488]],C.teal,2.3);
+    panel(752,466,175,43,C.paper,C.tealL,7);
+    txt(S.pump,839,488,23,C.teal,750,'center');
+    marker(139,736,30);
+    txt('短黑线：住址标记',164,736,22,C.ink,700);
+    txt('示意只表现近密远疏',995,736,21,C.mute,650,'right');
+  }
+  panel(1080,372,726,129,pumpOn?C.tealP:C.bg,null,12);
+  txt('泵周围',1105,410,25,C.teal,750);
+  txt('绝大多数死亡案例在此聚集',1105,462,32,C.ink,750);
+  panel(1080,517,726,105,k===17?C.tealP:C.bg,null,12);
+  txt('距离与聚集',1105,550,21,C.teal,750);
+  txt('总体上：越近，病例越多',1105,592,28,C.ink,700);
+  const notes=k>=19?['方法','由住址分布研究疾病的空间聚集']:
+    k===18?['地图显示',S.observation+'；并非地图单独证实传播机制']:
+    k===13?['调查目标','检验供水推断，让公众看到分布证据']:
+    k===14?['编码单位','一例死亡，对应一个住址标记']:
+    ['读图顺序','先认符号，再读标记与水源的相对位置'];
+  path([[1081,649],[1805,649]],C.line,1.5);
+  txt(notes[0],1081,678,19,C.teal,750);
+  txt(notes[1],1081,729,25,C.sub,650,'left',720);
+  foot(k>=15?'示意分布不代表真实点位、病例总数或距离':'读图规则示意','空间证据');
+}
+
+function roseGrid(x,y,r,k,p){
+  const a0=-Math.PI/2-wedge/2;
+  const focus=k===28||k===29||k===33,pick=1;
+  for(let i=0;i<R.months;i++){
+    const a=a0+i*wedge,ang=a+wedge/2;
+    const fill=i===pick&&focus?'#b6d1eb':(i%2===0?'#eff4f8':'#e7eff6');
+    sector(x,y,r,a,a+wedge,fill,C.paper,2);
+    txt(String(i+1).padStart(2,'0'),x+Math.cos(ang)*(r+28),y+Math.sin(ang)*(r+28),
+      17,i===pick&&focus?C.blue:C.sub,i===pick&&focus?800:550,'center');
+  }
+  dot(x,y,r,null,C.blueL,1.3);
+  if(focus){
+    const a=a0+pick*wedge;
+    sector(x,y,r,a,a+wedge,null,C.blue,2.4);
+    if(k===28)halo(x+Math.cos(a+wedge/2)*r*.68,y+Math.sin(a+wedge/2)*r*.68,14,p,C.blue);
+  }
+  dot(x,y,4,C.ink);
+}
+function areaDemo(x,y){
+  const angle=-Math.PI/2;
+  const examples=[[x+94,36,'r','A'],[x+258,72,'2r','4A']];
+  for(const [cx,r,rs,as] of examples){
+    sector(cx,y,r,angle-wedge/2,angle+wedge/2,C.blue,C.blue,1);
+    dot(cx,y,2.5,C.ink);
+    txt(rs,cx+35,y-r*.37,20,C.blue,700);
+    txt(as,cx,y+35,28,C.ink,750,'center');
+  }
+  txt('同为30°',x+384,y-41,23,C.sub,700);
+  txt('面积 = ½ × 角度（弧度）× 半径²',x+384,y+4,21,C.sub,500);
+}
+function qualitativeAreas(x,y,s=1){
+  const h=38*s,blue=demoAreas[0]*s,red=demoAreas[1]*s,black=demoAreas[2]*s;
+  box(x,y,blue,h,R.colors[0]);
+  txt('≫',x+blue+35*s,y+h/2,30,C.ink,750,'center');
+  const right=x+blue+70*s;
+  box(right,y,red,h,R.colors[1]);
+  box(right+red,y,black,h,R.colors[2]);
+}
+const roseLegendCuts=freeze([1/3,2/3].map(f=>
+  narr_starts[29]+(narr_starts[30]-narr_starts[29])*f));
+check(narr_starts[29]<roseLegendCuts[0] && roseLegendCuts[0]<roseLegendCuts[1] &&
+  roseLegendCuts[1]<narr_starts[30],'rose legend timing');
+const roseDim=freeze(['#91a8b8','#ba9c99','#939995']);
+function nightingale(k,p,t){
+  if(k<=25){
+    const titles=['从死亡地点到死亡原因',R.name,R.society,R.war,'战地医院里的死亡构成'];
+    frameHeader(2,k,titles[k-21],R.name+'（'+life(R.life)+'） · 现代护理与统计图形先驱',p);
+    panel(84,288,1044,486);panel(1148,288,688,486,C.blueP,C.blueL);
+    const facts=[
+      ['战地护理',R.warPeriod+' · '+R.war,R.role],
+      ['统计与公共事务','英国皇家统计学会','首位女性会员'],
+      ['医院调查','死亡率很高','绝大多数并非死于战斗创伤']
+    ];
+    for(let i=0;i<3;i++){
+      const y=316+i*146,on=(k===23&&i===1)||(k===24&&i===0)||(k===25&&i===2);
+      panel(116,y,980,129,on?C.blueP:C.bg,on?C.blueL:null,12);
+      txt(facts[i][0],138,y+35,21,C.blue,750);
+      txt(facts[i][1],354,y+35,27,C.ink,750);
+      txt(facts[i][2],354,y+88,26,C.sub,600);
+    }
+    tag(R.year+'年 · 玫瑰图',1181,318,194,C.paper,C.blue);
+    angularIcon(1492,510,2.23);
+    txt('颜色区分死因，面积编码人数',1492,712,28,C.ink,700,'center');
+    foot('读图规则示意：图标不含月度数据','护理 · 调查 · 统计');return;
+  }
+  const title=[
+    R.year+'年：南丁格尔玫瑰图',R.names[0],'每个扇形代表一个月','读面积，不读半径',
+    '三种颜色，三类死因','比较两年的整体面积','图形支持的卫生论证',
+    '面积编码下的视觉对比','从统计证据到军事医疗改革'
+  ][k-26];
+  frameHeader(2,k,title,R.names[0]+'  /  '+R.names[1]+'  /  '+R.names[2],p);
+  panel(84,287,805,489);panel(909,287,927,489);
+  tag('图2-8 读图规则示意',114,310,236,C.blueP,C.blue);
+  roseGrid(433,517,146,k,p);
+  if(k===28){
+    arrow(692,426,567,455,C.blue,2.5,10);
+    txt('一个月',705,422,26,C.blue,750);
+  }else if(k===29||k===33){
+    txt('等角',675,459,25,C.blue,750);
+    txt('比较填色面积',675,502,21,C.sub,600);
+  }else{
+    txt('12 个等角月槽',654,486,23,C.blue,750);
+    txt('外圈仅作参照',654,530,21,C.sub,550);
+  }
+  txt('编号区分月槽；外圈不表示死亡人数。',114,741,20,C.mute,600);
+  txt('原图图例',938,324,25,C.ink,750);
+  const lit=k===30?(t<roseLegendCuts[0]?0:t<roseLegendCuts[1]?1:2):-1;
+  for(let i=0;i<3;i++){
+    const y=350+i*55,focus=i===lit,dim=lit!==-1&&!focus;
+    panel(938,y,867,47,focus?[C.blueP,C.redP,'#e1e6e5'][i]:dim?'#eeeae1':C.paper,
+      focus?R.colors[i]:C.line,7,focus?2.5:1.5);
+    box(952,y+12,23,23,dim?roseDim[i]:R.colors[i]);
+    txt(R.causes[i],994,y+24,24,dim?'#59605d':C.ink,focus?750:650);
+  }
+  if(k===29||k===33){
+    txt(R.encoding,938,553,28,C.ink,750);
+    areaDemo(938,674);
+    txt('纯几何例：A、4A 不是死亡记录',941,749,19,C.mute,600);
+  }else if(k>=31){
+    txt('全期合计 · '+R.demoLabel,938,553,22,C.blue,750);
+    qualitativeAreas(941,580,1.17);
+    txt('蓝色面积  ≫  红色面积 + 黑色面积',938,658,28,C.ink,750);
+    txt(k===34?'统计证据  →  议会与公众  →  '+R.outcome:
+      k===32?'论证重点：恶劣的卫生条件与管理不善':
+      '只表示整体大小关系，不表示实际比例',938,720,25,C.sub,650,'left',867);
+  }else{
+    txt(R.encoding,938,566,31,C.ink,750);
+    txt(k===28?'一个等角月槽对应一个月':'原图用填色面积比较不同死因',938,627,27,C.sub,650);
+    txt('极坐标下的柱状图｜角度不表示人数',938,699,22,C.mute,600);
+  }
+  foot('读图规则示意','面积编码',C.blue);
+}
+
+const endpointNote='路径示意；宽度按教材三点（42.2万／渡河减半／1万）';
+function ribbonPolygon(sections,fill){
+  g.beginPath();
+  for(let i=0;i<sections.length;i++){
+    const [x,y,nx,ny,w]=sections[i],h=w/2;
+    if(i===0)g.moveTo(x+nx*h,y+ny*h);
+    else g.lineTo(x+nx*h,y+ny*h);
+  }
+  for(let i=sections.length-1;i>=0;i--){
+    const [x,y,nx,ny,w]=sections[i],h=w/2;
+    g.lineTo(x-nx*h,y-ny*h);
+  }
+  g.closePath();g.fillStyle=fill;g.fill();
+}
+function routeLayer(x,y,right,rx,opts={}){
+  const r=Q.turnRadius,back=y+2*r,hi=opts.cross;
+  const returnBand=[];
+  for(let i=0;i<=48;i++){
+    const f=i/48,a=-Math.PI/2+Math.PI*f;
+    const nx=i===0||i===48?0:Math.cos(a),ny=Math.sin(a);
+    returnBand.push([right+r*nx,y+r+r*ny,nx,ny,widthBefore(Q.advance+bendLength*f)]);
+  }
+  // 两个截面共享同一个中心坐标：同一黑色多边形在河处形成垂直折肩。
+  returnBand.push([rx,back,0,1,preWidth],[rx,back,0,1,postWidth],[x,back,0,1,W1]);
+  if(hi)dot(rx,back,47,C.blueP);
+  if(!opts.crop){
+    curve(rx-10,y-32,rx-37,y+35,rx,back-26,rx,back,C.blue,2.8);
+    curve(rx,back,rx,back+12,rx+8,back+29,rx+15,back+42,C.blue,2.8);
+  }else{
+    curve(rx,back-45,rx-12,back-23,rx,back-14,rx,back,C.blue,2.8);
+    curve(rx,back,rx,back+9,rx+5,back+31,rx+9,back+42,C.blue,2.8);
+  }
+  ribbonPolygon([[x,y,0,-1,W0],[right,y,0,-1,widthBefore(Q.advance)]],M.colors[0]);
+  ribbonPolygon(returnBand,M.colors[1]);
+  if(hi)halo(rx,back,37,opts.p,C.blue);
+  return {x,y,right,rx,back};
+}
+function crossingLeaders(a){
+  const {rx,back}=a,lo=rx-23,hi=rx+23;
+  const wLeft=widthAfter(23/(rx-a.x));
+  const wRight=widthBefore(beforeLength-Q.returnToRiver*23/(a.right-rx));
+  const ink=C.blue,ly=back+43,ry=back+48;
+  path([[lo,back+wLeft/2+1],[lo-15,ly],[lo-35,ly]],ink,1.7);
+  path([[hi,back+wRight/2+1],[hi+16,ry],[hi+34,ry]],ink,1.7);
+  txt('½w',lo-40,ly,18,ink,750,'right');
+  txt('w',hi+40,ry,18,ink,750);
+}
+function retreatCursor(a,p){
+  const r=Q.turnRadius,arc=bendLength,leg=a.right-a.x,d=(arc+leg)*p;
+  if(d<=arc){
+    const th=-Math.PI/2+Math.PI*d/arc;
+    return [a.right+r*Math.cos(th),a.y+r+r*Math.sin(th)];
+  }
+  return [a.right-(d-arc),a.back];
+}
+function routeDiagram(k,p){
+  const go=k===38||k===39,ret=k===40||(k>=43&&k<=46),hi=k===47;
+  panel(84,287,1183,352);
+  tag('图2-9 读图规则示意',111,306,240,C.sandP,C.gold);
+  txt('原图地理层：路线、城市、河流',1239,325,22,k===41?C.teal:C.sub,700,'right');
+  const a=routeLayer(142,445,1148,548,{cross:hi,p});
+  txt(M.border,154,385,23,C.ink,700);
+  txt(tenK(M.start),154,445,26,C.ink,750);
+  txt(tenK(M.finish),142,582,23,C.ink,750);
+  path([[a.right,365],[a.right,384]],C.gold,1.7);
+  txt(M.turn,a.right,353,24,C.ink,750,'center');
+  if(hi)crossingLeaders(a);
+  const shoulderY=a.back+(postWidth+preWidth)/4;
+  path([[472,632],[468,600],[483,573],[a.rx-14,573],[a.rx,shoulderY]],C.blue,1.3);
+  txt(M.river+' · 渡河减半',500,645,23,hi?C.blue:C.ink,750,'right');
+  txt('经纬度隐含在原图坐标中',932,631,21,k===42?C.teal:C.sub,700,'right');
+  if(go){
+    dot(300+(a.right-300)*p,a.y,6,C.gold,C.paper,2);
+  }else if(ret){
+    const [x,y]=retreatCursor(a,p);
+    if(x>=a.x+7)dot(x,y,5.5,C.paper,C.ink,1.7);
+  }
+  txt(endpointNote,111,618,19,C.mute,650);
+}
+function troopPanel(k){
+  panel(1287,287,549,352);
+  if(k===47){
+    tag('别列津纳河｜渡河前后',1315,306,268,C.blueP,C.blue);
+    txt('渡河前',1316,428,22,C.ink,700);
+    txt('w',1582,428,38,C.ink,750);
+    path([[1316,477],[1807,477]],C.line,1.5);
+    txt('渡河后',1316,519,22,C.ink,700);
+    txt('½w',1582,519,38,C.blue,750);
+    txt('看左图黑色缎带在河处的截面',1316,600,19,C.sub,650);
+  }else{
+    tag('两端兵力｜同一带宽尺度',1315,306,276,C.sandP,C.gold);
+    const y1=451,y2=552;
+    if(k===39)panel(1310,357,504,166,C.sandP,null,9);
+    if(k===40)panel(1310,527,504,57,C.tealP,null,9);
+    txt('浅褐 · 去程',1326,y1,25,C.gold,700);
+    txt('黑色 · 回程',1326,y2,25,C.ink,700);
+    txt(tenK(M.start),1582,y1-7,36,C.ink,750);
+    txt('出发',1584,y1+32,20,C.gold,650);
+    txt(tenK(M.finish),1582,y2-8,34,C.ink,750);
+    txt('返回',1584,y2+26,20,C.sub,650);
+    txt('带宽表示人数，带长不表示路程。',1316,608,19,C.sub,650);
+  }
+}
+function retreatStrip(k){
+  panel(84,655,1752,121,k>=43&&k<=46?C.blueP:C.paper);
+  if(k>=43&&k<=46){
+    txt('原图联读',111,686,19,C.blue,750);
+    txt('黑色撤退路线',111,731,27,C.ink,750);
+    arrow(317,729,393,729,C.blue,2,10);
+    const dateOn=k===43,tempOn=k>=44&&k<=46;
+    panel(418,668,442,94,dateOn?C.paper:C.blueP,dateOn?C.blueL:null,9);
+    txt('具体日期 · 对应撤退路线',441,696,24,C.ink,750);
+    txt('日期标记撤退进程',441,737,20,C.sub,600);
+    arrow(880,729,948,729,C.blue,2,10);
+    panel(970,668,845,94,tempOn?C.paper:C.blueP,tempOn?C.blueL:null,9);
+    txt('温度折线 · 与时间轴联动',991,696,24,C.ink,750);
+    txt(M.tempStart+'度  →  '+M.tempEnd+'（'+M.tempUnit+'）',992,737,25,C.blue,750);
+    txt('气温变化方向',1789,737,19,C.sub,650,'right');
+  }else{
+    for(let i=0;i<6;i++){
+      const x=108+i*290;
+      const on=(k===37||k===38)?[0,2].includes(i):(k===41||k===42)?[1,3].includes(i):k>=48;
+      if(on)panel(x-5,672,279,85,C.sandP,null,8);
+      txt('0'+(i+1),x+8,694,17,C.gold,750);
+      txt(M.scale[i],x+8,735,21,C.ink,700,'left',259);
+    }
+  }
+}
+function minard(k,p){
+  if(k<=36){
+    frameHeader(3,k,k===35?'顺着色带读一场战役':'拿破仑俄国战役图',
+      M.name+'（'+life(M.life)+'） · '+M.role,p);
+    for(let i=0;i<2;i++){
+      const x=84+i*885,y=288,col=i===0?C.gold:C.teal;
+      panel(x,y,867,484,i===0?C.sandP:C.tealP,null);
+      tag(i===0?'战役年份':'绘图年份',x+33,321,165,C.paper,col);
+      txt(String(i===0?M.campaign:M.drawing),x+433,480,126,col,780,'center');
+      path([[x+70,572],[x+797,572]],i===0?'#d3b999':C.tealL,1.5);
+      txt(i===0?'拿破仑俄国战役':M.name+'绘制战役图',x+433,624,32,C.ink,750,'center');
+      txt(i===0?M.border+' → '+M.turn:M.role,x+433,698,25,C.sub,550,'center');
+    }
+    foot('区分事件发生与图形制作','图2-9');return;
+  }
+  const title=[
+    '用带宽读兵力','带宽是人数，颜色是方向','去程：向莫斯科进发','回程：色带收窄',
+    '在地图上读进退路线','经纬度藏在坐标里','用日期定位撤退进程','沿时间轴读温度',
+    '从零度到零下30余度','把气温与军队规模并置','别列津纳河：渡河时再次减半',
+    '顺着图读完战役','信息可视化的经典'
+  ][k-37];
+  frameHeader(3,k,title,M.campaign+'年战役 · '+M.drawing+'年绘图 · '+M.name,p);
+  routeDiagram(k,p);troopPanel(k);retreatStrip(k);
+  const notice=k===46?'并置可提示关联，不证明气温是减员的单一死因。':
+    k===47?'渡河实际人数未给出；缎带折肩仅表示渡前与渡后的比例。':
+    '除出发、返回人数和渡河比例外，带宽为线性示意，不代表沿途实测兵力。';
+  foot(notice,'图2-9 读图规则示意',C.gold);
+}
+
+function miniTemperature(){
+  // 折线只示意降温与日期层的联读方式；不设日期刻度或中间温度点。
+  panel(111,603,921,90,C.blueP,null,9);
+  txt('温度折线示意',126,621,17,C.blue,750);
+  txt(M.tempUnit+' · 非逐日读数',126,650,17,C.sub,600);
+  path([[435,671],[510,666],[599,664],[654,650],[749,642],[806,627],[876,625]],C.blue,2.8);
+  txt(M.tempEnd,422,671,17,C.blue,750,'right');
+  txt(String(M.tempStart)+'度',890,625,17,C.blue,750);
+  arrow(877,678,498,678,C.mute,1.3,7);
+  path([[686,646],[686,676],[686,681]],C.blueL,1.3,[3,4]);
+  txt('撤退日期',1014,677,17,C.sub,650,'right');
+}
+function minardPlate(){
+  panel(84,287,976,490);
+  tag('图2-9 战役图示意全图',111,309,248,C.sandP,C.gold);
+  txt(M.campaign+'年战役 · '+M.drawing+'年制图',1029,328,21,C.mute,650,'right');
+  const a=routeLayer(132,438,928,451);
+  txt(M.border,146,379,21,C.ink,750);
+  txt(tenK(M.start),146,438,24,C.ink,750);
+  txt(M.turn,a.right,363,21,C.ink,750,'center');
+  path([[a.right,375],[a.right,382]],C.gold,1.5);
+  txt(tenK(M.finish),132,574,21,C.ink,750);
+  txt(M.river+' · 减半',a.rx+24,587,20,C.blue,750);
+  txt('浅褐去程 · 黑色回程',736,521,19,C.ink,700,'center');
+  path([[686,a.back+22],[686,601]],C.blueL,1.4,[3,4]);
+  miniTemperature();
+  txt(endpointNote+'；中间带宽不作实测。',112,710,17,C.mute,650,'left',916);
+  for(let i=0;i<6;i++){
+    const x=111+(i%3)*309,y=722+Math.floor(i/3)*23;
+    panel(x,y,300,21,i<3?C.sandP:C.blueP,null,4);
+    txt(M.scale[i],x+9,y+10.5,15,C.ink,700,'left',282);
+  }
+}
+function recapCrop(i,x,y,p){
+  g.save();
+  g.beginPath();g.roundRect(x,y,516,218,12);g.clip();
+  if(i===0){
+    snowScatter(x+180,y+106,.86,.49,true,p);
+    path([[x+208,y+90],[x+236,y+67],[x+342,y+67]],C.teal,2);
+    txt(S.pump,x+350,y+67,23,C.teal,750);
+    txt(S.demoLabel,x+500,y+195,19,C.ink,700,'right');
+  }else if(i===1){
+    const cx=x+159,cy=y+169,r=143,a=-Math.PI*.98;
+    for(let j=0;j<5;j++){
+      sector(cx,cy,r,a+j*wedge,a+(j+1)*wedge,j===2?'#b6d1eb':'#eff4f8',C.blueL,1.8);
+    }
+    dot(cx,cy,4,C.ink);
+    txt('等角月槽局部',x+277,y+62,22,C.blue,750);
+    qualitativeAreas(x+277,y+93,.48);
+    txt(R.demoLabel,x+500,y+193,19,C.ink,700,'right');
+  }else{
+    const a=routeLayer(x+38,y+41,x+581,x+287,{crop:true});
+    txt(tenK(M.start),x+51,y+57,19,C.ink,750);
+    txt(tenK(M.finish),a.x,y+177,19,C.ink,700);
+    txt(M.river+' · 减半',a.rx+21,y+191,19,C.ink,750);
+    txt('路径示意 · 局部',x+500,y+107,19,C.ink,700,'right');
+  }
+  g.restore();
+}
+function tufte(k,p){
+  if(k<=56){
+    const h=['塔夫特读米纳德','塔夫特的评价','在同一平面上分析多变量',
+      '把动态事件留在纸面上','在数据里看见人的损失','优图原则','少笔墨，多信息'][k-50];
+    frameHeader(4,k,h,E.name+'（'+E.birth+'—） · '+E.book,p);
+    minardPlate();
+    panel(1080,287,756,490,k>=55?C.tealP:C.dark,null);
+    if(k<=54){
+      txt('引自  '+E.book,1113,341,22,'#d8e8df',650);
+      txt('“'+E.quote+'”',1110,464,48,'#fcf9ee',750,'left',698);
+      txt('—— '+E.name,1114,545,25,'#e2eade',650);
+      path([[1114,597],[1801,597]],'#59736d',1.5);
+      const line=k===52?'高数据密度 · 多变量联读':
+        k===53?'时间、路线和损失，同在一张纸上':
+        k===54?'数据记下的是人的损失':'评的是图形如何组织证据';
+      txt(line,1114,680,27,'#e4eee5',600,'left',686);
+    }else{
+      tag('优图原则',1114,314,144,C.paper,C.teal);
+      for(let j=0;j<E.lines.length;j++){
+        const last=j===E.lines.length-1;
+        txt(E.lines[j]+(last?'。':''),1114,405+j*60,47,last?C.teal:C.ink,750,'left',686);
+      }
+      path([[1114,639],[1801,639]],C.tealL,1.5);
+      txt('—— '+E.name,1114,704,24,C.sub,650);
+    }
+    foot(k>=55?'信息量取决于编码和组织，不取决于装饰':'数据密度 · 忠实表达 · 人的处境',E.book);return;
+  }
+  if(k===57){
+    frameHeader(4,k,'证据与叙事','三个读图动作：找聚集、比面积、循路径。',p);
+    triptych(true,p);foot('回看三个案例','静态信息图形');return;
+  }
+  panel(84,289,1752,486,C.dark,null);
+  box(113,318,4,429,'#88ada0');
+  tag('下一讲',145,322,132,'#3d5350','#edf3e8');
+  txt('中国近代设计的起步',145,488,71,'#fcf9ee',750);
+  path([[148,568],[923,568]],'#729088',1.5);
+  txt('洋务运动与被打开的国门',147,637,43,'#d8e7db',650);
+  g.save();
+  g.beginPath();g.rect(1072,305,745,451);g.clip();
+  dot(1472,556,246,'#304642');
+  dot(1472,556,217,null,'#5a7770',1.2);
+  dot(1472,556,184,null,'#5a7770',1.2);
+  const x=1472,y=718;
+  g.beginPath();g.moveTo(x-137,y);g.lineTo(x-137,487);
+  g.quadraticCurveTo(x,339,x+137,487);g.lineTo(x+137,y);
+  g.closePath();g.fillStyle='#9cbcaf';g.fill();
+  g.beginPath();g.moveTo(x-95,y);g.lineTo(x-95,508);
+  g.quadraticCurveTo(x,403,x+95,508);g.lineTo(x+95,y);
+  g.closePath();g.fillStyle='#e8ddbd';g.fill();
+  for(let i=0;i<6;i++){
+    const yy=y+9-i*17,reach=238-i*23;
+    path([[x-reach,yy],[x+reach,yy]],'#b9cdbf',1.5);
+  }
+  g.restore();
+}
+
+function locate(t){
+  let lo=0,hi=sentenceCount;
+  while(lo+1<hi){
+    const mid=(lo+hi)>>1;
+    if(narr_starts[mid]<=t)lo=mid;else hi=mid;
+  }
+  return lo;
+}
+function renderFrame(t){
+  g.setTransform(1,0,0,1,0,0);
+  g.clearRect(0,0,W,H);
+  const at=typeof t==='number'&&!Number.isNaN(t)?Math.max(0,Math.min(duration,t)):0;
+  const i=locate(at),k=i+1;
+  const u=(at-narr_starts[i])/(narr_starts[i+1]-narr_starts[i]);
+  const p=u*u*(3-2*u);
+  g.save();
+  try{
+    g.globalAlpha=1;g.globalCompositeOperation='source-over';
+    g.lineCap='round';g.lineJoin='round';g.setLineDash([]);
+    backdrop();
+    g.beginPath();g.rect(0,0,W,854);g.clip();
+    if(k<10)origins(k,p);
+    else if(k<21)snowScene(k,p);
+    else if(k<35)nightingale(k,p,at);
+    else if(k<50)minard(k,p);
+    else tufte(k,p);
+  }finally{g.restore();}
+  return true;
+}
+window.P103=freeze({duration,fps:FPS,width:W,height:H,renderFrame});
+renderFrame(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,1916 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>信息可视化的黎明 · 现代设计史</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f3ecd9}
+body{display:flex;align-items:center;justify-content:center}
+canvas{display:block;width:min(100vw,177.77777778vh);height:auto;aspect-ratio:16/9}
+</style>
+</head>
+<body>
+<canvas id="stage" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+
+const narr_starts = [0.0, 6.278, 16.53, 24.339, 31.255, 39.311, 48.545, 55.691, 62.366, 65.733, 72.247, 74.441, 81.938, 86.425, 89.762, 94.781, 98.676, 103.878, 107.971, 116.869, 120.567, 125.623, 129.833, 134.882, 143.225, 148.398, 152.849, 160.337, 166.512, 172.372, 179.324, 183.097, 191.958, 199.379, 202.313, 206.57, 209.587, 215.443, 218.453, 224.742, 229.458, 236.993, 241.618, 246.414, 253.963, 258.05, 266.964, 269.423, 274.647, 278.539, 286.067, 292.66, 296.867, 301.908, 308.67];
+const duration = 308.67;
+const SENTENCE_COUNT = 54;
+
+if(narr_starts.length!==SENTENCE_COUNT+1)
+  throw new Error("P103_ERROR: narration clock length");
+if(narr_starts[0]!==0||narr_starts.some((v,i)=>!Number.isFinite(v)||(i>0&&v<=narr_starts[i-1])))
+  throw new Error("P103_ERROR: narration clock order");
+if(narr_starts[narr_starts.length-1]!==duration)
+  throw new Error("P103_ERROR: narration duration");
+
+const AUDIT = Object.freeze({
+  playfair:Object.freeze({
+    name:"威廉·普莱费尔",year:1786,book:"《商业与政治地图集》",city:"伦敦"
+  }),
+  snow:Object.freeze({
+    name:"约翰·斯诺",life:"1813—1858",year:1854,place:"伦敦 · 苏豪区",
+    pump:"宽街水泵",street:"Broad Street",marks:500,seed:1854,
+    unit:"一例死亡住址",distribution:"以水泵为中心的距离衰减示意簇"
+  }),
+  nightingale:Object.freeze({
+    name:"南丁格尔",life:"1820—1910",year:1858,
+    names:Object.freeze(["玫瑰图","极坐标区域图","鸡冠花图"]),
+    periods:Object.freeze(["1854 年 4 月—1855 年 3 月","1855 年 4 月—1856 年 3 月"]),
+    months:24,angle:30,area:"扇形面积 ∝ 死亡人数",radius:"R·sqrt(v/vmax)",
+    causes:Object.freeze(["可预防传染病","战斗创伤","其他"]),
+    relation:"蓝 > 红＋黑",membership:"皇家统计学会首位女性会员"
+  }),
+  minard:Object.freeze({
+    name:"查尔斯·米纳德",life:"1781—1870",year:1869,campaign:1812,
+    start:42.2,end:1,unit:"万",startPlace:"波兰—俄国边境",turn:"莫斯科",
+    river:"别列津纳河",crossingRatio:0.5,
+    temperatures:Object.freeze([0,-30]),scale:"列氏温标",
+    widthRatio:"1:42.2"
+  }),
+  tufte:Object.freeze({
+    name:"爱德华·塔夫特",life:"1942—",book:"《定量信息的视觉显示》",
+    quote:"有史以来最好的统计图形",
+    principle:"最短时间·最少笔墨·最小篇幅→最大量信息"
+  })
+});
+
+const C = Object.freeze({
+  paper:"#f3ecd9",deep:"#e9dfc6",grain:"#d9cba8",
+  ink:"#453629",second:"#6c5a41",weak:"#8e7c61",
+  evidence:"#a63a2b",
+  blue:"#2f5e8c",wound:"#a8483a",other:"#3a352e",
+  advance:"#b08d5e",retreat:"#2e2a24"
+});
+
+const stage=document.getElementById("stage");
+const main=stage.getContext("2d",{alpha:false});
+let c=main;
+const W=1920,H=1080,PI=Math.PI,TAU=2*PI;
+const S=k=>narr_starts[k-1];
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const mix=(a,b,p)=>a+(b-a)*p;
+const smooth=p=>{p=clamp(p);return p*p*(3-2*p)};
+const ease=p=>1-Math.pow(1-clamp(p),3);
+const prog=(t,a,b)=>smooth((t-a)/(b-a));
+const event=(t,k,d=1)=>smooth((t-S(k))/d);
+const lerpPoint=(a,b,p)=>[mix(a[0],b[0],p),mix(a[1],b[1],p)];
+
+function mulberry32(a){
+  return function(){
+    let t=a+=0x6D2B79F5;
+    t=Math.imul(t^t>>>15,t|1);
+    t^=t+Math.imul(t^t>>>7,t|61);
+    return ((t^t>>>14)>>>0)/4294967296;
+  };
+}
+
+function offscreen(w,h,fn){
+  const canvas=document.createElement("canvas");
+  canvas.width=w;canvas.height=h;
+  const old=c;
+  c=canvas.getContext("2d");
+  c.lineJoin="round";c.lineCap="round";
+  fn();
+  c=old;
+  return canvas;
+}
+function save(fn){c.save();fn();c.restore()}
+function opacity(a,fn){
+  if(a<=0)return;
+  save(()=>{c.globalAlpha*=clamp(a);fn()});
+}
+function at(x,y,fn,scale=1,angle=0){
+  save(()=>{c.translate(x,y);if(angle)c.rotate(angle);if(scale!==1)c.scale(scale,scale);fn()});
+}
+function clipRect(x,y,w,h,fn){
+  if(w<=0||h<=0)return;
+  save(()=>{c.beginPath();c.rect(x,y,w,h);c.clip();fn()});
+}
+function rect(x,y,w,h,fill=null,stroke=null,lw=1){
+  if(fill){c.fillStyle=fill;c.fillRect(x,y,w,h)}
+  if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.strokeRect(x,y,w,h)}
+}
+function line(x1,y1,x2,y2,col=C.ink,lw=1,dash=null){
+  c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);
+  c.strokeStyle=col;c.lineWidth=lw;
+  if(dash)c.setLineDash(dash);
+  c.stroke();
+  if(dash)c.setLineDash([]);
+}
+function poly(points,stroke=C.ink,lw=1,fill=null,closed=true){
+  if(!points.length)return;
+  c.beginPath();c.moveTo(points[0][0],points[0][1]);
+  for(let i=1;i<points.length;i++)c.lineTo(points[i][0],points[i][1]);
+  if(closed)c.closePath();
+  if(fill){c.fillStyle=fill;c.fill()}
+  if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}
+}
+function circle(x,y,r,fill=null,stroke=null,lw=1,dash=null){
+  if(r<=0)return;
+  c.beginPath();c.arc(x,y,r,0,TAU);
+  if(fill){c.fillStyle=fill;c.fill()}
+  if(stroke){
+    c.strokeStyle=stroke;c.lineWidth=lw;
+    if(dash)c.setLineDash(dash);
+    c.stroke();
+    if(dash)c.setLineDash([]);
+  }
+}
+function ellipse(x,y,rx,ry,angle=0,fill=null,stroke=C.ink,lw=1){
+  c.beginPath();c.ellipse(x,y,rx,ry,angle,0,TAU);
+  if(fill){c.fillStyle=fill;c.fill()}
+  if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}
+}
+function arc(x,y,r,a,b,col=C.ink,lw=1){
+  c.beginPath();c.arc(x,y,r,a,b);c.strokeStyle=col;c.lineWidth=lw;c.stroke();
+}
+function curve(a,b,d,e,col=C.ink,lw=1){
+  c.beginPath();c.moveTo(...a);c.bezierCurveTo(...b,...d,...e);
+  c.strokeStyle=col;c.lineWidth=lw;c.stroke();
+}
+function text(str,x,y,size=28,col=C.ink,align="center",weight=400,maxWidth=0){
+  c.font=weight+" "+size+"px SimSun";
+  c.textAlign=align;c.textBaseline="middle";c.fillStyle=col;
+  if(maxWidth)c.fillText(str,x,y,maxWidth);else c.fillText(str,x,y);
+}
+function spaced(str,x,y,size=44,spacing=8,col=C.ink,weight=700){
+  const chars=Array.from(str);
+  c.font=weight+" "+size+"px SimSun";
+  const widths=chars.map(v=>c.measureText(v).width);
+  const total=widths.reduce((a,b)=>a+b,0)+(chars.length-1)*spacing;
+  let xx=x-total/2;
+  for(let i=0;i<chars.length;i++){
+    text(chars[i],xx+widths[i]/2,y,size,col,"center",weight);
+    xx+=widths[i]+spacing;
+  }
+}
+function vertical(str,x,y,size=34,gap=9,col=C.ink,weight=400){
+  Array.from(str).forEach((ch,i)=>text(ch,x,y+i*(size+gap),size,col,"center",weight));
+}
+function diamond(x,y,r=5,col=C.ink,filled=true){
+  poly([[x,y-r],[x+r,y],[x,y+r],[x-r,y]],col,1,filled?col:null);
+}
+function hatch(x,y,w,h,step=7,col=C.weak,lw=.8,dir=1){
+  if(w<=0||h<=0)return;
+  clipRect(x,y,w,h,()=>{
+    c.beginPath();
+    for(let i=-h-2;i<w+h+2;i+=step){
+      c.moveTo(x+i,y+h);c.lineTo(x+i+dir*h,y);
+    }
+    c.strokeStyle=col;c.lineWidth=lw;c.stroke();
+  });
+}
+function hatchPoly(points,step=7,col=C.weak,lw=.8,dir=1){
+  let xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+  save(()=>{
+    c.beginPath();c.moveTo(...points[0]);
+    for(let i=1;i<points.length;i++)c.lineTo(...points[i]);
+    c.closePath();c.clip();
+    hatch(Math.min(...xs)-2,Math.min(...ys)-2,Math.max(...xs)-Math.min(...xs)+4,Math.max(...ys)-Math.min(...ys)+4,step,col,lw,dir);
+  });
+}
+function arrow(x1,y1,x2,y2,col=C.ink,lw=1.8,head=10){
+  line(x1,y1,x2,y2,col,lw);
+  const a=Math.atan2(y2-y1,x2-x1);
+  poly([[x2,y2],[x2-head*Math.cos(a-.40),y2-head*Math.sin(a-.40)],[x2-head*Math.cos(a+.40),y2-head*Math.sin(a+.40)]],col,1,col);
+}
+function paperLabel(str,x,y,size=28,align="center",col=C.ink,weight=400,pad=7){
+  c.font=weight+" "+size+"px SimSun";
+  const w=c.measureText(str).width;
+  const left=align==="left"?x:align==="right"?x-w:x-w/2;
+  rect(left-pad,y-size*.55-2,w+pad*2,size*1.1+4,C.paper);
+  text(str,x,y,size,col,align,weight);
+}
+function rosette(x,y,r=15,col=C.second){
+  at(x,y,()=>{
+    for(let k=0;k<8;k++){
+      const a=k*PI/4;
+      ellipse(Math.cos(a)*r*.57,Math.sin(a)*r*.57,r*.46,r*.15,a,null,col,1);
+    }
+    circle(0,0,r*.22,C.paper,col,1);
+    diamond(0,0,r*.15,col);
+  });
+}
+function flourish(x,y,len=170,col=C.second){
+  for(const flip of [-1,1]){
+    save(()=>{
+      c.translate(x,y);c.scale(flip,1);
+      line(12,0,len,0,col,1);
+      line(24,4,len-27,4,col,.7);
+      curve([12,0],[35,-4],[28,-17],[50,-10],col,1.3);
+      curve([50,-10],[60,-5],[48,1],[44,-6],col,1);
+      curve([20,1],[47,12],[68,10],[80,0],col,1.1);
+      for(let j=0;j<3;j++){
+        const u=75+j*18;
+        ellipse(u,-4,8,2.2,-.35,null,col,.8);
+      }
+      diamond(len+5,0,3,col);
+    });
+  }
+  rosette(x,y,10,col);
+}
+function rule(x1,x2,y,col=C.second){
+  line(x1,y,x2,y,col,1.3);
+  line(x1+10,y+4,x2-10,y+4,col,.7);
+  diamond(x1,y,3.5,col);diamond(x2,y,3.5,col);
+}
+function frame(x,y,w,h,heavy=false,fill=null){
+  if(fill)rect(x,y,w,h,fill);
+  rect(x,y,w,h,null,C.second,heavy?2.2:1.4);
+  rect(x+5,y+5,w-10,h-10,null,C.weak,.85);
+  const d=heavy?20:13;
+  for(const [sx,sy] of [[1,1],[-1,1],[1,-1],[-1,-1]]){
+    const xx=sx===1?x:x+w, yy=sy===1?y:y+h;
+    line(xx+sx*3,yy+sy*9,xx+sx*d,yy+sy*9,C.second,.9);
+    line(xx+sx*9,yy+sy*3,xx+sx*9,yy+sy*d,C.second,.9);
+    diamond(xx+sx*5,yy+sy*5,2.2,C.second);
+  }
+}
+function engravedCard(x,y,w,h){
+  rect(x,y,w,h,C.paper);
+  frame(x,y,w,h,true);
+  opacity(.55,()=>{
+    hatch(x+10,y+10,w-20,5,5,C.weak,.7);
+    hatch(x+10,y+h-15,w-20,5,5,C.weak,.7);
+  });
+}
+function stamp(str,x,y,w,h,p=1,col=C.ink,face=null,angle=-.065,size=34){
+  if(p<=0)return;
+  const q=ease(p);
+  opacity(clamp(p*4),()=>{
+    at(x,y,()=>{
+      const X=-w/2,Y=-h/2;
+      rect(X,Y,w,h,C.paper);
+      if(face){
+        opacity(.17,()=>rect(X+3,Y+3,w-6,h-6,face));
+        opacity(.38,()=>hatch(X+4,Y+4,w-8,h-8,6,face,1));
+      }
+      rect(X,Y,w,h,null,col,3);
+      rect(X+5,Y+5,w-10,h-10,null,col,1.1);
+      for(let i=0;i<4;i++){
+        const xx=i%2?w/2-12:-w/2+12,yy=i<2?-h/2+12:h/2-12;
+        diamond(xx,yy,3,col,false);
+      }
+      text(str,0,1,size,C.ink,"center",700,w-30);
+      const rng=mulberry32(318);
+      opacity(.8,()=>{
+        for(let j=0;j<65;j++){
+          const xx=X+rng()*w,yy=Y+rng()*h;
+          rect(xx,yy,.6+rng()*2,.5+rng()*.9,C.paper);
+        }
+      });
+    },1+.25*(1-q),angle);
+  });
+}
+function compass(x,y,r=47){
+  at(x,y,()=>{
+    circle(0,0,r,null,C.weak,1);
+    circle(0,0,r*.77,null,C.weak,.7);
+    for(let k=0;k<32;k++){
+      const a=k*TAU/32;
+      line(Math.cos(a)*r*.87,Math.sin(a)*r*.87,Math.cos(a)*r,Math.sin(a)*r,C.second,k%4===0?1.4:.6);
+    }
+    for(let k=0;k<8;k++){
+      at(0,0,()=>{
+        const l=k%2===0?r*1.16:r*.68;
+        poly([[0,-l],[-r*.105,0],[0,0]],C.second,.8,C.second);
+        poly([[0,-l],[r*.105,0],[0,0]],C.second,.8,C.paper);
+      },1,k*PI/4);
+    }
+    circle(0,0,r*.11,C.paper,C.second,1.5);
+    diamond(0,0,2.6,C.ink);
+  });
+}
+
+const paperCanvas=offscreen(W,H,()=>{
+  rect(0,0,W,H,C.paper);
+  const rng=mulberry32(1869);
+  opacity(.05,()=>{
+    for(let y=0;y<H;y+=28)line(0,y,W,y,C.weak,1);
+  });
+  for(let i=0;i<61000;i++){
+    c.globalAlpha=.018+rng()*.083;
+    const x=rng()*W,y=rng()*H;
+    rect(x,y,.35+rng()*1.8,.4+rng()*.95,rng()>.55?C.weak:C.grain);
+  }
+  c.globalAlpha=1;
+  for(let i=0;i<2300;i++){
+    const x=rng()*W,y=rng()*H,l=3+rng()*17;
+    opacity(.045+rng()*.07,()=>line(x,y,x+l,y+(rng()-.5)*2.5,C.weak,.45+rng()*.45));
+  }
+  opacity(.16,()=>{
+    for(let i=0;i<18;i++){
+      const xx=rng()*W;
+      line(xx,18,xx+2,1060,C.grain,.6);
+    }
+  });
+  rect(21,16,1878,1048,null,C.ink,2);
+  rect(27,22,1866,1036,null,C.second,1);
+  for(const [x,y,dx,dy] of [[27,22,1,1],[1893,22,-1,1],[27,1058,1,-1],[1893,1058,-1,-1]]){
+    save(()=>{
+      c.translate(x,y);c.scale(dx,dy);
+      line(0,17,17,17,C.second,1);
+      line(17,0,17,17,C.second,1);
+      line(0,11,11,11,C.second,.7);
+      line(11,0,11,11,C.second,.7);
+      diamond(6,6,3.5,C.second,false);
+    });
+  }
+});
+
+function header(act){
+  const roman=["Ⅰ","Ⅱ","Ⅲ","Ⅳ","Ⅴ","Ⅵ"][act-1];
+  rosette(74,59,19,C.ink);
+  text("信息可视化的黎明",112,60,34,C.ink,"left",700);
+  text("现代设计史 · 第二章",1840,61,28,C.second,"right",400);
+  line(64,94,1856,94,C.ink,1.5);
+  line(64,98,1856,98,C.weak,.75);
+  diamond(65,94,4,C.ink);diamond(1855,94,4,C.ink);
+  line(733,59,900,59,C.weak,1);
+  line(1020,59,1187,59,C.weak,1);
+  diamond(733,59,3,C.weak);diamond(1187,59,3,C.weak);
+  ellipse(960,59,48,22,0,null,C.second,1.1);
+  ellipse(960,59,43,18,0,null,C.weak,.7);
+  text(roman,960,60,28,C.ink,"center",700);
+}
+function sectionHeading(title,author="",sub=""){
+  text(title,94,157,44,C.ink,"left",700,1190);
+  if(author)text(author,1821,157,28,C.second,"right",400,630);
+  if(sub)text(sub,960,157,28,C.second,"center",400,580);
+  rule(94,1826,192,C.weak);
+}
+
+const MONTHS=Object.freeze([4,5,6,7,8,9,10,11,12,1,2,3]);
+const monthlyCurve=Object.freeze([
+  .085,.105,.14,.235,.37,.49,.58,.75,.89,1,.84,.66,
+  .52,.39,.30,.245,.195,.16,.19,.215,.25,.21,.145,.105
+]);
+const ROSE_DATA=Object.freeze(monthlyCurve.map((v,i)=>{
+  const wounded=.073+.022*Math.cos((i-4)*PI/6);
+  const other=.066+.013*Math.sin((i+1)*PI/4);
+  const black=v*other,red=v*wounded,blue=v-black-red;
+  return Object.freeze({v,blue,red,black,month:MONTHS[i%12]});
+}));
+const ROSE_MAX=Math.max(...ROSE_DATA.map(a=>a.v));
+const roseSums=ROSE_DATA.reduce((a,d)=>[a[0]+d.blue,a[1]+d.red,a[2]+d.black],[0,0,0]);
+if(ROSE_DATA.length!==24||roseSums[0]<=roseSums[1]+roseSums[2])
+  throw new Error("P103_ERROR: rose proportions");
+
+function sectorPath(x,y,ri,ro,a,b){
+  c.beginPath();
+  c.moveTo(x+Math.cos(a)*ri,y+Math.sin(a)*ri);
+  c.lineTo(x+Math.cos(a)*ro,y+Math.sin(a)*ro);
+  c.arc(x,y,ro,a,b);
+  if(ri>.001){
+    c.lineTo(x+Math.cos(b)*ri,y+Math.sin(b)*ri);
+    c.arc(x,y,ri,b,a,true);
+  }else c.lineTo(x,y);
+  c.closePath();
+}
+function sector(x,y,ri,ro,a,b,fill,stroke=null,lw=1){
+  if(ro<=ri||ro<=0)return;
+  sectorPath(x,y,ri,ro,a,b);
+  if(fill){c.fillStyle=fill;c.fill()}
+  if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}
+}
+function polarGrid(x,y,R,labels=true){
+  const step=TAU/12;
+  for(const f of [.25,.5,.75,1]){
+    circle(x,y,R*f,null,C.weak,f===1?1.2:.75,f===1?null:[2,5]);
+  }
+  circle(x,y,R+5,null,C.second,1.15);
+  for(let k=0;k<12;k++){
+    const a=-PI/2+k*step;
+    line(x,y,x+Math.cos(a)*R,y+Math.sin(a)*R,C.weak,.8);
+    line(x+Math.cos(a)*(R-2),y+Math.sin(a)*(R-2),x+Math.cos(a)*(R+11),y+Math.sin(a)*(R+11),C.second,1.7);
+    if(labels){
+      const b=a+step/2;
+      text(MONTHS[k]+"月",x+Math.cos(b)*(R+30),y+Math.sin(b)*(R+30),22,C.second,"center",400);
+    }
+  }
+  for(let k=0;k<60;k++){
+    if(k%5===0)continue;
+    const a=-PI/2+k*TAU/60;
+    line(x+Math.cos(a)*(R+2),y+Math.sin(a)*(R+2),x+Math.cos(a)*(R+6),y+Math.sin(a)*(R+6),C.weak,.8);
+  }
+  circle(x,y,3,C.ink);
+}
+function roseRadius(d,R,f=1){
+  return R*Math.sqrt(Math.max(0,d*f)/ROSE_MAX);
+}
+function rosePlot(x,y,R,ring,growth=24,color=true,labels=true,highlight=0){
+  polarGrid(x,y,R,labels);
+  const delta=TAU/12;
+  const colors=color?[C.other,C.wound,C.blue]:[C.ink,C.weak,C.second];
+  const bounds=[];
+  for(let i=0;i<12;i++){
+    const j=ring*12+i,d=ROSE_DATA[j];
+    const g=smooth(clamp(growth-j));
+    const a=-PI/2+i*delta,b=a+delta;
+    const radii=[
+      0,roseRadius(d.black,R,g),
+      roseRadius(d.black+d.red,R,g),
+      roseRadius(d.v,R,g)
+    ];
+    bounds.push([radii[2],radii[3]]);
+    if(g<=0)continue;
+    for(let k=0;k<3;k++){
+      sector(x,y,radii[k],radii[k+1],a,b,colors[k],C.paper,labels?1.4:.75);
+    }
+    if(radii[3]>12){
+      save(()=>{
+        sectorPath(x,y,radii[2],radii[3],a,b);c.clip();
+        opacity(color?.17:.44,()=>{
+          hatch(x-R-1,y-R-1,2*R+2,2*R+2,color?6:5,C.paper,color?.8:.85,i%2?1:-1);
+        });
+      });
+    }
+    line(x,y,x+Math.cos(a)*radii[3],y+Math.sin(a)*radii[3],C.paper,labels?1.4:.7);
+  }
+  circle(x,y,labels?3.2:1.8,C.paper,C.ink,1);
+  if(highlight>0){
+    opacity(highlight,()=>{
+      for(let k=0;k<2;k++){
+        c.beginPath();
+        for(let i=0;i<12;i++){
+          const a=-PI/2+i*delta,b=a+delta;
+          const r=Math.max(1,bounds[i][k]+(k?6:-4));
+          const xx=x+Math.cos(a)*r,yy=y+Math.sin(a)*r;
+          if(i===0)c.moveTo(xx,yy);else c.lineTo(xx,yy);
+          c.arc(x,y,r,a,b);
+        }
+        c.closePath();
+        c.strokeStyle=C.evidence;c.lineWidth=k?2.8:1.8;
+        c.setLineDash(k?[12,7]:[5,4]);
+        c.stroke();c.setLineDash([]);
+      }
+    });
+  }
+}
+
+const MAP_W=1460,MAP_H=664,MAP_CX=730,MAP_CY=332;
+const mapX=[-1100,-885,-713,-567,-440,-302,-172,-58,88,213,365,493,648,785,968,1120];
+const mapY=[-750,-584,-451,-332,-220,-113,0,107,214,341,476,640];
+function streetProject(x,y){
+  return [
+    x+.285*y+.00019*x*y+10*Math.sin(y/176)+5*Math.sin(x/109),
+    y-.155*x+.000075*x*y+7*Math.sin(x/136)+3*Math.sin(y/104)
+  ];
+}
+function blockPoint(block,u,v){
+  const a=lerpPoint(block[0],block[1],u),b=lerpPoint(block[3],block[2],u);
+  return lerpPoint(a,b,v);
+}
+const urbanBlocks=[];
+for(let j=0;j<mapY.length-1;j++){
+  for(let i=0;i<mapX.length-1;i++){
+    const x1=mapX[i]+(i%4===0?13:10),x2=mapX[i+1]-(i%3===0?13:10);
+    const y1=mapY[j]+(mapY[j]===0?19:10),y2=mapY[j+1]-(mapY[j+1]===0?19:10);
+    const points=[streetProject(x1,y1),streetProject(x2,y1),streetProject(x2,y2),streetProject(x1,y2)];
+    urbanBlocks.push({points,x1,x2,y1,y2,i,j});
+  }
+}
+
+function generateDeaths(){
+  const rng=mulberry32(AUDIT.snow.seed);
+  const candidates=[];
+  for(const block of urbanBlocks){
+    const pts=block.points;
+    for(let side=0;side<4;side++){
+      const a=pts[side],b=pts[(side+1)%4];
+      const length=Math.hypot(b[0]-a[0],b[1]-a[1]);
+      const horizontal=side%2===0;
+      const step=horizontal?5.6:13.5;
+      const n=Math.max(2,Math.floor(length/step)-2);
+      const groupSize=horizontal?4:2;
+      for(let g=0;g<n;g+=groupSize){
+        const group=[];
+        const centre=(g+groupSize*.5+1)/(n+2);
+        const point=lerpPoint(a,b,centre);
+        const dist=Math.hypot(point[0],point[1]);
+        if(dist>570)continue;
+        const weight=Math.exp(-dist/105);
+        const key=-Math.log(.00001+rng())/weight;
+        const rows=1+Math.floor(rng()*3);
+        for(let row=0;row<rows;row++){
+          for(let k=g;k<Math.min(n,g+groupSize);k++){
+            const f=(k+1.3+rng()*.22)/(n+2.4);
+            const p=lerpPoint(a,b,f);
+            const inset=horizontal?8+row*13.2:5+row*5.7;
+            p[0]+=-(b[1]-a[1])/length*inset;
+            p[1]+=(b[0]-a[0])/length*inset;
+            const d=Math.hypot(p[0],p[1]);
+            if(Math.abs(p[0])>523||Math.abs(p[1])>248||d<26)continue;
+            group.push([p[0],p[1],d]);
+          }
+        }
+        if(group.length)candidates.push({key,group});
+      }
+    }
+  }
+  candidates.sort((a,b)=>a.key-b.key);
+  const accepted=[],groups=[];
+  for(const cluster of candidates){
+    const group=[];
+    for(const point of cluster.group){
+      if(accepted.length>=AUDIT.snow.marks)break;
+      let ok=true;
+      for(const q of accepted){
+        if(Math.abs(q[0]-point[0])<4.25&&Math.abs(q[1]-point[1])<11.2){ok=false;break}
+      }
+      if(ok){accepted.push(point);group.push(point)}
+    }
+    if(group.length)groups.push({key:rng(),points:group});
+    if(accepted.length>=AUDIT.snow.marks)break;
+  }
+  groups.sort((a,b)=>a.key-b.key);
+  const points=groups.flatMap(g=>g.points);
+  if(points.length!==AUDIT.snow.marks)throw new Error("P103_ERROR: death mark count");
+  return Object.freeze(points.map(p=>Object.freeze(p)));
+}
+const DEATHS=generateDeaths();
+
+function drawCityBase(){
+  const rng=mulberry32(1854);
+  rect(0,0,MAP_W,MAP_H,C.paper);
+  at(MAP_CX,MAP_CY,()=>{
+    for(const block of urbanBlocks){
+      const P=block.points;
+      const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);
+      if(Math.min(...xs)>740||Math.max(...xs)<-740||Math.min(...ys)>340||Math.max(...ys)<-340)continue;
+      poly(P,C.second,1.35,C.deep);
+      const inner=[
+        blockPoint(P,.055,.07),blockPoint(P,.945,.07),
+        blockPoint(P,.945,.93),blockPoint(P,.055,.93)
+      ];
+      poly(inner,C.weak,.8,C.paper);
+      opacity(.67,()=>hatchPoly(inner,5.5,C.weak,.75,(block.i+block.j)%2?1:-1));
+      const q=.21+rng()*.075;
+      const yard=[
+        blockPoint(P,q,q),blockPoint(P,1-q*.9,q*.95),
+        blockPoint(P,1-q*.88,1-q),blockPoint(P,q*.91,1-q*.9)
+      ];
+      poly(yard,C.weak,.8,C.deep);
+      if(rng()>.32){
+        const back=[
+          blockPoint(P,.38,.34),blockPoint(P,.68,.34),
+          blockPoint(P,.68,.68),blockPoint(P,.38,.68)
+        ];
+        poly(back,C.weak,.7,C.paper);
+        opacity(.55,()=>hatchPoly(back,7,C.weak,.7,-1));
+      }
+      for(let j=0;j<4;j++){
+        const a=inner[j],b=inner[(j+1)%4];
+        const d=yard[j],e=yard[(j+1)%4];
+        const n=Math.max(3,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/20));
+        for(let k=1;k<n;k++){
+          let f=k/n;
+          const p=lerpPoint(a,b,f),v=lerpPoint(d,e,f);
+          line(...p,...v,C.second,.65);
+          if(rng()>.55){
+            const mid=lerpPoint(p,v,.35);
+            line(mid[0]-2,mid[1],mid[0]+2,mid[1],C.second,.7);
+          }
+        }
+      }
+      if(rng()>.62){
+        const a=blockPoint(P,.15,.48),b=blockPoint(P,.85,.48);
+        line(...a,...b,C.weak,.7,[2,3]);
+      }
+    }
+    for(const xx of mapX){
+      const p=[];
+      for(let yy=-640;yy<=650;yy+=20)p.push(streetProject(xx,yy));
+      poly(p,C.grain,.85,null,false);
+    }
+    for(const yy of mapY){
+      const p=[];
+      for(let xx=-1000;xx<=1000;xx+=20)p.push(streetProject(xx,yy));
+      poly(p,C.grain,.8,null,false);
+    }
+    for(const sign of [-1,1]){
+      const p=[];
+      for(let xx=-1000;xx<=1000;xx+=16)p.push(streetProject(xx,sign*16));
+      poly(p,C.second,1.4,null,false);
+    }
+    for(let i=0;i<850;i++){
+      let x=rng()*1460-730,y=rng()*664-332;
+      opacity(.22,()=>circle(x,y,.45+rng()*.5,C.second));
+    }
+  });
+}
+const cityBase=offscreen(MAP_W,MAP_H,drawCityBase);
+
+function deathMarks(count=500){
+  c.fillStyle=C.ink;
+  for(let i=0;i<Math.min(DEATHS.length,Math.floor(count));i++){
+    const p=DEATHS[i];
+    c.fillRect(p[0]-1.65,p[1]-5.1,3.3,10.2);
+  }
+}
+function pumpSymbol(x,y,strong=1,scale=1){
+  at(x,y,()=>{
+    circle(0,0,15+strong*3,C.paper,C.ink,1.4+strong);
+    circle(0,0,12,null,C.second,.8);
+    rect(-3,-9,6,17,C.ink);
+    rect(-6,7,12,3,C.ink);
+    rect(-5,-10,10,3,C.ink);
+    line(2,-5,9,-5,C.ink,2);
+    line(9,-5,9,-1,C.ink,2);
+    line(-3,-7,-8,-11,C.ink,1.8);
+    line(-8,-11,-11,0,C.ink,1.8);
+  },scale);
+}
+function cityPlate(x,y,w,h,options={}){
+  const {
+    count=500,ink=1,focus=0,mini=false,proof=0,question=0,
+    legend=0,pumpLabel=0,scale=1
+  }=options;
+  const cx=x+w*.5,cy=y+h*.5;
+  rect(x,y,w,h,C.paper);
+  clipRect(x+7,y+7,w-14,h-14,()=>{
+    at(cx,cy,()=>{
+      opacity(mini?.70:.48,()=>c.drawImage(cityBase,-MAP_CX,-MAP_CY));
+      if(!mini){
+        const iw=MAP_W*ink;
+        clipRect(-MAP_CX,-MAP_CY,iw,MAP_H,()=>{
+          opacity(.79,()=>c.drawImage(cityBase,-MAP_CX,-MAP_CY));
+        });
+      }
+      deathMarks(count);
+      if(focus>0){
+        const radii=[79,158,238];
+        radii.forEach((r,i)=>{
+          const q=smooth((focus-i*.14)/.72);
+          if(q>0){
+            const col=mini?C.ink:C.evidence;
+            circle(0,0,r*q,null,col,mini?2.8:3.1,mini?[10,7]:[8,7]);
+            if(!mini&&q>.97){
+              for(let k=0;k<4;k++){
+                const a=k*PI/2+PI/4;
+                line(Math.cos(a)*(r-5),Math.sin(a)*(r-5),Math.cos(a)*(r+5),Math.sin(a)*(r+5),col,1.5);
+              }
+            }
+          }
+        });
+      }
+      pumpSymbol(0,0,focus,mini?1.35:1);
+    },scale);
+    if(!mini){
+      const cs=clamp(scale,.8,1);
+      at(x+w-75,y+72,()=>{
+        circle(0,0,52,C.paper,C.weak,.8);
+        compass(0,0,37);
+      },cs);
+      opacity(question,()=>{
+        const bx=x+28,by=y+27;
+        engravedCard(bx,by,155,91);
+        text("水？",bx+78,by+47,44,C.ink,"center",700);
+      });
+      opacity(legend,()=>{
+        const lx=x+27,ly=y+h-70;
+        rect(lx,ly,195,43,C.paper,C.second,1);
+        rect(lx+20,ly+12,3.5,19,C.ink);
+        text("死亡住址",lx+111,ly+22,22,C.ink);
+      });
+      opacity(pumpLabel,()=>{
+        const dx=220*scale,dy=-102*scale;
+        const endX=cx+dx,endY=cy+dy;
+        poly([[cx+13,cy-13],[cx+88*scale,cy+dy],[endX+10,endY]],C.ink,1.9,null,false);
+        diamond(cx+13,cy-13,3.8,C.ink);
+        rect(endX-5,endY-42,190,79,C.paper,C.second,1);
+        text(AUDIT.snow.pump,endX+90,endY-18,28,C.ink,"center",700);
+        text(AUDIT.snow.street,endX+90,endY+15,22,C.second);
+      });
+      if(proof>0){
+        const xx=x+w-124,yy=y+h-70;
+        opacity(proof,()=>{
+          poly([[cx+166*scale,cy+170*scale],[cx+250*scale,cy+220*scale],[xx-81,yy]],C.evidence,1.5,null,false);
+        });
+        stamp("证据",xx,yy,155,70,proof,C.evidence,C.evidence,-.085,34);
+      }
+    }
+  });
+  frame(x,y,w,h,true);
+}
+
+const MM=AUDIT.minard;
+const MW=1700,MH=600;
+const START_WIDTH=119;
+const ribbonScale=START_WIDTH/MM.start;
+const OUTWARD=Object.freeze([
+  [144,183,MM.start],[279,183,41.0],[394,161,37.7],[532,173,34.6],
+  [668,149,29.4],[786,150,27.7],[905,120,23.4],[1035,133,20.1],
+  [1154,117,16.6],[1270,136,14.4],[1379,112,12.1],[1492,112,10.8],
+  [1542,111,10.3]
+].map(a=>Object.freeze(a)));
+const RETURNING=Object.freeze([
+  [1542,111,10.3],[1502,170,9.6],[1427,206,8.8],[1300,235,8.3],
+  [1194,220,7.9],[1086,252,6.9],[960,241,6.3],[848,274,5.6],
+  [731,273,4.9],[622,294,4.2],[622,294,4.2*MM.crossingRatio],
+  [527,300,1.87],[441,282,1.63],[332,315,1.34],[245,307,1.17],[144,312,MM.end]
+].map(a=>Object.freeze(a)));
+const CROSS_I=9;
+const TEMP_POINTS=Object.freeze([
+  [1542,0],[1427,-3],[1300,-5],[1194,-3.5],[1086,-8],[960,-10],
+  [848,-14],[731,-16.8],[622,-20],[527,-19],[441,-24],[332,-26],[245,-28],[144,-30]
+].map(a=>Object.freeze(a)));
+
+if(Math.abs(RETURNING[CROSS_I+1][2]/RETURNING[CROSS_I][2]-.5)>1e-9||
+   Math.abs(OUTWARD[0][2]/RETURNING[RETURNING.length-1][2]-42.2)>1e-9||
+   [...OUTWARD,...RETURNING].some((p,i,a)=>i&&p[2]>a[i-1][2]+1e-8))
+  throw new Error("P103_ERROR: ribbon scale");
+
+function ribbonCoords(nodes){
+  const left=[],right=[];
+  for(let i=0;i<nodes.length;i++){
+    const v=nodes[i];
+    let j=i-1,k=i+1;
+    while(j>=0&&nodes[j][0]===v[0]&&nodes[j][1]===v[1])j--;
+    while(k<nodes.length&&nodes[k][0]===v[0]&&nodes[k][1]===v[1])k++;
+    const a=j>=0?nodes[j]:v,b=k<nodes.length?nodes[k]:v;
+    let dx=b[0]-a[0],dy=b[1]-a[1];
+    if(i===0||i===nodes.length-1||(i>0&&nodes[i-1][0]===v[0])||(i<nodes.length-1&&nodes[i+1][0]===v[0])){
+      if(i!==0||nodes===OUTWARD){dy=0;dx=dx<0?-1:1}
+    }
+    const l=Math.hypot(dx,dy)||1;
+    const hw=v[2]*ribbonScale*.5;
+    left.push([v[0]-dy/l*hw,v[1]+dx/l*hw]);
+    right.push([v[0]+dy/l*hw,v[1]-dx/l*hw]);
+  }
+  return {left,right};
+}
+const OUT_EDGES=ribbonCoords(OUTWARD);
+const RET_EDGES=ribbonCoords(RETURNING);
+
+const CROSSING=Object.freeze({
+  x:RETURNING[CROSS_I][0],
+  y:RETURNING[CROSS_I][1],
+  radius:22*1.8,
+  dotRadius:2.6,
+  strokeWidth:4.5,
+  shoulder:35,
+  offset:3,
+  beforeWidth:RETURNING[CROSS_I][2]*ribbonScale,
+  afterWidth:RETURNING[CROSS_I+1][2]*ribbonScale
+});
+
+function crossingRibbonGeometry(){
+  const x=CROSSING.x,y=CROSSING.y;
+  const halfBefore=CROSSING.beforeWidth/2;
+  const halfAfter=CROSSING.afterWidth/2;
+  const preY=y-CROSSING.offset/2;
+  const postY=y+CROSSING.offset/2;
+  const preX=x+CROSSING.shoulder;
+  const postX=x-CROSSING.shoulder;
+  const nodes=[
+    ...RETURNING.slice(0,CROSS_I),
+    [preX,preY,RETURNING[CROSS_I][2]],
+    [x,preY,RETURNING[CROSS_I][2]],
+    [x,postY,RETURNING[CROSS_I+1][2]],
+    [postX,postY,RETURNING[CROSS_I+1][2]],
+    ...RETURNING.slice(CROSS_I+2)
+  ];
+  const left=[
+    ...RET_EDGES.left.slice(0,CROSS_I),
+    [preX,preY-halfBefore],
+    [x,preY-halfBefore],
+    [x,postY-halfAfter],
+    [postX,postY-halfAfter],
+    ...RET_EDGES.left.slice(CROSS_I+2)
+  ];
+  const right=[
+    ...RET_EDGES.right.slice(0,CROSS_I),
+    [preX,preY+halfBefore],
+    [x,preY+halfBefore],
+    [x,postY+halfAfter],
+    [postX,postY+halfAfter],
+    ...RET_EDGES.right.slice(CROSS_I+2)
+  ];
+  const preFraction=(RETURNING[CROSS_I-1][0]-preX)/
+    (RETURNING[CROSS_I-1][0]-x);
+  const postFraction=(x-postX)/
+    (x-RETURNING[CROSS_I+2][0]);
+  return {nodes,edges:{left,right},preFraction,postFraction};
+}
+const CROSSING_RIBBON=crossingRibbonGeometry();
+
+if(Math.abs(
+  (CROSSING_RIBBON.edges.right[11][1]-CROSSING_RIBBON.edges.left[11][1])/
+  (CROSSING_RIBBON.edges.right[10][1]-CROSSING_RIBBON.edges.left[10][1])
+  -MM.crossingRatio)>1e-9)
+  throw new Error("P103_ERROR: crossing ribbon ratio");
+
+function crossingRibbonPosition(position){
+  const pre=CROSSING_RIBBON.preFraction;
+  const post=CROSSING_RIBBON.postFraction;
+  if(position<=8)return position;
+  if(position<9){
+    const f=position-8;
+    return f<=pre?8+f/pre:9+(f-pre)/(1-pre);
+  }
+  if(position<10)return 10+(position-9);
+  if(position<11){
+    const f=position-10;
+    return f<=post?11+f/post:12+(f-post)/(1-post);
+  }
+  return position+2;
+}
+
+function drawRibbon(nodes,edges,position,color,engrave=false){
+  if(position<=0)return;
+  let q=clamp(position,0,nodes.length-1);
+  const n=Math.floor(q),f=q-n;
+  const left=edges.left.slice(0,n+1),right=edges.right.slice(0,n+1);
+  if(f>0&&n<nodes.length-1){
+    left.push(lerpPoint(edges.left[n],edges.left[n+1],f));
+    right.push(lerpPoint(edges.right[n],edges.right[n+1],f));
+  }
+  const path=left.concat(right.reverse());
+  poly(path,null,0,color);
+  if(engrave){
+    opacity(.27,()=>hatchPoly(path,8,C.paper,.7));
+    poly(path,C.second,.8,null);
+  }
+}
+
+function drawRetreatRibbon(position,color,stepped){
+  if(stepped){
+    drawRibbon(
+      CROSSING_RIBBON.nodes,
+      CROSSING_RIBBON.edges,
+      crossingRibbonPosition(position),
+      color
+    );
+  }else{
+    drawRibbon(RETURNING,RET_EDGES,position,color);
+  }
+}
+
+function ribbonPositionByX(nodes,x){
+  if(x>=nodes[0][0])return 0;
+  for(let i=0;i<nodes.length-1;i++){
+    const a=nodes[i],b=nodes[i+1];
+    if(a[0]===b[0])continue;
+    if(x<=a[0]&&x>b[0])return i+(a[0]-x)/(a[0]-b[0]);
+  }
+  return nodes.length-1;
+}
+function returnY(x){
+  const p=ribbonPositionByX(RETURNING,x);
+  const i=Math.floor(p),j=Math.min(i+1,RETURNING.length-1);
+  return mix(RETURNING[i][1],RETURNING[j][1],p-i);
+}
+function tempY(v){return 449+(-v/30)*105}
+
+const campaignBase=offscreen(MW,MH,()=>{
+  const rng=mulberry32(1812);
+  rect(0,0,MW,MH,C.paper);
+  opacity(.63,()=>{
+    for(let i=0;i<1900;i++){
+      const x=18+rng()*1660,y=12+rng()*376;
+      if(y<74&&x<290)continue;
+      circle(x,y,.3+rng()*.6,C.weak);
+    }
+  });
+  for(let i=0;i<27;i++){
+    const x=50+rng()*1580,y=23+rng()*333;
+    const len=18+rng()*88;
+    opacity(.40,()=>{
+      for(let j=0;j<4;j++){
+        curve([x,y+j*3],[x+len*.24,y-9+j*3],[x+len*.55,y+6+j*3],[x+len,y-4+j*3],C.weak,.7);
+      }
+    });
+  }
+  const coast=[
+    [0,0],[301,0],[291,23],[273,27],[256,47],[229,38],[202,57],
+    [167,59],[162,74],[135,73],[124,96],[107,105],[82,106],[60,119],
+    [41,112],[32,133],[0,153]
+  ];
+  poly(coast,C.second,1.5,C.deep);
+  opacity(.55,()=>hatchPoly(coast,6,C.weak,.8));
+  for(let i=0;i<3;i++){
+    const p=coast.slice(2).map(a=>[a[0]+3+i*5,a[1]+5+i*4]);
+    poly(p,C.weak,.7,null,false);
+  }
+  const border=[
+    [172,4],[192,49],[165,89],[182,131],[135,164],[153,198],[123,235],
+    [144,264],[113,299],[141,331],[123,359],[155,392]
+  ];
+  save(()=>{c.setLineDash([7,5]);poly(border,C.second,1.2,null,false)});
+  const rivers=[
+    [[350,-5],[390,49],[373,84],[409,136],[398,211],[437,264],[429,310],[464,397]],
+    [[570,-9],[599,34],[581,92],[614,145],[595,199],[629,239],[622,294],[649,332],[642,397]],
+    [[842,-9],[831,55],[852,88],[825,151],[869,214],[848,274],[889,336],[873,399]],
+    [[1024,-8],[1048,41],[1011,91],[1035,133],[1009,186],[1039,245],[1007,308],[1020,397]],
+    [[1335,-5],[1307,40],[1341,81],[1318,133],[1368,176],[1356,217],[1389,267],[1373,322],[1406,396]],
+    [[1594,-2],[1556,51],[1579,103],[1540,158],[1588,217],[1574,267],[1606,327],[1599,396]]
+  ];
+  for(let i=0;i<rivers.length;i++){
+    const p=rivers[i];
+    poly(p,C.weak,i===1?2.5:1.4,null,false);
+    const q=p.map(a=>[a[0]+(i===1?4.5:3),a[1]]);
+    poly(q,C.weak,.65,null,false);
+    const a=p[3],b=p[5];
+    poly([[a[0]-102,a[1]-45],[a[0]-67,a[1]-29],[a[0]-50,a[1]-9],[a[0]-28,a[1]-15],a],C.weak,.9,null,false);
+    poly([[b[0]+106,b[1]-63],[b[0]+63,b[1]-30],[b[0]+48,b[1]-35],[b[0]+24,b[1]-10],b],C.weak,.9,null,false);
+  }
+  for(let i=0;i<20;i++){
+    const x=245+rng()*1300,y=15+rng()*345;
+    opacity(.52,()=>{
+      for(let k=0;k<7;k++){
+        const xx=x+k*5,yy=y+Math.sin(k*.7)*4;
+        line(xx,yy,xx+3,yy-5-rng()*3,C.weak,.7);
+        line(xx+3,yy-5,xx+6,yy,C.weak,.7);
+      }
+    });
+  }
+  const contours=[
+    [[12,352],[83,340],[169,366],[260,354],[362,374],[455,364],[547,380],[712,361],[836,379],[997,350],[1111,373],[1242,354],[1396,373],[1515,357],[1689,382]],
+    [[316,16],[413,43],[517,14],[673,42],[787,28],[886,55],[981,35],[1098,48],[1224,19],[1370,37],[1481,17],[1690,35]]
+  ];
+  for(const p of contours){
+    opacity(.62,()=>{
+      poly(p,C.weak,.85,null,false);
+      poly(p.map(q=>[q[0],q[1]+5]),C.weak,.55,null,false);
+    });
+  }
+  compass(1640,63,35);
+  line(26,395,1674,395,C.second,1.3);
+  line(35,399,1665,399,C.weak,.7);
+  diamond(26,395,3,C.ink);diamond(1674,395,3,C.ink);
+});
+
+function temperatureTrace(p=1,small=false){
+  if(p<=0)return;
+  const xEnd=mix(1542,144,clamp(p));
+  const path=[];
+  for(let i=0;i<TEMP_POINTS.length;i++){
+    const a=TEMP_POINTS[i];
+    if(a[0]>=xEnd)path.push([a[0],tempY(a[1])]);
+    else{
+      const b=TEMP_POINTS[i-1];
+      const f=(b[0]-xEnd)/(b[0]-a[0]);
+      path.push([xEnd,mix(tempY(b[1]),tempY(a[1]),f)]);
+      break;
+    }
+  }
+  poly(path,C.ink,small?3.4:2.7,null,false);
+  for(const a of TEMP_POINTS){
+    if(a[0]>=xEnd)circle(a[0],tempY(a[1]),small?4:3.1,C.ink);
+  }
+  if(p<.999){
+    const last=path[path.length-1];
+    if(last){
+      line(last[0],returnY(last[0]),last[0],last[1],C.second,1.4,[5,5]);
+      circle(last[0],last[1],5,C.paper,C.ink,2);
+      diamond(last[0],returnY(last[0]),5,C.ink);
+    }
+  }
+}
+
+function drawCrossingMarker(river){
+  if(river<=0)return;
+  opacity(river,()=>{
+    const x=CROSSING.x,y=CROSSING.y,r=CROSSING.radius;
+    circle(x,y,r,null,C.evidence,CROSSING.strokeWidth,[9,7]);
+    line(x,y-r-5,x,220,C.evidence,3.2);
+    diamond(x,214,7.2,C.evidence);
+    line(x-27.8,y+28.2,571,350,C.evidence,2.8);
+    line(571,350,514,350,C.evidence,2.8);
+    diamond(514,350,3.8,C.evidence);
+  });
+}
+
+function campaignGeometry(opts){
+  const {
+    outward=12,returning=15,color=true,river=1,ticks=1,
+    temp=1,small=false,guide=0
+  }=opts;
+  c.drawImage(campaignBase,0,0);
+  const go=color?C.advance:C.weak,back=color?C.retreat:C.ink;
+  const stepped=color&&!small;
+  drawRibbon(OUTWARD,OUT_EDGES,outward,go,true);
+  if(stepped&&river>0){
+    opacity(river,()=>{
+      circle(CROSSING.x,CROSSING.y,CROSSING.dotRadius,C.evidence);
+    });
+  }
+  if(returning>0){
+    if(temp>0&&temp<1&&color){
+      opacity(.42,()=>drawRetreatRibbon(returning,back,stepped));
+      const active=ribbonPositionByX(RETURNING,mix(1542,144,temp));
+      drawRetreatRibbon(Math.min(returning,active),back,stepped);
+    }else drawRetreatRibbon(returning,back,stepped);
+  }
+  if(guide>0){
+    opacity(guide,()=>{
+      for(const i of [1,4,7,10]){
+        if(i>outward)continue;
+        const a=OUT_EDGES.left[i],b=OUT_EDGES.right[i];
+        line(...a,...b,C.ink,1.3);
+        circle(...a,2.8,C.ink);circle(...b,2.8,C.ink);
+      }
+    });
+  }
+  if(river>0){
+    if(stepped){
+      drawCrossingMarker(river);
+    }else{
+      opacity(river,()=>{
+        const col=color?C.evidence:C.ink;
+        circle(622,294,22,null,col,small?3:2.5,[5,4]);
+        circle(622,294,5.5,col);
+        line(622,268,622,244,col,1.8);
+        diamond(622,240,4,col);
+        if(!small){
+          line(609,313,599,337,col,1.3);
+          line(599,337,515,337,col,1.3);
+        }
+      });
+    }
+  }
+  if(ticks>0)opacity(ticks,()=>{
+    line(144,430,1542,430,C.second,1.3);
+    arrow(1542,430,142,430,C.second,1.4,11);
+    for(let i=0;i<TEMP_POINTS.length;i++){
+      const x=TEMP_POINTS[i][0];
+      line(x,422,x,439,C.second,1.25);
+      if(i>0){
+        const x0=TEMP_POINTS[i-1][0];
+        for(let k=1;k<4;k++){
+          const xx=mix(x0,x,k/4);
+          line(xx,426,xx,434,C.weak,.8);
+        }
+      }
+      opacity(.55,()=>line(x,440,x,567,C.weak,.7,[2,5]));
+    }
+    for(const y of [449,484,519,554])line(144,y,1542,y,C.weak,.8,[3,5]);
+    if(temp>0)temperatureTrace(temp,small);
+  });
+}
+function campaignPlate(x,y,w,h,opts={}){
+  const scale=Math.min((w-16)/MW,(h-16)/MH);
+  const ox=x+(w-MW*scale)/2,oy=y+(h-MH*scale)/2;
+  rect(x,y,w,h,C.paper);
+  clipRect(x+7,y+7,w-14,h-14,()=>{
+    at(ox,oy,()=>campaignGeometry(opts),scale);
+  });
+  frame(x,y,w,h,true);
+  return {
+    X:v=>ox+scale*v,Y:v=>oy+scale*v,scale
+  };
+}
+
+function drawMiniChart(kind,x,y,w,h,active=1){
+  const col=C.ink;
+  rect(x,y,w,h,C.paper);
+  if(kind==="pie"){
+    const r=Math.min(w*.31,h*.43),cx=x+w/2,cy=y+h/2;
+    const parts=[.34,.26,.21,.19];
+    let a=-PI/2;
+    for(let i=0;i<parts.length;i++){
+      const b=a+parts[i]*TAU;
+      sector(cx,cy,0,r,a,b,i===0?C.second:i===1?C.deep:C.paper,C.ink,1.4);
+      if(i!==0){
+        save(()=>{
+          sectorPath(cx,cy,0,r,a,b);c.clip();
+          hatch(cx-r,cy-r,r*2,r*2,5+i*2,C.weak,.9,i%2?1:-1);
+        });
+      }
+      a=b;
+    }
+    circle(cx,cy,r+5,null,C.weak,.85);
+    circle(cx,cy,3,C.ink);
+    return;
+  }
+  const left=x+31,right=x+w-25,top=y+15,bottom=y+h-20;
+  const ww=right-left,hh=bottom-top;
+  for(let k=0;k<=4;k++){
+    const yy=bottom-hh*k/4;
+    line(left,yy,right,yy,C.weak,.7,[3,5]);
+    line(left-6,yy,left,yy,C.second,1);
+  }
+  for(let i=0;i<=8;i++){
+    const xx=left+ww*i/8;
+    line(xx,bottom,xx,bottom+5,C.second,1);
+    if(kind==="time")line(xx,top,xx,bottom,C.grain,.8);
+  }
+  line(left,top,left,bottom,C.ink,1.8);
+  line(left,bottom,right,bottom,C.ink,1.8);
+  if(kind==="bar"){
+    const vals=[.34,.56,.44,.71,.51,.83,.74,.97];
+    for(let i=0;i<vals.length;i++){
+      const bw=ww/13.5,bx=left+(i+.5)*ww/8-bw/2;
+      const bh=vals[i]*hh*(.82+.18*active);
+      rect(bx,bottom-bh,bw,bh,i%2?C.deep:C.paper,col,1.4);
+      hatch(bx+1,bottom-bh+1,bw-2,bh-2,i%2?5:7,C.second,1,i%2?1:-1);
+      if(i%2===0)line(bx+3,bottom-bh+2,bx+3,bottom-2,C.second,1);
+    }
+  }else{
+    const vals=kind==="line"?[.11,.35,.25,.54,.42,.63,.57,.81,.93]:
+      [.26,.40,.36,.29,.48,.57,.45,.68,.59,.80,.73,.91,.79];
+    const pts=vals.map((v,i)=>[left+i*ww/(vals.length-1),bottom-hh*v]);
+    if(kind==="time"){
+      const pts2=vals.map((v,i)=>[left+i*ww/(vals.length-1),bottom-hh*(v*.55+.08*Math.cos(i*.8))]);
+      const area=pts.concat(pts2.slice().reverse());
+      opacity(.8,()=>hatchPoly(area,6,C.weak,.8));
+      poly(pts2,C.weak,1.5,null,false);
+    }
+    poly(pts,col,2.7,null,false);
+    for(const p of pts)circle(...p,3.4,C.paper,col,1.4);
+  }
+}
+function chartSpecimen(kind,label,x,y,w,h,active=1){
+  frame(x,y,w,h,true,C.paper);
+  const lower=y+h-56;
+  line(x+19,lower,x+w-19,lower,C.second,1);
+  diamond(x+w/2,lower,3,C.second);
+  opacity(.61+.39*active,()=>{
+    drawMiniChart(kind,x+30,y+19,w-60,h-91,active);
+  });
+  text(label,x+w/2,y+h-28,28,active>.5?C.ink:C.second,"center",700);
+  if(active>0){
+    opacity(active,()=>{
+      line(x+18,y+10,x+w-18,y+10,C.ink,1.5);
+      diamond(x+w/2,y+10,4,C.ink);
+    });
+  }
+}
+function miniArchive(type,x,y,w,h){
+  const pad=7;
+  clipRect(x,y,w,h,()=>{
+    if(type===0){
+      const sc=Math.min(w/1050,h/505);
+      at(x+w/2,y+h/2,()=>{
+        opacity(.80,()=>c.drawImage(cityBase,-MAP_CX,-MAP_CY));
+        deathMarks();
+        for(const r of [79,158,238])circle(0,0,r,null,C.ink,3,[10,8]);
+        pumpSymbol(0,0,1,1.5);
+      },sc);
+    }else if(type===1){
+      const r=Math.min(w*.211,h*.407);
+      rosePlot(x+w*.267,y+h*.5,r,0,24,false,false,0);
+      rosePlot(x+w*.733,y+h*.5,r,1,24,false,false,0);
+    }else{
+      const sc=Math.min((w-2*pad)/MW,(h-2*pad)/MH);
+      at(x+w/2-MW*sc/2,y+h/2-MH*sc/2,()=>{
+        campaignGeometry({color:false,small:true});
+      },sc);
+    }
+  });
+}
+const TRIPTYCH=[
+  {name:"霍乱地图",year:"1854",author:"斯诺",purpose:"为论点作证"},
+  {name:"玫瑰图",year:"1858",author:"南丁格尔",purpose:"为改革施压"},
+  {name:"行军图",year:"1869",author:"米纳德",purpose:"为历史叙事"}
+];
+function triptych(t,final=false){
+  const titleY=final?161:181;
+  spaced("数据如何开口",960,titleY,final?44:64,12,C.ink,700);
+  flourish(960,final?205:238,200);
+  const y=final?235:282,h=final?326:390;
+  const w=544,gap=33,x0=(1920-(3*w+2*gap))/2;
+  for(let i=0;i<3;i++){
+    const x=x0+i*(w+gap),d=TRIPTYCH[i];
+    frame(x,y,w,h,true,C.paper);
+    text(d.name,x+w/2,y+37,34,C.ink,"center",700);
+    line(x+22,y+67,x+w-22,y+67,C.weak,.9);
+    diamond(x+w/2,y+67,3,C.second);
+    const py=y+77,ph=h-148;
+    miniArchive(i,x+21,py,w-42,ph);
+    line(x+22,y+h-61,x+w-22,y+h-61,C.weak,.9);
+    text(final?d.purpose:d.year+" · "+d.author,x+w/2,y+h-31,28,C.ink,"center",700);
+    if(final){
+      const q=prog(t,S(50)+i*1.35,S(50)+i*1.35+1.2);
+      opacity(q,()=>{
+        line(x+105,y+h-11,x+w-105,y+h-11,C.ink,1.2);
+        diamond(x+105,y+h-11,2.5,C.ink);
+        diamond(x+w-105,y+h-11,2.5,C.ink);
+      });
+    }
+  }
+  if(!final){
+    text("空间证据",399,741,28,C.second);
+    text("面积对比",960,741,28,C.second);
+    text("历史叙事",1521,741,28,C.second);
+    flourish(960,805,270);
+  }
+}
+
+function actOne(t){
+  if(t>=S(6)){
+    triptych(t,false);return;
+  }
+  const entry=event(t,2,1.15),phase3=event(t,3,.95),phase4=event(t,4,1);
+  const titleY=236-47*entry-17*phase4;
+  opacity(1-entry,()=>{
+    text("十九世纪 · 统计图集",960,145,28,C.second,"center",400);
+    flourish(960,184,155);
+  });
+  spaced("数据如何开口",960,titleY,64,15,C.ink,700);
+  if(entry<1){
+    opacity(1-entry,()=>{
+      flourish(960,301,270);
+      curve([490,235],[552,235],[589,212],[643,229],C.weak,1);
+      curve([1430,235],[1368,235],[1331,212],[1277,229],C.weak,1);
+      diamond(485,235,5,C.second);diamond(1435,235,5,C.second);
+    });
+  }
+  if(entry>0&&phase3<1){
+    opacity(1-phase3,()=>{
+      const x=333-(1-entry)*1450,y=247,w=1254,h=79;
+      engravedCard(x,y,w,h);
+      text(AUDIT.playfair.name,x+206,y+41,28,C.ink,"center",700);
+      line(x+387,y+16,x+387,y+h-16,C.weak,1);
+      text(String(AUDIT.playfair.year),x+487,y+41,34,C.ink,"center",700);
+      line(x+582,y+16,x+582,y+h-16,C.weak,1);
+      text(AUDIT.playfair.book,x+848,y+41,28,C.ink);
+      line(x+1108,y+16,x+1108,y+h-16,C.weak,1);
+      text(AUDIT.playfair.city,x+1180,y+41,28,C.ink);
+    });
+  }
+  if(phase3>0){
+    opacity(phase3*(1-phase4),()=>{
+      text("十九世纪上半叶",960,284,28,C.second);
+      flourish(960,324,143);
+    });
+    stamp("创制完善",1480,253-76*phase4,223,73,phase3,C.ink,null,-.075,34);
+  }
+  const y=348+12*entry-105*phase4;
+  const h=337-14*entry-50*phase4;
+  const w=484,x0=174,dx=544;
+  let chartKinds=["line","bar","pie"],titles=["折线图","柱状图","饼图"];
+  if(t>=S(2)&&t<S(3)){
+    chartKinds=["line","bar","time"];titles=["折线图","柱状图","时间序列图"];
+  }
+  if(t>=S(3)){
+    chartKinds=["bar","pie","line"];titles=["柱状图","饼图","折线图"];
+  }
+  for(let i=0;i<3;i++){
+    let a=1;
+    if(t>=S(2)&&t<S(3))a=prog(t,S(2)+.8+i*2.6,S(2)+2.2+i*2.6);
+    chartSpecimen(chartKinds[i],titles[i],x0+dx*i,y,w,h,a);
+  }
+  if(t<S(4)){
+    opacity(1-entry,()=>{
+      flourish(960,767,230);
+      text("统计图形",960,813,28,C.second);
+    });
+    opacity(entry,()=>{
+      line(407,746,1513,746,C.weak,.85);
+      diamond(407,746,4,C.second);diamond(1513,746,4,C.second);
+      text(t<S(3)?"英国进出口贸易":"基本统计图形",960,784,28,C.second);
+    });
+  }else{
+    const items=[["可读性","强"],["传播效率","高"],["信息密度","集中"],["印刷成本","低"]];
+    const show=event(t,5,1.05);
+    const left=mix(633,295,show),ww=654;
+    opacity(phase4,()=>{
+      for(let i=0;i<4;i++){
+        const q=prog(t,S(4)+.28+i*1.16,S(4)+1.1+i*1.16);
+        const yy=586+i*61;
+        opacity(q,()=>{
+          const dy=14*(1-q);
+          diamond(left+15,yy+dy,4,C.second);
+          text(items[i][0],left+49,yy+dy,28,C.ink,"left",700);
+          line(left+219,yy+dy,left+472,yy+dy,C.weak,.8,[2,5]);
+          text(items[i][1],left+550,yy+dy,28,C.ink,"center",700);
+          line(left,yy+27+dy,left+ww,yy+27+dy,C.grain,.9);
+        });
+      }
+    });
+    opacity(show,()=>{
+      line(1000,566,1000,811,C.second,1);
+      rosette(1000,689,12,C.second);
+      text("分析",1208,620,34,C.second,"center",700);
+      arrow(1290,620,1404,620,C.ink,2.2,13);
+      text("说服",1519,620,44,C.ink,"center",700);
+      rule(1135,1605,670,C.weak);
+      text("叙事性 · 价值评判",1370,726,28,C.second);
+      flourish(1370,786,127);
+    });
+  }
+}
+
+function oldTheoryCard(x,y,w,h,t){
+  engravedCard(x,y,w,h);
+  const m=x+w/2;
+  text("旧说",m,y+43,28,C.second,"center",700);
+  rule(x+35,x+w-35,y+73,C.weak);
+  vertical("瘴气说",m,y+123,44,18,C.ink,700);
+  const xx=m,yy=y+316;
+  for(let i=0;i<6;i++){
+    const hh=yy+i*10;
+    curve([xx-80,hh],[xx-45,hh-26],[xx+8,hh+20],[xx+80,hh-7],C.weak,1.1);
+  }
+  line(x+31,y+h-100,x+w-31,y+h-100,C.weak,.9);
+  text("瘴气",m-70,y+h-54,28,C.ink);
+  arrow(m-27,y+h-54,m+25,y+h-54,C.second,1.5,8);
+  text("空气",m+70,y+h-54,28,C.ink);
+  const q=event(t,8,1.5);
+  opacity(q,()=>{
+    line(x+22,y+99,x+22,y+271,C.weak,1,[3,4]);
+    diamond(x+22,y+99,3,C.weak);
+    diamond(x+22,y+271,3,C.weak);
+  });
+}
+function foundationCard(x,y,w,h,t){
+  engravedCard(x,y,w,h);
+  spaced("奠基之作",x+w/2,y+63,44,5,C.ink,700);
+  flourish(x+w/2,y+113,120);
+  const rows=["现代流行病学","信息图形设计","空间数据分析"];
+  const times=[S(15),S(15)+1.1,S(16)];
+  for(let i=0;i<3;i++){
+    const q=prog(t,times[i],times[i]+1.2);
+    const yy=y+172+i*85;
+    opacity(.42+.58*q,()=>{
+      diamond(x+57,yy,5,C.second,false);
+      text(rows[i],x+93,yy,34,C.ink,"left",700,w-122);
+      line(x+49,yy+39,x+w-49,yy+39,C.weak,.85);
+    });
+  }
+  opacity(event(t,17,1.1),()=>{
+    const yy=y+h-104;
+    text("空间聚集",x+w*.30,yy,28,C.second);
+    arrow(x+w*.48,yy,x+w*.63,yy,C.second,1.7,10);
+    text("水源",x+w*.76,yy,28,C.ink,"center",700);
+    flourish(x+w/2,y+h-44,103);
+  });
+}
+function actTwo(t){
+  const shift=event(t,15,1.5);
+  const mapW=mix(1356,1138,shift),mapX0=91,mapY0=218,mapH=598;
+  const q=event(t,8,1.5);
+  const ink=prog(t,S(7),S(9)+1.2);
+  const count0=prog(t,S(10),S(10)+2.5);
+  const count1=prog(t,S(11),S(11)+1.65);
+  const count=Math.floor(435*count0+65*count1);
+  const focus=event(t,12,3.35);
+  const proof=event(t,13,.7);
+  sectionHeading("伦敦 · 苏豪区 1854",t>=S(8)?"约翰·斯诺  1813—1858":"霍乱地图");
+  cityPlate(mapX0,mapY0,mapW,mapH,{
+    count,ink,focus,proof,question:q*(1-event(t,12,1.5)),
+    legend:event(t,10,.7),pumpLabel:event(t,12,1.2),scale:mix(1,.91,shift)
+  });
+  if(shift<1){
+    opacity(1-shift,()=>oldTheoryCard(1488+70*shift,254,326,513,t));
+  }
+  if(shift>0){
+    opacity(shift,()=>{
+      foundationCard(1264+(1-shift)*120,232,559,568,t);
+    });
+  }
+}
+
+function hospitalScene(x,y,w,h,ink,t){
+  frame(x,y,w,h,true,C.paper);
+  clipRect(x+8,y+8,w-16,h-16,()=>{
+    const cx=x+w/2;
+    text("战地医院",cx,y+38,34,C.ink,"center",700);
+    line(x+30,y+67,x+w-30,y+67,C.weak,.9);
+    const sx=w/745,sy=(h-100)/480;
+    save(()=>{
+      c.translate(x+10,y+70);c.scale(sx,sy);
+      opacity(.73+.27*ink,()=>{
+        const leftRoof=[[64,124],[236,41],[592,76],[420,162]];
+        const rightRoof=[[236,41],[271,112],[631,149],[592,76]];
+        const wall=[[64,124],[420,162],[420,237],[64,195]];
+        const end=[[420,162],[592,76],[631,149],[631,221],[420,237]];
+        poly(wall,C.ink,1.6,C.deep);
+        poly(end,C.ink,1.6,C.paper);
+        poly(rightRoof,C.ink,1.6,C.deep);
+        hatchPoly(rightRoof,6,C.second,1,-1);
+        poly(leftRoof,C.ink,2,C.paper);
+        hatchPoly(leftRoof,5,C.second,.9,1);
+        for(let i=0;i<14;i++){
+          const f=(i+.5)/14;
+          const a=lerpPoint(leftRoof[0],leftRoof[3],f);
+          const b=lerpPoint(leftRoof[1],leftRoof[2],f);
+          line(...a,...b,C.weak,.8);
+        }
+        for(let i=0;i<8;i++){
+          const u=(i+.19)/8;
+          const bx=76+i*42.6,by=144+34*u;
+          const window=[[bx,by],[bx+21,by+2],[bx+21,by+35],[bx,by+33]];
+          poly(window,C.second,1,C.paper);
+          line(bx+10.5,by+1,bx+10.5,by+34,C.second,.85);
+          line(bx,by+16,bx+21,by+18,C.second,.8);
+          opacity(.55,()=>hatchPoly(window,6,C.weak,.6));
+        }
+        const door=[[490,155],[536,148],[536,227],[490,230]];
+        poly(door,C.ink,1.5,C.deep);hatchPoly(door,6,C.second,1);
+        line(513,153,513,227,C.ink,1);
+        for(let i=0;i<4;i++){
+          const xx=552+i*17;
+          line(xx,148-i*1.5,xx,208-i*1.1,C.weak,.7);
+        }
+        const chimney=[[264,65],[264,19],[288,22],[288,69]];
+        poly(chimney,C.second,1.1,C.deep);hatchPoly(chimney,5,C.weak,.7);
+        rect(260,16,32,7,C.paper,C.second,1.2);
+        for(let i=0;i<9;i++){
+          const yy=245+i*2.9;
+          line(48+i*5,yy,655-i*9,yy-6,C.weak,.6);
+        }
+        line(48,278,677,278,C.ink,1.2);
+        const roomX=65,roomY=294,roomW=590,roomH=142;
+        rect(roomX,roomY,roomW,roomH,C.paper,C.ink,1.6);
+        rect(roomX+5,roomY+5,roomW-10,roomH-10,null,C.weak,.8);
+        for(let row=0;row<2;row++){
+          for(let j=0;j<9;j++){
+            const bx=roomX+18+j*63,by=roomY+12+row*79;
+            rect(bx,by,41,40,C.deep,C.second,1.15);
+            rect(bx+4,by+4,33,31,C.paper,C.weak,.8);
+            rect(bx+7,by+5,27,9,C.deep,C.second,.7);
+            for(let k=0;k<4;k++)line(bx+8,by+18+k*4,bx+33,by+18+k*4,C.weak,.7);
+            for(const dx of [0,41])for(const dy of [0,40])circle(bx+dx,by+dy,1.6,C.ink);
+          }
+        }
+        line(77,365,645,365,C.weak,.8,[4,5]);
+      });
+    });
+    const tally=prog(t,S(19)+1.1,S(21)-.8);
+    const ty=y+h-38;
+    text("死亡",x+82,ty,22,C.second);
+    for(let i=0;i<Math.floor(tally*47);i++){
+      const xx=x+136+i*11.1+Math.floor(i/5)*5;
+      if(i%5===4)line(xx-43,ty+8,xx,ty-9,C.ink,1.4);
+      else line(xx,ty-9,xx,ty+9,C.ink,1.55);
+    }
+  });
+}
+function roseLegend(x,y,w,h,t){
+  engravedCard(x,y,w,h);
+  text("死因图例",x+w/2,y+42,34,C.ink,"center",700);
+  rule(x+29,x+w-29,y+73,C.weak);
+  const cols=[C.blue,C.wound,C.other];
+  for(let i=0;i<3;i++){
+    const yy=y+116+i*63;
+    const q=prog(t,S(24)+i*.42,S(24)+.75+i*.42);
+    opacity(.5+.5*q,()=>{
+      rect(x+35,yy-15,51,30,cols[i],C.ink,.8);
+      if(i===0)opacity(.3,()=>hatch(x+35,yy-15,51,30,5,C.paper,.9));
+      text(AUDIT.nightingale.causes[i],x+108,yy,28,C.ink,"left",400,w-127);
+    });
+  }
+}
+function areaDemo(x,y,w,h,p){
+  if(p<=0)return;
+  engravedCard(x,y,w,h);
+  text("半径与面积",x+w/2,y+38,28,C.ink,"center",700);
+  line(x+31,y+64,x+w-31,y+64,C.weak,.9);
+  const f=.25,R=100;
+  const yy=y+174;
+  for(let k=0;k<2;k++){
+    const xx=x+w*(k===0?.255:.745);
+    const r=R*(k===0?f:Math.sqrt(f));
+    const a=-PI*.80,b=-PI*.20;
+    save(()=>{
+      c.setLineDash([4,4]);arc(xx,yy,R*.78,a,b,C.weak,.85);
+    });
+    line(xx,yy,xx+Math.cos(a)*R*.78,yy+Math.sin(a)*R*.78,C.weak,.8);
+    line(xx,yy,xx+Math.cos(b)*R*.78,yy+Math.sin(b)*R*.78,C.weak,.8);
+    sector(xx,yy,0,r*ease(p),a,b,C.blue,C.ink,1);
+    circle(xx,yy,2.5,C.ink);
+    text(k===0?"半径":"面积",xx,y+h-35,28,C.ink,"center",700);
+  }
+  arrow(x+w*.44,yy-24,x+w*.56,yy-24,C.second,1.5,8);
+}
+function roseComparison(x,y,w,h,p){
+  if(p<=0)return;
+  engravedCard(x,y,w,h);
+  text("面积检读",x+w/2,y+40,28,C.ink,"center",700);
+  line(x+28,y+68,x+w-28,y+68,C.weak,1);
+  const b=roseSums[0],r=roseSums[1],k=roseSums[2];
+  const total=b+r+k;
+  const xx=x+37,ww=w-74;
+  const yy=y+99;
+  text("传染病",xx,yy,22,C.second,"left");
+  rect(xx,yy+20,ww*b/total*p,25,C.blue);
+  opacity(.25,()=>hatch(xx,yy+20,ww*b/total*p,25,5,C.paper,.9));
+  text("创伤及其他",xx,yy+77,22,C.second,"left");
+  rect(xx,yy+96,ww*r/total*p,25,C.wound);
+  rect(xx+ww*r/total*p,yy+96,ww*k/total*p,25,C.other);
+  line(xx,yy+129,xx+ww,yy+129,C.weak,.8);
+}
+function authorNightingale(x,y,w,h,p){
+  opacity(p,()=>{
+    engravedCard(x,y,w,h);
+    text(AUDIT.nightingale.name,x+w/2,y+48,34,C.ink,"center",700);
+    text(AUDIT.nightingale.life,x+w/2,y+94,28,C.second);
+    flourish(x+w/2,y+134,100);
+    text("皇家统计学会",x+w/2,y+176,28,C.ink);
+    text("首位女性会员",x+w/2,y+215,28,C.ink,"center",700);
+  });
+}
+function actThree(t){
+  const open=event(t,21,1.55);
+  const early=t<S(21);
+  const R=218,cy=491;
+  if(early){
+    sectionHeading("克里米亚战争 · 战地医院","南丁格尔");
+  }else{
+    sectionHeading("玫瑰图 · 1858","南丁格尔");
+    opacity(event(t,22,.85),()=>{
+      text("极坐标区域图 · 鸡冠花图",942,156,28,C.second);
+    });
+  }
+  if(open<1){
+    opacity(1-open,()=>{
+      hospitalScene(93-155*open,221,784,586,.45+.55*event(t,19,4.5),t);
+    });
+  }
+  const secondX=mix(1360,1030,open);
+  const firstX=374;
+  let growth=0;
+  if(t>=S(21)){
+    const d=(t-S(21))/(S(24)-S(21)-.25);
+    growth=24*clamp(d);
+  }
+  const highlight=event(t,25,1.05)*(1-event(t,27,1.1));
+  if(open>0){
+    opacity(open,()=>{
+      text(AUDIT.nightingale.periods[0],firstX,222,22,C.second,"center",700);
+      rosePlot(firstX,cy,R,0,growth,true,true,highlight);
+      text("月度示意",firstX,774,22,C.weak);
+    });
+  }
+  text(AUDIT.nightingale.periods[early?0:1],secondX,222,22,C.second,"center",700);
+  rosePlot(secondX,cy,R,1,early?0:growth,true,true,highlight);
+  const noteX=mix(1360,379,open);
+  text(AUDIT.nightingale.area,noteX,819,28,C.ink,"center",700);
+  if(!early){
+    opacity(open,()=>{
+      line(699,225,699,747,C.grain,1);
+      diamond(699,485,4,C.weak,false);
+      line(1343,217,1343,809,C.weak,.9);
+      diamond(1343,514,4,C.weak);
+    });
+  }
+  if(t>=S(21)&&t<S(24)){
+    opacity(open,()=>{
+      engravedCard(1390,236,424,524);
+      text("极坐标",1602,285,34,C.ink,"center",700);
+      rule(1423,1781,323,C.weak);
+      const cx=1602,yy=479,r=115,a=-PI/2,b=a+PI/6;
+      for(let k=0;k<12;k++){
+        const zz=-PI/2+k*PI/6;
+        line(cx,yy,cx+Math.cos(zz)*r,yy+Math.sin(zz)*r,C.weak,.8);
+      }
+      circle(cx,yy,r,null,C.second,1.1);
+      sector(cx,yy,0,r,a,b,C.deep,C.ink,1.5);
+      save(()=>{sectorPath(cx,yy,0,r,a,b);c.clip();hatch(cx-r,yy-r,r*2,r*2,5,C.second,.85)});
+      circle(cx,yy,3.5,C.ink);
+      text("一月一格",cx,638,28,C.ink,"center",700);
+      text("十二等分",cx,689,28,C.second);
+      flourish(cx,733,96);
+    });
+  }
+  if(t>=S(24)){
+    roseLegend(1390,220,425,301,t);
+    const p25=event(t,25,.85),p27=event(t,27,1.15),p30=event(t,30,.9);
+    if(t<S(25)){
+      engravedCard(1390,548,425,250);
+      text("扇形 · 月份",1602,611,28,C.second);
+      flourish(1602,671,88);
+      text("面积 · 人数",1602,730,28,C.ink,"center",700);
+    }
+    if(p25>0&&p27<1)opacity(1-p27,()=>roseComparison(1390,548,425,250,p25));
+    if(p27>0&&p30<1)opacity(1-p30,()=>areaDemo(1390,548,425,250,p27));
+    if(p30>0)authorNightingale(1390,548,425,250,p30);
+  }
+  if(t>=S(29)){
+    stamp("军事医疗体系改革",1024,799,460,67,event(t,29,.75),C.ink,null,-.025,34);
+  }else if(t>=S(21)){
+    opacity(open,()=>{
+      flourish(1027,797,154);
+    });
+  }
+}
+
+function lineLabel(x,y,str,size=22,align="center"){
+  paperLabel(str,x,y,size,align,C.ink,400,5);
+}
+function campaignLabels(place,t,options={}){
+  const {X,Y}=place;
+  const {small=false,all=false}=options;
+  const first=all?1:event(t,33,.8);
+  const final=all?1:event(t,38,.65);
+  const cities=all?1:event(t,39,1.2);
+  const dates=all?1:event(t,40,1.0);
+  const temp=all?1:prog(t,S(41),S(43)-.6);
+  opacity(first,()=>{
+    line(X(144),Y(117),X(144),Y(84),C.ink,1.15);
+    line(X(144),Y(84),X(235),Y(84),C.ink,1.15);
+    diamond(X(144),Y(117),3,C.ink);
+    paperLabel("42.2 万",X(240),Y(82),small?22:28,"left",C.ink,700);
+  });
+  opacity(final,()=>{
+    line(X(144),Y(312),X(144),Y(350),C.ink,1.2);
+    line(X(144),Y(350),X(210),Y(350),C.ink,1.2);
+    paperLabel("1 万",X(216),Y(350),small?22:28,"left",C.ink,700);
+  });
+  if(!small){
+    const mark=event(t,35,.9);
+    opacity(mark,()=>{
+      circle(X(1542),Y(111),5.8,C.paper,C.ink,2);
+      line(X(1542),Y(104),X(1542),Y(73),C.ink,1);
+      lineLabel(X(1542),Y(57),"莫斯科",28);
+    });
+    opacity(event(t,37,.65),()=>{
+      paperLabel(MM.river,X(503),Y(350),28,"right",C.ink,700,7);
+    });
+  }
+  opacity(cities,()=>{
+    if(!small){
+      const points=[
+        [144,183,"波兰边境",64,267],
+        [1035,133,"斯摩棱斯克",1035,63],
+        [622,294,"别列津纳",720,344]
+      ];
+      for(const [x,y,label,lx,ly] of points){
+        if(y!==294){
+          circle(X(x),Y(y),4.8,C.paper,C.ink,1.8);
+          line(X(x),Y(y-7),X(lx),Y(ly+(ly<y?17:-17)),C.ink,1.1);
+        }else{
+          line(X(652),Y(320),X(690),Y(329),C.ink,1);
+        }
+        lineLabel(X(lx),Y(ly),label,22);
+      }
+      paperLabel("波兰—俄国边境",X(405),Y(48),22,"left",C.second,400);
+      for(const i of [2,4,6,8,10]){
+        const p=OUTWARD[i];
+        circle(X(p[0]),Y(p[1]),2.8,C.ink);
+      }
+    }else{
+      circle(X(1542),Y(111),4.5,C.paper,C.ink,1.4);
+      lineLabel(X(1490),Y(54),"莫斯科",22);
+      lineLabel(X(636),Y(352),"别列津纳河",22);
+    }
+  });
+  opacity(dates,()=>{
+    if(!small){
+      text("撤军日期",X(82),Y(430),22,C.second);
+      text("归抵",X(144),Y(414),22,C.second);
+      text("撤退",X(1542),Y(414),22,C.second);
+    }
+  });
+  if(temp>0){
+    opacity(clamp(temp*9),()=>{
+      paperLabel("0°",X(1582),Y(449),small?22:28,"center",C.ink,700);
+      if(!small)text("列氏温标",X(1630),Y(530),22,C.second);
+    });
+    opacity(clamp((temp-.82)/.18),()=>{
+      paperLabel("−30°",X(82),Y(554),small?22:28,"center",C.ink,700);
+    });
+  }
+}
+function campaignLegend(place,t){
+  const {X,Y}=place;
+  const show=1-event(t,40,.8);
+  opacity(show,()=>{
+    const cy=Y(494);
+    line(X(117),cy-44,X(1585),cy-44,C.weak,.9);
+    line(X(117),cy+72,X(1585),cy+72,C.weak,.9);
+    const x1=X(168),x2=X(575);
+    rect(x1,cy-13,145,31,C.advance,C.second,.7);
+    opacity(.35,()=>hatch(x1,cy-13,145,31,7,C.paper,.8));
+    arrow(x1+8,cy+2,x1+135,cy+2,C.ink,1.4,9);
+    text("去程",x1+196,cy+3,28,C.ink,"left",700);
+    rect(x2,cy-4,145,12,C.retreat);
+    arrow(x2+132,cy+2,x2+9,cy+2,C.paper,1.2,7);
+    text("归程",x2+196,cy+3,28,C.ink,"left",700);
+    line(X(945),cy-27,X(945),cy+47,C.weak,1);
+    text("带宽 ∝ 军队规模",X(1269),cy+3,28,C.ink,"center",700);
+    if(t<S(33)){
+      text("波兰—俄国边境",X(365),Y(371),22,C.second);
+      text("莫斯科",X(1496),Y(371),22,C.second);
+      arrow(X(590),Y(371),X(1377),Y(371),C.weak,1.2,9);
+    }
+  });
+}
+function actFour(t){
+  sectionHeading("1812 俄国战役 · 1869 米纳德",t>=S(32)?"查尔斯·米纳德  1781—1870":"人员持续损失示意图");
+  let go=0,back=0;
+  if(t>=S(33)){
+    if(t<S(34))go=8.3*prog(t,S(33),S(34));
+    else if(t<S(35))go=mix(8.3,10.1,prog(t,S(34),S(35)));
+    else go=mix(10.1,12,prog(t,S(35),S(36)-.25));
+  }
+  if(t>=S(36)&&t<S(37))back=9*prog(t,S(36),S(37));
+  else if(t>=S(37)&&t<S(38))back=9+5*prog(t,S(37),S(38));
+  else if(t>=S(38))back=14+prog(t,S(38),S(38)+1.1);
+  const temp=prog(t,S(41),S(43)-.6);
+  const guide=event(t,34,.65)*(1-event(t,35,1.1));
+  const place=campaignPlate(89,213,1742,609,{
+    outward:go,returning:back,color:true,river:event(t,37,.65),
+    ticks:event(t,40,.9),temp,guide
+  });
+  campaignLegend(place,t);
+  campaignLabels(place,t);
+  if(t>=S(43)){
+    stamp("史诗",1395,273,165,72,event(t,43,.7),C.ink,null,-.08,34);
+  }
+}
+
+function quotationPlate(x,y,w,h,t){
+  engravedCard(x,y,w,h);
+  const notes=event(t,46,1);
+  const change=event(t,47,.8);
+  const top=y+55;
+  const bx=x+w-86;
+  const spacing=mix(13,6,change);
+  vertical("有史以来",bx,top,44,spacing,C.ink,700);
+  vertical("最好的统计图形",bx-83,top,44,spacing,C.ink,700);
+  const qh=6*(44+spacing)+42;
+  line(bx-136,y+32,bx-136,y+qh+21,C.weak,1);
+  diamond(bx-136,y+32,3,C.second);
+  diamond(bx-136,y+qh+21,3,C.second);
+  vertical("爱德华·塔夫特",bx-190,top,28,6,C.ink,700);
+  vertical("《定量信息的视觉显示》",bx-249,top,22,5,C.second);
+  vertical("统计学家",bx-328,top,28,9,C.second);
+  line(bx-367,y+35,bx-367,y+qh+19,C.grain,1);
+  at(bx-420,y+174,()=>{
+    rosette(0,0,23,C.second);
+    line(0,-100,0,-32,C.weak,1);
+    line(0,32,0,100,C.weak,1);
+    diamond(0,-102,3,C.second);
+    diamond(0,102,3,C.second);
+  });
+  const bottom=y+h;
+  if(notes<=0){
+    flourish(x+w/2,bottom-108,112);
+    text("1942—",x+w/2,bottom-55,28,C.second);
+  }else{
+    const ny=bottom-137;
+    opacity(notes,()=>{
+      line(x+28,ny-17,x+w-28,ny-17,C.weak,1);
+      const labels=["数据密度","多变量","静态平面"];
+      for(let i=0;i<3;i++){
+        const p=prog(t,S(46)+i*.65,S(46)+i*.65+.8);
+        const yy=ny+10+i*39;
+        opacity(.3+.7*p,()=>{
+          diamond(x+82,yy,3.5,C.second,false);
+          text(labels[i],x+w/2,yy,28,C.ink,"center",i===0?700:400);
+          diamond(x+w-82,yy,3.5,C.second,false);
+        });
+      }
+    });
+  }
+}
+function actFive(t){
+  const p=event(t,47,1.15);
+  const leftX=92,leftY=137,leftW=1113,leftH=mix(659,501,p);
+  engravedCard(leftX,leftY,leftW,leftH);
+  text("1812 俄国战役",leftX+leftW/2,leftY+46,34,C.ink,"center",700);
+  line(leftX+37,leftY+79,leftX+leftW-37,leftY+79,C.weak,.9);
+  const py=leftY+96,ph=382;
+  const place=campaignPlate(leftX+27,py,leftW-54,ph,{
+    color:false,small:true,outward:12,returning:15,river:1,ticks:1,temp:1
+  });
+  campaignLabels(place,t,{small:true,all:true});
+  opacity(1-p,()=>{
+    flourish(leftX+leftW/2,leftY+533,135);
+    text("查尔斯·米纳德 · 1869",leftX+leftW/2,leftY+589,28,C.second);
+  });
+  quotationPlate(1240,137,585,mix(659,501,p),t);
+  if(t>=S(47)){
+    opacity(p,()=>{
+      const yy=680;
+      rule(105,694,yy,C.weak);
+      rule(1226,1815,yy,C.weak);
+      spaced("优图原则",960,yy,34,7,C.ink,700);
+      const q=event(t,48,1.3);
+      const strings=["最短的时间","最少的笔墨","最小的篇幅"];
+      const xx=[279,635,990];
+      for(let i=0;i<3;i++){
+        const qi=prog(t,S(48)+i*.65,S(48)+i*.65+.8);
+        opacity(.32+.68*qi,()=>{
+          text(strings[i],xx[i],758,34,C.ink,"center",700);
+          if(i<2)diamond((xx[i]+xx[i+1])/2,758,4,C.second);
+        });
+      }
+      opacity(.35+.65*q,()=>arrow(1135,758,1280,758,C.ink,2.2,12));
+      const result=prog(t,S(48)+2.0,S(48)+3.4);
+      opacity(.25+.75*result,()=>{
+        text("最大量的信息",1533,758,44,C.ink,"center",700);
+        line(1340,797,1726,797,C.ink,1.6);
+        line(1350,802,1716,802,C.weak,.7);
+      });
+      opacity(event(t,49,1.1),()=>{
+        for(const x of xx){
+          line(x-90,800,x+90,800,C.second,1);
+          diamond(x,800,3.5,C.second);
+        }
+      });
+    });
+  }
+}
+function actSix(t){
+  triptych(t,true);
+  const a=event(t,51,1.1),b=event(t,52,.9),d=event(t,53,.95),e=event(t,54,.75);
+  opacity(a,()=>{
+    spaced("让证据排队 · 让对比刺眼 · 让悲剧可读",960,618,34,3,C.ink,700);
+    line(222,656,1698,656,C.weak,1);
+    diamond(222,656,4,C.second);
+    diamond(1698,656,4,C.second);
+  });
+  opacity(b,()=>{
+    text("新的椅子、新的房子",960,697,28,C.second);
+  });
+  opacity(d,()=>{
+    text("新的说服方式——让数字获得形状",960,764,44,C.ink,"center",700,1050);
+    flourish(960,822,167);
+  });
+  if(e>0){
+    opacity(e,()=>{
+      engravedCard(1390,716,427,108);
+      text("下一讲：中国 · 洋务运动",1603,769,28,C.ink,"center",700,386);
+      line(1414,802,1789,802,C.weak,.8);
+      arrow(1731,802,1794,802,C.second,1.4,8);
+    });
+    stamp("1854–1869",302,767,308,86,e,C.ink,null,-.07,34);
+  }
+}
+
+const ACT_STARTS=[S(1),S(7),S(19),S(31),S(44),S(50)];
+const ACTS=[actOne,actTwo,actThree,actFour,actFive,actSix];
+const WIPES=[
+  {at:S(6),before:0,after:0,preview:true},
+  {at:S(7),before:0,after:1},
+  {at:S(19),before:1,after:2},
+  {at:S(31),before:2,after:3},
+  {at:S(44),before:3,after:4},
+  {at:S(50),before:4,after:5}
+];
+
+function drawPage(index,t){
+  c.drawImage(paperCanvas,0,0);
+  clipRect(32,24,1856,832,()=>{
+    header(index+1);
+    clipRect(46,108,1828,742,()=>ACTS[index](t));
+  });
+}
+function renderFrame(t){
+  t=Number(t);
+  if(!Number.isFinite(t))t=0;
+  t=clamp(t,0,duration);
+  c=main;
+  c.setTransform(1,0,0,1,0,0);
+  c.globalAlpha=1;
+  c.globalCompositeOperation="source-over";
+  c.setLineDash([]);
+  c.lineWidth=1;
+  c.lineJoin="round";
+  c.lineCap="round";
+  c.clearRect(0,0,W,H);
+  let index=0;
+  for(let i=1;i<ACT_STARTS.length;i++)if(t>=ACT_STARTS[i])index=i;
+  const wipe=WIPES.find(a=>t>=a.at-.86&&t<a.at);
+  if(wipe){
+    drawPage(wipe.before,t);
+    const q=prog(t,wipe.at-.86,wipe.at);
+    const x=mix(31,1889,q);
+    clipRect(31,24,x-31,830,()=>{
+      drawPage(wipe.after,wipe.at);
+    });
+    clipRect(31,24,1858,830,()=>{
+      line(x,27,x,849,C.ink,3);
+      line(x-6,27,x-6,849,C.weak,.8);
+      diamond(x,108,4,C.ink);
+      diamond(x,841,4,C.ink);
+    });
+  }else{
+    drawPage(index,t);
+  }
+  return true;
+}
+
+window.P103={duration,fps:24,width:1920,height:1080,renderFrame};
+window.P103.renderFrame(0);
+</script>
+</body>
+</html>
