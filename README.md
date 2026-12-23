@@ -1,5 +1,7 @@
 # 103 — AI 教学视频生产系统（ARCHITECTURE-v2）
 
+> 2026-12-23 起，新视频按 [视频种子与批产工作流](docs/视频种子与批产工作流.md) 执行：种子按内容选 A 讲稿先行、B 视觉先行或 C 自主导演；B/C 明确高质量视觉委托。种子用已核验的最强模型（如 Astra 6.3、Opus 5.6），审定后批产用 Sol high。工程底座与质量门禁不变。
+
 > 系统约束"不能错什么"，模型自主决定"怎么表现"。权威架构：[`docs/ARCHITECTURE-v2.md`](docs/ARCHITECTURE-v2.md)
 
 2026-10-06 架构转向：废弃"ClaudeAnimationBase+patterns.js 默认动画语言"，改为**自主生成主路径 + 项目级知识增强 + 多 renderer 后端**。转向证据链见 `docs/architecture-pivot-discussion-2026-10-06.md`；上一代 Stage1/2 文档见 `docs/Project103_Stage1_Core_Runtime.md` / `docs/Project103_Stage2_Narration_Timeline.md`。
@@ -23,10 +25,10 @@
 ## 快速开始
 
 ```powershell
-# 生产（默认 OPEN 模式，luna）
+# OPEN 接口示例，非正式种子/批产命令
 python -m pipeline.produce runs/my-topic --topic topic.md --title mytopic
 
-# 项目固定路线
+# 项目固定路线接口示例（正式命令见页首工作流）
 python -m pipeline.produce runs/g7-ep5 --topic topic.md --profile profiles/example.profile.yaml
 
 # 菜单盲测采样（度量菜单税）

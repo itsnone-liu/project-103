@@ -1,5 +1,7 @@
 # Project 103 — Confirmed Guidance
 
+> 2026-12-23 起，新视频按 [视频种子与批产工作流](docs/视频种子与批产工作流.md) 执行：种子按内容选 A 讲稿先行、B 视觉先行或 C 自主导演；B/C 明确高质量视觉委托。种子用已核验的最强模型（如 Astra 6.3、Opus 5.6），审定后批产用 Sol high。工程底座与质量门禁不变。 以下旧阶段记录用于追溯，不约束种子的创作先后。
+
 ## Status
 
 This file indexes the confirmed guidance documents for the project production system.
