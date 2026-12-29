@@ -1,0 +1,121 @@
+﻿段号,阶段,prompt_tokens,completion_tokens,total_tokens
+zsg-3-01,Topic 脚本,4422,22446,26868
+zsg-3-01,Topic 压稿/修稿,10283,51558,61841
+zsg-3-01,Storyboard,0,0,0
+zsg-3-01,Decide 步A,7530,468,7998
+zsg-3-01,Decide 步B,3237,745,3982
+zsg-3-01,Codegen,10244,19280,29524
+zsg-3-01,Codegen 重试,0,0,0
+zsg-3-01,Render/QA 修复,0,0,0
+zsg-3-02,Topic 脚本,4287,32925,37212
+zsg-3-02,Topic 压稿/修稿,6946,34459,41405
+zsg-3-02,Storyboard,0,0,0
+zsg-3-02,Decide 步A,7954,449,8403
+zsg-3-02,Decide 步B,3256,580,3836
+zsg-3-02,Codegen,10687,25362,36049
+zsg-3-02,Codegen 重试,0,0,0
+zsg-3-02,Render/QA 修复,0,0,0
+zsg-3-03,Topic 脚本,5127,20903,26030
+zsg-3-03,Topic 压稿/修稿,6951,15614,22565
+zsg-3-03,Storyboard,0,0,0
+zsg-3-03,Decide 步A,7776,747,8523
+zsg-3-03,Decide 步B,3274,533,3807
+zsg-3-03,Codegen,10527,29551,40078
+zsg-3-03,Codegen 重试,10715,25391,36106
+zsg-3-03,Render/QA 修复,0,0,0
+zsg-3-04,Topic 脚本,5146,15901,21047
+zsg-3-04,Topic 压稿/修稿,10385,53140,63525
+zsg-3-04,Storyboard,0,0,0
+zsg-3-04,Decide 步A,7900,457,8357
+zsg-3-04,Decide 步B,3302,530,3832
+zsg-3-04,Codegen,10679,23616,34295
+zsg-3-04,Codegen 重试,10865,18333,29198
+zsg-3-04,Render/QA 修复,0,0,0
+zsg-3-05,Topic 脚本,4084,16460,20544
+zsg-3-05,Topic 压稿/修稿,6748,16897,23645
+zsg-3-05,Storyboard,0,0,0
+zsg-3-05,Decide 步A,8213,384,8597
+zsg-3-05,Decide 步B,3225,618,3843
+zsg-3-05,Codegen,10928,25735,36663
+zsg-3-05,Codegen 重试,0,0,0
+zsg-3-05,Render/QA 修复,0,0,0
+zsg-4-01,Topic 脚本,4058,14203,18261
+zsg-4-01,Topic 压稿/修稿,6658,13264,19922
+zsg-4-01,Storyboard,0,0,0
+zsg-4-01,Decide 步A,7298,321,7619
+zsg-4-01,Decide 步B,3170,1584,4754
+zsg-4-01,Codegen,9945,25100,35045
+zsg-4-01,Codegen 重试,0,0,0
+zsg-4-01,Render/QA 修复,22468,19659,42127
+zsg-4-02,Topic 脚本,5133,23807,28940
+zsg-4-02,Topic 压稿/修稿,10242,56280,66522
+zsg-4-02,Storyboard,0,0,0
+zsg-4-02,Decide 步A,7336,658,7994
+zsg-4-02,Decide 步B,3266,567,3833
+zsg-4-02,Codegen,10079,22576,32655
+zsg-4-02,Codegen 重试,0,0,0
+zsg-4-02,Render/QA 修复,22590,21358,43948
+zsg-4-03,Topic 脚本,4356,24695,29051
+zsg-4-03,Topic 压稿/修稿,10297,30018,40315
+zsg-4-03,Storyboard,0,0,0
+zsg-4-03,Decide 步A,7596,788,8384
+zsg-4-03,Decide 步B,3259,600,3859
+zsg-4-03,Codegen,10364,17337,27701
+zsg-4-03,Codegen 重试,0,0,0
+zsg-4-03,Render/QA 修复,17597,14734,32331
+zsg-4-04,Topic 脚本,5290,16233,21523
+zsg-4-04,Topic 压稿/修稿,10372,63417,73789
+zsg-4-04,Storyboard,0,0,0
+zsg-4-04,Decide 步A,7799,511,8310
+zsg-4-04,Decide 步B,3268,592,3860
+zsg-4-04,Codegen,10544,14553,25097
+zsg-4-04,Codegen 重试,0,0,0
+zsg-4-04,Render/QA 修复,14456,12394,26850
+zsg-4-05,Topic 脚本,3878,18602,22480
+zsg-4-05,Topic 压稿/修稿,6806,42069,48875
+zsg-4-05,Storyboard,0,0,0
+zsg-4-05,Decide 步A,7967,1990,9957
+zsg-4-05,Decide 步B,4008,880,4888
+zsg-4-05,Codegen,11438,24312,35750
+zsg-4-05,Codegen 重试,0,0,0
+zsg-4-05,Render/QA 修复,0,0,0
+zsg-5-01,Topic 脚本,5332,16165,21497
+zsg-5-01,Topic 压稿/修稿,6760,18177,24937
+zsg-5-01,Storyboard,0,0,0
+zsg-5-01,Decide 步A,7770,477,8247
+zsg-5-01,Decide 步B,3244,476,3720
+zsg-5-01,Codegen,10491,17354,27845
+zsg-5-01,Codegen 重试,0,0,0
+zsg-5-01,Render/QA 修复,14816,12814,27630
+zsg-5-02,Topic 脚本,4237,18663,22900
+zsg-5-02,Topic 压稿/修稿,6772,11564,18336
+zsg-5-02,Storyboard,0,0,0
+zsg-5-02,Decide 步A,8107,550,8657
+zsg-5-02,Decide 步B,3248,584,3832
+zsg-5-02,Codegen,10832,20478,31310
+zsg-5-02,Codegen 重试,0,0,0
+zsg-5-02,Render/QA 修复,19481,16616,36097
+zsg-5-03,Topic 脚本,4082,24909,28991
+zsg-5-03,Topic 压稿/修稿,6838,12426,19264
+zsg-5-03,Storyboard,0,0,0
+zsg-5-03,Decide 步A,7311,694,8005
+zsg-5-03,Decide 步B,3323,627,3950
+zsg-5-03,Codegen,10110,16738,26848
+zsg-5-03,Codegen 重试,10295,28830,39125
+zsg-5-03,Render/QA 修复,18648,15284,33932
+zsg-5-04,Topic 脚本,5136,24061,29197
+zsg-5-04,Topic 压稿/修稿,7045,35192,42237
+zsg-5-04,Storyboard,0,0,0
+zsg-5-04,Decide 步A,8658,600,9258
+zsg-5-04,Decide 步B,3349,766,4115
+zsg-5-04,Codegen,11484,22276,33760
+zsg-5-04,Codegen 重试,23304,45734,69038
+zsg-5-04,Render/QA 修复,20569,18999,39568
+zsg-5-05,Topic 脚本,3769,24722,28491
+zsg-5-05,Topic 压稿/修稿,3328,6333,9661
+zsg-5-05,Storyboard,0,0,0
+zsg-5-05,Decide 步A,7617,428,8045
+zsg-5-05,Decide 步B,3234,678,3912
+zsg-5-05,Codegen,10328,17840,28168
+zsg-5-05,Codegen 重试,0,0,0
+zsg-5-05,Render/QA 修复,0,0,0

@@ -38,7 +38,9 @@ def storyboard_prompt(topic: str, profile: dict) -> list[dict]:
     sentences = nar.get("sentences", "8-12 句")
     duration = nar.get("duration", "约 20-35 秒")
     note = f"\n{nar['note']}" if nar.get("note") else ""
-    return [{"role": "user", "content": f"""你是教学视频编剧。为主题写分镜脚本——只管内容、旁白与数学，不管视觉实现（视觉在后续阶段由设计决策独立完成）。
+    # 身份句可被 profile.narration.identity 覆盖（默认教学编剧=旧课程；film 路线注入导演身份）
+    identity = nar.get("identity") or "你是教学视频编剧。为主题写分镜脚本——只管内容、旁白与数学，不管视觉实现（视觉在后续阶段由设计决策独立完成）。"
+    return [{"role": "user", "content": f"""{identity}
 
 主题/教学内容：
 {topic}
@@ -117,6 +119,7 @@ def codegen_prompt(decision: dict, storyboard: str, timing: dict, profile: dict,
     elif style_pack:
         pack = f"\n## 项目显式视觉风格包：{style_pack}\n此名称本身不是API；请按下方项目视觉规范实现，不要虚构不存在的库。\n"
     visual_context = ""
+    quality = visual.get("quality_standard") or "质量标准：教学清晰第一；帧率 24；1920x1080；旁白句起点即事件锚点；同一 t 渲染结果必须可复现。"
     if include_visual_context:
         visual_context = f"""
 ## 原始教学/视觉 brief（旁白不是视觉分镜）
@@ -153,9 +156,15 @@ total = {timing['total']} 秒
 ## 该栈已知坑（避坑用，不限制设计）
 {_pitfalls(b['pitfall_tags'])}{api_notes}
 
+## 字幕铁律（最高优先级，违反即废）
+- 画布**绝对禁止**绘制任何旁白句子、字幕条、字幕背景、`drawSubtitle` / `caption` / `subtitle` / `footer` 类函数。
+- 不得创建 `sentences` 数组用于画面文字；旁白只存在于 mux 阶段的 `.ass`。
+- 画面底部 `y >= 860` 区域不得出现任何文字或字幕底板；`y >= 930` 只允许纯背景装饰，禁止文字、数字、进度条说明。
+- 旁白时钟数组 `narr_starts` 只用于驱动画面事件，不得把旁白文本画到画布上。
+
 ## 输出要求
 只输出一个代码块，内容为一个完整可运行文件（{ 'index.html（自包含，无网络依赖）' if backend == 'web_2d' else 'scene.py' }），不要解释。
-质量标准：教学清晰第一；帧率 24；1920x1080；旁白句起点即事件锚点；同一 t 渲染结果必须可复现。"""}]
+{quality}"""}]
 
 
 def repair_prompt(decision: dict, code: str, errors: list, frames_note: str) -> list[dict]:

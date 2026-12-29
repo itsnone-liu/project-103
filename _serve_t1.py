@@ -1000,7 +1000,7 @@ td,th{border:1px solid #2a3540;padding:4px 10px;text-align:left}th{color:#8fb}</
 <a href="/glv.html" style="color:#c9a7ff;font-size:16px">▶《设计概论》视频线 · 种子 1 gl-1-01 设计是人类特有的创造性活动（astra 6.3 高推理，308.62 s，教材图 1-1 对证在位）</a><br>
 <a href="/lsv.html" style="color:#a8e6b0;font-size:16px">▶《景观设计基础》B1 十六段批产画廊（绪论＋第 1—3 章；16 段 llmapi sol 高推理，GPU NVENC 硬编码，全部 QA PASS；全课 17/62 含种子）</a> · <a href="/lsv2.html" style="color:#a8e6b0;font-size:16px">B2 十五段（第 4—6 章：原则·地形·植物；15 段 sol 高推理，默认语速，文字探针前置硬门禁；全课 32/62）</a> · <a href="/lsv3.html" style="color:#a8e6b0;font-size:16px">B3 十五段（第 7—9 章：水体·道路·环境设施；15 段 sol 高推理，含种子 ls-7-03 统一重做版；全课 46/62）</a> · <a href="/lsv4.html" style="color:#a8e6b0;font-size:16px">B4 十六段（第 10—12 章：表现形式·方法与程序·案例复盘；全书 62/62 收官）</a> · <a href="/lsv/seed.md" style="color:#a8e6b0">种子 ls-7-03 记录</a><br>
 <a href="/glm4.html" style="color:#c9a7ff;font-size:16px">▶《设计概论》六十一段：B1 九段 M4＋B2 十四段＋B3 十六段＋B4 十二段＋B5 十段已齐（14 M4＋47 sol，全部 QA PASS；另 astra 种子单独审片）</a><br>
-🎧 <a href="/qwen3tts.html" style="color:#fe8">qwen3-tts-flash 百炼试听（Cherry·26s）</a> · 旧课已归档网盘并清理本地（人体工程学/商业空间设计/光与色彩/室内色彩与图案设计/室内空间设计/室内构造与材料学/设计标准与规范/现代设计史/设计制图/移动UI交互设计）</p>
+🎧 <a href="/qwen3tts.html" style="color:#fe8">qwen3-tts-flash 百炼试听（Cherry·26s）</a> · 🧬 <a href="/gnm.html" style="color:#8f8">GNM 角色身份实验（C2 女主 13 角资产板 + 漂移基线）</a> · 旧课已归档网盘并清理本地（人体工程学/商业空间设计/光与色彩/室内色彩与图案设计/室内空间设计/室内构造与材料学/设计标准与规范/现代设计史/设计制图/移动UI交互设计）</p>
 <table>
 <tr><th></th><th>v1 默认推理</th><th>hr 高推理</th></tr>
 <tr><td>时长</td><td>396.7s</td><td>348.6s（更贴近 5min 目标）</td></tr>
@@ -2623,6 +2623,70 @@ FILES["/glm4/audit-b4.md"] = ROOT / "设计概论" / "视频课件_B4十二段_�
 FILES["/glm4/token-b5.md"] = ROOT / "设计概论" / "视频课件_B5十段_token台账-v1.md"
 FILES["/glm4/audit-b5.md"] = ROOT / "设计概论" / "视频课件_B5十段_交付审计-v1.md"
 # ===== GL M4 SAMPLE END =====
+
+
+# ===== GNM IDENTITY LAB GALLERY BEGIN（C2 女主 GNM 身份实验，2026-12-24）=====
+_gnm = ROOT / "gnm"
+FILES["/gnm.html"] = _gnm / "_gallery_gnm.html"
+FILES["/gnm/large_sheet.png"] = _gnm / "large_sheet.png"
+FILES["/gnm/edge_sheet.png"] = _gnm / "edge_sheet.png"
+FILES["/gnm/smoke_shape.png"] = _gnm / "smoke_shape.png"
+FILES["/gnm/drift_report_v2.json"] = _gnm / "drift_report_v2.json"
+FILES["/gnm/gen1_report.json"] = _gnm / "gen1_report.json"
+FILES["/gnm/fitgen_report.json"] = _gnm / "fitgen_report.json"
+for _az in ("+00", "+15", "+30", "+45", "+60", "+75", "+90", "-15", "-30", "-45", "-60", "-75", "-90"):
+    FILES[f"/gnm/large/az{_az}.png"] = _gnm / "large" / f"az{_az}.png"
+    FILES[f"/gnm/edge/az{_az}.png"] = _gnm / "edge" / f"az{_az}.png"
+for _gen in ("az+00", "az+30", "az-30", "az+60", "az-60", "az+90", "azL-30", "azL-60"):
+    FILES[f"/gnm/gen/{_gen}.png"] = _gnm / "gen" / f"{_gen}.png"
+FILES["/gnm/gen2_report.json"] = _gnm / "gen2_report.json"
+for _g2 in ("az+30", "az+30_sw", "az-30", "az-30_sw", "az+60", "az+60_sw",
+            "az+60_v1", "az+60_alt", "az-60", "az-60_sw"):
+    FILES[f"/gnm/gen2/{_g2}.png"] = _gnm / "gen2" / f"{_g2}.png"
+FILES["/gnm/gen3_report.json"] = _gnm / "gen3_report.json"
+for _g3 in ("anchor", "az+30", "az-30"):
+    FILES[f"/gnm/gen3/{_g3}.png"] = _gnm / "gen3" / f"{_g3}.png"
+for _c in ("front", "talk", "up", "down"):
+    FILES[f"/gnm/canon/{_c}.png"] = _gnm / "canon" / f"{_c}.png"
+# ===== 路线B：单 3D 对象烘焙（2026-12-26）=====
+for _az in ("+00", "+15", "+30", "+45", "+60", "+75", "+90", "-15", "-30", "-45", "-60", "-75", "-90"):
+    FILES[f"/gnm/bake1/bake_az{_az}.png"] = _gnm / "bake1" / f"bake_az{_az}.png"
+    FILES[f"/gnm/bake1/big_az{_az}.png"] = _gnm / "bake1" / f"big_az{_az}.png"
+    FILES[f"/gnm/bake2/bake_az{_az}.png"] = _gnm / "bake2" / f"bake_az{_az}.png"
+    FILES[f"/gnm/bake2/big_az{_az}.png"] = _gnm / "bake2" / f"big_az{_az}.png"
+FILES["/gnm/bake1/bake_report.json"] = _gnm / "bake1" / "bake_report.json"
+FILES["/gnm/bake1/bake_texture.npz"] = _gnm / "bake1" / "bake_texture.npz"
+FILES["/gnm/bake2/bake_report.json"] = _gnm / "bake2" / "bake_report.json"
+FILES["/gnm/bake2/bake_texture_tile0.png"] = _gnm / "bake2" / "bake_texture_tile0.png"
+for _p in ("az+00", "az+45", "az-30", "az+60", "az-60",
+           "az+30_sw", "az-30_sw", "az+45_sw", "az+60_sw"):
+    FILES[f"/gnm/bake1_polish/{_p}.png"] = _gnm / "bake1_polish" / f"{_p}.png"
+FILES["/gnm/bake1_polish/polish_final_report.json"] = _gnm / "bake1_polish" / "polish_final_report.json"
+for _az in ("+00", "+15", "+30", "+45", "+60", "+75", "+90", "-15", "-30", "-45", "-60", "-75", "-90"):
+    FILES[f"/gnm/bake1c/big_az{_az}.png"] = _gnm / "bake1c" / f"big_az{_az}.png"
+FILES["/gnm/bake1c/bake_report.json"] = _gnm / "bake1c" / "bake_report.json"
+FILES["/gnm/bake1c/calibration.json"] = _gnm / "bake1c" / "calibration.json"
+for _p in ("az+00", "az+45", "az-30", "az+60", "az-60"):
+    FILES[f"/gnm/bake1_polish2/{_p}.png"] = _gnm / "bake1_polish2" / f"{_p}.png"
+FILES["/gnm/bake1_polish2/warp_report.json"] = _gnm / "bake1_polish2" / "warp_report.json"
+# ----- route C probe (2026-03): GNM render as pose carrier + InstantID identity -----
+for _p in ("stage1_face_only", "lineart_direct", "stage2_qwen_fail",
+           "stage2_lineart", "fullgen_v1", "fullgen_v2", "fullgen_v3_hair",
+           "montage_az45", "fullgen_v4", "fullgen_v5", "fullgen_v5_ct",
+           "color_fix_compare", "color_check_v1", "klein_realizer_KA",
+           "klein_realify_KB"):
+    FILES[f"/gnm/routec_probe/{_p}.png"] = _gnm / "routec_probe" / f"{_p}.png"
+# ----- route A (2026-03): FLUX + GNM true-depth CN + PuLID -----
+for _p in ("routeA_montage", "A5_promptid", "A6_pulid_ref03",
+           "A7_pulid_canon", "A8_facedepth", "depth_az+45",
+           "depth_face_az+45", "fusion_montage", "A12b_fusion_final",
+           "A12_swap", "batch13_montage"):
+    FILES[f"/gnm/routecA/{_p}.png"] = _gnm / "routecA" / f"{_p}.png"
+FILES["/gnm/routecA/batch13_qc.json"] = (
+    Path(r"D:\qjcNetDiskDownload\deepseek-harness\project\820\data\swap")
+    / "routec_batch13" / "batch13_qc.json")
+FILES["/gnm/routecA/routeA_report.json"] = _gnm / "routecA" / "routeA_report.json"
+# ===== GNM IDENTITY LAB GALLERY END =====
 
 
 socketserver.TCPServer.allow_reuse_address = True

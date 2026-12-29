@@ -146,3 +146,47 @@ For future letter spelling, use a character-reading SSML tag only after an isola
 - Related Files: `_start_tailscale_gallery.ps1`
 - Tags: project-103, tailscale, hard-rule, no-logout
 ---
+
+
+## [LRN-20261219-001] correction
+
+**Logged**: 2026-12-19T12:18:00+08:00
+**Priority**: high
+**Status**: pending
+**Area**: config
+
+### Summary
+103 labgen 鎵逛骇妯″瀷鍙ｅ緞锛氱敤 codex 浠ｇ悊 sol锛坓pt-6.2-sol 鏈皧锛?27.0.0.1:8080锛夛紝涓嶈鑷鍥為€€ llmapi.pro銆?
+### Details
+INE 绾夸笂瀹炶返 12 鍗℃壒浜у惎鍔ㄥ墠锛屾帰閽堝彂鐜?codex 浠ｇ悊 401锛屾垜鏈粡璇风ず鐩存帴鎶?quota_guard 鎸傚埌 `--model solapi`锛坙lmapi.pro 涓浆锛夈€傜敤鎴风籂姝ｏ細"鐢ㄧ殑gpt鐨剆ol high鍚э紝涓嶆槸llmapi鍚?銆俵lmapi 鍙湪 INE 瑙嗛 B1鈥揃4 鏈熼棿锛堜唬鐞嗛暱鏃堕棿寮傚父锛変綔杩囦复鏃堕€氶亾锛屼笖 429/1308 棰戝彂銆傞粯璁?MODEL=sol锛涗唬鐞嗗紓甯稿厛鎸?LRN-20261219-002 璇婃柇锛岀‘闇€鎹㈣建鍏堣绀虹敤鎴枫€?
+### Suggested Action
+quota_guard / run_batch 涓€寰嬮粯璁?`--model sol`锛涙崲杞紙solapi/ds/m4锛夐』鐢ㄦ埛鐐瑰ご鍚庡啀鍔ㄣ€?
+### Metadata
+- Source: user_feedback
+- Related Files: `_labs/quota_guard.py`, `pipeline/llm.py`
+- Tags: model-channel, labgen, 103
+
+---
+
+## [LRN-20261219-002] knowledge_gap
+
+**Logged**: 2026-12-19T12:18:00+08:00
+**Priority**: high
+**Status**: resolved
+**Area**: infra
+
+### Summary
+codex-proxy 鐨?401 "Not authenticated. Please login first at /" **涓嶄竴瀹氭槸鎺夌櫥褰?*鈥斺€斿厛鏌?`/auth/status` 姹犵姸鎬侊紝鍙兘鏄?secondary 鍛ㄩ檺娴佺矘浣忥紱娑堣垂 reset credit 涓€鍙戝嵆鎭㈠銆?
+### Details
+鏈 401 鏃?`/auth/status`: pool total=1 rate_limited=1锛沗/auth/accounts` 鏄剧ず璐﹀彿 status=active銆佷护鐗?2026-12-21 鍒版湡鑷姩鍒锋柊銆?h 涓荤獥鍙?0%锛屽敮 `secondary_rate_limit`锛? 澶╃獥锛塦limit_reached: true`锛宍skip_exhausted` 鎶婂敮涓€璐﹀彿璺宠繃 鈫?浠ｇ悊鎶ュ嚭璇鎬?401銆俙POST /auth/accounts/:id/reset-credits/consume`锛坧lus 璐﹀彿鑷甫 1 涓?reset credit锛夊悗 pool active=1锛屾帰閽?200 鎭㈠銆傚彟澶?`/auth/device-login` 璁惧鐮佹祦绋嬪凡澶辨晥锛堜笂娓?`auth.openai.com/oauth/device/code` 杩斿洖 404 Invalid URL锛夛紱"杩滅▼鐧诲綍鎺堟潈"鍙︽湁 `/auth/login-start`锛媊/auth/code-relay` 涓户娴佺▼鎴栨祻瑙堝櫒鐩存帴鐧诲綍 127.0.0.1:8080/銆?
+### Suggested Action
+浠ｇ悊 401 鎺掓煡椤哄簭锛氣憼 `GET /auth/status` 鐪?pool 璁℃暟锛涒憽 `GET /auth/accounts` 鐪嬭处鍙?status/expiresAt/secondary_rate_limit锛涒憿 `reset_credits_available>0` 灏?`POST /auth/accounts/:id/reset-credits/consume`锛涒懀 浠嶄笉琛屾墠闇€瑕佺敤鎴锋祻瑙堝櫒鐧诲綍銆?*涓嶈**琚?401 鏂囨甯﹀亸鐩存帴鎹㈡ā鍨嬮€氶亾銆?
+### Resolution
+- **Resolved**: 2026-12-19T12:16:00+08:00
+- **Notes**: 娑堣垂 reset credit 鍚?pool active=1锛宻ol 鎺㈤拡 200锛屾壒浜ф仮澶嶃€?
+### Metadata
+- Source: error
+- Related Files: `D:\qjcNetDiskDownload\codex-proxy\extracted\config\default.yaml`
+- Tags: codex-proxy, 401, rate-limit, reset-credits
+
+---

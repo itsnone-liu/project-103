@@ -93,3 +93,6 @@ _send_seeds_feishu.py
 **/线上实践/labs/**/sol_regen*.txt
 **/线上实践/labs/**/qa_initial.png
 **/线上实践/labs/**/labgen_result.json
+
+# Agent session workspaces (J-space)
+.jspace/

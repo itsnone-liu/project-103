@@ -248,3 +248,36 @@ Inspect each template and `renderFrame` first; patch the final canvas draw after
 - **纠正 2**：现代设计史/人体工程学/环境心理学为**指定教材**课程，无需自编读本/装配 DOCX；「教材未装配」「教材未成」不是缺口。
 - **教训**：完整度标准以用户口径为准且会演进（本轮一次落账三则）；台账指标（如「有线上实验 5 门」）长期未随明细同步，产生陈旧值——每次口径变更时应重扫全部课程行再更新总览。
 
+
+## [ERR-20261219-001] file-write path typo + force overwrite learning file
+
+**Logged**: 2026-12-19T12:32:00+08:00
+**Priority**: high
+**Status**: resolved
+**Area**: infra
+
+### Summary
+把 `qjcNetDiskDownload` 打成 `qjcNetNetDiskDownload`（本会话第 3 次），write 工具在错拼路径创建了整棵假树；修复转移时 Copy-Item -Force 覆盖了 git 已跟踪的 `.learnings/LEARNINGS.md`（旧 6 条记录）。
+
+### Error
+- 错拼路径: `D:\qjcNetNetDiskDownload\deepseek-harness\project\103\.learnings\LEARNINGS.md`
+- LEARNINGS.md 被覆盖为 2839 B（原文 6 条记录全丢于工作区）
+
+### Context
+写 self-improvement 记录时手滑；随后 Copy-Item -Force 没加 Test-Path 断言（ERRORS/FEATURE 两个文件都加了保护，唯独 LEARNINGS.md 漏了）。
+
+### Suggested Fix
+① qjc 开头的长路径一律从既有输出复制或用变量，不手打；② 对已存在文件的合并写，先 `git show HEAD:<file>` 取底本；③ Copy-Item/写文件前对已存在文件一律 Test-Path 断言，禁止盲 -Force。
+
+### Resolution
+- **Resolved**: 2026-12-19T12:31:00+08:00
+- **Notes**: `git show HEAD:.learnings/LEARNINGS.md` 恢复旧 6 条并追加新 2 条（合并后 8 条 10,608 B）；错拼目录树已删除。
+
+### Metadata
+- Reproducible: yes
+- Pattern-Key: harden.path_typo_qjcnet
+- Recurrence-Count: 3
+- First-Seen: 2026-12-18
+- Last-Seen: 2026-12-19
+
+---
