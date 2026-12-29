@@ -1,0 +1,5 @@
+07:21:00 watcher start: run02 = 6.4 density-crowding
+07:21:00 round 1 launched pid 30132
+08:24:01 round 1 exited: final.mp4=True; err401=False; err502=False
+08:24:01 DONE: final.mp4 present
+08:24:01 watcher exit

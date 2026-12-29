@@ -1,0 +1,20 @@
+{
+    "batch":  "sol-high-run02-6.4-密度与拥挤感",
+    "experiment":  "103 环境心理学 实验四 ②（sol gpt-6.2-sol-high + run01 标准种子包）",
+    "created":  "2026-12-29",
+    "files":  [
+                  {
+                      "name":  "final.mp4",
+                      "bytes":  219834608,
+                      "sha256":  "a189c9db4ec9cd82fea7f44f96e8991985755d4c86cfff0daf79abb19511536b",
+                      "duration_s":  317.52,
+                      "spec":  "1920x1080 25fps h264 High BT.709 / AAC-LC 48kHz stereo 261kb/s"
+                  },
+                  {
+                      "name":  "note.md",
+                      "bytes":  9226,
+                      "sha256":  "45359a298cf4a199d2614ec0694ce38406d7cc602c76cb9b888e9fbf3575731a",
+                      "note":  "制作记录＋方法沿用清单"
+                  }
+              ]
+}

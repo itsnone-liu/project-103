@@ -1,0 +1,20 @@
+﻿{
+    "batch":  "glm53-run01-6.4-密度与拥挤感",
+    "experiment":  "103 环境心理学 实验四 ③（glm-5.3 + run01 标准种子包，与 ② 隔离同题对照）",
+    "created":  "2026-12-29",
+    "files":  [
+                  {
+                      "name":  "final.mp4",
+                      "bytes":  285037650,
+                      "sha256":  "981e323597c8394dc3831ffc62030cf222754ae3fae2cf97c3582f778664cb66",
+                      "duration_s":  317.24,
+                      "spec":  "1920x1080 25fps h264 High BT.709 / AAC-LC 48kHz stereo 264kb/s"
+                  },
+                  {
+                      "name":  "note.md",
+                      "bytes":  10896,
+                      "sha256":  "caa9b41178037bc8229f620dcdc0466c965ed6c504cab7075c79841575ec6144",
+                      "note":  "制作记录＋方法沿用清单（8行）＋质检实测"
+                  }
+              ]
+}

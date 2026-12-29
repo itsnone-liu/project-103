@@ -1,0 +1,9 @@
+11:14:45 watcher start: glm53-run01 = 6.4 density-crowding, glm-5.3 + standard seed kit, isolated
+11:14:46 round 1 launched pid 25032
+11:53:46 round 1 exited: final.mp4=False; err429=True; err401=False; err502=False
+11:53:46 quota death: waiting 20 min for window
+11:57:29 watcher start: glm53-run01 = 6.4 density-crowding, glm-5.3 + standard seed kit, isolated
+11:57:29 round 1 launched pid 6272
+12:36:29 round 1 exited: final.mp4=True; err429=False; err401=False; err502=False
+12:36:29 DONE: final.mp4 present
+12:36:29 watcher exit
