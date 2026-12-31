@@ -1,0 +1,78 @@
+{
+  "container": {
+    "format": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_s": 28.0,
+    "audio_streams": 0,
+    "size_bytes": 22772973,
+    "bit_rate_bps": 6506563,
+    "video_tb_s": 7.8125e-05
+  },
+  "video": {
+    "codec": "h264",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "pix_fmt": "yuv420p",
+    "frames_reported": 700,
+    "profile": "High",
+    "frames_decoded": 700,
+    "seconds_first_last": 28.0,
+    "pts_start": 0.0,
+    "pts_end": 27.96
+  },
+  "cuts": [
+    {
+      "at_expected_frame": 175,
+      "second": 7.0,
+      "strongest_step": [
+        174,
+        175,
+        53.0894
+      ],
+      "at_cut": 53.0894,
+      "detected": true
+    },
+    {
+      "at_expected_frame": 350,
+      "second": 14.0,
+      "strongest_step": [
+        349,
+        350,
+        58.7845
+      ],
+      "at_cut": 58.7845,
+      "detected": true
+    },
+    {
+      "at_expected_frame": 525,
+      "second": 21.0,
+      "strongest_step": [
+        524,
+        525,
+        53.7673
+      ],
+      "at_cut": 53.7673,
+      "detected": true
+    }
+  ],
+  "sample_psnr_db_rgb": {
+    "0": 37.27,
+    "55": 37.11,
+    "92": 37.48,
+    "146": 37.66,
+    "174": 37.72,
+    "175": 38.18,
+    "235": 38.15,
+    "310": 38.06,
+    "350": 40.84,
+    "400": 40.85,
+    "455": 40.59,
+    "524": 40.21,
+    "525": 40.14,
+    "600": 40.02,
+    "672": 40.68,
+    "699": 40.53
+  },
+  "color_range": "yuv420p",
+  "passed": true
+}

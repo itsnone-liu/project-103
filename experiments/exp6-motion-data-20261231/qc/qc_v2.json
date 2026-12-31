@@ -1,0 +1,206 @@
+{
+  "source": {
+    "file": "exp6-kimodo/shot1_walk_seed101.npz",
+    "frames": 210,
+    "fps": 30,
+    "seconds": 7.0,
+    "mean_hip_m": 0.978735,
+    "hip_height_mm_range": 35.0,
+    "forward_m": 4.8384,
+    "speed_mps": 0.6912,
+    "max_joint_step_mm": 110.14,
+    "max_joint_step_frame": 80
+  },
+  "retarget": {
+    "screen_x": "+Z",
+    "screen_y": "Y-up",
+    "depth": "X ordering only",
+    "scale_px_per_m": 367.99079,
+    "ground_y": 979.475,
+    "mean_hip_y": 620.094,
+    "time_mapping": "t=n/25 s; linear interpolation at 30 fps source sample index n*30/25; endpoint frame174 clamps6.96s→sample208.8",
+    "translation_px": 2100.98,
+    "foot_flat_angle_deg": {
+      "L": -18.653,
+      "R": -18.309
+    },
+    "target_start_x": 358.0
+  },
+  "stance_contacts": [
+    {
+      "side": "L",
+      "start": 0,
+      "end": 14,
+      "frames": 15,
+      "stationary_ball_px": 5.565,
+      "ball_drift_mm": 15.12,
+      "z_drift_mm": 11.78,
+      "contact_drift_xy_mm": 15.12,
+      "knee_min_deg": 158.74,
+      "knee_max_deg": 174.55
+    },
+    {
+      "side": "L",
+      "start": 34,
+      "end": 56,
+      "frames": 23,
+      "stationary_ball_px": 2.591,
+      "ball_drift_mm": 7.04,
+      "z_drift_mm": 4.17,
+      "contact_drift_xy_mm": 8.29,
+      "knee_min_deg": 164.57,
+      "knee_max_deg": 175.04
+    },
+    {
+      "side": "L",
+      "start": 76,
+      "end": 99,
+      "frames": 24,
+      "stationary_ball_px": 4.683,
+      "ball_drift_mm": 12.73,
+      "z_drift_mm": 10.84,
+      "contact_drift_xy_mm": 14.59,
+      "knee_min_deg": 161.53,
+      "knee_max_deg": 175.2
+    },
+    {
+      "side": "L",
+      "start": 119,
+      "end": 142,
+      "frames": 24,
+      "stationary_ball_px": 6.474,
+      "ball_drift_mm": 17.59,
+      "z_drift_mm": 15.48,
+      "contact_drift_xy_mm": 20.11,
+      "knee_min_deg": 160.38,
+      "knee_max_deg": 174.67
+    },
+    {
+      "side": "L",
+      "start": 162,
+      "end": 174,
+      "frames": 13,
+      "stationary_ball_px": 3.884,
+      "ball_drift_mm": 10.55,
+      "z_drift_mm": 6.25,
+      "contact_drift_xy_mm": 12.01,
+      "knee_min_deg": 166.78,
+      "knee_max_deg": 175.04
+    },
+    {
+      "side": "R",
+      "start": 14,
+      "end": 36,
+      "frames": 23,
+      "stationary_ball_px": 3.813,
+      "ball_drift_mm": 10.36,
+      "z_drift_mm": 5.67,
+      "contact_drift_xy_mm": 11.24,
+      "knee_min_deg": 163.95,
+      "knee_max_deg": 174.78
+    },
+    {
+      "side": "R",
+      "start": 55,
+      "end": 77,
+      "frames": 23,
+      "stationary_ball_px": 4.021,
+      "ball_drift_mm": 10.93,
+      "z_drift_mm": 5.7,
+      "contact_drift_xy_mm": 11.1,
+      "knee_min_deg": 169.18,
+      "knee_max_deg": 174.91
+    },
+    {
+      "side": "R",
+      "start": 98,
+      "end": 120,
+      "frames": 23,
+      "stationary_ball_px": 3.55,
+      "ball_drift_mm": 9.65,
+      "z_drift_mm": 9.64,
+      "contact_drift_xy_mm": 13.26,
+      "knee_min_deg": 169.29,
+      "knee_max_deg": 174.93
+    },
+    {
+      "side": "R",
+      "start": 140,
+      "end": 163,
+      "frames": 24,
+      "stationary_ball_px": 5.681,
+      "ball_drift_mm": 15.44,
+      "z_drift_mm": 17.73,
+      "contact_drift_xy_mm": 20.5,
+      "knee_min_deg": 167.66,
+      "knee_max_deg": 174.71
+    }
+  ],
+  "stance_ball_drift_mm_range": [
+    7.04,
+    17.59
+  ],
+  "knee_angle_deg": {
+    "min": 112.7,
+    "max": 176.45,
+    "stance_min": 158.74,
+    "stance_max": 175.2,
+    "swing_max": 176.45
+  },
+  "hip_vertical_range": {
+    "world_px": 12.678,
+    "film_px": 14.96,
+    "source_mm": 35.0
+  },
+  "lean_deg": {
+    "min": -4.724,
+    "max": 3.367
+  },
+  "head_pitch_deg": {
+    "min": -7.529,
+    "max": 13.14
+  },
+  "frame_to_frame_1080px": {
+    "L_knee_max_px": 28.779,
+    "L_ankle_max_px": 50.92,
+    "L_toe_max_px": 57.032,
+    "R_knee_max_px": 33.896,
+    "R_ankle_max_px": 48.181,
+    "R_toe_max_px": 53.872,
+    "L_wrist_max_px": 22.185,
+    "R_wrist_max_px": 26.682
+  },
+  "hip_max_step_px": 2.557,
+  "max_joint_step": {
+    "px": 57.03157426904294,
+    "frame": 68,
+    "side": "L",
+    "point": "toe"
+  },
+  "resampled_ball_shift_max_px": 55.15,
+  "envelope_1080px": 57.391,
+  "resampled_any_joint_below_envelope": true,
+  "coverage": {
+    "stage_counts": {
+      "L": {
+        "flat": 82,
+        "push": 17,
+        "swing": 76
+      },
+      "R": {
+        "flat": 76,
+        "push": 17,
+        "swing": 82
+      }
+    },
+    "planted_samples": [
+      99,
+      93
+    ],
+    "shadow_strength": {
+      "toe contact strength": 1.0,
+      "no toe contact strength": 0.28
+    }
+  },
+  "note": "Linear source resampling; X is used only for depth ordering, never as horizontal travel. Last source frame is still in stride: no stop or sit is synthesized."
+}

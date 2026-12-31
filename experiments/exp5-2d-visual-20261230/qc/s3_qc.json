@@ -1,0 +1,581 @@
+{
+  "passed": true,
+  "contact_masks_identical": true,
+  "grade_locked": true,
+  "posture": {
+    "wide_ul": {
+      "passed": true,
+      "legs": {
+        "1": {
+          "world": {
+            "hip": [
+              1351.85,
+              669.44
+            ],
+            "knee": [
+              1247.04,
+              682.84
+            ],
+            "sole": [
+              1254.69,
+              859.57
+            ]
+          },
+          "knee_forward_px": 52.4,
+          "knee_drop_px": 6.7,
+          "sole_y_px": 429,
+          "clearance_px": 37,
+          "passed": true
+        },
+        "-1": {
+          "world": {
+            "hip": [
+              1396.15,
+              669.44
+            ],
+            "knee": [
+              1308.29,
+              695.6
+            ],
+            "sole": [
+              1323.6,
+              873.6
+            ]
+          },
+          "knee_forward_px": 43.93,
+          "knee_drop_px": 13.08,
+          "sole_y_px": 436,
+          "clearance_px": 30,
+          "passed": true
+        }
+      },
+      "floor_y_px": 466,
+      "seat_y_px": 354,
+      "hip_bottom_y_px": 354,
+      "contact_alpha_peak": 175
+    },
+    "wide_ur": {
+      "passed": true,
+      "legs": {
+        "1": {
+          "world": {
+            "hip": [
+              1351.85,
+              669.44
+            ],
+            "knee": [
+              1247.04,
+              682.84
+            ],
+            "sole": [
+              1254.69,
+              859.57
+            ]
+          },
+          "knee_forward_px": 52.4,
+          "knee_drop_px": 6.7,
+          "sole_y_px": 429,
+          "clearance_px": 37,
+          "passed": true
+        },
+        "-1": {
+          "world": {
+            "hip": [
+              1396.15,
+              669.44
+            ],
+            "knee": [
+              1308.29,
+              695.6
+            ],
+            "sole": [
+              1323.6,
+              873.6
+            ]
+          },
+          "knee_forward_px": 43.93,
+          "knee_drop_px": 13.08,
+          "sole_y_px": 436,
+          "clearance_px": 30,
+          "passed": true
+        }
+      },
+      "floor_y_px": 466,
+      "seat_y_px": 354,
+      "hip_bottom_y_px": 354,
+      "contact_alpha_peak": 175
+    },
+    "wide_ll": {
+      "passed": true,
+      "legs": {
+        "1": {
+          "world": {
+            "hip": [
+              1351.85,
+              669.44
+            ],
+            "knee": [
+              1247.04,
+              682.84
+            ],
+            "sole": [
+              1254.69,
+              859.57
+            ]
+          },
+          "knee_forward_px": 52.4,
+          "knee_drop_px": 6.7,
+          "sole_y_px": 428,
+          "clearance_px": 38,
+          "passed": true
+        },
+        "-1": {
+          "world": {
+            "hip": [
+              1396.15,
+              669.44
+            ],
+            "knee": [
+              1308.29,
+              695.6
+            ],
+            "sole": [
+              1323.6,
+              873.6
+            ]
+          },
+          "knee_forward_px": 43.93,
+          "knee_drop_px": 13.08,
+          "sole_y_px": 435,
+          "clearance_px": 31,
+          "passed": true
+        }
+      },
+      "floor_y_px": 466,
+      "seat_y_px": 354,
+      "hip_bottom_y_px": 354,
+      "contact_alpha_peak": 175
+    },
+    "wide_flat": {
+      "passed": true,
+      "legs": {
+        "1": {
+          "world": {
+            "hip": [
+              1351.85,
+              669.44
+            ],
+            "knee": [
+              1247.04,
+              682.84
+            ],
+            "sole": [
+              1254.69,
+              859.57
+            ]
+          },
+          "knee_forward_px": 52.4,
+          "knee_drop_px": 6.7,
+          "sole_y_px": 428,
+          "clearance_px": 38,
+          "passed": true
+        },
+        "-1": {
+          "world": {
+            "hip": [
+              1396.15,
+              669.44
+            ],
+            "knee": [
+              1308.29,
+              695.6
+            ],
+            "sole": [
+              1323.6,
+              873.6
+            ]
+          },
+          "knee_forward_px": 43.93,
+          "knee_drop_px": 13.08,
+          "sole_y_px": 435,
+          "clearance_px": 31,
+          "passed": true
+        }
+      },
+      "floor_y_px": 466,
+      "seat_y_px": 354,
+      "hip_bottom_y_px": 354,
+      "contact_alpha_peak": 175
+    },
+    "full": {
+      "passed": true,
+      "legs": {
+        "1": {
+          "world": {
+            "hip": [
+              1351.85,
+              669.44
+            ],
+            "knee": [
+              1247.04,
+              682.84
+            ],
+            "sole": [
+              1254.69,
+              859.57
+            ]
+          },
+          "knee_forward_px": 66.03,
+          "knee_drop_px": 8.44,
+          "sole_y_px": 436,
+          "clearance_px": 47,
+          "passed": true
+        },
+        "-1": {
+          "world": {
+            "hip": [
+              1396.15,
+              669.44
+            ],
+            "knee": [
+              1308.29,
+              695.6
+            ],
+            "sole": [
+              1323.6,
+              873.6
+            ]
+          },
+          "knee_forward_px": 55.35,
+          "knee_drop_px": 16.48,
+          "sole_y_px": 444,
+          "clearance_px": 39,
+          "passed": true
+        }
+      },
+      "floor_y_px": 483,
+      "seat_y_px": 342,
+      "hip_bottom_y_px": 342,
+      "contact_alpha_peak": 175
+    },
+    "export": {
+      "passed": true,
+      "legs": {
+        "1": {
+          "world": {
+            "hip": [
+              1351.85,
+              669.44
+            ],
+            "knee": [
+              1247.04,
+              682.84
+            ],
+            "sole": [
+              1254.69,
+              859.57
+            ]
+          },
+          "knee_forward_px": 104.81,
+          "knee_drop_px": 13.4,
+          "sole_y_px": 859,
+          "clearance_px": 74,
+          "passed": true
+        },
+        "-1": {
+          "world": {
+            "hip": [
+              1396.15,
+              669.44
+            ],
+            "knee": [
+              1308.29,
+              695.6
+            ],
+            "sole": [
+              1323.6,
+              873.6
+            ]
+          },
+          "knee_forward_px": 87.86,
+          "knee_drop_px": 26.16,
+          "sole_y_px": 873,
+          "clearance_px": 60,
+          "passed": true
+        }
+      },
+      "floor_y_px": 933,
+      "seat_y_px": 709,
+      "hip_bottom_y_px": 710,
+      "contact_alpha_peak": 175
+    }
+  },
+  "board_sizes": {
+    "light": [
+      1920,
+      1080
+    ],
+    "shot": [
+      1920,
+      1080
+    ],
+    "depth": [
+      1920,
+      360
+    ],
+    "atmosphere": [
+      1920,
+      360
+    ]
+  },
+  "shadow": {
+    "ul": {
+      "passed": true,
+      "counts": {
+        "stage": 49,
+        "bench": 25,
+        "far": 62,
+        "lake": 88,
+        "frame": 171,
+        "reader": 68,
+        "protagonist": 64
+      },
+      "sign": [
+        1,
+        1
+      ],
+      "mismatches": 0,
+      "exposed_shadow_centroid_px": [
+        31.56,
+        31.57
+      ],
+      "component_shadow_shift_px": {
+        "bench": [
+          5.667,
+          5.67
+        ],
+        "leaf": [
+          5.332,
+          5.334
+        ],
+        "protagonist": [
+          2.668,
+          2.667
+        ]
+      },
+      "opacity": 0.36,
+      "paper_gain": [
+        1.045,
+        1.012,
+        0.953
+      ],
+      "ink": [
+        37,
+        47,
+        79
+      ]
+    },
+    "ur": {
+      "passed": true,
+      "counts": {
+        "stage": 49,
+        "bench": 25,
+        "far": 62,
+        "lake": 88,
+        "frame": 171,
+        "reader": 68,
+        "protagonist": 64
+      },
+      "sign": [
+        -1,
+        1
+      ],
+      "mismatches": 0,
+      "exposed_shadow_centroid_px": [
+        -31.56,
+        31.57
+      ],
+      "component_shadow_shift_px": {
+        "bench": [
+          -5.667,
+          5.67
+        ],
+        "leaf": [
+          -5.334,
+          5.334
+        ],
+        "protagonist": [
+          -2.666,
+          2.667
+        ]
+      },
+      "opacity": 0.36,
+      "paper_gain": [
+        1.045,
+        1.012,
+        0.953
+      ],
+      "ink": [
+        37,
+        47,
+        79
+      ]
+    },
+    "ll": {
+      "passed": true,
+      "counts": {
+        "stage": 49,
+        "bench": 25,
+        "far": 62,
+        "lake": 88,
+        "frame": 171,
+        "reader": 68,
+        "protagonist": 64
+      },
+      "sign": [
+        1,
+        -1
+      ],
+      "mismatches": 0,
+      "exposed_shadow_centroid_px": [
+        31.56,
+        -31.57
+      ],
+      "component_shadow_shift_px": {
+        "bench": [
+          5.667,
+          -5.664
+        ],
+        "leaf": [
+          5.332,
+          -5.332
+        ],
+        "protagonist": [
+          2.668,
+          -2.666
+        ]
+      },
+      "opacity": 0.36,
+      "paper_gain": [
+        1.045,
+        1.012,
+        0.953
+      ],
+      "ink": [
+        37,
+        47,
+        79
+      ]
+    },
+    "flat": {
+      "passed": true,
+      "counts": {
+        "stage": 49,
+        "bench": 25,
+        "far": 62,
+        "lake": 88,
+        "frame": 171,
+        "reader": 68,
+        "protagonist": 64
+      },
+      "sign": [
+        0,
+        0
+      ],
+      "mismatches": 0,
+      "exposed_shadow_centroid_px": null,
+      "component_shadow_shift_px": {
+        "bench": [
+          0,
+          0
+        ],
+        "leaf": [
+          0,
+          0
+        ],
+        "protagonist": [
+          0,
+          0
+        ]
+      },
+      "opacity": 0.0,
+      "paper_gain": [
+        1.045,
+        1.012,
+        0.953
+      ],
+      "ink": [
+        37,
+        47,
+        79
+      ]
+    }
+  },
+  "passes": {
+    "passed": true,
+    "alpha_bins": [
+      "0",
+      "1..254",
+      "255"
+    ],
+    "pixels": {
+      "bg": [
+        0,
+        0,
+        2073600
+      ],
+      "char": [
+        1871576,
+        53100,
+        148924
+      ],
+      "fx": [
+        287866,
+        1785734,
+        0
+      ],
+      "composite": [
+        0,
+        0,
+        2073600
+      ]
+    },
+    "max_recomposition_error": 0
+  },
+  "depth": {
+    "passed": true,
+    "requested_px": [
+      0,
+      8,
+      20
+    ],
+    "edge_sigma_px": {
+      "far": [
+        0.0,
+        8.01,
+        20.009
+      ],
+      "lake": [
+        0.0,
+        3.361,
+        8.39
+      ],
+      "stage": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "people": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frame": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "char_rgba_unchanged": true
+  }
+}
