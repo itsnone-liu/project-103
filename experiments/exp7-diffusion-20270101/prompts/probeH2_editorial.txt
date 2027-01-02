@@ -1,0 +1,16 @@
+subject_definitions:
+<Subject 1> is a 26-year-old adult woman in a flat editorial illustration world: shoulder-length chestnut-brown hair tucked behind her ears, calm mature simplified face, mustard-yellow knitted cardigan over a cream blouse, long dark-teal skirt, brown leather tote bag on her right shoulder, dark brown flat shoes; simplified confident shapes with adult proportions, readable and dignified.
+<Subject 2> is a quiet park plaza in a flat editorial illustration world: three wooden benches in a row facing the camera (frontal view), occupied by eight simplified adults sitting close together shoulder-to-shoulder with bags on their laps, in muted flat colors (rust red, sage green, gray cardigan, navy hoodie, dusty rose, olive shirt, beige shawl, denim jacket). One single empty seat remains: a gap between a woman in a dusty-rose cardigan and a man in an olive shirt, near the right end of the row. Simplified trees, high grass, warm late-afternoon light.
+
+summary:
+Part A of a teaching short about crowding: the woman walks along the front of the crowded benches scanning for a seat and stops in front of the only remaining gap.
+
+retention_analysis:
+<Subject 1> (appears throughout): fully_preserved - keep her hairstyle, mustard-yellow cardigan, cream blouse, dark-teal skirt, brown tote and dark brown shoes identical in every frame; no face drift, no change of clothing.
+<Subject 2> (appears throughout): fully_preserved - keep the benches, the eight seated people, their positions and colors, and the single gap consistent in every frame; seated people do not move significantly.
+
+detailed_description:
+High-end editorial illustration in the style of quality newspaper artwork and explainer videos: flat color fields built from simplified confident shapes, limited muted palette (warm ochre, sage green, slate blue, cream, terracotta), subtle paper-grain print texture, minimal restrained linework, calm professional tone suitable for adult education; figures simplified but anatomically readable with adult proportions and dignified posture; no gradients, no glow, no photorealism, no 3D rendering, no cute cartoon exaggeration, no chibi, no camera shake. Setting: a quiet park plaza with three wooden benches in a row facing the camera, eight adults of mixed ages sitting close together with bags on their laps in muted flat colors, one single empty seat between the dusty-rose woman and the olive-shirt man near the right end, simplified trees and high grass, warm late-afternoon light. Camera: static frontal wide shot, no camera movement, no zoom. Action: the woman is already mid-stride walking rightward when the shot begins at the left edge of the frame; she keeps walking at a relaxed pace with clear forward progress along the front of the benches, her head turning as she scans the crowded occupied seats, covering more than half of the frame width from left to right; only in the final seconds does she slow down and stop, standing still in front of the single empty gap between the two seated people. The seated people keep still and do not react.
+
+overall_soundscape: quiet park ambience, soft footsteps, faint murmur of people, distant birds.
+non_diegetic_music: none.

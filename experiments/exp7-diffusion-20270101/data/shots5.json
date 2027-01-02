@@ -1,0 +1,7 @@
+{
+  "stage": "probe3-ghibli",
+  "shots": [
+    {"id": "F1r", "kind": "t2v", "prompt_file": "prompts/probeF1r_yui.txt", "duration": 5, "steps": 4},
+    {"id": "F2r", "kind": "t2v", "prompt_file": "prompts/probeF2r_momo.txt", "duration": 5, "steps": 4}
+  ]
+}

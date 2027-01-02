@@ -1,0 +1,17 @@
+{
+  "note": "探针 E：ref2va + AI 设定图参考（域 B）。Picture 1=正面全身 2=侧面行走 3=表情特写 4=背面。",
+  "stage": "probe2",
+  "shots": [
+    {
+      "id": "probeE",
+      "kind": "ref2va",
+      "images": ["assets/ai_front_full.png", "assets/ai_side_walk1.png", "assets/ai_face_calm.png", "assets/ai_back_top.png"],
+      "prompt_file": "prompts/probeE_ref2va_ai_S1.txt",
+      "duration": 5,
+      "steps": 4,
+      "megapixels": 1,
+      "repeats": 2,
+      "tag": "probeE_ref2va_ai"
+    }
+  ]
+}

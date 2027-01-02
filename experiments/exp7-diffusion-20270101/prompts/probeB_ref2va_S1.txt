@@ -1,0 +1,17 @@
+subject_definitions:
+<Subject 1> is the young woman in the yellow hooded jacket defined by <Picture 1> (full-body cut-paper character, front view). Preserve her exact facial features, shoulder-length brown hair, yellow hooded jacket, dark trousers, white sneakers, dark red backpack with two shoulder straps, body proportions and overall appearance as the identity reference.
+<Subject 2> is the lakeside park scene defined by <Picture 2> (cut-paper collage background with a bench, a seated reader in a red sweater, trees, a lake and distant hills): the same paper-cut world, the same palette, the same paper texture and the same soft even lighting.
+
+summary:
+[reference generation] S1 of a cut-paper animated short: the woman in the yellow jacket walks slowly from the left side of the frame toward the bench at the right with small hesitant steps, then slows down and stops beside the empty seat.
+
+retention_analysis:
+<Subject 1> (appears throughout): fully_preserved - preserve the facial identity, hairstyle, clothing and body proportions from <Picture 1> at every moment. No face drift, no distortion, no change of clothing.
+<Subject 2> (appears throughout): fully_preserved - keep the paper-cut scene, the palette, the paper texture and the lighting consistent with <Picture 2>.
+
+detailed_description:
+Layered cut-paper collage animation, flat color planes with soft paper grain, subtle offset drop shadows between paper layers, hand-cut edges, no photorealism, no 3D rendering, no camera shake. Setting: lakeside park with a bench at the right side of the frame, a seated reader in a red sweater on the bench, trees, a lake and distant hills, soft even light. Camera: static wide shot, no camera movement, no zoom. The woman in the yellow jacket stands at the left side of the frame facing right in profile, pauses for a moment, then walks slowly toward the bench with small hesitant steps, her arms swinging naturally at her sides in opposition to her legs, her head slightly lowered, then she slows down and stops beside the empty seat at the left end of the bench and stands still. The seated reader keeps reading and does not move or look up.
+
+overall_soundscape: Quiet park ambience, soft footsteps on grass, faint paper rustle.
+
+non_diegetic_music: none

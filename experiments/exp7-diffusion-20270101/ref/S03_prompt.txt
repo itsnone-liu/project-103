@@ -1,0 +1,9 @@
+Generate one continuous shot of an adult-education course video about density and crowding, in the exact art style of the attached reference images: same flat vector illustration style, same warm paper-sand palette with deep-teal accents, same big-headed rounded simplified figures with dot eyes, same prop design (arched window, door sign plate, numbered printer plates, counter, floor), same soft warm lighting and paper-grain texture. Same campus print room, same characters as in the references.
+MOTION (follow strictly):
+- Camera: framing completely fixed for the entire clip - no zoom, no pan, no reframing; the window, ceiling, counter and door positions never move; no object ever enters or leaves the frame except the figures explicitly described below.
+- One single continuous take: no cuts, no scene changes, no teleporting, no backward jumps; smooth natural motion between consecutive frames.
+- Cast: keep the same set of people for the whole clip; nobody appears, disappears or changes clothes.
+- Beat: the student stands still in the middle of the print room facing the room; she slowly turns her head left and right as she scans the printers, the queue and the counter, visibly thinking.
+- Contact discipline: she stays in place the whole time; only her head and eyes move; the five queuing students stand still.
+- Cast: exactly six people for the whole clip.
+All plates and signs stay blank flat rectangles; no readable text anywhere in the frame.

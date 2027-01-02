@@ -1,0 +1,13 @@
+{
+ "stage": "sol-replace-pilot",
+ "shots": [
+  {
+   "id": "RS01v5",
+   "kind": "t2v",
+   "prompt_file": "prompts/p5_S01_enter_see_queue.txt",
+   "duration": 6.8,
+   "steps": 4,
+   "megapixels": 2.07
+  }
+ ]
+}

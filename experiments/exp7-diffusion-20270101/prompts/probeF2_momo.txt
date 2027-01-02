@@ -1,0 +1,16 @@
+subject_definitions:
+<Subject 1> is a 17-year-old girl in a hand-drawn Ghibli-style animated world: chin-length brown bob hair with a small red hairpin above her left ear, big round sparkling dark-brown eyes, light freckles, rosy cheeks, oversized mustard cardigan, denim overall shorts, canvas backpack with a small fox charm keychain, white socks, red sneakers. Cute, lively presence.
+<Subject 2> is a quiet lakeside park in late afternoon painted in soft watercolor: a weathered wooden bench at the right side of the frame, an old man in a tweed cap reading a newspaper, swaying grass, a calm lake with a small sailboat, rolling green hills, cumulus clouds, warm golden light.
+
+summary:
+S1 of a hand-drawn Ghibli-style animated short: the girl walks from the left side of the frame toward the bench with light bouncy steps, then slows down and stops beside the empty seat.
+
+retention_analysis:
+<Subject 1> (appears throughout): fully_preserved - keep her bob hair, red hairpin, freckles, mustard cardigan, denim overalls, canvas backpack with fox charm, white socks and red sneakers identical in every frame; no face drift, no change of clothing.
+<Subject 2> (appears throughout): fully_preserved - keep the lakeside park scene and palette consistent; the old man stays seated and keeps reading.
+
+detailed_description:
+Hand-drawn Japanese animation in the style of a classic Studio Ghibli film: soft watercolor-painted backgrounds, warm late-afternoon daylight, gentle hand-drawn linework, painterly cel shading, subtle ambient motion with drifting clouds and swaying grass, no photorealism, no 3D rendering, no CGI, no camera shake. Setting: quiet lakeside park in late afternoon with a weathered wooden bench at the right, an old man in a tweed cap reading a newspaper, swaying grass, a calm lake, rolling hills, warm golden light. Camera: static wide shot, no camera movement, no zoom. The girl stands at the left side of the frame facing right in profile, pauses a beat, then walks toward the bench with light quick steps and a springy stride, her arms swinging naturally, the fox charm on her backpack swinging slightly, then she slows down and stops beside the empty seat at the left end of the bench and stands still, shifting her weight. The old man keeps reading and does not look up.
+
+overall_soundscape: quiet park ambience, light quick footsteps on grass, faint lake water lapping, distant birds.
+non_diegetic_music: none.

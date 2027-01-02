@@ -1,0 +1,16 @@
+subject_definitions:
+<Subject 1> is a 19-year-old young woman in a hand-drawn Ghibli-style animated world: long straight black hair with soft wispy bangs, delicate gentle face, calm hazel eyes, fair skin, cream knit sweater, navy pleated midi skirt, brown leather satchel worn across her body, dark knee socks, brown loafers. Quiet, graceful presence.
+<Subject 2> is a quiet lakeside park in late afternoon painted in soft watercolor: a weathered wooden bench at the right side of the frame, an old man in a tweed cap reading a newspaper, swaying grass, a calm lake with a small sailboat, rolling green hills, cumulus clouds, warm golden light.
+
+summary:
+S1 of a hand-drawn Ghibli-style animated short: the woman walks from the far left edge of the frame all the way across the grass to the bench, covering most of the frame width, and stops beside the empty seat at the very end.
+
+retention_analysis:
+<Subject 1> (appears throughout): fully_preserved - keep her hairstyle, face, cream sweater, navy pleated skirt, brown satchel, dark knee socks and brown loafers identical in every frame; no face drift, no change of clothing.
+<Subject 2> (appears throughout): fully_preserved - keep the lakeside park scene and palette consistent; the old man stays seated and keeps reading.
+
+detailed_description:
+Hand-drawn Japanese animation in the style of a classic Studio Ghibli film: soft watercolor-painted backgrounds, warm late-afternoon daylight, gentle hand-drawn linework, painterly cel shading, subtle ambient motion with drifting clouds and swaying grass, no photorealism, no 3D rendering, no CGI, no camera shake. Setting: quiet lakeside park in late afternoon with a weathered wooden bench at the right, an old man in a tweed cap reading a newspaper, swaying grass, a calm lake, rolling hills, warm golden light. Camera: static wide shot, no camera movement, no zoom. Action: the woman is already mid-stride walking rightward when the shot begins at the far left edge of the frame; she keeps walking at an even relaxed pace with clear forward progress, her arms swinging naturally in opposition to her legs, crossing more than half of the frame width from left to right, and only in the final second does she slow and stop beside the empty seat at the left end of the bench. The old man keeps reading and does not look up.
+
+overall_soundscape: quiet park ambience, soft footsteps on grass, faint lake water lapping, distant birds.
+non_diegetic_music: none.

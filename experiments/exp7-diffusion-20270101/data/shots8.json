@@ -1,0 +1,6 @@
+{
+  "stage": "probe5b-H2r",
+  "shots": [
+    {"id": "H2r", "kind": "t2v", "prompt_file": "prompts/probeH2r_editorial.txt", "duration": 10, "steps": 4}
+  ]
+}

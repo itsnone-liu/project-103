@@ -1,0 +1,9 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Layered cut-paper collage animation, flat color planes with soft paper grain, subtle offset drop shadows between paper layers, hand-cut edges, no photorealism, no 3D rendering, no camera shake. The young woman in the yellow hooded jacket shown in <Picture 1> remains in the same lakeside park scene with the bench, the seated reader in the red sweater, the trees, the lake and the distant hills, preserving her face, shoulder-length brown hair, yellow hooded jacket, dark trousers, white sneakers, dark red backpack with two shoulder straps, body proportions, position and the surrounding paper-cut environment. She stands at the left side of the frame, facing right in profile. At the beginning of the shot she pauses for a moment, then walks slowly toward the bench with small, hesitant steps, her arms swinging naturally at her sides in opposition to her legs, her head slightly lowered. She slows down as she reaches the left end of the bench and comes to a stop, standing still beside the empty seat. The seated reader keeps reading and does not move or look up.
+
+The camera stays static in a wide shot with no camera movement and no zoom. The paper layers keep their flat cut-paper look throughout, the lighting stays soft and even, and the offset drop shadows between layers stay consistent. The action develops naturally from the exact first-frame state without a cut or abrupt transition.
+
+overall_soundscape: Quiet park ambience, soft footsteps on grass, faint paper rustle.
+
+non_diegetic_music: none

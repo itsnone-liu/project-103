@@ -1,0 +1,20 @@
+subject_definitions:
+<Subject 1> is the young woman defined by <Picture 1> (full-body front view): shoulder-length brown hair, round friendly face, yellow hooded jacket, dark red backpack with two shoulder straps, dark trousers, white sneakers. Preserve her exact facial features, hairstyle, clothing, body proportions and overall cut-paper appearance as the identity reference.
+<Subject 2> is the same woman's walking pose defined by <Picture 2> (full-body side profile facing right, mid-stride): use it as the pose and silhouette reference for her walk.
+<Subject 3> is her face in detail defined by <Picture 3> (calm-expression close-up): keep this facial structure at every distance.
+<Subject 4> is her back view defined by <Picture 4> (upper body from behind): yellow jacket back, dark red backpack with two shoulder straps, brown hair.
+
+summary:
+[reference generation] S1 of a cut-paper animated short: the woman walks slowly from the left side of the frame toward the bench at the right with small hesitant steps, then slows down and stops beside the empty seat.
+
+retention_analysis:
+<Subject 1> (appears throughout): fully_preserved - preserve the facial identity, hairstyle, clothing and body proportions from <Picture 1> at every moment. No face drift, no distortion, no change of clothing.
+<Subject 2> (appears throughout): fully_preserved - keep the walking silhouette and stride shape consistent with <Picture 2>.
+<Subject 3> (appears throughout): fully_preserved - the face at any distance matches <Picture 3>.
+<Subject 4> (appears whenever her back is visible): fully_preserved - the back of her jacket and her backpack match <Picture 4>.
+
+detailed_description:
+Layered cut-paper collage animation, flat color planes with soft paper grain, subtle offset drop shadows between paper layers, hand-cut edges, no photorealism, no 3D rendering, no camera shake. Setting: lakeside paper-cut park with a wooden bench at the right side of the frame, a seated reader in a red sweater reading a book, layered paper trees, a calm lake with a small sailboat, distant paper hills, a pale paper sun, soft even light. Camera: static wide shot, no camera movement, no zoom. The woman stands at the left side of the frame facing right in profile, pauses for a moment, then walks slowly toward the bench with small hesitant steps, her arms swinging naturally at her sides in opposition to her legs, her head slightly lowered, then she slows down and stops beside the empty seat at the left end of the bench and stands still. The seated reader keeps reading and does not move or look up.
+
+overall_soundscape: quiet park ambience, soft footsteps on grass, faint paper rustle.
+non_diegetic_music: none.

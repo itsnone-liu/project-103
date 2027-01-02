@@ -1,0 +1,39 @@
+{
+  "note": "探针轮，全部域 A（代码渲染域）。v2 图硬编码 Pika Flex 4 步，仅探方向；出片档需 6–8 步栈。repeats=2 对应 BL-108 抽两版择优。",
+  "stage": "probe",
+  "shots": [
+    {
+      "id": "probeA",
+      "kind": "i2v",
+      "images": ["assets/ff_s1_start.png"],
+      "prompt_file": "prompts/probeA_i2v_S1.txt",
+      "duration": 5,
+      "steps": 4,
+      "megapixels": 0.4,
+      "repeats": 2,
+      "tag": "probeA_i2v"
+    },
+    {
+      "id": "probeB",
+      "kind": "ref2va",
+      "images": ["assets/ref_protagonist_front_full.png", "assets/ref_scene_plate.png"],
+      "prompt_file": "prompts/probeB_ref2va_S1.txt",
+      "duration": 5,
+      "steps": 4,
+      "megapixels": 1,
+      "repeats": 2,
+      "tag": "probeB_ref2va"
+    },
+    {
+      "id": "probeC",
+      "kind": "fl2v",
+      "images": ["assets/ff_s1_start.png", "assets/ff_s1_end.png"],
+      "prompt_file": "prompts/probeC_fl2v_S1.txt",
+      "duration": 5,
+      "steps": 4,
+      "megapixels": 0.6,
+      "repeats": 2,
+      "tag": "probeC_fl2v"
+    }
+  ]
+}

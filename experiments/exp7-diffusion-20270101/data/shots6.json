@@ -1,0 +1,6 @@
+{
+  "stage": "probe4-unify",
+  "shots": [
+    {"id": "G1", "kind": "t2v", "prompt_file": "prompts/probeG1_crowd.txt", "duration": 10, "steps": 4}
+  ]
+}

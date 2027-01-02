@@ -1,0 +1,16 @@
+subject_definitions:
+<Subject 1> is a young woman in a flat cut-paper collage world: shoulder-length brown hair, round friendly face, yellow hooded jacket, dark red backpack with two shoulder straps, dark trousers, white sneakers.
+<Subject 2> is a lakeside paper-cut park: a wooden bench at the right side of the frame, a seated reader in a red sweater reading a green book, layered paper-cut trees, a calm lake with a small sailboat, distant paper hills, a pale paper sun, soft even lighting.
+
+summary:
+[reference generation] S1 of a cut-paper animated short: the woman walks slowly from the left side of the frame toward the bench with small hesitant steps, then slows down and stops beside the empty seat.
+
+retention_analysis:
+<Subject 1> (appears throughout): fully_preserved - keep her hairstyle, yellow jacket, dark red backpack, dark trousers and white sneakers identical in every frame; no face drift, no change of clothing.
+<Subject 2> (appears throughout): fully_preserved - keep the paper-cut scene and palette consistent; the seated reader stays in place and keeps reading.
+
+detailed_description:
+Layered cut-paper collage animation, flat color planes with soft paper grain, subtle offset drop shadows between paper layers, hand-cut edges, no photorealism, no 3D rendering, no camera shake. Setting: lakeside paper-cut park with a bench at the right, a seated reader in a red sweater, layered trees, a calm lake, distant hills, soft even light. Camera: static wide shot, no camera movement, no zoom. The woman stands at the left side of the frame facing right in profile, pauses for a moment, then walks slowly toward the bench with small hesitant steps, her arms swinging naturally at her sides in opposition to her legs, her head slightly lowered, then she slows down and stops beside the empty seat at the left end of the bench and stands still. The reader keeps reading and does not look up.
+
+overall_soundscape: quiet park ambience, soft footsteps on grass, faint paper rustle.
+non_diegetic_music: none.

@@ -1,0 +1,19 @@
+{
+ "stage": "sol-retry-s20r2",
+ "shots": [
+  {
+   "id": "S20R2",
+   "kind": "ref2va",
+   "prompt_file": "ref/S20R2_prompt.txt",
+   "images": [
+    "ref/S22_ref_3534.png",
+    "ref/S22_ref_3540.png",
+    "ref/S21_ref_3347.png",
+    "ref/S21_ref_3353.png"
+   ],
+   "duration": 6.16,
+   "steps": 4,
+   "megapixels": 2.07
+  }
+ ]
+}

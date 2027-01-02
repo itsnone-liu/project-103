@@ -1,0 +1,18 @@
+{
+ "stage": "sol-retry-wave2d",
+ "shots": [
+  {
+   "id": "S20R",
+   "kind": "ref2va",
+   "prompt_file": "ref/S20R_prompt.txt",
+   "images": [
+    "ref/S20_ref_3174.png",
+    "ref/S20_ref_3178.png",
+    "ref/S20_ref_3182.png"
+   ],
+   "duration": 6.16,
+   "steps": 4,
+   "megapixels": 2.07
+  }
+ ]
+}

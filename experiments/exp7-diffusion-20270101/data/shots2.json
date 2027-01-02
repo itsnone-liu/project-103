@@ -1,0 +1,17 @@
+{
+  "note": "探针2：t2v 纯提示词（无参考图）。ref2va+AI 参考图的探针 E 在设定图落盘并裁切后另表提交。",
+  "stage": "probe2",
+  "shots": [
+    {
+      "id": "probeD",
+      "kind": "t2v",
+      "images": [],
+      "prompt_file": "prompts/probeD_t2v_S1.txt",
+      "duration": 5,
+      "steps": 4,
+      "megapixels": 1,
+      "repeats": 2,
+      "tag": "probeD_t2v"
+    }
+  ]
+}

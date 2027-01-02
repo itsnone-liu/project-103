@@ -1,0 +1,16 @@
+{
+ "stage": "sol-fl2v-pilot",
+ "shots": [
+  {
+   "id": "FS01",
+   "kind": "fl2v",
+   "prompt_file": "fl2v/S01_prompt.txt",
+   "images": [
+    "fl2v/S01_first_1376.png",
+    "fl2v/S01_last_1376.png"
+   ],
+   "duration": 6.0,
+   "steps": 4
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "stage": "sol-retry-wave1",
+ "shots": [
+  {
+   "id": "S02R",
+   "kind": "ref2va",
+   "prompt_file": "ref/S02R_prompt.txt",
+   "images": [
+    "ref/S02_ref_168.png",
+    "ref/S02_ref_176.png",
+    "ref/S02_ref_321.png",
+    "ref/S02_ref_327.png"
+   ],
+   "duration": 5.92,
+   "steps": 4,
+   "megapixels": 2.07
+  },
+  {
+   "id": "S22R",
+   "kind": "ref2va",
+   "prompt_file": "ref/S22R_prompt.txt",
+   "images": [
+    "ref/S22_ref_3534.png",
+    "ref/S22_ref_3540.png",
+    "ref/S23_ref_3692.png",
+    "ref/S23_ref_3702.png"
+   ],
+   "duration": 7.52,
+   "steps": 4,
+   "megapixels": 2.07
+  },
+  {
+   "id": "S45R",
+   "kind": "ref2va",
+   "prompt_file": "ref/S45R_prompt.txt",
+   "images": [
+    "ref/S45_ref_7348.png",
+    "ref/S45_ref_7354.png",
+    "ref/xr_7346.png",
+    "ref/xr_7355.png"
+   ],
+   "duration": 6.48,
+   "steps": 4,
+   "megapixels": 2.07
+  }
+ ]
+}

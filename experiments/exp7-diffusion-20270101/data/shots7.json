@@ -1,0 +1,7 @@
+{
+  "stage": "probe5-styleAB",
+  "shots": [
+    {"id": "H1", "kind": "t2v", "prompt_file": "prompts/probeH1_realistic.txt", "duration": 10, "steps": 4},
+    {"id": "H2", "kind": "t2v", "prompt_file": "prompts/probeH2_editorial.txt", "duration": 10, "steps": 4}
+  ]
+}

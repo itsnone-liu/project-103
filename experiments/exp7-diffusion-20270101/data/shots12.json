@@ -1,0 +1,18 @@
+{
+ "stage": "sol-ref2va-pilot2",
+ "shots": [
+  {
+   "id": "VFS01b",
+   "kind": "ref2va",
+   "prompt_file": "ref/S01_ref2va_v2.txt",
+   "images": [
+    "ref/S01_ref_29.png",
+    "ref/S01_ref_170.png",
+    "ref/S01_ref_179.png"
+   ],
+   "duration": 6.0,
+   "steps": 4,
+   "megapixels": 2.07
+  }
+ ]
+}
